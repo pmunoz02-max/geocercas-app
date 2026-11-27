@@ -7,7 +7,7 @@ const domainErrors=new Set(['forbidden','module_disabled','invalid_request','inv
 export function operationsError(error){
  if(['55P03','57014','40P01'].includes(error?.code))return {status:503,code:'retry_later'};
  if(['42883','42P01','PGRST202','PGRST205'].includes(error?.code))return {status:503,code:'operations_not_ready'};
- const status=error?.code==='42501'?403:error?.code==='40001'||error?.code==='23505'?409:error?.code==='P0002'?404:String(error?.code||'').startsWith('22')||['23502','23503','23514'].includes(error?.code)?422:500;
+ const status=error?.code==='42501'?403:['PT409','40001','23505'].includes(error?.code)?409:error?.code==='P0002'?404:String(error?.code||'').startsWith('22')||['23502','23503','23514'].includes(error?.code)?422:500;
  return {status,code:domainErrors.has(error?.message)?error.message:'request_failed'};
 }
 export function operationsPreview(){

@@ -1,7 +1,7 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado: Fases 1A/1B instaladas en Preview; 1B pendiente de prueba autenticada completa mediante API.
+Estado: Fases 1A/1B instaladas; prueba HTTP detecta conflicto 40001/PostgREST. Corrección PT409 pendiente de autorización.
 
 ## Objetivo y alcance
 
@@ -128,7 +128,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 |---|---|---|---|
 | 0 | Auditoría documental, estática y de metadatos | Evidencia y discrepancias registradas | Parcial; Vercel/Android vivo pendientes |
 | 1A | Fundación cerrada, cuatro tablas y referencias | SQL revisado, prueba aislada, autorización exacta | Aplicada/verificada en Preview; 20261127230339 |
-| 1B | RPC/API de unidades y órdenes | Autenticación, roles, concurrencia, denegaciones | SQL 20261127232645 aplicado; prueba API autenticada pendiente |
+| 1B | RPC/API de unidades y órdenes | Autenticación, roles, concurrencia, denegaciones | SQL instalado; HTTP detecta timeout por 40001; corrección PT409 pendiente |
 | 1C | Ejecución individual, avances y validación | Idempotencia y estados auditables | Pendiente |
 | 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | Pendiente |
 | 1E | Cuadrillas e informe piloto | No doble conteo, validación del cliente | Pendiente |
@@ -208,3 +208,10 @@ Dos tablas nuevas con RLS; cuatro funciones con permisos mínimos y search_path 
 seis tablas sin acceso directo para roles de aplicación. Lectura RPC y rechazos de identidad
 comprobados con ROLLBACK. Cero datos/activaciones; dos avisos INFO esperados nuevos.
 No se valida todavía escritura autenticada mediante API ni se inicia 1C.
+
+2026-11-27: prueba HTTP aislada confirma autenticación, permisos, creación y replay sin
+duplicados; detecta timeout repetible en conflictos de negocio SQLSTATE 40001. No se aprueba
+1B. Fixtures completamente retirados y verificados. Se prepara cambio acotado a PT409 en
+save_operations_core, probado con PostgreSQL 17 y PostgREST 14.1 locales. Archivo concreto
+pendiente de aprobación; no se modificó SQL remoto ni se inició 1C. Ver
+GEOFIELD_OPERATIONS_STAGE1B_HTTP_VALIDATION.md.
