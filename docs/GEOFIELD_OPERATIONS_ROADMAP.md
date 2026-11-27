@@ -1,7 +1,7 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado: Fase 1A aplicada y verificada en Supabase Preview; acceso cerrado. Fase 1B pendiente.
+Estado: Fase 1A aplicada; Fase 1B preparada y probada localmente, pendiente de autorización del SQL.
 
 ## Objetivo y alcance
 
@@ -128,7 +128,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 |---|---|---|---|
 | 0 | Auditoría documental, estática y de metadatos | Evidencia y discrepancias registradas | Parcial; Vercel/Android vivo pendientes |
 | 1A | Fundación cerrada, cuatro tablas y referencias | SQL revisado, prueba aislada, autorización exacta | Aplicada/verificada en Preview; 20261127230339 |
-| 1B | RPC/API de catálogo y órdenes | Autenticación, roles, concurrencia, denegaciones | Pendiente |
+| 1B | RPC/API de unidades y órdenes | Autenticación, roles, concurrencia, denegaciones | Código/SQL preparados; autorización SQL pendiente |
 | 1C | Ejecución individual, avances y validación | Idempotencia y estados auditables | Pendiente |
 | 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | Pendiente |
 | 1E | Cuadrillas e informe piloto | No doble conteo, validación del cliente | Pendiente |
@@ -193,4 +193,10 @@ cuatro constraints únicos nuevos y referencias compuestas presentes. Producció
 Advisor: RLS sin políticas pasa de 33 a 37 hallazgos INFO (cuatro tablas cerradas intencionalmente);
 los otros cinco tipos de aviso conservan sus conteos anteriores. No se corrigieron hallazgos ajenos.
 Sin pruebas de escritura remotas, activaciones, nueva API ni interfaz. Estado de pruebas: ver
-GEOFIELD_OPERATIONS_VALIDATION.md, que registra resultados reales sin equipararlos a remoto.
+GEOFIELD_OPERATIONS_STAGE1A_VALIDATION.md, que registra resultados reales sin equipararlos a remoto.
+
+2026-11-27: usuario valida 1A y pide continuar. Se prepara la API /api/operations en la
+misma rama preview. Propuesta de dos tablas de idempotencia/auditoría y cuatro funciones
+con EXECUTE limitado. Pruebas locales SQL, concurrencia y API aprobadas; sin SQL remoto.
+Contrato y límites: GEOFIELD_OPERATIONS_STAGE1B.md. No se declara 1B completada hasta
+autorización, instalación y validación de integración en Preview.
