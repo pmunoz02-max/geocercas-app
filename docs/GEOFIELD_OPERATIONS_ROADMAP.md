@@ -1,7 +1,7 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado: Fase 1A aplicada; Fase 1B preparada y probada localmente, pendiente de autorización del SQL.
+Estado: Fases 1A/1B instaladas en Preview; 1B pendiente de prueba autenticada completa mediante API.
 
 ## Objetivo y alcance
 
@@ -128,7 +128,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 |---|---|---|---|
 | 0 | Auditoría documental, estática y de metadatos | Evidencia y discrepancias registradas | Parcial; Vercel/Android vivo pendientes |
 | 1A | Fundación cerrada, cuatro tablas y referencias | SQL revisado, prueba aislada, autorización exacta | Aplicada/verificada en Preview; 20261127230339 |
-| 1B | RPC/API de unidades y órdenes | Autenticación, roles, concurrencia, denegaciones | Código/SQL preparados; autorización SQL pendiente |
+| 1B | RPC/API de unidades y órdenes | Autenticación, roles, concurrencia, denegaciones | SQL 20261127232645 aplicado; prueba API autenticada pendiente |
 | 1C | Ejecución individual, avances y validación | Idempotencia y estados auditables | Pendiente |
 | 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | Pendiente |
 | 1E | Cuadrillas e informe piloto | No doble conteo, validación del cliente | Pendiente |
@@ -200,3 +200,11 @@ misma rama preview. Propuesta de dos tablas de idempotencia/auditoría y cuatro 
 con EXECUTE limitado. Pruebas locales SQL, concurrencia y API aprobadas; sin SQL remoto.
 Contrato y límites: GEOFIELD_OPERATIONS_STAGE1B.md. No se declara 1B completada hasta
 autorización, instalación y validación de integración en Preview.
+
+2026-11-27: el usuario autoriza expresamente el SQL 1B, SHA256
+07415BC6C1C63EE75B867529AE4CC815546D30DB619C875A51550B199C4CDB2C.
+Se aplica operations_core_stage1b_preview (20261127232645) solo en Preview.
+Dos tablas nuevas con RLS; cuatro funciones con permisos mínimos y search_path vacío;
+seis tablas sin acceso directo para roles de aplicación. Lectura RPC y rechazos de identidad
+comprobados con ROLLBACK. Cero datos/activaciones; dos avisos INFO esperados nuevos.
+No se valida todavía escritura autenticada mediante API ni se inicia 1C.

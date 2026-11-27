@@ -1,8 +1,10 @@
 # Operations 1B: RPC y API de órdenes
 
 Fecha: 2026-11-27. Rama: preview. Proyecto único permitido: mujwsfhkocsuuahlrssn.
-Estado: implementación y SQL preparados y probados localmente. SQL pendiente de autorización.
-La publicación de la API no activa ninguna organización ni instala funciones en Supabase.
+Estado: SQL autorizado, aplicado y verificado en Preview como operations_core_stage1b_preview,
+versión 20261127232645. Pendiente prueba autenticada completa de escritura mediante API.
+La instalación no activa ninguna organización.
+SHA256 aprobado: 07415BC6C1C63EE75B867529AE4CC815546D30DB619C875A51550B199C4CDB2C.
 
 ## Alcance
 
@@ -56,8 +58,9 @@ Añade cuatro funciones SECURITY DEFINER, todas con search_path vacío:
 Los helpers no son invocables por roles de aplicación. No hay nuevos permisos sobre tablas
 existentes ni políticas amplias de escritura. Las funciones privilegiadas admiten actor explícito
 porque solo las llama el backend verificado; nunca conceder EXECUTE a authenticated/anon.
-Los dos avisos INFO RLS sin políticas en tablas nuevas serían intencionales; todavía no se
-han generado remotamente porque no se aplicó el SQL. No cambiar avisos previos ajenos.
+Los dos avisos INFO RLS sin políticas en tablas nuevas son intencionales: acceso cerrado.
+Después de aplicar, este tipo pasa de 37 a 39 hallazgos; los otros tipos mantienen conteos.
+No se cambiaron avisos previos ajenos.
 
 ## Reglas transaccionales
 
@@ -101,16 +104,31 @@ por ID y sin presentar la página como auditoría completa cuando haya next_curs
 - Dos conexiones simultáneas: replay idéntico crea una orden/un evento con respuesta igual;
   dos ediciones con versión igual producen un éxito y un conflicto 40001, versión final 2.
 - Reversión local: rechaza historial existente; con tablas vacías retira 1B y conserva 1A.
-- Sin fixtures, activaciones ni escrituras nuevas en Supabase; sin Android ni prueba física.
+- Antes de la aprobación no se hicieron escrituras nuevas en Supabase.
+- Aplicación posterior autorizada: success; dos tablas con RLS, cuatro funciones con search_path
+  vacío, helpers sin EXECUTE de aplicación y RPC solo para service_role.
+- Cero privilegios directos en seis tablas para anon/authenticated/service_role.
+- Lectura SQL de la RPC con manager existente: correcta y vacía; rechazo de actor inexistente
+  y de intento de contexto runtime con identidad administrativa. Comprobación con ROLLBACK.
+- Cero filas en las seis tablas; cero organizaciones configuradas/activadas tras instalación.
+- Sin fixtures persistentes, Android ni prueba física.
 
 El bootstrap local reproduce dependencias mínimas. No acredita todos los triggers o ACL de
-Preview ni ejecución real mediante PostgREST. Faltan autorización SQL y prueba de integración
-autenticada en Preview antes de declarar 1B completada.
+Preview ni ejecución real mediante PostgREST. La autorización e instalación SQL ya se completaron;
+falta prueba autenticada de creación/publicación mediante la API antes de declarar 1B completada.
 
 ## Reversión y entrega
 
 Antes del SQL, revertir el commit web elimina solo la ruta/API nueva. Tras SQL y sin historial,
 usar rollback.sql revisado. Con historial, conservar las tablas y revisar revocación de EXECUTE;
 no borrar operaciones ni eventos. No se activa ningún org al instalar.
-SQL propuesto y revisión documental deben aprobarse antes de aplicar; no iniciar 1C automáticamente.
+SQL concreto aprobado por el usuario y aplicado únicamente en Preview; no iniciar 1C automáticamente.
 Producción, main, facturación y tracking permanecen fuera de esta etapa.
+
+## Registro de aplicación
+
+2026-11-27: autorización expresa para GEOFIELD_OPERATIONS_STAGE1B_REVIEW.sql en
+mujwsfhkocsuuahlrssn. Huella verificada, proyecto ACTIVE_HEALTHY y preflight sin objetos
+1B existentes. Instalación atómica registrada como 20261127232645; sin reescribir el SQL aprobado.
+El archivo proposed.sql se conserva íntegro como evidencia, incluida su cabecera histórica.
+No reejecutar ni usar db push global para reconciliar versiones. No se modificó Producción.
