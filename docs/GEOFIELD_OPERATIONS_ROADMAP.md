@@ -1,0 +1,196 @@
+# GeoField Operations: documento maestro
+
+Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
+Estado: Fase 1A aplicada y verificada en Supabase Preview; acceso cerrado. Fase 1B pendiente.
+
+## Objetivo y alcance
+
+Evolucionar GeoField GPS a gestión y productividad universal de operaciones de campo.
+Agricultura, seguridad, construcción, mantenimiento, servicios técnicos, logística y activos
+son configuraciones del producto, no aplicaciones ni esquemas independientes.
+La primera oportunidad es registrar avances del personal sin maquinaria, complementando
+Wialon/Hecterra sin exigir que el cliente reemplace esos sistemas.
+
+La instrucción «Avancemos» autoriza preparar la primera entrega. La autorización del SQL
+concreto sigue siendo una puerta independiente antes de ejecutar una migración.
+No autoriza Producción, main, cambios de planes, checkout ni suscripciones.
+
+## Evidencia y límites
+
+- Repositorio inspeccionado: C:/dev/geocercas-app-starter/geocercas-app.
+- Rama confirmada por HEAD y git status: preview.
+- Git tiene cambios previos en Landing.jsx, TrackerDashboard.jsx y documentación, además
+  de archivos no rastreados. No se incorporan ni revierten como parte de Operations.
+- Supabase Preview confirmado mediante get_project: pruebatugeo, ACTIVE_HEALTHY, Postgres 17.
+- Metadatos vivos de tablas, columnas, PK/FK, índices, constraints, triggers, funciones,
+  grants, default ACL y políticas revisados mediante herramientas y consulta READ ONLY.
+- No se hicieron escrituras en Supabase ni se inspeccionó Producción.
+- No se certifican deployment actual de Vercel, versión instalada de Android ni rendimiento.
+- PDF de referencia: C:/dev/Documentacion/Rivales/Agrotracks_Funcionalidades_y_Reportes_2026-11_con_Sanidad_v2.pdf,
+  11 páginas inspeccionadas. Sus afirmaciones comerciales no certifican su arquitectura.
+
+## Correcciones y hallazgos de la auditoría viva
+
+1. personal tiene registros; org_people está vacío. Reutilizar personal.id para participantes.
+2. activities y planning_items existen. No crear un segundo catálogo de labores ni otra
+   tabla con el mismo propósito de planificación.
+3. geofences tiene UNIQUE(org_id,id), reutilizable para referencias compuestas.
+4. activities, personal, asignaciones y planning_items necesitan claves únicas compuestas
+   si los nuevos vínculos deben impedir referencias y movimientos entre organizaciones.
+5. No hay triggers de usuario en tracker_positions en la consulta realizada. El handler
+   Vercel no escribe directamente latest/eventos; la existencia de funciones de sincronización
+   por sí sola no acredita ejecución automática. No cambiar este pipeline en Fase 1A.
+6. El Android Preview local contiene SQLite y confirma solo stored=true. El backend puede
+   responder stored=false por geocerca. Es una incompatibilidad contractual que requiere
+   prueba específica; no se ha reproducido en teléfono en esta etapa.
+7. recorded_at en el servicio local se construye al procesar el callback. No representa
+   necesariamente la hora original de Location. No usarlo para prometer precisión temporal fina.
+8. Los metadatos vivos de asistencias no incluyen org_id, pese a que un helper local lo usa.
+   No reutilizar ese helper como base de la ejecución Operations sin resolver su contrato.
+9. activities admite hourly_rate NULL en el esquema, aunque su API exige tarifa positiva.
+   El piloto usará actividades existentes; permitir costo desconocido sería un cambio separado.
+10. org_members y memberships no son intercambiables: org_members solo admite owner/admin/tracker;
+    memberships incluye viewer. Definir autorización de Operations a partir de org_members activo,
+    sin convertir perfiles o el cuerpo HTTP en autoridad.
+
+## Seguridad existente: hallazgos fuera del cambio
+
+El Security Advisor no está limpio. Se observaron 33 avisos INFO de RLS sin políticas,
+85 avisos de search_path mutable, 3 de extensiones en public, 286 sobre funciones
+SECURITY DEFINER ejecutables por anon, 293 por authenticated y 1 de protección de
+contraseñas filtradas desactivada. Los conteos corresponden a hallazgos, no a vulnerabilidades
+explotadas ni a objetos únicos. Requieren análisis por función y permisos efectivos.
+
+En particular, activities_write_by_membership es una política PERMISSIVE ALL más amplia
+que las políticas administrativas. Una política DELETE false no la anula. Se registra para
+una revisión separada; no se corrige silenciosamente ni se copian esas políticas a Operations.
+
+Referencias oficiales:
+- https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable
+- https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable
+- https://supabase.com/docs/guides/database/postgres/row-level-security
+
+## Comparación funcional con Agrotracks
+
+| Referencia | Base GeoField | Brecha | Prioridad |
+|---|---|---|---|
+| Recorridos personales, p2 | TrackerDashboard y RPC de rutas | Atribución a labor, calidad, datos excluidos | P2 |
+| Cobertura por equipo/labor/periodo, p3 | Geocercas, mapas, PostGIS | Cuadrillas y cobertura espacial verificable | P2 |
+| Novedades sanitarias y mapas, p4 | Incidencias, fotos, GPS, estados | Categorías universales y mapas de concentración | P1-P2 |
+| App offline e inicio de labores, p5 | SQLite e IndexedDB por módulo | Ejecución y avances offline | P1 |
+| Clasificación de movimientos, p6 | Speed/heading opcionales | Clasificador validado y confianza | P3 |
+| Asistencia y horas por labor, p7 | Asignaciones y reportes | Jornadas, excepciones y validación | P2 |
+| Polinización e histórico, p8 | Actividades y gráficos | Formularios y cantidades universales | P2 |
+| Producción y báscula, p9 | Infraestructura analítica | Datos productivos y adaptador externo | P2-P3 |
+| Formularios configurables, p10 | Controles, fotos, colas | Definición/versiones/respuestas | P2 |
+| Reportes y distribución, p11 | Reportes fijos y CSV | Plantillas, Excel/PDF, automatización | P2-P3 |
+
+El PDF no permite atribuir garantías de idempotencia, precisión, seguridad, escalabilidad,
+aprobación de avances o versionado al competidor. Precios del competidor: aportados por el usuario.
+
+## Arquitectura propuesta
+
+Catálogo activities -> planificación planning_items -> órdenes -> participantes -> sesiones
+y avances -> validación -> agregados/reportes. GPS, visitas e incidencias son fuentes vinculadas,
+no sustitutos del avance declarado ni de su aprobación.
+
+Fase 1A añade únicamente org_operations_settings, operation_units, work_orders y
+work_order_participants. No incluye RPC, interfaz, progresos, sesiones, fotos ni activaciones.
+Todas las tablas nuevas tendrán RLS y cero privilegios para PUBLIC/anon/authenticated/service_role.
+La ausencia de políticas es intencional en esta etapa cerrada, como en el núcleo inicial de Incidencias.
+
+Fase 1B debe añadir un contrato transaccional revisado, con actor derivado del servidor,
+permisos RPC mínimos, comprobación de org_members activo y datos del mismo org_id.
+No conceder permisos directos genéricos para evitar errores de acceso.
+
+## Decisiones de diseño
+
+- Reutilizar actividades y personas; asignaciones GPS permanecen independientes.
+- Una orden puede referenciar planificación, pero no modifica planning_items automáticamente.
+- Ubicación geofence opcional en el esquema para usos multisectoriales. El piloto puede exigirla
+  según política de organización y autorización, sin inventar parcelas para trabajos no territoriales.
+- Participantes referencian personal; assignment_id es opcional. La pertenencia a la misma
+  organización se impone por FK compuesta. La coherencia persona/actividad/geocerca de una
+  asignación requiere validación en la futura RPC; Fase 1A no ofrece escritor alguno.
+- Unidades por organización con dimensión y precisión; no hay conversiones implícitas.
+- Usar decimal para cantidades. Rechazar NaN, cantidades no positivas y rangos excesivos.
+- Los futuros avances serán incrementales y auditables; total declarado y total aprobado separados.
+- Idempotencia futura: operation_id estable + hash del cuerpo + respuesta persistida atómicamente.
+- Inicio/pausa/reanudación/cierre no equivalen a nómina ni asistencia validada.
+- Unidades y metas no se editan retroactivamente después de avances sin un flujo de revisión.
+- Offline transversal: preservar identidad original, versión de formulario, operaciones y fotos
+  hasta confirmación; cuarentena y resolución explícita de conflictos; no sobrescritura silenciosa.
+- Mantener ES/EN/FR y patrón visual REPORTES.
+
+## Fases, dependencias y estado
+
+| Etapa | Entrega | Puerta | Estado |
+|---|---|---|---|
+| 0 | Auditoría documental, estática y de metadatos | Evidencia y discrepancias registradas | Parcial; Vercel/Android vivo pendientes |
+| 1A | Fundación cerrada, cuatro tablas y referencias | SQL revisado, prueba aislada, autorización exacta | Aplicada/verificada en Preview; 20261127230339 |
+| 1B | RPC/API de catálogo y órdenes | Autenticación, roles, concurrencia, denegaciones | Pendiente |
+| 1C | Ejecución individual, avances y validación | Idempotencia y estados auditables | Pendiente |
+| 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | Pendiente |
+| 1E | Cuadrillas e informe piloto | No doble conteo, validación del cliente | Pendiente |
+| 2 | Formularios versionados | Respuestas offline y condiciones | Pendiente |
+| 3 | Cobertura geográfica | Calidad GPS, huecos y desconocidos | Pendiente |
+| 4 | Jornadas y clasificación | Evidencia de campo y confianza | Pendiente |
+| 5 | Incidencias universales | Historial compatible y permisos | Pendiente |
+| 6 | Productividad y reportes | Fuente, unidades y exportación íntegra | Pendiente |
+| 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | Pendiente |
+| 8 | Monetización | Costos y adopción medidos | Pendiente |
+
+Adelantar configuración universal básica de Incidencias cuando el piloto lo requiera.
+No iniciar la etapa siguiente antes de validar la anterior. Push/deploy Preview después
+de una entrega validada; jamás promover a Producción por esta autorización.
+
+## Criterios de aceptación y pruebas
+
+Fase 1A: compilación PostgreSQL 17; cero organizaciones activadas; cuatro tablas cerradas;
+denegaciones de acceso y referencias cruzadas; preservación de identidad histórica;
+cantidades/fechas/estados válidos; unicidad de participantes; reversión ensayada.
+Las pruebas locales usan dependencias mínimas verificadas y no reproducen todos los triggers
+existentes. La prueba local no certifica integración remota ni Android.
+
+Fases 1B-1E: sesión web/runtime; tracker no hereda privilegios de admin; revocación inmediata;
+conflicto entre versiones; mismo UUID con cuerpo alterado; carreras de doble inicio y aprobación;
+tiempos nocturnos y zona de organización; fotos parciales; reinicio offline y reconexión;
+cambio de usuario; CSV íntegro; validación física Android; compatibilidad de clientes antiguos;
+comparación GPS antes/después. No usar un build correcto como prueba end-to-end.
+
+## Costos y monetización
+
+Supuesto de dimensionamiento: 8h/día, 22 días/mes. A un minuto, 100 trackers generan
+1.056.000 puntos/mes; 1.000 generan 10.560.000. A cinco minutos, dividir por cinco.
+No multiplicar almacenamiento por retención sin considerar cuotas, índices y agregados.
+Medir fotos, consultas y transferencia; no prometer costos por trabajador sin piloto.
+
+Planes del código: Free 0/2 trackers; Pro 29/10; Enterprise 99/50; Enterprise100 169/100.
+El último ya existe en código y documentación, aunque no se verificó comercialmente en vivo.
+Operations 59/249/449 son hipótesis. Definir si son precios totales o adicionales.
+No modificar planes, Dodo, Paddle, Google Play ni facturación en estas etapas.
+
+## Reversión
+
+Antes de aplicar: revisión del proyecto destino, conteos y objetos, y transacción atómica.
+Si lock_timeout falla, abortar; no reintentar con bloqueo indefinido.
+Mientras no existan datos Operations ni dependencias nuevas, puede retirarse solo esta
+fundación con el script de reversión revisado y sin CASCADE. Con datos, detener y diseñar
+una reversión que conserve historia; no borrar avances o evidencias automáticamente.
+La migración no borra ni altera filas existentes, pero sus FKs restringen futuros borrados
+y cambios de organización de referencias históricas: impacto que requiere autorización.
+
+## Decisiones e historial
+
+2026-11-27: usuario pide avanzar; se revisa Preview vivo y se preservan cambios previos.
+Se elige personal sobre org_people vacío. Se prepara Fase 1A cerrada para revisión SQL.
+El usuario autoriza expresamente el SQL concreto únicamente en mujwsfhkocsuuahlrssn.
+Se aplica como operations_foundation_stage1a_preview, versión 20261127230339.
+SHA256 del archivo aprobado: C09F29E074A9C5E0330AA8D49B0F00E21A0E533B6F9A9EF7BDDE953F0CF7127A.
+Verificación remota: cuatro tablas con RLS; cero filas y organizaciones activadas;
+cero privilegios directos para anon/authenticated/service_role; siete índices operativos;
+cuatro constraints únicos nuevos y referencias compuestas presentes. Producción no consultada.
+Advisor: RLS sin políticas pasa de 33 a 37 hallazgos INFO (cuatro tablas cerradas intencionalmente);
+los otros cinco tipos de aviso conservan sus conteos anteriores. No se corrigieron hallazgos ajenos.
+Sin pruebas de escritura remotas, activaciones, nueva API ni interfaz. Estado de pruebas: ver
+GEOFIELD_OPERATIONS_VALIDATION.md, que registra resultados reales sin equipararlos a remoto.
