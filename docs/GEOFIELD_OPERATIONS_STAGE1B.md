@@ -1,8 +1,8 @@
 # Operations 1B: RPC y API de órdenes
 
 Fecha: 2026-11-27. Rama: preview. Proyecto único permitido: mujwsfhkocsuuahlrssn.
-Estado: SQL autorizado, aplicado y verificado en Preview como operations_core_stage1b_preview,
-versión 20261127232645. Pendiente prueba autenticada completa de escritura mediante API.
+Estado: RPC/API validadas mediante 17 comprobaciones HTTP autenticadas en Preview.
+SQL base 20261127232645; correctivo PT409 20261127234748 aplicado con autorización.
 La instalación no activa ninguna organización.
 SHA256 aprobado: 07415BC6C1C63EE75B867529AE4CC815546D30DB619C875A51550B199C4CDB2C.
 
@@ -38,6 +38,7 @@ No reutilizar incident_operations para órdenes: sus referencias y retención pe
 - Máximo del cuerpo: 64 KiB; payload JSON del guardado limitado también en SQL.
 - 401 sin sesión; 403 sin permisos; 404 registro no visible; 409 versión/operación en conflicto;
   422 validación; 503 operations_not_ready si falta el SQL; 503 retry_later en errores transitorios.
+- Los conflictos de negocio SQL usan PT409, no 40001, para evitar reintentos internos de PostgREST.
 - No devolver nombres de constraints, SQL, stacks ni mensajes arbitrarios del servidor.
 - Reintentar siempre el mismo operation_id/cuerpo tras timeout o respuesta incierta.
 
@@ -114,8 +115,9 @@ por ID y sin presentar la página como auditoría completa cuando haya next_curs
 - Sin fixtures persistentes, Android ni prueba física.
 
 El bootstrap local reproduce dependencias mínimas. No acredita todos los triggers o ACL de
-Preview ni ejecución real mediante PostgREST. La autorización e instalación SQL ya se completaron;
-falta prueba autenticada de creación/publicación mediante la API antes de declarar 1B completada.
+Preview ni ejecución real mediante PostgREST. La prueba HTTP posterior sí validó el flujo
+administrativo: 17 comprobaciones aprobadas tras corregir conflictos a PT409. Ver
+GEOFIELD_OPERATIONS_STAGE1B_HTTP_VALIDATION.md. No acredita interfaz ni Android físico.
 
 ## Reversión y entrega
 
@@ -132,3 +134,7 @@ mujwsfhkocsuuahlrssn. Huella verificada, proyecto ACTIVE_HEALTHY y preflight sin
 1B existentes. Instalación atómica registrada como 20261127232645; sin reescribir el SQL aprobado.
 El archivo proposed.sql se conserva íntegro como evidencia, incluida su cabecera histórica.
 No reejecutar ni usar db push global para reconciliar versiones. No se modificó Producción.
+
+2026-11-27: correctivo PT409 autorizado y aplicado como 20261127234748. Prueba HTTP
+administrativa completa aprobada, sin duplicados; fixtures retirados y limpieza verificada.
+El SQL original conserva 40001 como evidencia histórica; el correctivo es la definición vigente.

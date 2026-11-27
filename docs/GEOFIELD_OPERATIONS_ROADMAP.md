@@ -1,7 +1,7 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado: Fases 1A/1B instaladas; prueba HTTP detecta conflicto 40001/PostgREST. Corrección PT409 pendiente de autorización.
+Estado: Fases 1A/1B validadas en Preview; PT409 aplicado e integración HTTP administrativa aprobada. Fase 1C pendiente.
 
 ## Objetivo y alcance
 
@@ -128,7 +128,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 |---|---|---|---|
 | 0 | Auditoría documental, estática y de metadatos | Evidencia y discrepancias registradas | Parcial; Vercel/Android vivo pendientes |
 | 1A | Fundación cerrada, cuatro tablas y referencias | SQL revisado, prueba aislada, autorización exacta | Aplicada/verificada en Preview; 20261127230339 |
-| 1B | RPC/API de unidades y órdenes | Autenticación, roles, concurrencia, denegaciones | SQL instalado; HTTP detecta timeout por 40001; corrección PT409 pendiente |
+| 1B | RPC/API de unidades y órdenes | Autenticación, roles, concurrencia, denegaciones | Validada: correctivo 20261127234748 y 17 comprobaciones HTTP aprobadas |
 | 1C | Ejecución individual, avances y validación | Idempotencia y estados auditables | Pendiente |
 | 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | Pendiente |
 | 1E | Cuadrillas e informe piloto | No doble conteo, validación del cliente | Pendiente |
@@ -215,3 +215,9 @@ duplicados; detecta timeout repetible en conflictos de negocio SQLSTATE 40001. N
 save_operations_core, probado con PostgreSQL 17 y PostgREST 14.1 locales. Archivo concreto
 pendiente de aprobación; no se modificó SQL remoto ni se inició 1C. Ver
 GEOFIELD_OPERATIONS_STAGE1B_HTTP_VALIDATION.md.
+
+2026-11-27: correctivo PT409 autorizado y aplicado como 20261127234748 en Preview.
+Cuatro reemplazos verificados, firma y permisos conservados. Repetición HTTP completa:
+17 comprobaciones aprobadas, incluidas publicación, auditoría, reintentos y conflictos 409.
+Reconciliación y limpieza completas de organización y usuarios sintéticos. 1B validada
+para su alcance API; 1C, interfaz y Android siguen pendientes. Producción sin cambios.

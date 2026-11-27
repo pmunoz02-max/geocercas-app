@@ -1,7 +1,10 @@
 # Operations 1B: validación HTTP y conflicto de negocio
 
 Fecha: 2026-11-27. Proyecto exclusivo: mujwsfhkocsuuahlrssn. Rama preview.
-Estado: prueba completa no aprobada; corrección SQL pendiente de autorización.
+Estado actual: correctivo autorizado y aplicado; 17 comprobaciones HTTP aprobadas y limpieza verificada.
+Migración: operations_business_conflicts_pt409_preview, versión 20261127234748.
+SHA256: 246B3C04121FBA98D20E28477D02710B0F01CC5D211610B0790F2A8BFB7E7FD5.
+Las secciones del primer intento conservan el fallo y diagnóstico históricos.
 
 ## Prueba real y límites de autorización
 
@@ -83,8 +86,32 @@ No hizo falta terminar sesiones de base ni reiniciar el proyecto.
 Los registros operativos normales de Auth/proveedor pueden conservar el rastro de la prueba;
 no se borraron logs del proveedor. No hay usuarios o datos operativos del fixture remanentes.
 
+## Repetición posterior al correctivo autorizado
+
+El usuario autorizó el archivo concreto únicamente en Supabase Preview. apply_migration
+devolvió success; se verificaron cuatro PT409, cero 40001 y permisos de ejecución conservados.
+
+Run de repetición: 8f267795-7e9c-4a5c-bcb7-fe96397b5727. Dos usuarios sintéticos nuevos
+y una organización aislada. Pasaron las 17 comprobaciones:
+
+- Lectura autenticada con módulo apagado, rechazo de usuario ajeno y creación bloqueada.
+- Activación temporal, unidad y orden creadas mediante HTTP.
+- Replay idéntico sin duplicados. Cuerpo cambiado: 409 operation_conflict.
+- Participante asignado. Versión obsoleta al publicar: 409 version_conflict.
+- Publicación válida: ready y versión 3; detalle con un participante.
+- Auditoría de orden: tres eventos y sin página pendiente; lista con una orden.
+- Detalle rechazado al usuario ajeno. Desactivación y lectura histórica conservada.
+
+Reconciliación SQL antes de limpiar: una orden ready, un participante, seis solicitudes
+y seis eventos globales del fixture; módulo desactivado. Después: cero filas Operations,
+cero activaciones, organización, usuarios Auth, membresías y billing del fixture retirados.
+Sin correos enviados. Security Advisor mantuvo los conteos anteriores, incluidos 39 INFO
+de RLS sin políticas; no equivale a una auditoría global limpia.
+
+La etapa 1B queda validada para su flujo administrativo mediante API. No acredita todavía
+interfaz, captura de avances, transporte Android ni uso físico; corresponden a 1C/1D.
+
 ## Puerta siguiente
 
-Aprobar y aplicar exclusivamente el archivo de corrección en Preview. Después repetir la
-prueba HTTP aislada con UUID/cuerpo estables, comprobar publicación/auditoría y limpiar otra vez.
-Hasta completar esto, 1B sigue abierta y no se inicia 1C.
+Correctivo e integración HTTP completados. La siguiente entrega es 1C, ejecución y avances,
+con revisión de arquitectura, SQL concreto y autorización independiente antes de migrar.
