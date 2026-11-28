@@ -1,229 +1,229 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado: Fases 1A/1B validadas en Preview; PT409 aplicado e integración HTTP administrativa aprobada. Fase 1C preparada y probada localmente; SQL pendiente de autorización.
+Estado: Fases 1A/1B validadas en Preview; PT409 aplicado e integraciÃ³n HTTP administrativa aprobada. Fase 1C preparada y probada localmente; SQL pendiente de autorizaciÃ³n.
 
 ## Objetivo y alcance
 
-Evolucionar GeoField GPS a gestión y productividad universal de operaciones de campo.
-Agricultura, seguridad, construcción, mantenimiento, servicios técnicos, logística y activos
+Evolucionar GeoField GPS a gestiÃ³n y productividad universal de operaciones de campo.
+Agricultura, seguridad, construcciÃ³n, mantenimiento, servicios tÃ©cnicos, logÃ­stica y activos
 son configuraciones del producto, no aplicaciones ni esquemas independientes.
 La primera oportunidad es registrar avances del personal sin maquinaria, complementando
 Wialon/Hecterra sin exigir que el cliente reemplace esos sistemas.
 
-La instrucción «Avancemos» autoriza preparar la primera entrega. La autorización del SQL
-concreto sigue siendo una puerta independiente antes de ejecutar una migración.
-No autoriza Producción, main, cambios de planes, checkout ni suscripciones.
+La instrucciÃ³n Â«AvancemosÂ» autoriza preparar la primera entrega. La autorizaciÃ³n del SQL
+concreto sigue siendo una puerta independiente antes de ejecutar una migraciÃ³n.
+No autoriza ProducciÃ³n, main, cambios de planes, checkout ni suscripciones.
 
-## Evidencia y límites
+## Evidencia y lÃ­mites
 
 - Repositorio inspeccionado: C:/dev/geocercas-app-starter/geocercas-app.
 - Rama confirmada por HEAD y git status: preview.
-- Git tiene cambios previos en Landing.jsx, TrackerDashboard.jsx y documentación, además
+- Git tiene cambios previos en Landing.jsx, TrackerDashboard.jsx y documentaciÃ³n, ademÃ¡s
   de archivos no rastreados. No se incorporan ni revierten como parte de Operations.
 - Supabase Preview confirmado mediante get_project: pruebatugeo, ACTIVE_HEALTHY, Postgres 17.
-- Metadatos vivos de tablas, columnas, PK/FK, índices, constraints, triggers, funciones,
-  grants, default ACL y políticas revisados mediante herramientas y consulta READ ONLY.
-- No se hicieron escrituras en Supabase ni se inspeccionó Producción.
-- No se certifican deployment actual de Vercel, versión instalada de Android ni rendimiento.
+- Metadatos vivos de tablas, columnas, PK/FK, Ã­ndices, constraints, triggers, funciones,
+  grants, default ACL y polÃ­ticas revisados mediante herramientas y consulta READ ONLY.
+- No se hicieron escrituras en Supabase ni se inspeccionÃ³ ProducciÃ³n.
+- No se certifican deployment actual de Vercel, versiÃ³n instalada de Android ni rendimiento.
 - PDF de referencia: C:/dev/Documentacion/Rivales/Agrotracks_Funcionalidades_y_Reportes_2026-11_con_Sanidad_v2.pdf,
-  11 páginas inspeccionadas. Sus afirmaciones comerciales no certifican su arquitectura.
+  11 pÃ¡ginas inspeccionadas. Sus afirmaciones comerciales no certifican su arquitectura.
 
-## Correcciones y hallazgos de la auditoría viva
+## Correcciones y hallazgos de la auditorÃ­a viva
 
-1. personal tiene registros; org_people está vacío. Reutilizar personal.id para participantes.
-2. activities y planning_items existen. No crear un segundo catálogo de labores ni otra
-   tabla con el mismo propósito de planificación.
+1. personal tiene registros; org_people estÃ¡ vacÃ­o. Reutilizar personal.id para participantes.
+2. activities y planning_items existen. No crear un segundo catÃ¡logo de labores ni otra
+   tabla con el mismo propÃ³sito de planificaciÃ³n.
 3. geofences tiene UNIQUE(org_id,id), reutilizable para referencias compuestas.
-4. activities, personal, asignaciones y planning_items necesitan claves únicas compuestas
-   si los nuevos vínculos deben impedir referencias y movimientos entre organizaciones.
+4. activities, personal, asignaciones y planning_items necesitan claves Ãºnicas compuestas
+   si los nuevos vÃ­nculos deben impedir referencias y movimientos entre organizaciones.
 5. No hay triggers de usuario en tracker_positions en la consulta realizada. El handler
-   Vercel no escribe directamente latest/eventos; la existencia de funciones de sincronización
-   por sí sola no acredita ejecución automática. No cambiar este pipeline en Fase 1A.
+   Vercel no escribe directamente latest/eventos; la existencia de funciones de sincronizaciÃ³n
+   por sÃ­ sola no acredita ejecuciÃ³n automÃ¡tica. No cambiar este pipeline en Fase 1A.
 6. El Android Preview local contiene SQLite y confirma solo stored=true. El backend puede
    responder stored=false por geocerca. Es una incompatibilidad contractual que requiere
-   prueba específica; no se ha reproducido en teléfono en esta etapa.
+   prueba especÃ­fica; no se ha reproducido en telÃ©fono en esta etapa.
 7. recorded_at en el servicio local se construye al procesar el callback. No representa
-   necesariamente la hora original de Location. No usarlo para prometer precisión temporal fina.
+   necesariamente la hora original de Location. No usarlo para prometer precisiÃ³n temporal fina.
 8. Los metadatos vivos de asistencias no incluyen org_id, pese a que un helper local lo usa.
-   No reutilizar ese helper como base de la ejecución Operations sin resolver su contrato.
+   No reutilizar ese helper como base de la ejecuciÃ³n Operations sin resolver su contrato.
 9. activities admite hourly_rate NULL en el esquema, aunque su API exige tarifa positiva.
-   El piloto usará actividades existentes; permitir costo desconocido sería un cambio separado.
+   El piloto usarÃ¡ actividades existentes; permitir costo desconocido serÃ­a un cambio separado.
 10. org_members y memberships no son intercambiables: org_members solo admite owner/admin/tracker;
-    memberships incluye viewer. Definir autorización de Operations a partir de org_members activo,
+    memberships incluye viewer. Definir autorizaciÃ³n de Operations a partir de org_members activo,
     sin convertir perfiles o el cuerpo HTTP en autoridad.
 
 ## Seguridad existente: hallazgos fuera del cambio
 
-El Security Advisor no está limpio. Se observaron 33 avisos INFO de RLS sin políticas,
+El Security Advisor no estÃ¡ limpio. Se observaron 33 avisos INFO de RLS sin polÃ­ticas,
 85 avisos de search_path mutable, 3 de extensiones en public, 286 sobre funciones
-SECURITY DEFINER ejecutables por anon, 293 por authenticated y 1 de protección de
-contraseñas filtradas desactivada. Los conteos corresponden a hallazgos, no a vulnerabilidades
-explotadas ni a objetos únicos. Requieren análisis por función y permisos efectivos.
+SECURITY DEFINER ejecutables por anon, 293 por authenticated y 1 de protecciÃ³n de
+contraseÃ±as filtradas desactivada. Los conteos corresponden a hallazgos, no a vulnerabilidades
+explotadas ni a objetos Ãºnicos. Requieren anÃ¡lisis por funciÃ³n y permisos efectivos.
 
-En particular, activities_write_by_membership es una política PERMISSIVE ALL más amplia
-que las políticas administrativas. Una política DELETE false no la anula. Se registra para
-una revisión separada; no se corrige silenciosamente ni se copian esas políticas a Operations.
+En particular, activities_write_by_membership es una polÃ­tica PERMISSIVE ALL mÃ¡s amplia
+que las polÃ­ticas administrativas. Una polÃ­tica DELETE false no la anula. Se registra para
+una revisiÃ³n separada; no se corrige silenciosamente ni se copian esas polÃ­ticas a Operations.
 
 Referencias oficiales:
 - https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable
 - https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable
 - https://supabase.com/docs/guides/database/postgres/row-level-security
 
-## Comparación funcional con Agrotracks
+## ComparaciÃ³n funcional con Agrotracks
 
 | Referencia | Base GeoField | Brecha | Prioridad |
 |---|---|---|---|
-| Recorridos personales, p2 | TrackerDashboard y RPC de rutas | Atribución a labor, calidad, datos excluidos | P2 |
+| Recorridos personales, p2 | TrackerDashboard y RPC de rutas | AtribuciÃ³n a labor, calidad, datos excluidos | P2 |
 | Cobertura por equipo/labor/periodo, p3 | Geocercas, mapas, PostGIS | Cuadrillas y cobertura espacial verificable | P2 |
-| Novedades sanitarias y mapas, p4 | Incidencias, fotos, GPS, estados | Categorías universales y mapas de concentración | P1-P2 |
-| App offline e inicio de labores, p5 | SQLite e IndexedDB por módulo | Ejecución y avances offline | P1 |
-| Clasificación de movimientos, p6 | Speed/heading opcionales | Clasificador validado y confianza | P3 |
-| Asistencia y horas por labor, p7 | Asignaciones y reportes | Jornadas, excepciones y validación | P2 |
-| Polinización e histórico, p8 | Actividades y gráficos | Formularios y cantidades universales | P2 |
-| Producción y báscula, p9 | Infraestructura analítica | Datos productivos y adaptador externo | P2-P3 |
-| Formularios configurables, p10 | Controles, fotos, colas | Definición/versiones/respuestas | P2 |
-| Reportes y distribución, p11 | Reportes fijos y CSV | Plantillas, Excel/PDF, automatización | P2-P3 |
+| Novedades sanitarias y mapas, p4 | Incidencias, fotos, GPS, estados | CategorÃ­as universales y mapas de concentraciÃ³n | P1-P2 |
+| App offline e inicio de labores, p5 | SQLite e IndexedDB por mÃ³dulo | EjecuciÃ³n y avances offline | P1 |
+| ClasificaciÃ³n de movimientos, p6 | Speed/heading opcionales | Clasificador validado y confianza | P3 |
+| Asistencia y horas por labor, p7 | Asignaciones y reportes | Jornadas, excepciones y validaciÃ³n | P2 |
+| PolinizaciÃ³n e histÃ³rico, p8 | Actividades y grÃ¡ficos | Formularios y cantidades universales | P2 |
+| ProducciÃ³n y bÃ¡scula, p9 | Infraestructura analÃ­tica | Datos productivos y adaptador externo | P2-P3 |
+| Formularios configurables, p10 | Controles, fotos, colas | DefiniciÃ³n/versiones/respuestas | P2 |
+| Reportes y distribuciÃ³n, p11 | Reportes fijos y CSV | Plantillas, Excel/PDF, automatizaciÃ³n | P2-P3 |
 
-El PDF no permite atribuir garantías de idempotencia, precisión, seguridad, escalabilidad,
-aprobación de avances o versionado al competidor. Precios del competidor: aportados por el usuario.
+El PDF no permite atribuir garantÃ­as de idempotencia, precisiÃ³n, seguridad, escalabilidad,
+aprobaciÃ³n de avances o versionado al competidor. Precios del competidor: aportados por el usuario.
 
 ## Arquitectura propuesta
 
-Catálogo activities -> planificación planning_items -> órdenes -> participantes -> sesiones
-y avances -> validación -> agregados/reportes. GPS, visitas e incidencias son fuentes vinculadas,
-no sustitutos del avance declarado ni de su aprobación.
+CatÃ¡logo activities -> planificaciÃ³n planning_items -> Ã³rdenes -> participantes -> sesiones
+y avances -> validaciÃ³n -> agregados/reportes. GPS, visitas e incidencias son fuentes vinculadas,
+no sustitutos del avance declarado ni de su aprobaciÃ³n.
 
-Fase 1A añade únicamente org_operations_settings, operation_units, work_orders y
+Fase 1A aÃ±ade Ãºnicamente org_operations_settings, operation_units, work_orders y
 work_order_participants. No incluye RPC, interfaz, progresos, sesiones, fotos ni activaciones.
-Todas las tablas nuevas tendrán RLS y cero privilegios para PUBLIC/anon/authenticated/service_role.
-La ausencia de políticas es intencional en esta etapa cerrada, como en el núcleo inicial de Incidencias.
+Todas las tablas nuevas tendrÃ¡n RLS y cero privilegios para PUBLIC/anon/authenticated/service_role.
+La ausencia de polÃ­ticas es intencional en esta etapa cerrada, como en el nÃºcleo inicial de Incidencias.
 
-Fase 1B debe añadir un contrato transaccional revisado, con actor derivado del servidor,
-permisos RPC mínimos, comprobación de org_members activo y datos del mismo org_id.
-No conceder permisos directos genéricos para evitar errores de acceso.
+Fase 1B debe aÃ±adir un contrato transaccional revisado, con actor derivado del servidor,
+permisos RPC mÃ­nimos, comprobaciÃ³n de org_members activo y datos del mismo org_id.
+No conceder permisos directos genÃ©ricos para evitar errores de acceso.
 
-## Decisiones de diseño
+## Decisiones de diseÃ±o
 
 - Reutilizar actividades y personas; asignaciones GPS permanecen independientes.
-- Una orden puede referenciar planificación, pero no modifica planning_items automáticamente.
-- Ubicación geofence opcional en el esquema para usos multisectoriales. El piloto puede exigirla
-  según política de organización y autorización, sin inventar parcelas para trabajos no territoriales.
+- Una orden puede referenciar planificaciÃ³n, pero no modifica planning_items automÃ¡ticamente.
+- UbicaciÃ³n geofence opcional en el esquema para usos multisectoriales. El piloto puede exigirla
+  segÃºn polÃ­tica de organizaciÃ³n y autorizaciÃ³n, sin inventar parcelas para trabajos no territoriales.
 - Participantes referencian personal; assignment_id es opcional. La pertenencia a la misma
-  organización se impone por FK compuesta. La coherencia persona/actividad/geocerca de una
-  asignación requiere validación en la futura RPC; Fase 1A no ofrece escritor alguno.
-- Unidades por organización con dimensión y precisión; no hay conversiones implícitas.
+  organizaciÃ³n se impone por FK compuesta. La coherencia persona/actividad/geocerca de una
+  asignaciÃ³n requiere validaciÃ³n en la futura RPC; Fase 1A no ofrece escritor alguno.
+- Unidades por organizaciÃ³n con dimensiÃ³n y precisiÃ³n; no hay conversiones implÃ­citas.
 - Usar decimal para cantidades. Rechazar NaN, cantidades no positivas y rangos excesivos.
-- Los futuros avances serán incrementales y auditables; total declarado y total aprobado separados.
-- Idempotencia futura: operation_id estable + hash del cuerpo + respuesta persistida atómicamente.
-- Inicio/pausa/reanudación/cierre no equivalen a nómina ni asistencia validada.
-- Unidades y metas no se editan retroactivamente después de avances sin un flujo de revisión.
-- Offline transversal: preservar identidad original, versión de formulario, operaciones y fotos
-  hasta confirmación; cuarentena y resolución explícita de conflictos; no sobrescritura silenciosa.
-- Mantener ES/EN/FR y patrón visual REPORTES.
+- Los futuros avances serÃ¡n incrementales y auditables; total declarado y total aprobado separados.
+- Idempotencia futura: operation_id estable + hash del cuerpo + respuesta persistida atÃ³micamente.
+- Inicio/pausa/reanudaciÃ³n/cierre no equivalen a nÃ³mina ni asistencia validada.
+- Unidades y metas no se editan retroactivamente despuÃ©s de avances sin un flujo de revisiÃ³n.
+- Offline transversal: preservar identidad original, versiÃ³n de formulario, operaciones y fotos
+  hasta confirmaciÃ³n; cuarentena y resoluciÃ³n explÃ­cita de conflictos; no sobrescritura silenciosa.
+- Mantener ES/EN/FR y patrÃ³n visual REPORTES.
 
 ## Fases, dependencias y estado
 
 | Etapa | Entrega | Puerta | Estado |
 |---|---|---|---|
-| 0 | Auditoría documental, estática y de metadatos | Evidencia y discrepancias registradas | Parcial; Vercel/Android vivo pendientes |
-| 1A | Fundación cerrada, cuatro tablas y referencias | SQL revisado, prueba aislada, autorización exacta | Aplicada/verificada en Preview; 20261127230339 |
-| 1B | RPC/API de unidades y órdenes | Autenticación, roles, concurrencia, denegaciones | Validada: correctivo 20261127234748 y 17 comprobaciones HTTP aprobadas |
-| 1C | Ejecución individual, avances y validación | Idempotencia y estados auditables | Código/API y pruebas locales listos; autorización SQL e integración Preview pendientes |
-| 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | Pendiente |
-| 1E | Cuadrillas e informe piloto | No doble conteo, validación del cliente | Pendiente |
+| 0 | AuditorÃ­a documental, estÃ¡tica y de metadatos | Evidencia y discrepancias registradas | Parcial; Vercel/Android vivo pendientes |
+| 1A | FundaciÃ³n cerrada, cuatro tablas y referencias | SQL revisado, prueba aislada, autorizaciÃ³n exacta | Aplicada/verificada en Preview; 20261127230339 |
+| 1B | RPC/API de unidades y Ã³rdenes | AutenticaciÃ³n, roles, concurrencia, denegaciones | Validada: correctivo 20261127234748 y 17 comprobaciones HTTP aprobadas |
+| 1C | EjecuciÃ³n individual, avances y validaciÃ³n | Idempotencia y estados auditables | CÃ³digo/API y pruebas locales listos; autorizaciÃ³n SQL e integraciÃ³n Preview pendientes |
+| 1D | UI, offline, fotos y Android Preview | Prueba fÃ­sica, i18n y regresiÃ³n GPS | Pendiente |
+| 1E | Cuadrillas e informe piloto | No doble conteo, validaciÃ³n del cliente | Pendiente |
 | 2 | Formularios versionados | Respuestas offline y condiciones | Pendiente |
-| 3 | Cobertura geográfica | Calidad GPS, huecos y desconocidos | Pendiente |
-| 4 | Jornadas y clasificación | Evidencia de campo y confianza | Pendiente |
+| 3 | Cobertura geogrÃ¡fica | Calidad GPS, huecos y desconocidos | Pendiente |
+| 4 | Jornadas y clasificaciÃ³n | Evidencia de campo y confianza | Pendiente |
 | 5 | Incidencias universales | Historial compatible y permisos | Pendiente |
-| 6 | Productividad y reportes | Fuente, unidades y exportación íntegra | Pendiente |
-| 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | Pendiente |
-| 8 | Monetización | Costos y adopción medidos | Pendiente |
+| 6 | Productividad y reportes | Fuente, unidades y exportaciÃ³n Ã­ntegra | Pendiente |
+| 7 | AutomatizaciÃ³n/integraciones | Trabajos idempotentes y conciliaciÃ³n | Pendiente |
+| 8 | MonetizaciÃ³n | Costos y adopciÃ³n medidos | Pendiente |
 
-Adelantar configuración universal básica de Incidencias cuando el piloto lo requiera.
-No iniciar la etapa siguiente antes de validar la anterior. Push/deploy Preview después
-de una entrega validada; jamás promover a Producción por esta autorización.
+Adelantar configuraciÃ³n universal bÃ¡sica de Incidencias cuando el piloto lo requiera.
+No iniciar la etapa siguiente antes de validar la anterior. Push/deploy Preview despuÃ©s
+de una entrega validada; jamÃ¡s promover a ProducciÃ³n por esta autorizaciÃ³n.
 
-## Criterios de aceptación y pruebas
+## Criterios de aceptaciÃ³n y pruebas
 
-Fase 1A: compilación PostgreSQL 17; cero organizaciones activadas; cuatro tablas cerradas;
-denegaciones de acceso y referencias cruzadas; preservación de identidad histórica;
-cantidades/fechas/estados válidos; unicidad de participantes; reversión ensayada.
-Las pruebas locales usan dependencias mínimas verificadas y no reproducen todos los triggers
-existentes. La prueba local no certifica integración remota ni Android.
+Fase 1A: compilaciÃ³n PostgreSQL 17; cero organizaciones activadas; cuatro tablas cerradas;
+denegaciones de acceso y referencias cruzadas; preservaciÃ³n de identidad histÃ³rica;
+cantidades/fechas/estados vÃ¡lidos; unicidad de participantes; reversiÃ³n ensayada.
+Las pruebas locales usan dependencias mÃ­nimas verificadas y no reproducen todos los triggers
+existentes. La prueba local no certifica integraciÃ³n remota ni Android.
 
-Fases 1B-1E: sesión web/runtime; tracker no hereda privilegios de admin; revocación inmediata;
-conflicto entre versiones; mismo UUID con cuerpo alterado; carreras de doble inicio y aprobación;
-tiempos nocturnos y zona de organización; fotos parciales; reinicio offline y reconexión;
-cambio de usuario; CSV íntegro; validación física Android; compatibilidad de clientes antiguos;
-comparación GPS antes/después. No usar un build correcto como prueba end-to-end.
+Fases 1B-1E: sesiÃ³n web/runtime; tracker no hereda privilegios de admin; revocaciÃ³n inmediata;
+conflicto entre versiones; mismo UUID con cuerpo alterado; carreras de doble inicio y aprobaciÃ³n;
+tiempos nocturnos y zona de organizaciÃ³n; fotos parciales; reinicio offline y reconexiÃ³n;
+cambio de usuario; CSV Ã­ntegro; validaciÃ³n fÃ­sica Android; compatibilidad de clientes antiguos;
+comparaciÃ³n GPS antes/despuÃ©s. No usar un build correcto como prueba end-to-end.
 
-## Costos y monetización
+## Costos y monetizaciÃ³n
 
-Supuesto de dimensionamiento: 8h/día, 22 días/mes. A un minuto, 100 trackers generan
+Supuesto de dimensionamiento: 8h/dÃ­a, 22 dÃ­as/mes. A un minuto, 100 trackers generan
 1.056.000 puntos/mes; 1.000 generan 10.560.000. A cinco minutos, dividir por cinco.
-No multiplicar almacenamiento por retención sin considerar cuotas, índices y agregados.
+No multiplicar almacenamiento por retenciÃ³n sin considerar cuotas, Ã­ndices y agregados.
 Medir fotos, consultas y transferencia; no prometer costos por trabajador sin piloto.
 
-Planes del código: Free 0/2 trackers; Pro 29/10; Enterprise 99/50; Enterprise100 169/100.
-El último ya existe en código y documentación, aunque no se verificó comercialmente en vivo.
-Operations 59/249/449 son hipótesis. Definir si son precios totales o adicionales.
-No modificar planes, Dodo, Paddle, Google Play ni facturación en estas etapas.
+Planes del cÃ³digo: Free 0/2 trackers; Pro 29/10; Enterprise 99/50; Enterprise100 169/100.
+El Ãºltimo ya existe en cÃ³digo y documentaciÃ³n, aunque no se verificÃ³ comercialmente en vivo.
+Operations 59/249/449 son hipÃ³tesis. Definir si son precios totales o adicionales.
+No modificar planes, Dodo, Paddle, Google Play ni facturaciÃ³n en estas etapas.
 
-## Reversión
+## ReversiÃ³n
 
-Antes de aplicar: revisión del proyecto destino, conteos y objetos, y transacción atómica.
+Antes de aplicar: revisiÃ³n del proyecto destino, conteos y objetos, y transacciÃ³n atÃ³mica.
 Si lock_timeout falla, abortar; no reintentar con bloqueo indefinido.
 Mientras no existan datos Operations ni dependencias nuevas, puede retirarse solo esta
-fundación con el script de reversión revisado y sin CASCADE. Con datos, detener y diseñar
-una reversión que conserve historia; no borrar avances o evidencias automáticamente.
-La migración no borra ni altera filas existentes, pero sus FKs restringen futuros borrados
-y cambios de organización de referencias históricas: impacto que requiere autorización.
+fundaciÃ³n con el script de reversiÃ³n revisado y sin CASCADE. Con datos, detener y diseÃ±ar
+una reversiÃ³n que conserve historia; no borrar avances o evidencias automÃ¡ticamente.
+La migraciÃ³n no borra ni altera filas existentes, pero sus FKs restringen futuros borrados
+y cambios de organizaciÃ³n de referencias histÃ³ricas: impacto que requiere autorizaciÃ³n.
 
 ## Decisiones e historial
 
 2026-11-27: usuario pide avanzar; se revisa Preview vivo y se preservan cambios previos.
-Se elige personal sobre org_people vacío. Se prepara Fase 1A cerrada para revisión SQL.
-El usuario autoriza expresamente el SQL concreto únicamente en mujwsfhkocsuuahlrssn.
-Se aplica como operations_foundation_stage1a_preview, versión 20261127230339.
+Se elige personal sobre org_people vacÃ­o. Se prepara Fase 1A cerrada para revisiÃ³n SQL.
+El usuario autoriza expresamente el SQL concreto Ãºnicamente en mujwsfhkocsuuahlrssn.
+Se aplica como operations_foundation_stage1a_preview, versiÃ³n 20261127230339.
 SHA256 del archivo aprobado: C09F29E074A9C5E0330AA8D49B0F00E21A0E533B6F9A9EF7BDDE953F0CF7127A.
-Verificación remota: cuatro tablas con RLS; cero filas y organizaciones activadas;
-cero privilegios directos para anon/authenticated/service_role; siete índices operativos;
-cuatro constraints únicos nuevos y referencias compuestas presentes. Producción no consultada.
-Advisor: RLS sin políticas pasa de 33 a 37 hallazgos INFO (cuatro tablas cerradas intencionalmente);
+VerificaciÃ³n remota: cuatro tablas con RLS; cero filas y organizaciones activadas;
+cero privilegios directos para anon/authenticated/service_role; siete Ã­ndices operativos;
+cuatro constraints Ãºnicos nuevos y referencias compuestas presentes. ProducciÃ³n no consultada.
+Advisor: RLS sin polÃ­ticas pasa de 33 a 37 hallazgos INFO (cuatro tablas cerradas intencionalmente);
 los otros cinco tipos de aviso conservan sus conteos anteriores. No se corrigieron hallazgos ajenos.
 Sin pruebas de escritura remotas, activaciones, nueva API ni interfaz. Estado de pruebas: ver
 GEOFIELD_OPERATIONS_STAGE1A_VALIDATION.md, que registra resultados reales sin equipararlos a remoto.
 
 2026-11-27: usuario valida 1A y pide continuar. Se prepara la API /api/operations en la
-misma rama preview. Propuesta de dos tablas de idempotencia/auditoría y cuatro funciones
+misma rama preview. Propuesta de dos tablas de idempotencia/auditorÃ­a y cuatro funciones
 con EXECUTE limitado. Pruebas locales SQL, concurrencia y API aprobadas; sin SQL remoto.
-Contrato y límites: GEOFIELD_OPERATIONS_STAGE1B.md. No se declara 1B completada hasta
-autorización, instalación y validación de integración en Preview.
+Contrato y lÃ­mites: GEOFIELD_OPERATIONS_STAGE1B.md. No se declara 1B completada hasta
+autorizaciÃ³n, instalaciÃ³n y validaciÃ³n de integraciÃ³n en Preview.
 
 2026-11-27: el usuario autoriza expresamente el SQL 1B, SHA256
 07415BC6C1C63EE75B867529AE4CC815546D30DB619C875A51550B199C4CDB2C.
 Se aplica operations_core_stage1b_preview (20261127232645) solo en Preview.
-Dos tablas nuevas con RLS; cuatro funciones con permisos mínimos y search_path vacío;
-seis tablas sin acceso directo para roles de aplicación. Lectura RPC y rechazos de identidad
+Dos tablas nuevas con RLS; cuatro funciones con permisos mÃ­nimos y search_path vacÃ­o;
+seis tablas sin acceso directo para roles de aplicaciÃ³n. Lectura RPC y rechazos de identidad
 comprobados con ROLLBACK. Cero datos/activaciones; dos avisos INFO esperados nuevos.
-No se valida todavía escritura autenticada mediante API ni se inicia 1C.
+No se valida todavÃ­a escritura autenticada mediante API ni se inicia 1C.
 
-2026-11-27: prueba HTTP aislada confirma autenticación, permisos, creación y replay sin
+2026-11-27: prueba HTTP aislada confirma autenticaciÃ³n, permisos, creaciÃ³n y replay sin
 duplicados; detecta timeout repetible en conflictos de negocio SQLSTATE 40001. No se aprueba
 1B. Fixtures completamente retirados y verificados. Se prepara cambio acotado a PT409 en
 save_operations_core, probado con PostgreSQL 17 y PostgREST 14.1 locales. Archivo concreto
-pendiente de aprobación; no se modificó SQL remoto ni se inició 1C. Ver
+pendiente de aprobaciÃ³n; no se modificÃ³ SQL remoto ni se iniciÃ³ 1C. Ver
 GEOFIELD_OPERATIONS_STAGE1B_HTTP_VALIDATION.md.
 
 2026-11-27: correctivo PT409 autorizado y aplicado como 20261127234748 en Preview.
-Cuatro reemplazos verificados, firma y permisos conservados. Repetición HTTP completa:
-17 comprobaciones aprobadas, incluidas publicación, auditoría, reintentos y conflictos 409.
-Reconciliación y limpieza completas de organización y usuarios sintéticos. 1B validada
-para su alcance API; 1C, interfaz y Android siguen pendientes. Producción sin cambios.
+Cuatro reemplazos verificados, firma y permisos conservados. RepeticiÃ³n HTTP completa:
+17 comprobaciones aprobadas, incluidas publicaciÃ³n, auditorÃ­a, reintentos y conflictos 409.
+ReconciliaciÃ³n y limpieza completas de organizaciÃ³n y usuarios sintÃ©ticos. 1B validada
+para su alcance API; 1C, interfaz y Android siguen pendientes. ProducciÃ³n sin cambios.
 
-2026-11-27: usuario pide ejecución y registro de avances 1C. Se prepara API/RPC de
-inicio/pausa/reanudación/cierre, avances incrementales y revisión administrativa separada.
-Pruebas: 52 PostgreSQL + 7 HTTP local + 9 adicionales, rollback vacío/reaplicación y
-367 pruebas Node aprobadas; build correcto. No se ejecutó SQL 1C remoto. Detalles en
+2026-11-27: usuario pide ejecuciÃ³n y registro de avances 1C. Se prepara API/RPC de
+inicio/pausa/reanudaciÃ³n/cierre, avances incrementales y revisiÃ³n administrativa separada.
+Pruebas: 52 PostgreSQL + 7 HTTP local + 9 adicionales, rollback vacÃ­o/reaplicaciÃ³n y
+367 pruebas Node aprobadas; build correcto. No se ejecutÃ³ SQL 1C remoto. Detalles en
 GEOFIELD_OPERATIONS_STAGE1C.md y registro en GEOFIELD_OPERATIONS_PROGRESS.md.
