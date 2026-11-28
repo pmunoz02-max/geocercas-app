@@ -1,0 +1,26 @@
+{
+  "project": "mujwsfhkocsuuahlrssn",
+  "migration": "operations_crews_stage1e_preview",
+  "version": "20261128131619",
+  "authorized_sql_sha256": "368FBDB33F8E7CC2C90D4CD689DB8440994BB6FF0B242E507CF7BA5CB7B79D06",
+  "applied": true,
+  "rls_tables": 3,
+  "direct_application_grants": 0,
+  "rpc_service_role_only": true,
+  "manager_empty_read_passed": true,
+  "tracker_read_denied": true,
+  "tracker_write_denied": true,
+  "crews": 0,
+  "memberships": 0,
+  "bindings": 0,
+  "preserved_counts": {
+    "participants": 3,
+    "orders": 4,
+    "progress": 4,
+    "enabled_orgs": 1
+  },
+  "local_checks": 39,
+  "remote_functional_write_fixture_tested": false,
+  "ui_integrated": false,
+  "production_modified": false
+}
