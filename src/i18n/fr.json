@@ -79,6 +79,7 @@
       "roleTracker": "Tracker"
     },
     "tabs": {
+      "operations": "Opérations",
       "actividades": "Activités",
       "admins": "Administrateur",
       "asignaciones": "Affectations",
@@ -3050,6 +3051,7 @@
       "personal": "Gérez les membres de votre équipe.",
       "actividades": "Définissez les tâches et leurs tarifs.",
       "asignaciones": "Affectez des personnes, activités et géofences.",
+      "operations": "Ordres, exécution et avancement terrain.",
       "visitas": "Documentez les visites avec des notes et photos.",
       "incidents": "Enregistrez et suivez les incidents.",
       "incidentMap": "Consultez la carte, appliquez des filtres et suivez le statut de chaque incident.",

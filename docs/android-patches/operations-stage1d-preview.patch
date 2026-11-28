@@ -1,0 +1,74 @@
+--- a/app/src/main/java/com/fenice/geofieldgps/WebViewActivity.java
++++ b/app/src/main/java/com/fenice/geofieldgps/WebViewActivity.java
+@@ -1372,0 +1373,64 @@
++        @JavascriptInterface
++        public void operationsRequest(String requestId, String requestJson) {
++            if (!BuildConfig.APPLICATION_ID.endsWith(".preview")) return;
++            if (requestId == null || !requestId.matches("[a-zA-Z0-9-]{1,64}") || requestJson == null || requestJson.length() > 3000000) return;
++            runOnUiThread(() -> {
++                if (webView == null || !isVisitsOrigin()) return;
++                new Thread(() -> {
++                    int status = 503;
++                    String response = "{\"error\":\"operations_unavailable\"}";
++                    java.net.HttpURLConnection connection = null;
++                    try {
++                        JSONObject request = new JSONObject(requestJson);
++                        SharedPreferences stored = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
++                        String org = stored.getString("org_id", "");
++                        String user = stored.getString("tracker_user_id", "");
++                        if (!org.equals(request.optString("org_id")) || !user.equals(request.optString("user_id"))) throw new IllegalArgumentException("Session changed");
++                        RuntimeSessionRenewal.INSTANCE.renewIfNeeded(WebViewActivity.this, "https://preview.tugeocercas.com/api/send-position");
++                        if (!org.equals(stored.getString("org_id", "")) || !user.equals(stored.getString("tracker_user_id", ""))) throw new IllegalArgumentException("Session changed");
++                        JSONObject body = request.optJSONObject("body");
++                        String target = "https://preview.tugeocercas.com/api/operations";
++                        if (body == null) {
++                            target += "?org_id=" + java.net.URLEncoder.encode(org, "UTF-8");
++                            JSONObject query = request.optJSONObject("query");
++                            if (query != null) {
++                                java.util.Iterator<String> keys = query.keys();
++                                while (keys.hasNext()) {
++                                    String name = keys.next();
++                                    if (!java.util.Arrays.asList("mode", "id", "cursor", "kind").contains(name)) throw new IllegalArgumentException("Invalid query");
++                                    target += "&" + name + "=" + java.net.URLEncoder.encode(query.getString(name), "UTF-8");
++                                }
++                            }
++                        }
++                        connection = (java.net.HttpURLConnection) new java.net.URL(target).openConnection();
++                        connection.setInstanceFollowRedirects(false);
++                        connection.setConnectTimeout(15000); connection.setReadTimeout(20000);
++                        connection.setRequestMethod(body == null ? "GET" : "POST");
++                        connection.setRequestProperty("Authorization", "Bearer " + stored.getString("access_token", ""));
++                        connection.setRequestProperty("x-tracker-runtime", "1");
++                        connection.setRequestProperty("x-operations-user", user);
++                        if (body != null) {
++                            body.put("org_id", org);
++                            connection.setRequestProperty("Content-Type", "application/json");
++                            connection.setDoOutput(true);
++                            try (java.io.OutputStream out = connection.getOutputStream()) { out.write(body.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)); }
++                        }
++                        status = connection.getResponseCode();
++                        java.io.InputStream stream = status < 400 ? connection.getInputStream() : connection.getErrorStream();
++                        if (stream != null) try (java.util.Scanner scanner = new java.util.Scanner(stream, "UTF-8").useDelimiter("\\A")) { response = scanner.hasNext() ? scanner.next() : "{}"; }
++                    } catch (Exception ignored) { /* No credential or response logging. */ }
++                    finally { if (connection != null) connection.disconnect(); }
++                    final int resultStatus = status;
++                    final String resultBody = response;
++                    runOnUiThread(() -> {
++                        if (webView == null || !isVisitsOrigin()) return;
++                        try {
++                            JSONObject detail = new JSONObject().put("id", requestId).put("status", resultStatus).put("body", resultBody);
++                            webView.evaluateJavascript("window.dispatchEvent(new CustomEvent('geofield-operations-response',{detail:" + detail.toString() + "}));", null);
++                        } catch (Exception ignored) { }
++                    });
++                }, "OperationsRequest").start();
++            });
++        }
++
++
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -64,2 +64,2 @@
+-   versionCode 21
+-versionName "1.4-preview-incidents"
++   versionCode 22
++versionName "1.5-preview-operations"

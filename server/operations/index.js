@@ -1,10 +1,11 @@
+import {attachOperationsPhoto,readOperationsPhotos} from './photos.js';
 import {createClient} from '@supabase/supabase-js';
 import {identifyVisitActor,uuid} from '../api-lib/visits.js';
 
-const executionActions=new Set(['start','pause','resume','finish','record_progress','review_progress']);
+const executionActions=new Set(['start','pause','resume','finish','record_progress','review_progress','attach_photo']);
 const actions=new Set(['configure','create_unit','save_order','set_participant','publish','cancel','archive',...executionActions]);
-const modes=new Set(['orders','order','units','events','execution','progress']);
-const domainErrors=new Set(['forbidden','module_disabled','invalid_request','invalid_reference','invalid_assignment','invalid_timezone','invalid_quantity','invalid_state','version_conflict','operation_conflict','participant_limit','not_found','self_review']);
+const modes=new Set(['orders','order','units','events','execution','progress','setup','photos','execution_device','progress_device']);
+const domainErrors=new Set(['forbidden','module_disabled','invalid_request','invalid_reference','invalid_assignment','invalid_timezone','invalid_quantity','invalid_state','version_conflict','operation_conflict','participant_limit','not_found','self_review','photo_limit','invalid_photo','photo_not_uploaded','invalid_capture_time']);
 export function operationsError(error){
  if(['55P03','57014','40P01'].includes(error?.code))return {status:503,code:'retry_later'};
  if(['42883','42P01','PGRST202','PGRST205'].includes(error?.code))return {status:503,code:'operations_not_ready'};
@@ -32,7 +33,7 @@ export function createOperationsHandler({makeDb,identify=identifyOperationsActor
    if(req.method==='POST'){
     if(req.headers?.['content-type']&&!/^application\/json(?:;|$)/i.test(req.headers['content-type']))return res.status(415).json({error:'json_required'});
     const raw=typeof req.body==='string'?req.body:JSON.stringify(req.body??{});
-    if(Buffer.byteLength(raw,'utf8')>65536)return res.status(413).json({error:'request_too_large'});
+    if(Buffer.byteLength(raw,'utf8')>(req.body?.action==='attach_photo'||(typeof req.body==='string'&&JSON.parse(req.body)?.action==='attach_photo')?2900000:65536))return res.status(413).json({error:'request_too_large'});
     body=typeof req.body==='string'?JSON.parse(req.body):req.body;
     if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['org_id','operation_id','action','data'].includes(k)))return res.status(400).json({error:'invalid_request'});
     if(!uuid(body.operation_id)||!actions.has(body.action)||!body.data||typeof body.data!=='object'||Array.isArray(body.data))return res.status(400).json({error:'invalid_request'});
@@ -43,20 +44,30 @@ export function createOperationsHandler({makeDb,identify=identifyOperationsActor
   const runtimeHeader=req.headers?.['x-tracker-runtime'];
   if(runtimeHeader!==undefined&&runtimeHeader!=='1')return res.status(400).json({error:'invalid_request'});
   const runtime=runtimeHeader==='1';
-  const mode=req.query?.mode??'orders',id=req.query?.id??null,cursor=req.query?.cursor??null;
-  if(req.method==='GET'&&(!modes.has(mode)||Object.keys(req.query||{}).some(k=>!['org_id','mode','id','cursor','route'].includes(k))||(id!==null&&!uuid(id))||(cursor!==null&&!uuid(cursor))||(['order','events','execution','progress'].includes(mode)&&!id)||(mode==='order'&&cursor)||(['orders','units'].includes(mode)&&id)))return res.status(400).json({error:'invalid_request'});
+  const mode=req.query?.mode??'orders',id=req.query?.id??null,cursor=req.query?.cursor??null,kind=req.query?.kind;
+  if(req.method==='GET'&&(!modes.has(mode)||Object.keys(req.query||{}).some(k=>!['org_id','mode','id','cursor','route','kind'].includes(k))||(id!==null&&!uuid(id))||(cursor!==null&&!uuid(cursor))||(['order','events','execution','progress','photos','execution_device','progress_device'].includes(mode)&&!id)||(['order','photos'].includes(mode)&&cursor)||(mode==='setup'&&(!['activities','people','units'].includes(kind)||id))||(mode!=='setup'&&kind!==undefined)||(['orders','units'].includes(mode)&&id)))return res.status(400).json({error:'invalid_request'});
   const token=/^Bearer (.+)$/i.exec(req.headers?.authorization||'')?.[1];
   if(!token)return res.status(401).json({error:'authentication_required'});
   try{
    const db=makeDb(),actor=await identify(db,token,org,runtime);
    if(!actor||(runtime&&actor.manager))return res.status(403).json({error:'forbidden'});
    if(req.headers?.['x-operations-user']&&req.headers['x-operations-user']!==actor.userId)return res.status(403).json({error:'forbidden'});
-   if(((req.method==='POST'&&(!executionActions.has(body.action)||body.action==='review_progress'))||['units','events'].includes(mode))&&(!actor.manager||runtime))return res.status(403).json({error:'forbidden'});
+   if(((req.method==='POST'&&(!executionActions.has(body.action)||body.action==='review_progress'))||['units','events','setup'].includes(mode))&&(!actor.manager||runtime))return res.status(403).json({error:'forbidden'});
    const result=req.method==='POST'
-    ?executionActions.has(body.action)
+    ?body.action==='attach_photo'
+     ?await attachOperationsPhoto(db,{org,actor:actor.userId,runtime,operation:body.operation_id,data:body.data})
+     :executionActions.has(body.action)&&body.data.captured_at!==undefined
+     ?await db.rpc('save_work_execution_device',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_operation:body.operation_id,p_action:body.action,p_data:body.data})
+     :executionActions.has(body.action)
      ?await db.rpc('save_work_execution',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_operation:body.operation_id,p_action:body.action,p_data:body.data})
      :await db.rpc('save_operations_core',{p_org:org,p_actor:actor.userId,p_operation:body.operation_id,p_action:body.action,p_data:body.data})
-    :['execution','progress'].includes(mode)
+    :['execution_device','progress_device'].includes(mode)
+     ?await db.rpc('read_work_execution_device',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_mode:mode.replace('_device',''),p_id:id,p_cursor:cursor})
+     :mode==='setup'
+     ?await db.rpc('read_operations_setup',{p_org:org,p_actor:actor.userId,p_kind:kind,p_cursor:cursor})
+     :mode==='photos'
+     ?await readOperationsPhotos(db,{org,actor:actor.userId,runtime,id})
+     :['execution','progress'].includes(mode)
      ?await db.rpc('read_work_execution',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_mode:mode,p_id:id,p_cursor:cursor})
      :await db.rpc('read_operations_core',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_mode:mode,p_id:id,p_cursor:cursor});
    if(result.error)throw result.error;

@@ -130,7 +130,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 1A | Fundación cerrada, cuatro tablas y referencias | SQL revisado, prueba aislada, autorización exacta | Aplicada/verificada en Preview; 20261127230339 |
 | 1B | RPC/API de unidades y órdenes | Autenticación, roles, concurrencia, denegaciones | Validada: correctivo 20261127234748 y 17 comprobaciones HTTP aprobadas |
 | 1C | Ejecución individual, avances y validación | Idempotencia y estados auditables | Aplicada 20261128034255; 34 comprobaciones HTTP aprobadas y fixtures retirados |
-| 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | Pendiente |
+| 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | Preparada: UI/offline/fotos y APK debug; SQL, revisión visual e integración física pendientes |
 | 1E | Cuadrillas e informe piloto | No doble conteo, validación del cliente | Pendiente |
 | 2 | Formularios versionados | Respuestas offline y condiciones | Pendiente |
 | 3 | Cobertura geográfica | Calidad GPS, huecos y desconocidos | Pendiente |
@@ -233,3 +233,10 @@ y aplicado como operations_execution_stage1c_preview, versión 20261128034255. R
 verificados; 34 comprobaciones HTTP web/runtime y conciliación aprobadas. Fixture completo
 retirado, incluido Auth y runtime; cero activaciones. 1C validada para API/persistencia.
 1D (interfaz, offline, fotos y Android físico) sigue pendiente. Ver documento y registro 1C.
+
+2026-11-27: preparación 1D autorizada. Interfaz ES/EN/FR, cola offline con UUID/identidad y
+conservación de fotos; tiempos declarados sin validación frente a recepción servidor.
+Dos tablas y bucket privado propuestos, sin SQL remoto. Android Preview aislado compila
+y pasa 74 pruebas; no se altera el proyecto original. Usuario sin dispositivo disponible.
+La revisión visual y el transporte Storage real siguen pendientes. No iniciar 1E ni
+declarar 1D completada hasta las validaciones y autorización pendientes.

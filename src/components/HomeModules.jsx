@@ -5,7 +5,7 @@ import { MapPinned, Users, ListChecks, CalendarCheck, Camera, TriangleAlert, Cal
 const modules = {
   geocerca: [MapPinned, "field"], personal: [Users, "field"],
   actividades: [ListChecks, "field"], asignaciones: [CalendarCheck, "field"],
-  visitas: [Camera, "field"], incidents: [TriangleAlert, "field"],
+  operations: [ListChecks, "field"], visitas: [Camera, "field"], incidents: [TriangleAlert, "field"],
   tracker: [Radio, "field"], invitarTracker: [UserPlus, "field"],
   planificacion: [CalendarDays, "analysis"], benchmarking: [ChartNoAxesCombined, "analysis"],
   incidentMap: [MapPinned, "analysis"],

@@ -5,7 +5,7 @@
 | 1A | Fundación aplicada en Supabase Preview; cuatro tablas cerradas | Sin pendientes de su alcance |
 | 1B | Órdenes/unidades/participantes; PT409 aplicado; 17 pruebas HTTP Preview; fixtures retirados | UI y captura de campo fuera del alcance |
 | 1C | API y SQL aplicados; revisión separada; 34 pruebas HTTP Preview; limpieza íntegra | UI/offline/Android fuera de su alcance |
-| 1D | Sin iniciar | UI ES/EN/FR, offline, fotos y Android Preview físico |
+| 1D | UI ES/EN/FR, cola offline, fotos y APK Preview preparadas; 74 pruebas Android aprobadas | Autorizar SQL 1D; integración Storage, inspección visual y Android físico |
 
 2026-11-27 — Solicitud del usuario: avanzar 1C y registro de avances. Se conserva la separación
 Preview/Producción y el checkout original con cambios ajenos. Implementación en clon limpio
@@ -25,3 +25,13 @@ HTTP reales con tracker web/runtime y supervisor sintéticos. Conciliación: 14,
 10 aprobadas, 2 rechazadas; la diferencia parcial permanece conservada. Fixture retirado
 con comprobación SQL de cero remanentes y cero organizaciones activadas. 1C completada
 para su alcance API/persistencia. Próxima etapa: 1D, sin iniciar por este cierre.
+
+2026-11-27 — El usuario solicita 1D e indica que no dispone de Android para prueba física.
+Se preparan interfaz administrativa/tracker, cola IndexedDB de ejecución/avances/fotos,
+archivo de conflictos y shell Preview. Cronología declarada del dispositivo separada del
+servidor. SQL de dos tablas, bucket privado y RPC acotadas pendiente de autorización; no
+se aplicó DDL 1D remoto. Compilación APK debug Preview v22 y 74 pruebas Android aprobadas.
+Pruebas locales: 52 regresiones 1C + 31 fotos + 19 cronología; suite web 401 aprobadas y
+35 pruebas focalizadas tras los ajustes finales. Build web correcto. Inspección visual
+pendiente por bloqueo de acceso del navegador al servidor local; Android físico pendiente
+por falta de dispositivo. No se declara 1D completada. Ver GEOFIELD_OPERATIONS_STAGE1D.md.
