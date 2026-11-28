@@ -24,4 +24,17 @@ describe('Operations interface and durable drafts',()=>{
   expect(screen.getByText('Operations está desactivado.')).toBeInTheDocument();expect((await records(scope)).filter(x=>x.type==='operation')).toHaveLength(0);
  });
 
+ it('saves offline locally and releases the button without waiting for a network request',async()=>{
+  render(<OperationsPanel orgId={org} identityUser={user}/>);fireEvent.click(await screen.findByRole('button',{name:/Inspect equipment/}));await screen.findByText('Solo tus avances');
+  const online=vi.spyOn(navigator,'onLine','get').mockReturnValue(false);
+  api.mockImplementation(async body=>{if(body)return new Promise(()=>{});return list;});
+  try{fireEvent.change(screen.getByLabelText('Cantidad incremental'),{target:{value:'1'}});fireEvent.click(screen.getByRole('button',{name:'Guardar avance en este dispositivo'}));await waitFor(async()=>expect((await records(scope)).filter(r=>r.type==='operation')).toHaveLength(1));await waitFor(()=>expect(screen.getByRole('button',{name:'Guardar avance en este dispositivo'})).not.toBeDisabled());expect(api.mock.calls.filter(c=>c[0])).toHaveLength(0);}finally{online.mockRestore();}
+ });
+
+ it('requires explicit intent before another declaration when a local advance is pending',async()=>{
+  render(<OperationsPanel orgId={org} identityUser={user}/>);fireEvent.click(await screen.findByRole('button',{name:/Inspect equipment/}));await screen.findByText('Solo tus avances');
+  const online=vi.spyOn(navigator,'onLine','get').mockReturnValue(false),confirm=vi.spyOn(window,'confirm').mockReturnValue(false);
+  try{const save=screen.getByRole('button',{name:'Guardar avance en este dispositivo'});fireEvent.change(screen.getByLabelText('Cantidad incremental'),{target:{value:'1'}});fireEvent.click(save);await waitFor(()=>expect(save).not.toBeDisabled());await waitFor(async()=>expect((await records(scope)).filter(r=>r.type==='operation')).toHaveLength(1));fireEvent.change(screen.getByLabelText('Cantidad incremental'),{target:{value:'1'}});fireEvent.click(save);expect(confirm).toHaveBeenCalledTimes(1);expect((await records(scope)).filter(r=>r.type==='operation')).toHaveLength(1);confirm.mockReturnValue(true);fireEvent.click(save);await waitFor(async()=>expect((await records(scope)).filter(r=>r.type==='operation')).toHaveLength(2));}finally{online.mockRestore();confirm.mockRestore();}
+ });
+
 });

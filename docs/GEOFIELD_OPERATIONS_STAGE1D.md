@@ -176,3 +176,21 @@ https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_
 
 API/persistencia/Storage de 1D comprobados en Preview. El cierre completo de 1D permanece
 pendiente de revisión visual autenticada y pruebas físicas Android/GPS del protocolo.
+
+## Corrección observada en prueba física offline
+
+El usuario reportó tres pendientes tras repetir Guardar tres veces al ver un error de red.
+La comprobación remota seguía mostrando solo el primer avance de 1 unidad; los nuevos
+intentos permanecían locales. Se reprodujo que el botón esperaba red después del commit
+local. Corregido: termina tras IndexedDB, sincroniza en segundo plano y evita red si
+navigator.onLine=false. Se muestra cantidad pendiente junto al formulario y se separan
+totales confirmados por servidor. Un segundo avance mientras hay otro pendiente exige
+confirmación expresa de intención adicional; no se deduplican cantidades legítimas por
+contenido. UUID/cuerpos/fotos/archivo se conservan. Pasan 39 pruebas focalizadas y build.
+
+Se propuso pausar temporalmente Operations solo en Test Limite Org antes de reconectar
+para evitar que los tres intentos se sincronicen como avances adicionales. El control
+automático rechazó la pausa por falta de autorización expresa para desactivar una
+organización compartida. NO se ejecutó ni se eludió. El módulo sigue activo y el móvil
+debe permanecer offline hasta resolver la autorización. SQL concreto de pausa preparado
+para revisión; no se han archivado, borrado ni modificado los pendientes del dispositivo.
