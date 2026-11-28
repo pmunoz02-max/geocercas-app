@@ -1,0 +1,21 @@
+{
+  "project": "mujwsfhkocsuuahlrssn",
+  "org_id": "5500b0ab-fa37-4232-89ae-31d70ccc56a9",
+  "pilot_crew_id": "bf549164-087e-4b74-8f14-6df1a9e23eef",
+  "pilot_crew_current_name": "Cuadrilla piloto 1E histórica",
+  "snapshot_name": "Cuadrilla piloto 1E",
+  "order_title": "PRUEBA 1E - CUADRILLAS",
+  "order_status": "completed",
+  "participant_id": "074d6641-2dc7-41fb-b490-da3f9e8a0f70",
+  "other_crew_id": "079fcdf8-8294-4238-9b5a-667e80511272",
+  "other_crew_name": "Cuadrilla piloto 1E renombrada",
+  "other_crew_bound_to_pilot": false,
+  "rename_same_crew_validated": true,
+  "csv_single_entry_user_observed": true,
+  "next_step": "Pilot 1E validated; proceed with phase 2A foundation review.",
+  "membership_end_verified": true,
+  "membership_left_at": "2026-11-28T15:11:52.403423Z",
+  "approved_after_membership_end": 1,
+  "final_export_after_membership_end_user_verified": true,
+  "pilot_validated": true
+}
