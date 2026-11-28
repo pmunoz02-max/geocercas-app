@@ -1,6 +1,6 @@
 # Operations 1D: interfaz, offline, fotos y Android Preview
 
-Estado: implementación preparada; SQL 1D pendiente de autorización. Prueba física Android
+Estado: SQL 1D autorizado, aplicado y validado por HTTP en Preview. Prueba física Android
 pendiente: el usuario indicó que no hay dispositivo disponible. No se declara 1D completada.
 Entorno exclusivo: rama preview y Supabase mujwsfhkocsuuahlrssn. Fecha local: 2026-11-27.
 
@@ -124,18 +124,18 @@ no se actualizaron versiones para silenciarlos. Esto no sustituye la prueba fís
 - Suite web completa y pruebas específicas de cola, interfaz, fotos y shell registradas en
   GEOFIELD_OPERATIONS_STAGE1D_VALIDATION.json. El build local compila.
 - Prueba HTTP Preview preparada en scripts/test-operations-stage1d-preview-http.mjs;
-  todavía NO ejecutada: requiere aplicar el SQL autorizado. Usa organización/usuarios
+  ejecutada después de autorización: 47 comprobaciones aprobadas. Usa organización/usuarios
   sintéticos, confirma acceso privado y replays, cierra sesiones y retira su objeto Storage.
 - Inspección visual pendiente: el navegador disponible no accedió al servidor local y la
   superficie nativa no estaba disponible. Pruebas de componentes no equivalen a revisión visual.
 - Android físico pendiente por falta de dispositivo, confirmado por el usuario. No se
   certifican selector, persistencia tras cierre del proceso, GPS ni reconexión en teléfono.
-- Ningún SQL 1D, bucket nuevo o activación se aplicó remotamente. Cero órdenes/activaciones
-  confirmadas en Preview durante la preparación. Producción no fue consultada ni modificada.
+- SQL 1D aplicado solo en Preview: 20261128043707; bucket privado y permisos verificados.
+  Cero datos de prueba/activaciones tras limpieza. Producción no fue consultada ni modificada.
 
-Para instalar: autorizar el archivo concreto GEOFIELD_OPERATIONS_STAGE1D_REVIEW.sql solo
-para mujwsfhkocsuuahlrssn. Después: verificar objetos/grants, ejecutar la prueba HTTP y
-limpiar objeto/metadata/device events/ledger/fixtures; revisar visualmente ES/EN/FR.
+Instalación autorizada completada exclusivamente en mujwsfhkocsuuahlrssn: objetos/grants
+verificados y prueba HTTP aprobada; objeto/metadata/device events/ledger/fixtures retirados.
+Sigue pendiente revisar visualmente ES/EN/FR.
 Para cerrar 1D hace falta además el protocolo físico de GEOFIELD_OPERATIONS_STAGE1D_ANDROID_QA.md.
 Rollback-empty se niega si hay fotos, eventos o archivos; no borra evidencia ni modifica 1C.
 El bucket vacío permanece privado y se retira únicamente mediante Storage API tras revisión.
@@ -144,3 +144,35 @@ Referencias oficiales revisadas: https://supabase.com/changelog.md y
 https://supabase.com/docs/guides/storage/security/access-control .
 
 SQL concreto entregado para autorización: SHA256 50F71E2F1B0EAB5EA293BD738C6F68500686440FBBD77CADEB414308F627F492.
+
+## Aplicación autorizada y comprobación remota
+
+2026-11-27 (fecha local): usuario autoriza aplicar el SQL 1D. Se verifica SHA256
+50F71E2F1B0EAB5EA293BD738C6F68500686440FBBD77CADEB414308F627F492 y proyecto
+ACTIVE_HEALTHY; se aplica operations_offline_evidence_stage1d_preview, versión 20261128043707.
+El archivo aprobado permanece inalterado; copia exacta en applied.sql. Dos tablas RLS sin
+acceso directo de aplicación, cinco RPC EXECUTE service_role y helper sin EXECUTE para ese
+rol; todos con search_path vacío. Bucket privado 2 MB JPG/PNG confirmado.
+
+Run a722578e-4cfd-48a4-8ac8-b0b62564a3e9: 47 comprobaciones HTTP aprobadas. Tres usuarios
+Auth y una organización sintéticos. Validaron catálogos administrativos, tracker web/runtime,
+cronología no verificada del dispositivo, declaraciones/revisión separadas, subida PNG,
+replay sin duplicados, conflictos, URLs firmadas y rechazo de acceso público sin firma.
+No hubo correos ni pruebas con clientes reales.
+
+Conciliación: orden completed v9, dos avances (12,25 declaradas/10 aprobadas y 2 rechazadas),
+una foto, seis eventos de dispositivo y quince solicitudes/eventos globales. La foto se
+retiró por Storage API; luego se limpiaron registros mediante transacción con guardas de
+identidad y cantidades; sesiones web cerradas, runtime revocado y tres usuarios Auth retirados.
+Verificación posterior: cero registros Operations, objetos del bucket, organización, usuarios,
+runtime, membresías y billing del fixture; cero organizaciones activadas. Logs del proveedor
+pueden conservar el rastro habitual de prueba: no se borraron esos logs.
+
+Advisor: 43 INFO RLS sin políticas (41 anteriores + dos tablas cerradas nuevas). WARN
+conservan sus conteos: 85 search_path, 3 extensiones, 286 definer anon, 293 definer authenticated
+y 1 protección de contraseñas filtradas desactivada. No equivale a auditoría global limpia.
+Referencia de las tablas cerradas intencionalmente:
+https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy .
+
+API/persistencia/Storage de 1D comprobados en Preview. El cierre completo de 1D permanece
+pendiente de revisión visual autenticada y pruebas físicas Android/GPS del protocolo.

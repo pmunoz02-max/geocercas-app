@@ -130,7 +130,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 1A | Fundación cerrada, cuatro tablas y referencias | SQL revisado, prueba aislada, autorización exacta | Aplicada/verificada en Preview; 20261127230339 |
 | 1B | RPC/API de unidades y órdenes | Autenticación, roles, concurrencia, denegaciones | Validada: correctivo 20261127234748 y 17 comprobaciones HTTP aprobadas |
 | 1C | Ejecución individual, avances y validación | Idempotencia y estados auditables | Aplicada 20261128034255; 34 comprobaciones HTTP aprobadas y fixtures retirados |
-| 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | Preparada: UI/offline/fotos y APK debug; SQL, revisión visual e integración física pendientes |
+| 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | SQL 20261128043707 y 47 comprobaciones HTTP aprobadas; revisión visual y Android físico pendientes |
 | 1E | Cuadrillas e informe piloto | No doble conteo, validación del cliente | Pendiente |
 | 2 | Formularios versionados | Respuestas offline y condiciones | Pendiente |
 | 3 | Cobertura geográfica | Calidad GPS, huecos y desconocidos | Pendiente |
@@ -240,3 +240,8 @@ Dos tablas y bucket privado propuestos, sin SQL remoto. Android Preview aislado 
 y pasa 74 pruebas; no se altera el proyecto original. Usuario sin dispositivo disponible.
 La revisión visual y el transporte Storage real siguen pendientes. No iniciar 1E ni
 declarar 1D completada hasta las validaciones y autorización pendientes.
+
+2026-11-27: SQL 1D expresamente autorizado y aplicado solo en mujwsfhkocsuuahlrssn,
+versión 20261128043707. Bucket/permisos verificados; 47 comprobaciones HTTP Storage/API
+aprobadas y limpieza íntegra de fixtures. Revisión visual autenticada y prueba física
+Android/GPS pendientes. La fase 1D no se declara completa ni se inicia 1E.

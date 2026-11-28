@@ -5,7 +5,7 @@
 | 1A | Fundación aplicada en Supabase Preview; cuatro tablas cerradas | Sin pendientes de su alcance |
 | 1B | Órdenes/unidades/participantes; PT409 aplicado; 17 pruebas HTTP Preview; fixtures retirados | UI y captura de campo fuera del alcance |
 | 1C | API y SQL aplicados; revisión separada; 34 pruebas HTTP Preview; limpieza íntegra | UI/offline/Android fuera de su alcance |
-| 1D | UI ES/EN/FR, cola offline, fotos y APK Preview preparadas; 74 pruebas Android aprobadas | Autorizar SQL 1D; integración Storage, inspección visual y Android físico |
+| 1D | UI ES/EN/FR, cola offline, fotos y APK Preview preparadas; 74 pruebas Android aprobadas | SQL 20261128043707 y Storage HTTP verificados; inspección visual y Android físico pendientes |
 
 2026-11-27 — Solicitud del usuario: avanzar 1C y registro de avances. Se conserva la separación
 Preview/Producción y el checkout original con cambios ajenos. Implementación en clon limpio
@@ -35,3 +35,9 @@ Pruebas locales: 52 regresiones 1C + 31 fotos + 19 cronología; suite web 401 ap
 36 pruebas focalizadas tras los ajustes finales. Build web correcto. Inspección visual
 pendiente por bloqueo de acceso del navegador al servidor local; Android físico pendiente
 por falta de dispositivo. No se declara 1D completada. Ver GEOFIELD_OPERATIONS_STAGE1D.md.
+
+2026-11-27 — Usuario autoriza aplicar el SQL 1D. Aplicado exclusivamente en Supabase Preview
+como operations_offline_evidence_stage1d_preview, versión 20261128043707. Pasaron las 47
+comprobaciones HTTP, incluyendo foto privada, firma temporal, rechazo público, replays y
+cronología del dispositivo. Fixture completamente retirado y verificado, sin activaciones.
+SQL/API/Storage validados. Revisión visual y Android físico siguen pendientes: 1D no cerrada.
