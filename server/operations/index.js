@@ -1,9 +1,10 @@
 import {createClient} from '@supabase/supabase-js';
 import {identifyVisitActor,uuid} from '../api-lib/visits.js';
 
-const actions=new Set(['configure','create_unit','save_order','set_participant','publish','cancel','archive']);
-const modes=new Set(['orders','order','units','events']);
-const domainErrors=new Set(['forbidden','module_disabled','invalid_request','invalid_reference','invalid_assignment','invalid_timezone','invalid_quantity','invalid_state','version_conflict','operation_conflict','participant_limit','not_found']);
+const executionActions=new Set(['start','pause','resume','finish','record_progress','review_progress']);
+const actions=new Set(['configure','create_unit','save_order','set_participant','publish','cancel','archive',...executionActions]);
+const modes=new Set(['orders','order','units','events','execution','progress']);
+const domainErrors=new Set(['forbidden','module_disabled','invalid_request','invalid_reference','invalid_assignment','invalid_timezone','invalid_quantity','invalid_state','version_conflict','operation_conflict','participant_limit','not_found','self_review']);
 export function operationsError(error){
  if(['55P03','57014','40P01'].includes(error?.code))return {status:503,code:'retry_later'};
  if(['42883','42P01','PGRST202','PGRST205'].includes(error?.code))return {status:503,code:'operations_not_ready'};
@@ -43,17 +44,21 @@ export function createOperationsHandler({makeDb,identify=identifyOperationsActor
   if(runtimeHeader!==undefined&&runtimeHeader!=='1')return res.status(400).json({error:'invalid_request'});
   const runtime=runtimeHeader==='1';
   const mode=req.query?.mode??'orders',id=req.query?.id??null,cursor=req.query?.cursor??null;
-  if(req.method==='GET'&&(!modes.has(mode)||Object.keys(req.query||{}).some(k=>!['org_id','mode','id','cursor','route'].includes(k))||(id!==null&&!uuid(id))||(cursor!==null&&!uuid(cursor))||(['order','events'].includes(mode)&&!id)||(mode==='order'&&cursor)||(['orders','units'].includes(mode)&&id)))return res.status(400).json({error:'invalid_request'});
+  if(req.method==='GET'&&(!modes.has(mode)||Object.keys(req.query||{}).some(k=>!['org_id','mode','id','cursor','route'].includes(k))||(id!==null&&!uuid(id))||(cursor!==null&&!uuid(cursor))||(['order','events','execution','progress'].includes(mode)&&!id)||(mode==='order'&&cursor)||(['orders','units'].includes(mode)&&id)))return res.status(400).json({error:'invalid_request'});
   const token=/^Bearer (.+)$/i.exec(req.headers?.authorization||'')?.[1];
   if(!token)return res.status(401).json({error:'authentication_required'});
   try{
    const db=makeDb(),actor=await identify(db,token,org,runtime);
    if(!actor||(runtime&&actor.manager))return res.status(403).json({error:'forbidden'});
    if(req.headers?.['x-operations-user']&&req.headers['x-operations-user']!==actor.userId)return res.status(403).json({error:'forbidden'});
-   if((req.method==='POST'||['units','events'].includes(mode))&&(!actor.manager||runtime))return res.status(403).json({error:'forbidden'});
+   if(((req.method==='POST'&&(!executionActions.has(body.action)||body.action==='review_progress'))||['units','events'].includes(mode))&&(!actor.manager||runtime))return res.status(403).json({error:'forbidden'});
    const result=req.method==='POST'
-    ?await db.rpc('save_operations_core',{p_org:org,p_actor:actor.userId,p_operation:body.operation_id,p_action:body.action,p_data:body.data})
-    :await db.rpc('read_operations_core',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_mode:mode,p_id:id,p_cursor:cursor});
+    ?executionActions.has(body.action)
+     ?await db.rpc('save_work_execution',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_operation:body.operation_id,p_action:body.action,p_data:body.data})
+     :await db.rpc('save_operations_core',{p_org:org,p_actor:actor.userId,p_operation:body.operation_id,p_action:body.action,p_data:body.data})
+    :['execution','progress'].includes(mode)
+     ?await db.rpc('read_work_execution',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_mode:mode,p_id:id,p_cursor:cursor})
+     :await db.rpc('read_operations_core',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_mode:mode,p_id:id,p_cursor:cursor});
    if(result.error)throw result.error;
    if(!result.data||typeof result.data!=='object')return res.status(503).json({error:'invalid_response'});
    return res.status(200).json(result.data);
