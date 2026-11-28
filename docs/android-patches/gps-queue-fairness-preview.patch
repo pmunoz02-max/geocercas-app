@@ -1,0 +1,170 @@
+--- a/app/src/main/java/com/fenice/geofieldgps/ForegroundLocationService.kt
++++ b/app/src/main/java/com/fenice/geofieldgps/ForegroundLocationService.kt
+@@ -1235,12 +1235,12 @@
+     private fun postQueuedPosition(
+         entry: GpsPositionQueue.PayloadEntry,
+         tokenCandidate: TokenCandidate
+-    ): Boolean {
++    ): GpsDrainPolicy.Outcome {
+         val prefs = getSharedPreferences(TRACKER_PREFS, Context.MODE_PRIVATE)
+         val token = tokenCandidate.token
+         if (prefs.getString("access_token", null) != token ||
+             !RuntimeSessionRenewal.queuedIdentityMatches(entry.orgId, entry.trackerUserId,
+-                prefs.getString("org_id", "") ?: "", tokenCandidate.trackerUserId)) return false
++                prefs.getString("org_id", "") ?: "", tokenCandidate.trackerUserId)) return GpsDrainPolicy.Outcome.RETRY_LATER
+         val payload = JSONObject(entry.payloadJson).apply {
+             put("client_position_id", entry.clientPositionId)
+         }
+@@ -1267,24 +1267,25 @@
+                 } else {
+                     clearSessionOnAuthErrorIfSafe(token, "http_$code")
+                 }
+-                false
++                GpsDrainPolicy.Outcome.RETRY_LATER
+             } else if (code in 200..299) {
+                 // HTTP 200 can mean stored=false when outside an assigned geofence.
+                 // Only acknowledge an explicit persisted (or already persisted) sample.
+-                val stored = GpsDeliveryAcknowledgement.isStored(code, response)
++                val outcome = GpsDrainPolicy.classify(code, response)
++                val stored = outcome == GpsDrainPolicy.Outcome.STORED
+                 if (stored) {
+                     saveLastSentPositionPayload(payload)
+                 } else {
+                     Log.w(TAG, "[QUEUE] HTTP 2xx without stored=true; SQLite row retained for retry")
+                 }
+-                stored
++                outcome
+             } else {
+                 Log.w(TAG, "[QUEUE] HTTP result=$code; SQLite row kept for retry")
+-                false
++                GpsDrainPolicy.Outcome.RETRY_LATER
+             }
+         } catch (e: Exception) {
+             Log.w(TAG, "[QUEUE] Delivery failed; SQLite row kept", e)
+-            false
++            GpsDrainPolicy.Outcome.RETRY_LATER
+         } finally {
+             try { conn?.disconnect() } catch (_: Exception) {}
+         }
+@@ -1298,8 +1299,11 @@
+         }
+         Thread {
+             try {
+-                while (true) {
+-                    val entry = sqliteQueue.getNextPendingPayload() ?: break
++                var examined = 0
++                while (examined < GpsDrainPolicy.MAX_ROWS_PER_PASS) {
++                    // Reserve the first slot for current captures; remaining slots drain history.
++                    val entry = sqliteQueue.getNextPendingPayload(preferLatest = examined == 0) ?: break
++                    examined++
+                     val candidate = getAccessTokenCandidate() ?: break
+                     if (isQueuePausedForToken(candidate.token)) break
+                     val prefs = getSharedPreferences(TRACKER_PREFS, Context.MODE_PRIVATE)
+@@ -1313,9 +1317,11 @@
+                         }
+                         continue
+                     }
+-                    if (!postQueuedPosition(entry, candidate)) {
++                    val outcome = postQueuedPosition(entry, candidate)
++                    if (outcome != GpsDrainPolicy.Outcome.STORED) {
+                         sqliteQueue.schedulePayloadRetry(entry.id, entry.orgId,
+                             entry.trackerUserId, computeBackoffMs(entry.attemptCount + 1))
++                        if (outcome == GpsDrainPolicy.Outcome.POLICY_DEFERRED) continue
+                         break
+                     }
+                     check(sqliteQueue.confirmPayloadSent(entry.id, entry.orgId,
+--- a/app/src/main/java/com/fenice/geofieldgps/GpsPositionQueue.kt
++++ b/app/src/main/java/com/fenice/geofieldgps/GpsPositionQueue.kt
+@@ -196,11 +196,11 @@
+     }
+ 
+     /** Snapshot of the oldest due v4 position; caller must verify identity before POST. */
+-    fun getNextPendingPayload(now: Long = System.currentTimeMillis()): PayloadEntry? {
++    fun getNextPendingPayload(now: Long = System.currentTimeMillis(), preferLatest: Boolean = false): PayloadEntry? {
+         readableDatabase.query(TABLE,
+             arrayOf("id", "client_position_id", "org_id", "tracker_user_id", "payload_json", "attempt_count", "next_retry_at"),
+             "sent = 0 AND queue_state = ? AND client_position_id IS NOT NULL AND next_retry_at <= ?",
+-            arrayOf(STATE_PENDING, now.toString()), null, null, "id ASC", "1").use { cursor ->
++            arrayOf(STATE_PENDING, now.toString()), null, null, if (preferLatest) "id DESC" else "id ASC", "1").use { cursor ->
+             if (!cursor.moveToFirst()) return null
+             return PayloadEntry(
+                 id = cursor.getLong(0), clientPositionId = cursor.getString(1),
+--- /dev/null
++++ b/app/src/main/java/com/fenice/geofieldgps/GpsDrainPolicy.kt
+@@ -0,0 +1,21 @@
++package com.fenice.geofieldgps
++
++import org.json.JSONObject
++
++/** One recent sample plus historical work, bounded even when policy rejects every point. */
++internal object GpsDrainPolicy {
++    const val MAX_ROWS_PER_PASS = 4
++    enum class Outcome { STORED, POLICY_DEFERRED, RETRY_LATER }
++
++    fun classify(code: Int, body: String): Outcome {
++        if (GpsDeliveryAcknowledgement.isStored(code, body)) return Outcome.STORED
++        if (code !in 200..299) return Outcome.RETRY_LATER
++        return try {
++            val json = JSONObject(body)
++            if (json.opt("ok") == true && json.opt("stored") == false &&
++                json.optString("reason") in setOf("outside_assigned_geofence",
++                    "no_active_geofence_assignment", "no_active_assigned_geofence"))
++                Outcome.POLICY_DEFERRED else Outcome.RETRY_LATER
++        } catch (_: Exception) { Outcome.RETRY_LATER }
++    }
++}
+--- /dev/null
++++ b/app/src/test/java/com/fenice/geofieldgps/GpsDrainPolicyTest.kt
+@@ -0,0 +1,52 @@
++package com.fenice.geofieldgps
++
++import org.json.JSONObject
++import java.util.UUID
++import org.junit.*
++import org.junit.Assert.*
++import org.junit.runner.RunWith
++import org.robolectric.RobolectricTestRunner
++import org.robolectric.RuntimeEnvironment
++import org.robolectric.annotation.Config
++
++@RunWith(RobolectricTestRunner::class)
++@Config(sdk = [28])
++class GpsDrainPolicyTest {
++    private lateinit var queue: GpsPositionQueue
++    @Before fun setup() { val c=RuntimeEnvironment.getApplication();c.deleteDatabase("gps_position_queue.db");queue=GpsPositionQueue(c) }
++    @After fun cleanup() { queue.close();RuntimeEnvironment.getApplication().deleteDatabase("gps_position_queue.db") }
++    private fun add(): Long = queue.insertPayload(UUID.randomUUID().toString(),"org-a","user-a",
++        JSONObject().put("org_id","org-a").put("user_id","user-a").put("lat",1.0).put("lng",2.0)
++            .put("timestamp",1000).toString(),nextRetryAt=0)
++
++    @Test fun recentCaptureIsDeliveredBeforeRejectedHistoryAndHistoryIsRetained() {
++        val old=add();repeat(12){add()};val recent=add()
++        val first=queue.getNextPendingPayload(now=100,preferLatest=true)!!
++        assertEquals(recent,first.id)
++        assertTrue(queue.confirmPayloadSent(first.id,first.orgId,first.trackerUserId,first.clientPositionId))
++        val historical=queue.getNextPendingPayload(now=100)!!;assertEquals(old,historical.id)
++        val original=historical.payloadJson
++        assertEquals(GpsDrainPolicy.Outcome.POLICY_DEFERRED,GpsDrainPolicy.classify(200,"""{"ok":true,"stored":false,"reason":"outside_assigned_geofence"}"""))
++        assertTrue(queue.schedulePayloadRetry(old,"org-a","user-a",10000))
++        assertNotEquals(old,queue.getNextPendingPayload(now=100)!!.id)
++        val replay=queue.getNextPendingPayload(now=Long.MAX_VALUE)!!
++        assertEquals(old,replay.id);assertEquals(original,replay.payloadJson)
++        assertEquals(13,queue.countPayloadsInState(false))
++    }
++    @Test fun newestSelectionStillRespectsBackoffAndQuarantine() {
++        val old=add();val recent=add();queue.schedulePayloadRetry(recent,"org-a","user-a",10000)
++        assertEquals(old,queue.getNextPendingPayload(now=100,preferLatest=true)!!.id)
++        queue.quarantinePosition(recent,"org-a","user-a")
++        assertEquals(old,queue.getNextPendingPayload(now=20000,preferLatest=true)!!.id)
++    }
++    @Test fun onlyKnownExplicitPolicyRejectionsPermitContinuation() {
++        for(reason in listOf("outside_assigned_geofence","no_active_geofence_assignment","no_active_assigned_geofence"))
++            assertEquals(GpsDrainPolicy.Outcome.POLICY_DEFERRED,GpsDrainPolicy.classify(200,"""{"ok":true,"stored":false,"reason":"$reason"}"""))
++        for(body in listOf("", "not-json", """{"ok":true}""", """{"ok":true,"stored":false,"reason":"unknown"}""", """{"ok":"true","stored":false,"reason":"outside_assigned_geofence"}"""))
++            assertEquals(GpsDrainPolicy.Outcome.RETRY_LATER,GpsDrainPolicy.classify(200,body))
++    }
++    @Test fun authServerAndRateErrorsStopRegardlessOfBody() {
++        for(code in listOf(401,403,429,500))assertEquals(GpsDrainPolicy.Outcome.RETRY_LATER,GpsDrainPolicy.classify(code,"""{"ok":true,"stored":true}"""))
++        assertEquals(GpsDrainPolicy.Outcome.STORED,GpsDrainPolicy.classify(200,"""{"ok":true,"stored":true,"duplicate":true}"""))
++    }
++}
