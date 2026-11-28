@@ -9,6 +9,7 @@ import React, {
   useRef,
 } from "react";
 import { supabase } from "@/lib/supabaseClient.js";
+import { formsTrackerOrg, formsOrgKey } from "@/lib/formsOrgSelection";
 import { isTrackerGpsPath } from "@/lib/trackerFlow";
 
 /**
@@ -360,18 +361,21 @@ export function AuthProvider({ children }) {
 
       const allowPreferred = !isTrackerUiPath(path);
 
-      const { pickedId, serverOrgIdValid, preferredOrgIdValid } = pickBestOrgId({
+      let { pickedId, serverOrgIdValid, preferredOrgIdValid } = pickBestOrgId({
         serverOrgId,
         preferredOrgId,
         orgs,
         allowPreferred,
       });
 
+      let formsSelection=null;
+      try {const key=formsOrgKey(data?.user?.id);formsSelection=formsTrackerOrg(path,orgs,key?sessionStorage.getItem(key):null);} catch {}
+      if(formsSelection)pickedId=formsSelection.id;
       if (orgs.length > 0) {
         setOrganizations(orgs);
 
         const orgObj = pickedId ? orgs.find((o) => o?.id === pickedId) || null : null;
-        const pickedRole = serverRole || normalizeRole(orgObj?.role) || null;
+        const pickedRole = formsSelection ? normalizeRole(formsSelection.role) : serverRole || normalizeRole(orgObj?.role) || null;
 
         if (serverOrgId && !serverOrgIdValid && pickedId) {
           console.warn("[AUTHCTX] invalid server currentOrgId replaced", {
@@ -402,7 +406,7 @@ export function AuthProvider({ children }) {
           } catch {}
         }
 
-        if (pickedId && pickedId !== serverOrgId) {
+        if (!formsSelection && pickedId && pickedId !== serverOrgId) {
           void persistCurrentOrgServer(pickedId);
         }
 
@@ -640,6 +644,15 @@ export function AuthProvider({ children }) {
       }
 
       if (!isNonTrackerRole(found?.role)) {
+        const selected=formsTrackerOrg(typeof window!=="undefined"?window.location.pathname:path,organizations,orgIdToSelect);
+        if(!selected)return;
+        const key=formsOrgKey(user?.id);
+        if(!key)return;
+        try {sessionStorage.setItem(key,selected.id);} catch {}
+        setCurrentOrg(selected);
+        setResolvedOrgId(selected.id);
+        setResolvedRole('tracker');
+        setCurrentRole('tracker');
         return;
       }
 
@@ -677,6 +690,8 @@ export function AuthProvider({ children }) {
     [
       applySessionData,
       canSwitchOrganizations,
+      path,
+      user?.id,
       currentOrg?.id,
       currentRole,
       organizations,
