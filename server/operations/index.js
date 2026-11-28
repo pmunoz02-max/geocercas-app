@@ -2,9 +2,11 @@ import {attachOperationsPhoto,readOperationsPhotos} from './photos.js';
 import {createClient} from '@supabase/supabase-js';
 import {identifyVisitActor,uuid} from '../api-lib/visits.js';
 
+const crewActions=new Set(['save_crew','set_crew_member','bind_participant_crew']);
+const crewModes={crews:'crews',crew_members:'members',crew_bindings:'bindings'};
 const executionActions=new Set(['start','pause','resume','finish','record_progress','review_progress','attach_photo']);
-const actions=new Set(['configure','create_unit','save_order','set_participant','publish','cancel','archive',...executionActions]);
-const modes=new Set(['orders','order','units','events','execution','progress','setup','photos','execution_device','progress_device']);
+const actions=new Set(['configure','create_unit','save_order','set_participant','publish','cancel','archive',...crewActions,...executionActions]);
+const modes=new Set(['orders','order','units','events','execution','progress','setup','photos','execution_device','progress_device',...Object.keys(crewModes)]);
 const domainErrors=new Set(['forbidden','module_disabled','invalid_request','invalid_reference','invalid_assignment','invalid_timezone','invalid_quantity','invalid_state','version_conflict','operation_conflict','participant_limit','not_found','self_review','photo_limit','invalid_photo','photo_not_uploaded','invalid_capture_time']);
 export function operationsError(error){
  if(['55P03','57014','40P01'].includes(error?.code))return {status:503,code:'retry_later'};
@@ -45,23 +47,27 @@ export function createOperationsHandler({makeDb,identify=identifyOperationsActor
   if(runtimeHeader!==undefined&&runtimeHeader!=='1')return res.status(400).json({error:'invalid_request'});
   const runtime=runtimeHeader==='1';
   const mode=req.query?.mode??'orders',id=req.query?.id??null,cursor=req.query?.cursor??null,kind=req.query?.kind;
-  if(req.method==='GET'&&(!modes.has(mode)||Object.keys(req.query||{}).some(k=>!['org_id','mode','id','cursor','route','kind'].includes(k))||(id!==null&&!uuid(id))||(cursor!==null&&!uuid(cursor))||(['order','events','execution','progress','photos','execution_device','progress_device'].includes(mode)&&!id)||(['order','photos'].includes(mode)&&cursor)||(mode==='setup'&&(!['activities','people','units'].includes(kind)||id))||(mode!=='setup'&&kind!==undefined)||(['orders','units'].includes(mode)&&id)))return res.status(400).json({error:'invalid_request'});
+  if(req.method==='GET'&&(!modes.has(mode)||Object.keys(req.query||{}).some(k=>!['org_id','mode','id','cursor','route','kind'].includes(k))||(id!==null&&!uuid(id))||(cursor!==null&&!uuid(cursor))||(['order','events','execution','progress','photos','execution_device','progress_device','crew_members','crew_bindings'].includes(mode)&&!id)||(['order','photos'].includes(mode)&&cursor)||(mode==='setup'&&(!['activities','people','units'].includes(kind)||id))||(mode!=='setup'&&kind!==undefined)||(['orders','units','crews'].includes(mode)&&id)))return res.status(400).json({error:'invalid_request'});
   const token=/^Bearer (.+)$/i.exec(req.headers?.authorization||'')?.[1];
   if(!token)return res.status(401).json({error:'authentication_required'});
   try{
    const db=makeDb(),actor=await identify(db,token,org,runtime);
    if(!actor||(runtime&&actor.manager))return res.status(403).json({error:'forbidden'});
    if(req.headers?.['x-operations-user']&&req.headers['x-operations-user']!==actor.userId)return res.status(403).json({error:'forbidden'});
-   if(((req.method==='POST'&&(!executionActions.has(body.action)||body.action==='review_progress'))||['units','events','setup'].includes(mode))&&(!actor.manager||runtime))return res.status(403).json({error:'forbidden'});
+   if(((req.method==='POST'&&(!executionActions.has(body.action)||body.action==='review_progress'))||['units','events','setup',...Object.keys(crewModes)].includes(mode))&&(!actor.manager||runtime))return res.status(403).json({error:'forbidden'});
    const result=req.method==='POST'
-    ?body.action==='attach_photo'
+    ?crewActions.has(body.action)
+     ?await db.rpc('save_operations_crew',{p_org:org,p_actor:actor.userId,p_operation:body.operation_id,p_action:body.action,p_data:body.data})
+     :body.action==='attach_photo'
      ?await attachOperationsPhoto(db,{org,actor:actor.userId,runtime,operation:body.operation_id,data:body.data})
      :executionActions.has(body.action)&&body.data.captured_at!==undefined
      ?await db.rpc('save_work_execution_device',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_operation:body.operation_id,p_action:body.action,p_data:body.data})
      :executionActions.has(body.action)
      ?await db.rpc('save_work_execution',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_operation:body.operation_id,p_action:body.action,p_data:body.data})
      :await db.rpc('save_operations_core',{p_org:org,p_actor:actor.userId,p_operation:body.operation_id,p_action:body.action,p_data:body.data})
-    :['execution_device','progress_device'].includes(mode)
+    :Object.hasOwn(crewModes,mode)
+     ?await db.rpc('read_operations_crews',{p_org:org,p_actor:actor.userId,p_mode:crewModes[mode],p_id:id,p_cursor:cursor})
+     :['execution_device','progress_device'].includes(mode)
      ?await db.rpc('read_work_execution_device',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_mode:mode.replace('_device',''),p_id:id,p_cursor:cursor})
      :mode==='setup'
      ?await db.rpc('read_operations_setup',{p_org:org,p_actor:actor.userId,p_kind:kind,p_cursor:cursor})
