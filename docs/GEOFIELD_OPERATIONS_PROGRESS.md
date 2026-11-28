@@ -32,6 +32,6 @@ archivo de conflictos y shell Preview. Cronología declarada del dispositivo sep
 servidor. SQL de dos tablas, bucket privado y RPC acotadas pendiente de autorización; no
 se aplicó DDL 1D remoto. Compilación APK debug Preview v22 y 74 pruebas Android aprobadas.
 Pruebas locales: 52 regresiones 1C + 31 fotos + 19 cronología; suite web 401 aprobadas y
-35 pruebas focalizadas tras los ajustes finales. Build web correcto. Inspección visual
+36 pruebas focalizadas tras los ajustes finales. Build web correcto. Inspección visual
 pendiente por bloqueo de acceso del navegador al servidor local; Android físico pendiente
 por falta de dispositivo. No se declara 1D completada. Ver GEOFIELD_OPERATIONS_STAGE1D.md.

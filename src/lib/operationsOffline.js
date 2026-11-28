@@ -46,4 +46,4 @@ export function projectOperationsSession(confirmed,rows,user,order){
  return value;
 }
 // Explicit conflict resolution archives the whole order chain; it never deletes evidence.
-export async function archiveOperationsOrder(scope,order){return tx('readwrite',s=>{const r=s.openCursor();r.onsuccess=()=>{const c=r.result;if(!c)return;const row=c.value;if(row.scope===scope&&row.type==='operation'&&row.body.data.work_order_id===order)c.update({...row,type:'archive',state:'archived',revision:crypto.randomUUID(),archived_at:new Date().toISOString()});c.continue();};});}
+export async function archiveOperationsOrder(scope,order,operation){return tx('readwrite',s=>{const r=s.openCursor();r.onsuccess=()=>{const c=r.result;if(!c)return;const row=c.value;if(row.scope===scope&&row.type==='operation'&&(order!==undefined?row.body.data.work_order_id===order:row.body.operation_id===operation))c.update({...row,type:'archive',state:'archived',revision:crypto.randomUUID(),archived_at:new Date().toISOString()});c.continue();};});}

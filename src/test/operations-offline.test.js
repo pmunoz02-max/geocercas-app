@@ -26,4 +26,6 @@ describe('Operations durable offline queue',()=>{
 
  it('archives a conflicted order chain without deleting photos or another order',async()=>{const a=body(),b=body(2);await queueOperation(scope,a,[{id:'photo',photo:{base64:'retained'}}]);await queueOperation(scope,b);await queueOperation(scope,{...body(),data:{...body().data,work_order_id:'other-order'}});await archiveOperationsOrder(scope,'order');const all=await records(scope);expect(all.filter(x=>x.type==='archive')).toHaveLength(2);expect(all.find(x=>x.type==='archive'&&x.photos.length).photos[0].photo.base64).toBe('retained');expect(all.filter(x=>x.type==='operation')).toHaveLength(1);});
 
+ it('archives only the selected administrative request when no order is attached',async()=>{const a={...body(),action:'configure',data:{enabled:true}},b={...body(),action:'create_unit',data:{id:'unit'}};await queueOperation(scope,a);await queueOperation(scope,b);await archiveOperationsOrder(scope,undefined,a.operation_id);const all=await records(scope);expect(all.find(r=>r.body.operation_id===a.operation_id).type).toBe('archive');expect(all.find(r=>r.body.operation_id===b.operation_id).type).toBe('operation');});
+
 });
