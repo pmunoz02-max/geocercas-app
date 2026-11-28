@@ -116,6 +116,7 @@
       "roleTracker": "Tracker"
     },
     "tabs": {
+      "forms": "Forms",
       "operations": "Operations",
       "actividades": "Activities",
       "admins": "Administrators",

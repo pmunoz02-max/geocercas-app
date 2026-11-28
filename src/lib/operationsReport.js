@@ -1,3 +1,4 @@
+import {csvDocument} from './csvDocument';
 // Fresh, complete reads only. Order versions change with declarations and reviews.
 export async function collectOperationsReport(api,id,isCurrent=()=>true){
  const check=()=>{if(!isCurrent())throw Error('report_cancelled');};
@@ -25,9 +26,8 @@ export async function collectOperationsReport(api,id,isCurrent=()=>true){
   entries:entries.map(e=>({...e,actor_id:bySession.get(e.session_id).actor_id,participant_id:bySession.get(e.session_id).participant_id,crew_id:byParticipant.get(bySession.get(e.session_id).participant_id)?.crew_id??'',crew_name_snapshot:byParticipant.get(bySession.get(e.session_id).participant_id)?.crew_name_snapshot??''}))};
 }
 export function operationsReportCsv(report,labels){
- const cell=value=>{let s=String(value??'');if(/^[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
  const fields=['id','session_id','participant_id','actor_id','crew_id','crew_name_snapshot','declared_quantity','approved_quantity','review_status','device_captured_at','recorded_at','reviewed_at','note','review_note'];
  const header=['order_id','order_title','unit_id','unit_symbol','target_quantity','generated_at',...fields].map(k=>labels[k]||k);
  const rows=report.entries.map(e=>[report.order.id,report.order.title,report.unit?.id,report.unit?.symbol,report.order.target_quantity,report.generated_at,...fields.map(k=>e[k])]);
- return '\uFEFF'+[header,...rows].map(row=>row.map(cell).join(',')).join('\r\n');
+ return csvDocument([header,...rows]);
 }

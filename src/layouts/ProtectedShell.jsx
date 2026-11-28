@@ -1,3 +1,4 @@
+import {formsStage2bReady} from '../lib/formsStage';
 // src/layouts/ProtectedShell.jsx
 import { Outlet, useLocation } from "react-router-dom";
 import { useRef } from "react";
@@ -23,6 +24,7 @@ function resolveResourcesPath(value) {
 }
 
 const operationsAvailable = typeof window !== "undefined" && (window.location.hostname === "preview.tugeocercas.com" || import.meta.env.DEV);
+const formsAvailable = operationsAvailable && formsStage2bReady && !window.AndroidBridge && !window.Android;
 const incidentsAvailable = typeof window !== "undefined" && ["preview.tugeocercas.com", "app.tugeocercas.com"].includes(window.location.hostname);
 
 function buildTabs({ role, isAppRoot, isAdmin, resourcesPath }) {
@@ -31,7 +33,7 @@ function buildTabs({ role, isAppRoot, isAdmin, resourcesPath }) {
   const isTrackerOnly = r === "tracker";
 
   if (isTrackerOnly) {
-    return [{ path: "/tracker-gps", labelKey: "app.tabs.tracker" }, ...(operationsAvailable ? [{path:"/operaciones",labelKey:"app.tabs.operations"}] : []), ...(incidentsAvailable ? [{path:"/incidencias",labelKey:"app.tabs.incidents"}] : [])];
+    return [{ path: "/tracker-gps", labelKey: "app.tabs.tracker" }, ...(formsAvailable ? [{path:"/formularios",labelKey:"app.tabs.forms"}] : []), ...(operationsAvailable ? [{path:"/operaciones",labelKey:"app.tabs.operations"}] : []), ...(incidentsAvailable ? [{path:"/incidencias",labelKey:"app.tabs.incidents"}] : [])];
   }
 
   const tabs = [
@@ -43,7 +45,7 @@ function buildTabs({ role, isAppRoot, isAdmin, resourcesPath }) {
     { path: "/personal", labelKey: "app.tabs.personal" },
     { path: "/actividades", labelKey: "app.tabs.actividades" },
     { path: "/asignaciones", labelKey: "app.tabs.asignaciones" },
-    ...(operationsAvailable ? [{ path: "/operaciones", labelKey: "app.tabs.operations" }] : []),
+    ...(formsAvailable ? [{path:"/formularios",labelKey:"app.tabs.forms"}] : []), ...(operationsAvailable ? [{ path: "/operaciones", labelKey: "app.tabs.operations" }] : []),
     { path: "/visitas", labelKey: "app.tabs.visitas" },
     ...(incidentsAvailable ? [{path:"/incidencias",labelKey:"app.tabs.incidents"}] : []),
     ...(incidentsAvailable && ["owner", "admin"].includes(r)
