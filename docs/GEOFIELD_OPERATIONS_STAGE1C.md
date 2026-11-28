@@ -1,7 +1,7 @@
 # Operations 1C: ejecución individual y avances
 
-Estado: código preparado y probado localmente; SQL pendiente de autorización e instalación
-exclusivamente en Supabase Preview `mujwsfhkocsuuahlrssn`. Fecha: 2026-11-27.
+Estado: etapa 1C aplicada y validada por HTTP exclusivamente en Supabase Preview
+`mujwsfhkocsuuahlrssn`. Fecha local: 2026-11-27. Migración: `20261128034255`.
 
 ## Contrato
 
@@ -69,7 +69,7 @@ vínculos siguen autorizados. Revocación de miembro/persona/participante preced
 No se modifica la sesión original al reasignar personal.user_id; el nuevo usuario no hereda
 los registros del anterior. No hay suplantación administrativa de trabajadores.
 
-## SQL propuesto e impacto
+## SQL autorizado e impacto
 
 `supabase/preview-releases/operations-stage1c/proposed.sql`: dos tablas nuevas, RLS cerrada,
 tres índices de consulta, dos RPC service-only y una clave única adicional en participantes
@@ -99,9 +99,8 @@ de esta carpeta. Requiere Docker y las imágenes postgres:17-alpine / PostgREST 
 No usa credenciales hosted, publica puertos ni conecta los contenedores a redes externas.
 El script se niega a reemplazar contenedores que ya existan y retira solo los que crea.
 
-No hay todavía validación integrada contra la nueva RPC en Supabase Preview: falta
-aprobación del SQL. Antes de declarar 1C completada: instalar el archivo autorizado,
-verificar objetos/grants/advisors, ejecutar prueba HTTP con fixtures aislados y limpiar.
+Validación integrada completada tras autorización del usuario: SQL aplicado, objetos/grants
+y advisors revisados, 34 comprobaciones HTTP aprobadas y limpieza íntegra verificada.
 UI ES/EN/FR, cola offline, fotos y Android físico pertenecen a 1D; no están implementados.
 
 Referencias verificadas: https://supabase.com/changelog.md y
@@ -109,3 +108,41 @@ https://supabase.com/docs/guides/database/functions . Los cambios recientes revi
 requieren alterar este contrato RPC; no se actualizó SDK/CLI ni se fusionaron ramas Supabase.
 
 SHA256 del SQL concreto entregado: E23C752057457F987282D5C0C9E75CCF84E269398044B46828CC3774F1E3B1FE.
+
+## Aplicación y validación integrada
+
+El usuario autorizó expresamente el archivo concreto de 1C solo en Preview. Se verificó
+SHA256 E23C752057457F987282D5C0C9E75CCF84E269398044B46828CC3774F1E3B1FE y destino
+ACTIVE_HEALTHY antes de aplicar operations_execution_stage1c_preview, versión 20261128034255.
+El archivo aprobado permanece inalterado; copia de evidencia en applied.sql.
+
+Run HTTP b65d8769-a31b-482c-902a-3d35a19d95c2: tres usuarios Auth sintéticos
+(owner, tracker y ajeno), una organización aislada y runtime sintético revocable. Las 34
+comprobaciones pasaron usando https://preview.tugeocercas.com/api/operations . Incluyeron
+creación administrativa, inicio web tracker, pausa/reanudación/declaración/cierre runtime,
+replays idénticos, conflictos 409, precisión, rechazo de revisión tracker, aprobación parcial
+con motivo, rechazo de otro avance, cierre completed, historial y runtime revocado.
+
+Conciliación previa a limpiar: una orden completed versión 9, una sesión completed, dos
+avances: 12,25 declaradas/10 aprobadas y 2 declaradas/rechazadas. Total declarado 14,25;
+aprobado 10; rechazo íntegro 2; diferencia parcial no aprobada 2,25. Once eventos de orden,
+ocho de ejecución; catorce eventos y solicitudes globales, sin duplicados por replay.
+
+Se cerraron las sesiones web y revocó el runtime. Tras limpieza transaccional con guardas
+de identidad de fixture y cantidades esperadas, se retiraron sus tres usuarios Auth.
+Verificación final: cero sesiones/avances/órdenes/participantes/unidades/ledger/eventos, cero
+organizaciones activadas; cero organización, membresías, runtime, personal, actividad y
+billing del fixture. No se alteraron planes o billing de clientes. Logs del proveedor pueden
+conservar el rastro normal de la prueba; no se borraron esos logs.
+
+Security Advisor: 41 INFO RLS sin políticas (39 anteriores + dos tablas cerradas), 85 search_path
+mutable, 3 extensiones public, 286 definer anon, 293 definer authenticated y una protección
+de contraseñas filtradas desactivada. Los WARN conservan los conteos anteriores; no se
+certifica auditoría global limpia. Las dos RPC nuevas solo tienen EXECUTE service_role,
+search_path vacío y las tablas RLS sin permisos directos a roles de aplicación.
+Remediación informativa de tablas cerradas:
+https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy .
+Los hallazgos ajenos permanecen registrados para revisión separada.
+
+La etapa 1C queda validada para API y persistencia en Preview. La prueba runtime es
+sintética y no certifica un teléfono Android, interfaz, fotos ni cola offline de 1D.

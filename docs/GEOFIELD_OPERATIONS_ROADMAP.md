@@ -1,7 +1,7 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado: Fases 1A/1B validadas en Preview; PT409 aplicado e integración HTTP administrativa aprobada. Fase 1C preparada y probada localmente; SQL pendiente de autorización.
+Estado: Fases 1A/1B validadas en Preview; PT409 aplicado e integración HTTP administrativa aprobada. Fase 1C aplicada y validada: 34 comprobaciones HTTP Preview y limpieza completa.
 
 ## Objetivo y alcance
 
@@ -129,7 +129,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 0 | Auditoría documental, estática y de metadatos | Evidencia y discrepancias registradas | Parcial; Vercel/Android vivo pendientes |
 | 1A | Fundación cerrada, cuatro tablas y referencias | SQL revisado, prueba aislada, autorización exacta | Aplicada/verificada en Preview; 20261127230339 |
 | 1B | RPC/API de unidades y órdenes | Autenticación, roles, concurrencia, denegaciones | Validada: correctivo 20261127234748 y 17 comprobaciones HTTP aprobadas |
-| 1C | Ejecución individual, avances y validación | Idempotencia y estados auditables | Código/API y pruebas locales listos; autorización SQL e integración Preview pendientes |
+| 1C | Ejecución individual, avances y validación | Idempotencia y estados auditables | Aplicada 20261128034255; 34 comprobaciones HTTP aprobadas y fixtures retirados |
 | 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | Pendiente |
 | 1E | Cuadrillas e informe piloto | No doble conteo, validación del cliente | Pendiente |
 | 2 | Formularios versionados | Respuestas offline y condiciones | Pendiente |
@@ -227,3 +227,9 @@ inicio/pausa/reanudación/cierre, avances incrementales y revisión administrati
 Pruebas: 52 PostgreSQL + 7 HTTP local + 9 adicionales, rollback vacío/reaplicación y
 367 pruebas Node aprobadas; build correcto. No se ejecutó SQL 1C remoto. Detalles en
 GEOFIELD_OPERATIONS_STAGE1C.md y registro en GEOFIELD_OPERATIONS_PROGRESS.md.
+
+2026-11-27: usuario autoriza el SQL concreto 1C solo en Preview. Archivo aprobado verificado
+y aplicado como operations_execution_stage1c_preview, versión 20261128034255. RLS/grants
+verificados; 34 comprobaciones HTTP web/runtime y conciliación aprobadas. Fixture completo
+retirado, incluido Auth y runtime; cero activaciones. 1C validada para API/persistencia.
+1D (interfaz, offline, fotos y Android físico) sigue pendiente. Ver documento y registro 1C.
