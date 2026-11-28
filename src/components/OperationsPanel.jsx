@@ -23,7 +23,7 @@ export default function OperationsPanel({orgId,identityUser,runtime=null,transpo
  }
  async function load(append=false){
   if(!scope)return;
-  try{const value=await api(null,append&&list?.next_cursor?{cursor:list.next_cursor}:{});if(!current())return;setList(old=>append?{...value,items:[...(old?.items||[]),...value.items]}:value);setStale(false);await cacheOperations(scope,'list',value);
+  try{const value=await api(null,append&&list?.next_cursor?{cursor:list.next_cursor}:{});if(!current())return;setList(old=>append?{...value,items:[...(old?.items||[]),...value.items]}:value);setStale(false);await cacheOperations(scope,'list',value);setMessage(previous=>previous===w.error||previous===w.android?'':previous);
    if(value.manager&&!runtime){try{const data={};for(const kind of ['activities','people','units']){data[kind]=[];let cursor;do{const page=await api(null,{mode:'setup',kind,...(cursor?{cursor}:{})});data[kind].push(...page.items);cursor=page.next_cursor;}while(cursor&&current());}if(current()){setSetup(data);await cacheOperations(scope,"setup",data);}}catch{if(current()){setSetup(await cachedOperations(scope,"setup")||{activities:[],people:[],units:[]});setMessage(w.setupUnavailable);}}}
   }catch{const cached=await cachedOperations(scope,'list');if(current()){if(cached)setList(cached);setStale(true);setMessage(w.error);}}
   await pending();
