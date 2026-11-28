@@ -1,0 +1,26 @@
+{
+  "project": "mujwsfhkocsuuahlrssn",
+  "migration": "dynamic_forms_foundation_stage2a_preview",
+  "version": "20261128152834",
+  "authorized_sql_sha256": "9227E5ECEE1F59D35E1807562A59523573BECAF7815C55D2CC4739BBF1DF5C95",
+  "applied": true,
+  "tables_with_rls": 2,
+  "direct_application_grants": 0,
+  "trigger_functions_security_invoker": true,
+  "trigger_application_execute_grants": 0,
+  "enabled_triggers": 2,
+  "forms": 0,
+  "versions": 0,
+  "preserved_counts": {
+    "crews": 2,
+    "incidents": 1,
+    "progress": 5,
+    "orders": 5
+  },
+  "contract_tests": 20,
+  "local_sql_tests": 29,
+  "remote_business_fixtures_created": false,
+  "forms_ui_available": false,
+  "responses_implemented": false,
+  "production_modified": false
+}

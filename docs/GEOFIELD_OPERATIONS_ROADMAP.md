@@ -132,7 +132,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 1C | Ejecución individual, avances y validación | Idempotencia y estados auditables | Aplicada 20261128034255; 34 comprobaciones HTTP aprobadas y fixtures retirados |
 | 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | SQL 20261128043707 y 47 comprobaciones HTTP aprobadas; revisión visual y Android físico pendientes |
 | 1E | Cuadrillas e informe piloto | No doble conteo, validación del cliente | Piloto validado en Preview: vínculo, CSV, renombrado y cierre de pertenencia |
-| 2 | Formularios versionados | Respuestas offline y condiciones | 2A preparado y probado localmente; SQL pendiente de autorización; captura todavía no implementada |
+| 2 | Formularios versionados | Respuestas offline y condiciones | Fundación 2A aplicada/verificada en Preview (20261128152834); API/editor/respuestas pendientes de 2B |
 | 3 | Cobertura geográfica | Calidad GPS, huecos y desconocidos | Pendiente |
 | 4 | Jornadas y clasificación | Evidencia de campo y confianza | Pendiente |
 | 5 | Incidencias universales | Historial compatible y permisos | Pendiente |
