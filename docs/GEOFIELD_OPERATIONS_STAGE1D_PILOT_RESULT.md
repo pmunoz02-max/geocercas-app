@@ -1,20 +1,19 @@
-# Resultado del piloto funcional 1D — Preview
+# Cierre del piloto 1D en Preview
 
-Verificación: 2026-11-28. Proyecto mujwsfhkocsuuahlrssn, organización Test Limite Org.
+Verificado el 28 de noviembre de 2026 en Supabase Preview mujwsfhkocsuuahlrssn, Test Limite Org.
 
-| Orden | Estado orden/sesión | Entradas | Declarado | Aprobado | Fotos |
-|---|---|---:|---:|---:|---:|
-| PRUEBA 1D - movil TECNO | completed/completed | 2 | 2 | 2 | 2 |
-| PRUEBA 1D - OFFLINE TECNO | completed/completed | 1 | 1 | 1 | 1 |
+| Orden | Orden/sesión | Unidades declaradas/aprobadas | Fotos |
+|---|---|---:|---:|
+| movil TECNO | Finalizada/finalizada | 2/2 | 2 |
+| OFFLINE TECNO | Finalizada/finalizada | 1/1 | 1 |
+| PERSISTENCIA TECNO | Finalizada/finalizada | 1/1 | 1 |
 
-Consulta remota actual confirma estos resultados. El usuario confirma visualización de las fotos y de las aprobaciones en Android. Captura offline de una cantidad y foto, reconexión y sincronización sin duplicados verificadas con observación del usuario y conciliación del servidor. Pausa/reanudación y cierre probados físicamente. Tres intentos anteriores permanecen archivados localmente según capturas; no reenviarlos ni borrarlos.
+Última consulta confirma cierre y aprobación de la prueba de persistencia. Las consultas anteriores conciliaron las otras dos órdenes. Total del piloto: cuatro unidades aprobadas y cuatro fotos. El borrador duplicado de persistencia queda intacto; los tres intentos iniciales archivados en el dispositivo no se reenvían ni se borran.
 
-## Puerta pendiente de 1D
+El usuario verificó Android físico: registro, fotos privadas, pausa/reanudación, cierre, revisión desde otra cuenta y actualización de aprobaciones en móvil. También verificó un pendiente y su foto después de cerrar/reabrir sin red, seguido de sincronización y conciliación remota de una sola entrada.
 
-El cierre del piloto funcional no certifica toda la matriz de aceptación. Restan evidencia física de persistencia de un pendiente y su foto tras cerrar/reabrir sin red, y comparación de ingestión GPS antes/después. Las colas GPS conservadas en la actualización no prueban entrega al servidor. Las pruebas HTTP de aislamiento, revocación y conflictos siguen siendo evidencia de servidor, no pruebas físicas de cada escenario. ES/EN/FR y pantallas deben distinguir pruebas automatizadas de inspección física.
+La revisión GPS detectó retraso por histórico rechazado. Preview v23 fue expresamente autorizada e instalada con datos conservados; se verificaron cuatro nuevas posiciones en servidor y panel En línea. Ambas bases locales quedaron íntegras. El histórico no fue vaciado.
 
-No declarar 1D completamente cerrada ni iniciar implementación de 1E hasta conciliar estas puertas. Próximo paso: conectar TECNO por USB para diagnóstico de solo lectura de versión y colas GPS; no reinstalar, borrar datos, detener seguimiento ni reenviar registros archivados. Preparar una prueba adicional de persistencia en orden independiente solo después de diagnosticar GPS.
+El piloto funcional 1D queda cerrado y permite preparar 1E. Límites: no se certifican exhaustivamente todos los escenarios físicos de revocación, cambio de identidad, reloj y carga; los controles correspondientes conservan su evidencia HTTP/automatizada. No se acredita persistencia tras borrar datos, desinstalar ni revocar sesión. GPS y horas declaradas no acreditan trabajo ni nómina.
 
-## Siguiente etapa prevista
-
-Roadmap: 1E, cuadrillas e informe piloto. Reutilizar participantes y avances existentes; una entrada se cuenta una sola vez aunque el trabajador pertenezca a varias cuadrillas. Cualquier SQL nuevo se entregará concreto para autorización antes de aplicarlo. Producción y facturación fuera de alcance.
+Producción, main, planes y facturación permanecen fuera del alcance. No se promueve ningún deployment.
