@@ -6,12 +6,14 @@ import OperationsPanel from '../components/OperationsPanel';
 import {records,queueOperation,cacheOperations} from '../lib/operationsOffline';
 configure({asyncUtilTimeout:5000});
 const api=vi.hoisted(()=>vi.fn());
+const prepare=vi.hoisted(()=>vi.fn());
+vi.mock('../lib/visitDrafts',()=>({prepareVisitPhoto:prepare}));
 vi.mock('../lib/operationsTransport',()=>({operationsTransport:()=>api}));
 vi.mock('react-i18next',()=>({useTranslation:()=>({i18n:{language:'es'}})}));
 const org='11111111-1111-4111-8111-111111111111',user='22222222-2222-4222-8222-222222222222',scope=org+':'+user,id='33333333-3333-4333-8333-333333333333';
 const list={manager:false,settings:{enabled:true},items:[{id,title:'Inspect equipment',status:'in_progress',target_quantity:10}],next_cursor:null};
 const d={order:list.items[0],participants:[],unit:{symbol:'u',decimal_places:2}},e={items:[{id:'session',actor_id:user,state:'active',version:1}],totals:{}},p={items:[],totals:{scope:'own',declared:0,approved:0,rejected:0}};
-beforeEach(async()=>{cleanup();globalThis.indexedDB=indexedDB;await new Promise(resolve=>{const r=indexedDB.deleteDatabase('geofield-operations-v1');r.onsuccess=resolve;});api.mockReset();api.mockImplementation(async(body,q)=>{if(body)throw Error('offline');return q?.mode==='order'?d:q?.mode==='execution_device'?e:q?.mode==='progress_device'?p:list;});});
+beforeEach(async()=>{cleanup();globalThis.indexedDB=indexedDB;await new Promise(resolve=>{const r=indexedDB.deleteDatabase('geofield-operations-v1');r.onsuccess=resolve;});prepare.mockReset();prepare.mockResolvedValue({base64:'image-bytes',type:'image/png',attached_at:'2026-11-28T05:00:00Z',location:null});api.mockReset();api.mockImplementation(async(body,q)=>{if(body)throw Error('offline');return q?.mode==='order'?d:q?.mode==='execution_device'?e:q?.mode==='progress_device'?p:list;});});
 describe('Operations interface and durable drafts',()=>{
  it('renders tracker order and scoped totals, then preserves an offline declaration',async()=>{render(<OperationsPanel orgId={org} identityUser={user}/>);fireEvent.click(await screen.findByRole('button',{name:/Inspect equipment/}));await screen.findByText('Solo tus avances');fireEvent.change(screen.getByLabelText('Cantidad incremental'),{target:{value:'2.25'}});fireEvent.click(screen.getByRole('button',{name:'Guardar avance en este dispositivo'}));await waitFor(async()=>expect((await records(scope)).filter(x=>x.type==='operation')).toHaveLength(1));const row=(await records(scope)).find(x=>x.type==='operation');expect(row.body.data.quantity).toBe(2.25);expect(row.body.data.expected_version).toBe(1);cleanup();render(<OperationsPanel orgId={org} identityUser={user}/>);await screen.findByText(/Pendientes en este dispositivo: 1/);});
  it('does not expose previous identity drafts or cached orders after an account change',async()=>{await queueOperation(scope,{org_id:org,operation_id:id,action:'record_progress',data:{quantity:7}});api.mockRejectedValue(Error('offline'));render(<OperationsPanel orgId={org} identityUser="another-user"/>);await screen.findByText(/No se pudo completar/);expect(screen.queryByText(/Pendientes en este dispositivo/)).not.toBeInTheDocument();expect((await records(scope)).filter(x=>x.type==='operation')).toHaveLength(1);});
@@ -35,6 +37,17 @@ describe('Operations interface and durable drafts',()=>{
   render(<OperationsPanel orgId={org} identityUser={user}/>);fireEvent.click(await screen.findByRole('button',{name:/Inspect equipment/}));await screen.findByText('Solo tus avances');
   const online=vi.spyOn(navigator,'onLine','get').mockReturnValue(false),confirm=vi.spyOn(window,'confirm').mockReturnValue(false);
   try{const save=screen.getByRole('button',{name:'Guardar avance en este dispositivo'});fireEvent.change(screen.getByLabelText('Cantidad incremental'),{target:{value:'1'}});fireEvent.click(save);await waitFor(()=>expect(save).not.toBeDisabled());await waitFor(async()=>expect((await records(scope)).filter(r=>r.type==='operation')).toHaveLength(1));fireEvent.change(screen.getByLabelText('Cantidad incremental'),{target:{value:'1'}});fireEvent.click(save);expect(confirm).toHaveBeenCalledTimes(1);expect((await records(scope)).filter(r=>r.type==='operation')).toHaveLength(1);confirm.mockReturnValue(true);fireEvent.click(save);await waitFor(async()=>expect((await records(scope)).filter(r=>r.type==='operation')).toHaveLength(2));}finally{online.mockRestore();confirm.mockRestore();}
+ });
+
+ it('prevents saving before the selected photo has finished preparing',async()=>{
+  let ready;prepare.mockImplementation(()=>new Promise(resolve=>{ready=resolve;}));render(<OperationsPanel orgId={org} identityUser={user}/>);fireEvent.click(await screen.findByRole('button',{name:/Inspect equipment/}));await screen.findByText('Solo tus avances');
+  fireEvent.change(screen.getByLabelText(/Fotos JPG/),{target:{files:[new File(['image'],'test.png',{type:'image/png'})]}});await screen.findByText('Preparando foto; espera antes de guardar…');expect(screen.getByRole('button',{name:'Guardar avance en este dispositivo'})).toBeDisabled();expect((await records(scope)).filter(r=>r.type==='operation')).toHaveLength(0);
+  ready({base64:'prepared-image',type:'image/png'});await waitFor(()=>expect(screen.getByRole('button',{name:'Guardar avance en este dispositivo'})).not.toBeDisabled());expect(screen.getByText(/\(1\/3\)/)).toBeInTheDocument();
+ });
+ it('attaches a photo to a confirmed entry without queuing another quantity',async()=>{
+  const entry={id:'entry-existing',session_id:'session',declared_quantity:1,approved_quantity:null,review_status:'pending',note:'Existing entry'};api.mockImplementation(async(body,q)=>q?.mode==='order'?d:q?.mode==='execution_device'?e:q?.mode==='progress_device'?{...p,items:[entry]}:list);
+  render(<OperationsPanel orgId={org} identityUser={user}/>);fireEvent.click(await screen.findByRole('button',{name:/Inspect equipment/}));const input=await screen.findByLabelText('Adjuntar foto a este avance (no añade cantidad)');const online=vi.spyOn(navigator,'onLine','get').mockReturnValue(false);
+  try{fireEvent.change(input,{target:{files:[new File(['image'],'evidence.png',{type:'image/png'})]}});await waitFor(async()=>expect((await records(scope)).filter(r=>r.type==='operation')).toHaveLength(1));const row=(await records(scope)).find(r=>r.type==='operation');expect(row.body.action).toBe('attach_photo');expect(row.body.data.progress_id).toBe(entry.id);expect(row.body.data.quantity).toBeUndefined();expect(row.body.data.photo.base64).toBe('image-bytes');expect(row.orderId).toBe(id);expect(api.mock.calls.filter(c=>c[0])).toHaveLength(0);}finally{online.mockRestore();}
  });
 
 });

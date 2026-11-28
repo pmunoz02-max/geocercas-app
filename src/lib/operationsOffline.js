@@ -6,9 +6,9 @@ async function tx(mode,run){const d=await db();try{return await new Promise((res
 export async function records(scope){return tx('readonly',(s,done)=>{const r=s.getAll();r.onsuccess=()=>done(r.result.filter(x=>x.scope===scope).sort((a,b)=>(a.sessionKey&&a.sessionKey===b.sessionKey?(a.body.action==='start'?0:a.body.data.expected_version)-(b.body.action==='start'?0:b.body.data.expected_version):0)||a.created-b.created||a.key.localeCompare(b.key)));});}
 export async function cacheOperations(scope,id,value){return tx('readwrite',s=>s.put({key:scope+':cache:'+id,scope,type:'cache',id,value}));}
 export async function cachedOperations(scope,id){return tx('readonly',(s,done)=>{const r=s.get(scope+':cache:'+id);r.onsuccess=()=>done(r.result?.value);});}
-export async function queueOperation(scope,body,photos=[]){
+export async function queueOperation(scope,body,photos=[],orderId=body.data.work_order_id){
  const org=scope.split(':')[0];if(body.org_id!==org||!body.operation_id)throw Error('identity_changed');
- const row={key:scope+':op:'+body.operation_id,scope,type:'operation',sessionKey:body.data.session_id||(['start','pause','resume','finish'].includes(body.action)?body.data.id:null),body:structuredClone(body),photos:structuredClone(photos),state:'pending',created:Date.now(),revision:crypto.randomUUID()};
+ const row={key:scope+':op:'+body.operation_id,scope,type:'operation',orderId,sessionKey:body.data.session_id||(['start','pause','resume','finish'].includes(body.action)?body.data.id:null),body:structuredClone(body),photos:structuredClone(photos),state:'pending',created:Date.now(),revision:crypto.randomUUID()};
  await tx('readwrite',(s)=>s.add(row));return row;
 }
 export async function markOperation(row,state,error){return tx('readwrite',s=>{const r=s.get(row.key);r.onsuccess=()=>{if(r.result?.revision===row.revision)s.put({...r.result,state,error});};});}
@@ -46,4 +46,4 @@ export function projectOperationsSession(confirmed,rows,user,order){
  return value;
 }
 // Explicit conflict resolution archives the whole order chain; it never deletes evidence.
-export async function archiveOperationsOrder(scope,order,operation){return tx('readwrite',s=>{const r=s.openCursor();r.onsuccess=()=>{const c=r.result;if(!c)return;const row=c.value;if(row.scope===scope&&row.type==='operation'&&(order!==undefined?row.body.data.work_order_id===order:row.body.operation_id===operation))c.update({...row,type:'archive',state:'archived',revision:crypto.randomUUID(),archived_at:new Date().toISOString()});c.continue();};});}
+export async function archiveOperationsOrder(scope,order,operation){return tx('readwrite',s=>{const r=s.openCursor();r.onsuccess=()=>{const c=r.result;if(!c)return;const row=c.value;if(row.scope===scope&&row.type==='operation'&&(order!==undefined?(row.orderId||row.body.data.work_order_id)===order:row.body.operation_id===operation))c.update({...row,type:'archive',state:'archived',revision:crypto.randomUUID(),archived_at:new Date().toISOString()});c.continue();};});}
