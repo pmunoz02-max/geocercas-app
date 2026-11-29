@@ -1,12 +1,13 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {formsOfflineIdentity,rememberFormsIdentity,FORMS_OFFLINE_IDENTITY} from '../lib/formsOfflineShell';
+import {deviceFormsIdentity,rememberFormsIdentity,FORMS_OFFLINE_IDENTITY} from '../lib/formsOfflineShell';
 import {formsScope,formsOfflineRecords,formsOfflineScopes,queueFormsResponse} from '../lib/formsOffline';
 import {formsWords} from '../lib/formsWords';
 import {formsEvidenceWords} from '../lib/formsEvidenceWords';
 import {formLabel} from '../../lib/dynamic-forms';
 import DynamicFormRenderer from './DynamicFormRenderer';
 export default function FormsOfflineCapture(){
- const [identity,setIdentity]=useState(formsOfflineIdentity);
+ const returnPath=(window.AndroidBridge||window.Android)?'/tracker-gps':'/formularios';
+ const [identity,setIdentity]=useState(deviceFormsIdentity);
  const language=identity?.language||'es',w=formsWords[language]||formsWords.es,ew=formsEvidenceWords[language]||formsEvidenceWords.es;
  const scope=identity?formsScope(identity.org,identity.user):null;
  const [snapshot,setSnapshot]=useState({scope:null,rows:[],scopes:[],loaded:false});
@@ -14,19 +15,19 @@ export default function FormsOfflineCapture(){
  const saving=useRef(false),live=useRef(true),selected=useRef(identity),generation=useRef(0);selected.current=identity;
  const same=(a,b)=>a?.org===b?.org&&a?.user===b?.user;
  async function reload(){
-  const target=selected.current;if(!target)return;const key=formsScope(target.org,target.user),gen=++generation.current;
+  const target=selected.current;if(!target)return;if(!same(deviceFormsIdentity(),target)){selected.current=null;setIdentity(null);setCapture(null);setDirty(false);setSnapshot({scope:null,rows:[],scopes:[],loaded:false});return;}const key=formsScope(target.org,target.user),gen=++generation.current;
   setSnapshot(old=>({...old,loaded:false}));
-  try{const [rows,scopes]=await Promise.all([formsOfflineRecords(key),formsOfflineScopes(target.user)]);if(live.current&&gen===generation.current&&same(target,selected.current))setSnapshot({scope:key,rows,scopes,loaded:true});}
+  try{const [rows,scopes]=await Promise.all([formsOfflineRecords(key),formsOfflineScopes(target.user)]);if(live.current&&gen===generation.current&&same(target,selected.current))setSnapshot({scope:key,rows,scopes:(window.AndroidBridge||window.Android)?scopes.filter(s=>s.org===target.org):scopes,loaded:true});}
   catch{if(live.current&&gen===generation.current&&same(target,selected.current))setMessage(ew.storage);}
  }
  useEffect(()=>{live.current=true;void reload();const refresh=()=>{if(document.visibilityState!=='hidden'&&!saving.current)void reload();};window.addEventListener('pageshow',refresh);document.addEventListener('visibilitychange',refresh);return()=>{live.current=false;generation.current++;window.removeEventListener('pageshow',refresh);document.removeEventListener('visibilitychange',refresh);};},[scope]);
  useEffect(()=>{const update=event=>{
   if(event.key!==undefined&&event.key!==null&&event.key!==FORMS_OFFLINE_IDENTITY)return;
-  const next=formsOfflineIdentity();if(same(next,selected.current))return;
+  const next=deviceFormsIdentity();if(same(next,selected.current))return;
   selected.current=next;generation.current++;setIdentity(next);setCapture(null);setDirty(false);setSnapshot({scope:null,rows:[],scopes:[],loaded:false});setMessage('');
  };window.addEventListener('storage',update);return()=>window.removeEventListener('storage',update);},[]);
  async function save(answers,photos=[]){
-  if(saving.current)return;if(!same(formsOfflineIdentity(),identity)){setMessage(ew.offlineUnavailable);return;}
+  if(saving.current)return;if(!same(deviceFormsIdentity(),identity)){setMessage(ew.offlineUnavailable);return;}
   saving.current=true;setBusy(true);const target=identity;
   try{await queueFormsResponse(scope,capture,answers,photos);if(live.current&&same(target,selected.current)){setCapture(null);setDirty(false);setMessage(ew.local);await reload();}}
   catch{if(live.current&&same(target,selected.current))setMessage(ew.storage);}
@@ -35,15 +36,15 @@ export default function FormsOfflineCapture(){
  function chooseOrg(org){
   const item=snapshot.scopes.find(s=>s.org===org);if(!item||!identity||dirty&&!confirm(ew.discard))return;
   rememberFormsIdentity(org,identity.user,language,{userLabel:identity.userLabel,orgLabel:item.orgLabel});
-  const next=formsOfflineIdentity();selected.current=next;generation.current++;setIdentity(next);setCapture(null);setDirty(false);setMessage('');
+  const next=deviceFormsIdentity();selected.current=next;generation.current++;setIdentity(next);setCapture(null);setDirty(false);setMessage('');
  }
  useEffect(()=>{const warn=e=>{if(dirty){e.preventDefault();e.returnValue='';}};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);},[dirty]);
- if(!identity)return <main className="m-6"><p>{ew.offlineUnavailable}</p><a href="/formularios">{ew.returnOnline}</a></main>;
+ if(!identity)return <main className="m-6"><p>{ew.offlineUnavailable}</p><a href={returnPath}>{ew.returnOnline}</a></main>;
  const loaded=snapshot.loaded&&snapshot.scope===scope,rows=loaded?snapshot.rows:[],otherPending=loaded?snapshot.scopes.filter(s=>s.org!==identity.org).reduce((n,s)=>n+s.pending,0):0;
  const scopes=loaded?snapshot.scopes:[];
  return <main className="mx-auto max-w-3xl space-y-5 p-5">
   <h1 className="text-2xl font-bold">{w.title}</h1><p>{ew.identity}: {identity.userLabel||identity.user} · {identity.orgLabel||identity.org}</p><p>{ew.localOnly}</p>
-  <a className="underline" href="/formularios">{ew.returnOnline}</a> <button className="underline" disabled={busy} onClick={()=>void reload()}>{ew.refreshLocal}</button>
+  <a className="underline" href={returnPath}>{ew.returnOnline}</a> <button className="underline" disabled={busy} onClick={()=>void reload()}>{ew.refreshLocal}</button>
   {message&&<p role="status">{message}</p>}
   {!loaded&&<p role="status">{ew.readingLocal}</p>}
   {loaded&&<><label className="block">{ew.downloadedOrgs}<select className="w-full rounded-xl border p-3" value={identity.org} disabled={busy} onChange={e=>chooseOrg(e.target.value)}>

@@ -21,3 +21,9 @@ export async function prepareFormsOfflineShell({timeout=25000}={}){
  const verified=await checkFormsShell(sw.controller);if(!verified.ready||verified.cache!==status.cache)throw Error('offline_unavailable');
  return {ready:true,cache:verified.cache};
 }
+
+export function deviceFormsIdentity(){
+ const saved=formsOfflineIdentity(),native=window.AndroidBridge||window.Android;
+ if(!native)return saved;
+ try{const current=JSON.parse(native.formsIdentity());return saved&&current.user===saved.user&&current.org===saved.org?saved:null;}catch{return null;}
+}

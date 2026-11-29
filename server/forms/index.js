@@ -7,13 +7,16 @@ import {validateFormDefinition,validateFormAnswers} from '../../lib/dynamic-form
 const actions=new Set(['create_form','save_form_draft','publish_form','retire_form_version','set_form_active','assign_form','submit_form_response','attach_form_photo']);
 const modes=new Set(['orders','catalog','versions','version','assignments','capture','responses','response','units','photos','photo']);
 const writeKeys={attach_form_photo:['id','response_id','field_id','mime_type','sha256','base64'],create_form:['id','code','version_id','definition'],save_form_draft:['id','form_id','expected_revision','definition'],publish_form:['id','expected_revision'],retire_form_version:['id','expected_revision'],set_form_active:['id','expected_revision','active'],assign_form:['id','form_version_id','work_order_id','expected_revision','active'],submit_form_response:['id','assignment_id','schema_hash','answers','captured_at']};
-export function createFormsHandler({makeDb,identify=identifyOperationsActor,preview=operationsPreview,stage2c=formsStage2cReady}){
+export function createFormsHandler({makeDb,identify=identifyOperationsActor,preview=operationsPreview,stage2c=formsStage2cReady,native=true}){
  return async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   if(!preview())return res.status(404).json({error:'not_available'});
   if(!['GET','POST'].includes(req.method))return res.status(405).json({error:'method_not_allowed'});
-  // Native transport and offline capture are a separate 2C increment.
-  if(req.headers?.['x-tracker-runtime']!==undefined)return res.status(403).json({error:'forms_web_only'});
+  const runtimeHeader=req.headers?.['x-tracker-runtime'];
+  if(runtimeHeader!==undefined&&runtimeHeader!=='1')return res.status(400).json({error:'invalid_request'});
+  const runtime=runtimeHeader==='1';
+  if(runtime&&(!native||!stage2c))return res.status(403).json({error:'forms_web_only'});
+  if(runtime&&!uuid(req.headers?.['x-forms-user']))return res.status(403).json({error:'forbidden'});
   let body={};
   try{if(req.method==='POST'){
    if(req.headers?.['content-type']&&!/^application\/json(?:;|$)/i.test(req.headers['content-type']))return res.status(415).json({error:'json_required'});
@@ -26,8 +29,8 @@ export function createFormsHandler({makeDb,identify=identifyOperationsActor,prev
   if(req.method==='GET'&&(!modes.has(mode)||Object.keys(q).some(k=>!['org_id','mode','id','cursor','route','response_id'].includes(k))||(id!==null&&!uuid(id))||(cursor!==null&&!uuid(cursor))||(['orders','catalog','units'].includes(mode)?id!==null:!id)||(['version','capture','response','photos','photo'].includes(mode)&&cursor)||(mode==='photo'?!uuid(q.response_id):q.response_id!==undefined)))return res.status(400).json({error:'invalid_request'});
   const token=/^Bearer (.+)$/i.exec(req.headers?.authorization||'')?.[1];if(!token)return res.status(401).json({error:'authentication_required'});
   try{
-   const db=makeDb(),actor=await identify(db,token,org,false);
-   if(!actor||(req.headers?.['x-forms-user']&&req.headers['x-forms-user']!==actor.userId))return res.status(403).json({error:'forbidden'});
+   const db=makeDb(),actor=await identify(db,token,org,runtime);
+   if(!actor||(runtime&&actor.manager)||(req.headers?.['x-forms-user']&&req.headers['x-forms-user']!==actor.userId))return res.status(403).json({error:'forbidden'});
    if((req.method==='POST'?!['submit_form_response','attach_form_photo'].includes(body.action):['catalog','versions','version','units'].includes(mode))&&!actor.manager)return res.status(403).json({error:'forbidden'});
    const rpc=async(name,args)=>{const r=await db.rpc(name,args);if(r.error)throw r.error;if(!r.data||typeof r.data!=='object')throw {code:'PGRST202'};return r.data;};
    const read=(m,i)=>rpc('read_dynamic_forms',{p_org:org,p_actor:actor.userId,p_mode:m,p_id:i,p_cursor:null});
@@ -35,7 +38,7 @@ export function createFormsHandler({makeDb,identify=identifyOperationsActor,prev
    if(req.method==='POST'&&body.action==='attach_form_photo')return res.status(200).json(await attachFormPhoto(db,{org,actor:actor.userId,operation:body.operation_id,data:body.data}));
    if(req.method==='GET'&&['photos','photo'].includes(mode))return res.status(200).json(await formPhotos(db,{org,actor:actor.userId,response:mode==='photos'?id:q.response_id,id:mode==='photo'?id:null}));
    if(req.method==='GET'&&mode==='units')return res.status(200).json(await rpc('read_operations_setup',{p_org:org,p_actor:actor.userId,p_kind:'units',p_cursor:cursor}));
-   if(req.method==='GET')return res.status(200).json(mode==='orders'?await rpc('read_operations_core',{p_org:org,p_actor:actor.userId,p_runtime:false,p_mode:'orders',p_id:null,p_cursor:cursor}):await rpc('read_dynamic_forms',{p_org:org,p_actor:actor.userId,p_mode:mode,p_id:id,p_cursor:cursor}));
+   if(req.method==='GET')return res.status(200).json(mode==='orders'?await rpc('read_operations_core',{p_org:org,p_actor:actor.userId,p_runtime:runtime,p_mode:'orders',p_id:null,p_cursor:cursor}):await rpc('read_dynamic_forms',{p_org:org,p_actor:actor.userId,p_mode:mode,p_id:id,p_cursor:cursor}));
    let validation;
    if(['create_form','save_form_draft'].includes(body.action))validation=validateFormDefinition(body.data.definition);
    if(body.action==='publish_form')validation=validateFormDefinition((await read('version',body.data.id)).version?.definition);

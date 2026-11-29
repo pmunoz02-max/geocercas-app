@@ -1,0 +1,11 @@
+import React from 'react';
+import {it,expect,vi,afterEach} from 'vitest';
+import {render,screen,fireEvent,cleanup,waitFor} from '@testing-library/react';
+import FormPhotoViewer from '../components/FormPhotoViewer';
+import FormsOfflineCapture from '../components/FormsOfflineCapture';
+import {deviceFormsIdentity,rememberFormsIdentity,forgetFormsIdentity} from '../lib/formsOfflineShell';
+import {formsEvidenceWords} from '../lib/formsEvidenceWords';
+afterEach(()=>{cleanup();forgetFormsIdentity();delete window.AndroidBridge;vi.restoreAllMocks();});
+it('never exposes the last account offline under another native identity',()=>{rememberFormsIdentity('org-a','user-a','es');window.AndroidBridge={formsIdentity:()=>JSON.stringify({org:'org-b',user:'user-b'})};expect(deviceFormsIdentity()).toBeNull();render(<FormsOfflineCapture/>);expect(screen.getByText(formsEvidenceWords.es.offlineUnavailable)).toBeInTheDocument();expect(screen.getByRole('link')).toHaveAttribute('href','/tracker-gps');});
+it('accepts only the native session org and user without deleting the stored record',()=>{rememberFormsIdentity('org','user','es');window.AndroidBridge={formsIdentity:()=>JSON.stringify({org:'org',user:'user'})};expect(deviceFormsIdentity()).toMatchObject({org:'org',user:'user'});window.AndroidBridge.formsIdentity=()=>JSON.stringify({org:'other',user:'user'});expect(deviceFormsIdentity()).toBeNull();expect(localStorage.length).toBeGreaterThan(0);});
+it('opens a confirmed photo through the native allowlist without creating a browser tab',async()=>{const openFormsPhoto=vi.fn(),open=vi.spyOn(window,'open');window.AndroidBridge={openFormsPhoto};const url='https://mujwsfhkocsuuahlrssn.supabase.co/storage/v1/object/sign/dynamic-form-evidence-preview/test?token=temporary',api=vi.fn(async(_body,query)=>query.mode==='photos'?{items:[{id:'photo',state:'ready'}]}:{url});render(<FormPhotoViewer response={{version:{definition:{fields:[{id:'image',type:'photo',label:{es:'Imagen'}}]}},response:{id:'response',answers:{image:['photo']}}}} api={api} ew={formsEvidenceWords.es}/>);fireEvent.click(await screen.findByRole('button',{name:'Abrir foto privada'}));await waitFor(()=>expect(openFormsPhoto).toHaveBeenCalledWith(url));expect(open).not.toHaveBeenCalled();});
