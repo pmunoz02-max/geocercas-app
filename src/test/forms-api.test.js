@@ -7,7 +7,7 @@ const req=(extra={})=>({method:'GET',query:{org_id:org,mode:'orders'},headers:{a
 const response=()=>({setHeader:vi.fn(),status:vi.fn().mockReturnThis(),json:vi.fn()});
 const post=(action='create_form',data={id,code:'inspection',version_id:id,definition})=>req({method:'POST',body:{org_id:org,operation_id:id,action,data}});
 let db,identify,handler;
-beforeEach(()=>{identify=vi.fn().mockResolvedValue({userId:user,manager:true});db={rpc:vi.fn(async(name,args)=>({data:name==='read_dynamic_forms'?(args.p_mode==='capture'?{version:{definition,schema_hash:hash},can_submit:true}:{version:{definition}}):{ok:true,data:{id}}}))};handler=createFormsHandler({makeDb:()=>db,identify,preview:()=>true});});
+beforeEach(()=>{identify=vi.fn().mockResolvedValue({userId:user,manager:true});db={rpc:vi.fn(async(name,args)=>({data:name==='read_dynamic_forms'?(args.p_mode==='capture'?{version:{definition,schema_hash:hash},can_submit:true}:{version:{definition}}):{ok:true,data:{id}}}))};handler=createFormsHandler({makeDb:()=>db,identify,preview:()=>true,stage2c:false});});
 describe('Forms API authentication, validation and version pinning',()=>{
  it('fails closed outside Preview',async()=>{const res=response();await createFormsHandler({makeDb:()=>db,identify,preview:()=>false})(req(),res);expect(res.status).toHaveBeenCalledWith(404);expect(identify).not.toHaveBeenCalled();});
  it('requires authentication and rejects every native runtime header in 2B',async()=>{const unauth=response();await handler(req({headers:{}}),unauth);expect(unauth.status).toHaveBeenCalledWith(401);const native=response();await handler(req({headers:{authorization:'Bearer runtime','x-tracker-runtime':'1'}}),native);expect(native.status).toHaveBeenCalledWith(403);expect(db.rpc).not.toHaveBeenCalled();});
