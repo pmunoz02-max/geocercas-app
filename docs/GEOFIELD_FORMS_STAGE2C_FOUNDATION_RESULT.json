@@ -1,0 +1,19 @@
+{
+  "stage": "2C-A foundation",
+  "project": "mujwsfhkocsuuahlrssn",
+  "sql_sha256": "CC678585C0876C21F4B46C3158B724192A5BFAC71D6F4C2745DB672A937F9C56",
+  "full_regression_passed": 523,
+  "full_regression_files": 53,
+  "final_targeted_passed": 72,
+  "final_targeted_files": 4,
+  "local_sql_checks": 32,
+  "empty_rollback_passed": true,
+  "populated_rollback_denied": true,
+  "hosted_sql_applied": false,
+  "offline_ui_enabled": false,
+  "photos_api_enabled": false,
+  "android_modified": false,
+  "physical_pilot_pending": true,
+  "production_modified": false,
+  "build_passed": true
+}

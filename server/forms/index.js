@@ -41,6 +41,7 @@ export function createFormsHandler({makeDb,identify=identifyOperationsActor,prev
     const time=validateFormAnswers({schema_version:1,title:{es:'Time'},fields:[{id:'at',type:'datetime',label:{es:'Time'},required:true}]},{at:body.data.captured_at});
     if(!time.ok)return res.status(422).json({error:'invalid_capture_time'});
    }
+   if(['create_form','save_form_draft'].includes(body.action)&&body.data.definition?.schema_version===2)return res.status(503).json({error:'forms_stage2c_not_ready'});
    if(validation&&!validation.ok)return res.status(422).json({error:'invalid_form_data',issues:validation.errors});
    return res.status(200).json(await rpc('save_dynamic_form',{p_org:org,p_actor:actor.userId,p_operation:body.operation_id,p_action:body.action,p_data:body.data}));
   }catch(e){const extra=new Set(['form_not_accepting','schema_mismatch','invalid_version_state','immutable_form_version','immutable_form_identity']);const safe=operationsError(e);return res.status(safe.status).json({error:extra.has(e?.message)?e.message:safe.code==='operations_not_ready'?'forms_not_ready':safe.code});}

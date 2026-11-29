@@ -1,0 +1,17 @@
+import {describe,it,expect} from 'vitest';
+import {validateFormDefinition as definition,validateFormAnswers as answers} from '../../lib/dynamic-forms';
+const id='10000000-0000-4000-8000-000000000001',photo='20000000-0000-4000-8000-000000000001';
+const unit={id,label:'Metros',symbol:'m',decimal_places:2};
+const f=(type,extra={})=>({id:'value',type,label:{es:'Valor'},required:true,...extra});
+const schema=field=>({schema_version:2,title:{es:'Inspección'},fields:[field]});
+const point={latitude:0,longitude:0,accuracy_m:0,captured_at:'2026-11-29T12:00:00Z'};
+describe('2C typed evidence contract',()=>{
+ it.each([f('photo',{max_photos:3}),f('location'),f('quantity',{unit,min:0})])('requires explicit contract v2 for $type',field=>{expect(definition(schema(field)).ok).toBe(true);expect(definition({...schema(field),schema_version:1}).ok).toBe(false);});
+ it.each([0,4,1.5,'3',null])('rejects invalid photo limit %s',max_photos=>expect(definition(schema(f('photo',{max_photos}))).ok).toBe(false));
+ it('validates declared coordinates with precision and strict UTC time',()=>{const s=schema(f('location'));expect(answers(s,{value:point}).ok).toBe(true);for(const p of [{...point,latitude:91},{...point,longitude:-181},{...point,accuracy_m:-1},{...point,latitude:'0'},{...point,captured_at:'2026-02-30T00:00:00Z'},{...point,captured_at:'2026-11-29T24:00:00Z'},{...point,source:'verified GPS'}])expect(answers(s,{value:p}).ok).toBe(false);});
+ it('pins quantity unit identity, meaning and decimal places without coercion',()=>{const s=schema(f('quantity',{unit,min:0,max:10}));expect(answers(s,{value:{value:0,unit_id:id}}).ok).toBe(true);for(const v of [{value:'1',unit_id:id},{value:1.001,unit_id:id},{value:1,unit_id:photo},{value:11,unit_id:id},{value:1,unit_id:id,symbol:'km'}])expect(answers(s,{value:v}).ok).toBe(false);for(const u of [{...unit,id:'wrong'},{...unit,label:''},{...unit,decimal_places:7},{...unit,conversion:'automatic'}])expect(definition(schema(f('quantity',{unit:u}))).ok).toBe(false);});
+ it('uses UUID manifests, never file paths, signed URLs or base64 answers',()=>{const s=schema(f('photo',{max_photos:2}));expect(answers(s,{value:[photo]}).ok).toBe(true);for(const value of [[photo,photo],['https://example.test/private'],[{id:photo}],[],'data:image/png;base64,AA'])expect(answers(s,{value}).ok).toBe(false);});
+ it('permits optional photo emptiness and requires canonical lowercase UUIDs',()=>{expect(answers(schema(f('photo',{max_photos:1,required:false})),{value:[]}).ok).toBe(true);expect(answers(schema(f('photo',{max_photos:1})),{value:['AAAAAAAA-0000-4000-8000-000000000001']}).ok).toBe(false);});
+ it('rejects repeated photo IDs across fields and more than six total',()=>{const fields=Array.from({length:3},(_,i)=>({...f('photo',{max_photos:3}),id:'p'+i}));const s={...schema(fields[0]),fields};expect(answers(s,{p0:[photo],p1:[photo],p2:[id]}).ok).toBe(false);const a=Object.fromEntries(fields.map((f,i)=>[f.id,Array.from({length:3},(_,j)=>`30000000-0000-4000-8000-00000000000${i*3+j}`)]));expect(answers(s,a).errors.some(e=>e.code==='photo_limit')).toBe(true);});
+ it('rejects hidden evidence and preserves published v1 interpretation',()=>{const s={schema_version:2,title:{es:'X'},fields:[{...f('boolean'),id:'ok'},{...f('location'),visible_if:{field:'ok',equals:true}}]};expect(answers(s,{ok:false,value:point}).errors[0].code).toBe('hidden_field');expect(answers({schema_version:1,title:{es:'X'},fields:[f('number',{decimal_places:0})]},{value:0}).ok).toBe(true);});
+});
