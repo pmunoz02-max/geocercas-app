@@ -1,9 +1,11 @@
 // Durable, identity-scoped Operations drafts. Acknowledgment and projection commit together.
-const NAME='geofield-operations-v1';
+export const OPERATIONS_DB='geofield-operations-v1';
+const NAME=OPERATIONS_DB;
 async function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open(NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore('records',{keyPath:'key'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
 export const operationsScope=(org,user)=>{if(!org||!user)throw Error('identity_required');return org+':'+user;};
 async function tx(mode,run){const d=await db();try{return await new Promise((resolve,reject)=>{const t=d.transaction('records',mode),s=t.objectStore('records');let result;run(s,v=>{result=v;});t.oncomplete=()=>resolve(result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('storage_failed'));});}finally{d.close();}}
 export async function records(scope){return tx('readonly',(s,done)=>{const r=s.getAll();r.onsuccess=()=>done(r.result.filter(x=>x.scope===scope).sort((a,b)=>(a.sessionKey&&a.sessionKey===b.sessionKey?(a.body.action==='start'?0:a.body.data.expected_version)-(b.body.action==='start'?0:b.body.data.expected_version):0)||a.created-b.created||a.key.localeCompare(b.key)));});}
+export async function retainOperationsOnLogout(){return tx('readwrite',(s,done)=>{let retained=false;const r=s.openCursor();r.onsuccess=()=>{const c=r.result;if(!c){done(retained);return;}if(['operation','archive'].includes(c.value.type))retained=true;else c.delete();c.continue();};});}
 export async function cacheOperations(scope,id,value){return tx('readwrite',s=>s.put({key:scope+':cache:'+id,scope,type:'cache',id,value}));}
 export async function cachedOperations(scope,id){return tx('readonly',(s,done)=>{const r=s.get(scope+':cache:'+id);r.onsuccess=()=>done(r.result?.value);});}
 export async function queueOperation(scope,body,photos=[],orderId=body.data.work_order_id){

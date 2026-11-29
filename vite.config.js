@@ -59,6 +59,7 @@ export default defineConfig(() => {
 
     // --- Build config: preview vs producción ---
     build: {
+      rolldownOptions: { input: { main: path.resolve(__dirname,"index.html"), formsOffline: path.resolve(__dirname,"forms-offline.html") } },
       sourcemap: isPreview,
       minify: isPreview ? false : "esbuild",
       target: "es2020",

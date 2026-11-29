@@ -1,0 +1,19 @@
+{
+  "stage": "2C-B prepared, not activated",
+  "project": "mujwsfhkocsuuahlrssn",
+  "sql_sha256": "D6CF5B34EC0496223333A5980BE776D5C4C3315EE2AA374FC8CAA82052A5C575",
+  "full_regression_passed": 550,
+  "full_regression_files": 58,
+  "final_targeted_passed": 86,
+  "final_targeted_files": 11,
+  "final_api_passed": 33,
+  "local_sql_checks": 32,
+  "enabled_candidate_build_passed": true,
+  "gated_preview_build_passed": true,
+  "hosted_sql_applied": false,
+  "feature_enabled": false,
+  "real_storage_http_pilot_pending": true,
+  "physical_offline_pilot_pending": true,
+  "android_modified": false,
+  "production_modified": false
+}

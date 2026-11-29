@@ -1,3 +1,4 @@
+import {forgetFormsIdentity,formsOfflineIdentity} from "@/lib/formsOfflineShell";
 // src/context/AuthContext.jsx
 import React, {
   createContext,
@@ -346,6 +347,7 @@ export function AuthProvider({ children }) {
    */
   const applySessionData = useCallback(
     (data) => {
+      const offlineIdentity=formsOfflineIdentity();if(offlineIdentity&&offlineIdentity.user!==data?.user?.id)forgetFormsIdentity();
       setUser(data?.user ?? null);
       setIsAppRoot(Boolean(data?.is_app_root ?? data?.isAppRoot ?? false));
       setCanSwitchOrganizations(extractCanSwitchOrganizations(data));
@@ -369,7 +371,7 @@ export function AuthProvider({ children }) {
       });
 
       let formsSelection=null;
-      try {const key=formsOrgKey(data?.user?.id);formsSelection=formsTrackerOrg(path,orgs,key?sessionStorage.getItem(key):null);} catch {}
+      try {const key=formsOrgKey(data?.user?.id);formsSelection=formsTrackerOrg(typeof window!=="undefined"?window.location.pathname:path,orgs,key?(sessionStorage.getItem(key)||(offlineIdentity?.user===data?.user?.id?offlineIdentity.org:null)):null);} catch {}
       if(formsSelection)pickedId=formsSelection.id;
       if (orgs.length > 0) {
         setOrganizations(orgs);
@@ -817,6 +819,7 @@ export function AuthProvider({ children }) {
   }, [bootstrap]);
 
   const logout = useCallback(async () => {
+    forgetFormsIdentity();
     try {
       await supabase.auth.signOut();
     } catch {}

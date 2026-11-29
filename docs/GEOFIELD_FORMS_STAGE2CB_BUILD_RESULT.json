@@ -1,0 +1,10 @@
+{
+  "enabled_preview_build": true,
+  "offline_html": true,
+  "offline_assets": [
+    "/assets/formsOffline-BocfQSz6.js",
+    "/assets/DynamicFormRenderer-Cm3FBqhX.js",
+    "/assets/DynamicFormRenderer-D6cwKwuz.css"
+  ],
+  "source_flag_restored": true
+}
