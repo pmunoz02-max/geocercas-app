@@ -1,3 +1,4 @@
+import {localReportTime} from '../lib/reportTime';
 import OperationsCrews from './OperationsCrews';
 import OperationsReport from './OperationsReport';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
@@ -16,7 +17,7 @@ export default function OperationsPanel({orgId,identityUser,runtime=null,transpo
  const generation=useRef(0),running=useRef(false),selected=useRef(null),alive=useRef(true),photoRequest=useRef(0);
  useEffect(()=>{if(window.location.hostname==='preview.tugeocercas.com'&&navigator.serviceWorker)navigator.serviceWorker.register('/operations-sw.js',{scope:'/'}).catch(()=>{});},[]);
  const current=()=>alive.current;
- const time=value=>Number.isFinite(Date.parse(value))?new Date(value).toLocaleString(i18n.language):'—';
+ const time=value=>localReportTime(value,i18n.language)||'—';
  async function pending(){if(scope&&current()){const all=await records(scope);if(!current())return;setOutbox(all.filter(x=>x.type==='operation'));setArchives(all.filter(x=>x.type==='archive'));}}
  async function loadOrder(id){
   selected.current=id;photoRequest.current++;setPreparingPhoto(false);const gen=++generation.current;setPhotoLinks({});setPhotos([]);
@@ -70,7 +71,7 @@ export default function OperationsPanel({orgId,identityUser,runtime=null,transpo
  {manager&&list.settings.enabled&&<OperationsCrews key={scope} api={api} people={setup.people} detail={detail} refreshKey={list} disabled={busy||outbox.length>0} onWrite={mutate} w={w}/>}
  <h2 className="text-lg font-bold">{w.orders}</h2>{!list.items.length&&<p>{w.empty}</p>}<div className="grid gap-3 md:grid-cols-2">{list.items.map(o=><button key={o.id} onClick={()=>loadOrder(o.id)} className="rounded-xl border p-4 text-left hover:border-emerald-600"><strong>{o.title}</strong><p>{w[o.status]} · {w.target}: {o.target_quantity}</p></button>)}</div>{list.next_cursor&&<button className={button} onClick={()=>load(true)}>{w.more}</button>}
  </>}
- {order&&<article className="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4"><h2 className="text-xl font-bold">{order.title}</h2><p>{w[order.status]} · {w.target}: {order.target_quantity} {detail.unit?.symbol}</p><p className="text-sm text-slate-600">{w.timeHelp}</p>{manager&&<OperationsReport key={scope+order.id} api={api} order={order} w={w}/>}
+ {order&&<article className="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4"><h2 className="text-xl font-bold">{order.title}</h2><p>{w[order.status]} · {w.target}: {order.target_quantity} {detail.unit?.symbol}</p><p className="text-sm text-slate-600">{w.timeHelp}</p>{manager&&<OperationsReport key={scope+order.id} api={api} order={order} w={w} language={i18n.language}/>}
  {manager&&order.status==='draft'&&<><form className="flex flex-wrap gap-2" onSubmit={e=>{e.preventDefault();mutate('set_participant',{id:order.id,expected_version:order.version,participant_id:crypto.randomUUID(),personal_id:new FormData(e.currentTarget).get('person'),active:true});}}><label>{w.person}<select name="person" required className={box}><option value="">{w.select}</option>{setup.people.filter(p=>!detail.participants.some(x=>x.personal_id===p.id)).map(p=><option key={p.id} value={p.id}>{p.nombre} {p.apellido}</option>)}</select></label><button className={button} disabled={busy}>{w.assign}</button></form><p>{w.participants}: {detail.participants.length}</p><button className={button} disabled={busy||!detail.participants.some(p=>p.active)} onClick={()=>mutate('publish',{id:order.id,expected_version:order.version})}>{w.publish}</button></>}
  {list?.settings.enabled&&!session&&['ready','in_progress','paused'].includes(order.status)&&detail.participants.filter(p=>p.active&&(!manager||setup.people.some(pe=>pe.id===p.personal_id&&pe.user_id===user))).map(p=><button key={p.id} className={button} disabled={busy||blocked||orderPending.some(x=>x.body.action==='start')} onClick={()=>mutate('start',{id:crypto.randomUUID(),work_order_id:order.id,participant_id:p.id})}>{w.start}</button>)}
  {session&&list?.settings.enabled&&<><p>{w[session.state]||w.active} {session.device_pending?'· '+w.local:''}</p>{session.device_declared_seconds!==undefined&&<p>{w.deviceTime}: {session.device_declared_seconds} s</p>}<div className="flex flex-wrap gap-2">{(session.state==='active'?['pause','finish']:session.state==='paused'?['resume','finish']:[]).map(action=><button className={button} key={action} disabled={busy||blocked} onClick={()=>mutate(action,{id:session.id,work_order_id:order.id,expected_version:session.version})}>{w[action]}</button>)}</div>
@@ -82,3 +83,4 @@ export default function OperationsPanel({orgId,identityUser,runtime=null,transpo
  </article>}
  </section>;
 }
+

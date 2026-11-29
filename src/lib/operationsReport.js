@@ -1,3 +1,4 @@
+import {localReportTime,localTimeZone,reportTimeWords} from './reportTime';
 import {csvDocument} from './csvDocument';
 // Fresh, complete reads only. Order versions change with declarations and reviews.
 export async function collectOperationsReport(api,id,isCurrent=()=>true){
@@ -25,9 +26,10 @@ export async function collectOperationsReport(api,id,isCurrent=()=>true){
  return {generated_at:new Date().toISOString(),order:end.order,unit:end.unit,totals:summary.totals,
   entries:entries.map(e=>({...e,actor_id:bySession.get(e.session_id).actor_id,participant_id:bySession.get(e.session_id).participant_id,crew_id:byParticipant.get(bySession.get(e.session_id).participant_id)?.crew_id??'',crew_name_snapshot:byParticipant.get(bySession.get(e.session_id).participant_id)?.crew_name_snapshot??''}))};
 }
-export function operationsReportCsv(report,labels){
+export function operationsReportCsv(report,labels,timeZone=localTimeZone(),language='es'){
+ const tw=reportTimeWords(language),dates=['device_captured_at','recorded_at','reviewed_at'];
  const fields=['id','session_id','participant_id','actor_id','crew_id','crew_name_snapshot','declared_quantity','approved_quantity','review_status','device_captured_at','recorded_at','reviewed_at','note','review_note'];
- const header=['order_id','order_title','unit_id','unit_symbol','target_quantity','generated_at',...fields].map(k=>labels[k]||k);
- const rows=report.entries.map(e=>[report.order.id,report.order.title,report.unit?.id,report.unit?.symbol,report.order.target_quantity,report.generated_at,...fields.map(k=>e[k])]);
+ const header=['order_id','order_title','unit_id','unit_symbol','target_quantity','generated_at',...fields].map(k=>labels[k]||k).concat([tw.zone,(labels.generated_at||'generated_at')+' ('+tw.local+')',...dates.map(k=>(labels[k]||k)+' ('+tw.local+')')]);
+ const rows=report.entries.map(e=>[report.order.id,report.order.title,report.unit?.id,report.unit?.symbol,report.order.target_quantity,report.generated_at,...fields.map(k=>e[k]),timeZone,localReportTime(report.generated_at,language,timeZone),...dates.map(k=>localReportTime(e[k],language,timeZone))]);
  return csvDocument([header,...rows]);
 }

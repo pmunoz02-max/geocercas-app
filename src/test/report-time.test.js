@@ -1,0 +1,8 @@
+import {it,expect} from 'vitest';
+import {localReportTime} from '../lib/reportTime';
+import {formResponseCsv} from '../lib/formResponseCsv';
+import {operationsReportCsv} from '../lib/operationsReport';
+it('converts the server instant to Ecuador local time and labels its zone',()=>{const value=localReportTime('2026-11-29T15:09:22Z','es','America/Guayaquil');expect(value).toContain('10:09:22');expect(value).toContain('GMT-5');expect(value).toContain('America/Guayaquil');expect(localReportTime(null)).toBe('');});
+it('uses the offset at the recorded instant across daylight saving changes',()=>{expect(localReportTime('2026-07-01T12:00:00Z','en','America/New_York')).toContain('GMT-4');expect(localReportTime('2026-12-01T12:00:00Z','en','America/New_York')).toContain('GMT-5');});
+it('retains the original form timestamp and adds local receipt columns',()=>{const at='2026-11-29T15:09:22Z',csv=formResponseCsv({response:{id:'r',captured_at:at,received_at:at,answers:{}},version:{definition:{fields:[]}}},'es',{captured:'Captura',received:'Recepción',version:'Versión'},'America/Guayaquil');expect(csv).toContain(at);expect(csv).toContain('Recepción (hora local)');expect(csv).toContain('10:09:22');expect(csv).toContain('America/Guayaquil');});
+it('adds local receipt and review times without inventing a missing review timestamp',()=>{const csv=operationsReportCsv({generated_at:'2026-11-29T15:09:22Z',order:{},entries:[{recorded_at:'2026-11-29T15:09:22Z',reviewed_at:null}]},{},'America/Guayaquil');expect(csv).toContain('recorded_at (hora local)');expect(csv).toContain('10:09:22');expect(csv).not.toContain('1970');});
