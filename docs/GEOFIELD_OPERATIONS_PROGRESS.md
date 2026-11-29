@@ -41,3 +41,4 @@ como operations_offline_evidence_stage1d_preview, versión 20261128043707. Pasar
 comprobaciones HTTP, incluyendo foto privada, firma temporal, rechazo público, replays y
 cronología del dispositivo. Fixture completamente retirado y verificado, sin activaciones.
 SQL/API/Storage validados. Revisión visual y Android físico siguen pendientes: 1D no cerrada.
+2026-11-29 — 3A preparada: lectura de rutas paginada, control de contexto y calidad GPS. 27 pruebas SQL aisladas y 55 de código/regresión; build Preview correcto. SQL pendiente de autorización exacta. No hay endpoint ni mapa nuevo habilitado; sin cambios Android/Producción. Detalle: GEOFIELD_COVERAGE_STAGE3A_REVIEW.md.

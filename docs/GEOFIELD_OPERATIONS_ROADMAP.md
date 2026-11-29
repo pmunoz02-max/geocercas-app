@@ -1,7 +1,7 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado: Fases 1A/1B validadas en Preview; PT409 aplicado e integración HTTP administrativa aprobada. Fase 1C aplicada y validada: 34 comprobaciones HTTP Preview y limpieza completa.
+Estado actualizado 2026-11-29: pilotos Operations 1D/1E y formularios 2B–2C-C validados en Preview dentro de su alcance documentado. 3A preparada: lectura paginada y calidad GPS; SQL exacto pendiente de autorización. Producción sin cambios.
 
 ## Objetivo y alcance
 
@@ -245,3 +245,12 @@ declarar 1D completada hasta las validaciones y autorización pendientes.
 versión 20261128043707. Bucket/permisos verificados; 47 comprobaciones HTTP Storage/API
 aprobadas y limpieza íntegra de fixtures. Revisión visual autenticada y prueba física
 Android/GPS pendientes. La fase 1D no se declara completa ni se inicia 1E.
+
+
+## Actualización 2026-11-29 — transición a Fase 3
+
+Usuario confirma piloto físico Android v24 de formularios: captura online y offline, persistencia tras cerrar/reabrir sin red, sincronización y foto privada. Las confirmaciones y CSV muestran hora local con zona y conservan timestamps originales; la lista se ordena por recepción descendente. El detalle de evidencias y límites está en el registro de avances, sin declarar que cada requisito futuro de Incidencias/reportes ya esté implementado.
+
+3A prepara una RPC de lectura service-role-only, SECURITY INVOKER, que reutiliza la fuente espacial existente con paginación, corte de recepción y digest de contexto, y un analizador backend de calidad/tramos. SQL no aplicado; no hay API/mapa nuevo habilitado. Ver GEOFIELD_COVERAGE_STAGE3A_REVIEW.md para criterios, pruebas, permisos y reversión.
+
+3B: después de verificar la base autorizada, API de gestor y mapa Leaflet con filtros, muestra completa por ventana, exclusiones y discontinuidades visibles. Mantener GPS, asistencia, avance declarado y avance aprobado como fuentes distintas. 3C: estudiar cuadrícula/huella GPS y contexto espacial histórico; ninguna superficie GPS se convierte en superficie trabajada. Las dimensiones cuadrilla/labor requieren atribución histórica, sin reclasificar registros por la pertenencia actual.
