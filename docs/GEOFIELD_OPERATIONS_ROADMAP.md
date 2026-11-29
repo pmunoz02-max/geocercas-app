@@ -1,7 +1,7 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado actualizado 2026-11-29: pilotos Operations 1D/1E y formularios 2B–2C-C validados en Preview dentro de su alcance documentado. 3A preparada: lectura paginada y calidad GPS; SQL exacto pendiente de autorización. Producción sin cambios.
+Estado actualizado 2026-11-29: pilotos Operations 1D/1E y formularios 2B–2C-C validados en Preview dentro de su alcance documentado. 3A aplicada y verificada: lectura paginada y base de calidad GPS; siguiente 3B API/mapa. Producción sin cambios.
 
 ## Objetivo y alcance
 
@@ -254,3 +254,5 @@ Usuario confirma piloto físico Android v24 de formularios: captura online y off
 3A prepara una RPC de lectura service-role-only, SECURITY INVOKER, que reutiliza la fuente espacial existente con paginación, corte de recepción y digest de contexto, y un analizador backend de calidad/tramos. SQL no aplicado; no hay API/mapa nuevo habilitado. Ver GEOFIELD_COVERAGE_STAGE3A_REVIEW.md para criterios, pruebas, permisos y reversión.
 
 3B: después de verificar la base autorizada, API de gestor y mapa Leaflet con filtros, muestra completa por ventana, exclusiones y discontinuidades visibles. Mantener GPS, asistencia, avance declarado y avance aprobado como fuentes distintas. 3C: estudiar cuadrícula/huella GPS y contexto espacial histórico; ninguna superficie GPS se convierte en superficie trabajada. Las dimensiones cuadrilla/labor requieren atribución histórica, sin reclasificar registros por la pertenencia actual.
+
+2026-11-29 — SQL exacto 3A autorizado y aplicado solo en Preview: gps_coverage_read_foundation_stage3a_preview / 20261129213546. Función invoker solo service_role; seis rechazos de acceso/contrato comprobados y lectura de 390 puntos únicos en dos páginas contrastada con la fuente. Conteos GPS/geocercas/asignaciones y RPC anterior sin cambios. 3A validada; API/mapa de 3B todavía no habilitados. Ver GEOFIELD_COVERAGE_STAGE3A_APPLIED.json.

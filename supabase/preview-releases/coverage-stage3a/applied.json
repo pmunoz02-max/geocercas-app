@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-29",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "authorized_by_user": true,
+  "sql_sha256": "55AC9B34266BA92007E48E9F650681E8746485BEBA1FE785AA275280F62006D4",
+  "migration": {
+    "name": "gps_coverage_read_foundation_stage3a_preview",
+    "version": "20261129213546"
+  },
+  "applied": true,
+  "execution_context": "Supabase administrative connector; scoped read checks with service_role and an existing manager reference; no Auth session or new user privileges created",
+  "function_security": {
+    "config": [
+      "search_path=pg_catalog, public, extensions, pg_temp",
+      "TimeZone=UTC"
+    ],
+    "definer": false,
+    "volatility": "s",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false
+  },
+  "counts_before": {
+    "positions": 26644,
+    "geofences": 15,
+    "assignments": 47
+  },
+  "counts_after": {
+    "positions": 26644,
+    "geofences": 15,
+    "assignments": 47
+  },
+  "existing_route_definition_unchanged": true,
+  "live_read": {
+    "pages": 2,
+    "unique_points": 390,
+    "complete": true,
+    "snapshot_at": "2026-11-29T21:36:38.361639+00:00",
+    "window_from": "2026-11-28T20:17:21.910754+00:00",
+    "window_to": "2026-11-28T21:17:21.910755+00:00",
+    "excluded_without_receipt": 0
+  },
+  "live_checks": {
+    "anon_denied": true,
+    "source_count": 390,
+    "tracker_denied": true,
+    "authenticated_denied": true,
+    "invalid_limit_denied": true,
+    "unknown_actor_denied": true,
+    "changed_context_denied": true
+  },
+  "security_advisors_unchanged": true,
+  "security_advisor_counts": [
+    {
+      "name": "rls_enabled_no_policy",
+      "count": 51,
+      "level": "INFO"
+    },
+    {
+      "name": "function_search_path_mutable",
+      "count": 85,
+      "level": "WARN"
+    },
+    {
+      "name": "extension_in_public",
+      "count": 3,
+      "level": "WARN"
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "count": 286,
+      "level": "WARN"
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "count": 293,
+      "level": "WARN"
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "count": 1,
+      "level": "WARN"
+    }
+  ],
+  "new_api_or_map_enabled": false,
+  "production_modified": false,
+  "android_modified": false
+}

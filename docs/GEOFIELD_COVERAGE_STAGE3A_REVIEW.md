@@ -1,6 +1,6 @@
 # Fase 3A — base de lectura y calidad GPS
 
-Estado: PREPARADA, SQL NO APLICADO. Destino exclusivo: Supabase Preview mujwsfhkocsuuahlrssn y rama preview. No se habilita un mapa nuevo ni una API de cobertura en esta entrega.
+Estado: APLICADA y verificada en Preview el 2026-11-29. Destino exclusivo: Supabase Preview mujwsfhkocsuuahlrssn y rama preview. No se habilita un mapa nuevo ni una API de cobertura en esta entrega.
 
 ## Resultado de la revisión
 
@@ -40,16 +40,31 @@ Los conteos describen el conjunto de rutas asignadas que devuelve la fuente, no 
 
 27 comprobaciones en PostgreSQL 17 con PostGIS real y dependencias mínimas aisladas: paginación de 1.205 posiciones, empates temporales, roles, aislamiento entre organizaciones, revocación, cambios de contexto, llegada offline tardía, punto de borde/interior/exterior, precisión desconocida, asignaciones superpuestas, límite de presupuesto y reversión sin perder posiciones. Tiempo de un EXPLAIN ANALYZE en el fixture pequeño: aproximadamente 98 ms; no es una prueba de carga ni una garantía para Preview.
 
-29 pruebas de módulo cubren lectura completa, microsegundos, páginas repetidas, cancelación, identidad, cortes de señal, saltos, cero, NULL, antimeridiano y separación de contextos. Regresión de helpers Tracker y build se registran en el resultado de preparación. No se ensayó integración remota de la nueva RPC porque aún no está autorizada ni aplicada. Las dependencias del fixture no reproducen todos los triggers/políticas reales.
+29 pruebas de módulo cubren lectura completa, microsegundos, páginas repetidas, cancelación, identidad, cortes de señal, saltos, cero, NULL, antimeridiano y separación de contextos. Regresión de helpers Tracker y build se registran en el resultado de preparación. En la preparación no se ensayó integración remota; la verificación posterior autorizada se registra al final. Las dependencias del fixture no reproducen todos los triggers/políticas reales.
 
 La inspección agregada del piloto muestra histórico disponible y diferencia entre hora declarada y recepción. La ventana móvil de últimas 24 horas estaba vacía en el momento de lectura. El primer ensayo de mapa deberá elegir expresamente un periodo con capturas; las respuestas de formularios y sus fotos no se reutilizan como posiciones del tracker.
 
 ## Siguiente paso y reversión
 
-Después de autorizar este SQL exacto: aplicar solamente en Preview; comprobar función, permisos y lectura acotada; comparar totales/páginas sin alterar posiciones. 3B añadirá API de gestor y mapa con filtros, exclusiones visibles y tramos separados, reutilizando Leaflet e i18n. 3C estudiará cuadrícula/huella GPS y geometrías históricas; cuadrilla/labor requieren atribución histórica verificable antes de mostrar esas dimensiones.
+SQL exacto aplicado tras autorización exclusivamente en Preview. Función, permisos y lectura paginada comprobados sin alterar posiciones. 3B añadirá API de gestor y mapa con filtros, exclusiones visibles y tramos separados, reutilizando Leaflet e i18n. 3C estudiará cuadrícula/huella GPS y geometrías históricas; cuadrilla/labor requieren atribución histórica verificable antes de mostrar esas dimensiones.
 
 El rollback retira solo la función nueva, sin CASCADE ni borrado de posiciones, geocercas o asignaciones. Si existe una API posterior dependiente, deshabilitarla antes de retirar la RPC. El piloto Android 2C-C ya validado y la APK v24 permanecen intactos.
 
 Fuentes oficiales: [PostgreSQL LIMIT/orden determinista](https://www.postgresql.org/docs/17/queries-limit.html), [PostGIS ST_Covers y puntos de borde](https://postgis.net/docs/ST_Covers.html). Las limitaciones de asignaciones actuales proceden de la inspección del código y de Preview.
 
 Verificación final de preparación: 55 pruebas de módulo/regresión Tracker aprobadas y compilación Preview correcta. Contenedor local de pruebas retirado. Lectura remota de metadatos confirma UTC, USAGE de extensions para service_role y ausencia de la función nueva; el SQL sigue sin aplicar.
+
+
+## Aplicación autorizada y verificación remota — 2026-11-29
+
+Migración gps_coverage_read_foundation_stage3a_preview, versión 20261129213546. Hash del SQL autorizado sin cambios: 55AC9B34266BA92007E48E9F650681E8746485BEBA1FE785AA275280F62006D4. Proyecto confirmado pruebatugeo / mujwsfhkocsuuahlrssn, ACTIVE_HEALTHY.
+
+Se conserva SECURITY INVOKER/STABLE, search_path explícito y UTC. anon y authenticated no pueden ejecutar; service_role sí. Se comprobaron rechazos reales de anon, authenticated, tracker, actor desconocido, límite inválido y contexto alterado. Las lecturas administrativas hacen referencia al gestor existente de la organización sin crear sesión Auth ni usuarios/permisos nuevos.
+
+La lectura histórica acotada reunió 390 puntos únicos en dos páginas separadas y conservó el contexto y el corte de recepción. El conteo coincide con la fuente espacial original para ese mismo intervalo/corte. Esto verifica la RPC desplegada mediante el conector administrativo; no equivale a una API web o un mapa ya habilitados.
+
+Los conteos antes/después permanecen iguales: 26.644 posiciones canónicas, 15 geocercas y 47 asignaciones. La definición de get_tracker_route_positions_preview conserva el mismo hash. No se modificaron datos GPS ni reglas existentes. El SQL exacto se conserva sin editar, aunque su comentario inicial registre el estado de propuesta.
+
+Security Advisor conserva los conteos previos: INFO RLS sin políticas 51; WARN search_path 85, extensiones 3, definer anon 286, definer authenticated 293 y protección de contraseñas 1. Se registran sin atribuirlos a esta función ni corregir objetos ajenos. Referencias: [search_path](https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable), [funciones definidoras](https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable).
+
+Estado final 3A: base validada en Preview. Siguiente: 3B, API de gestor y mapa. Sin cambios de Producción, APK o interfaces existentes. Evidencia estructurada: GEOFIELD_COVERAGE_STAGE3A_APPLIED.json.
