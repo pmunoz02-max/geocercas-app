@@ -9,11 +9,14 @@
   "local_sql_checks": 32,
   "empty_rollback_passed": true,
   "populated_rollback_denied": true,
-  "hosted_sql_applied": false,
+  "hosted_sql_applied": true,
   "offline_ui_enabled": false,
   "photos_api_enabled": false,
   "android_modified": false,
   "physical_pilot_pending": true,
   "production_modified": false,
-  "build_passed": true
+  "build_passed": true,
+  "preview_commit": "2fb05c18675a39163cd4978712e17ad9401e9284",
+  "vercel_status": "success",
+  "migration_version": "20261129142240"
 }
