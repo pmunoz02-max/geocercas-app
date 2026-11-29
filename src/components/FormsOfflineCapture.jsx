@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {formsOfflineIdentity} from '../lib/formsOfflineShell';
-import {formsScope,formsOfflineRecords,queueFormsResponse} from '../lib/formsOffline';
+import {formsOfflineIdentity,rememberFormsIdentity,FORMS_OFFLINE_IDENTITY} from '../lib/formsOfflineShell';
+import {formsScope,formsOfflineRecords,formsOfflineScopes,queueFormsResponse} from '../lib/formsOffline';
 import {formsWords} from '../lib/formsWords';
 import {formsEvidenceWords} from '../lib/formsEvidenceWords';
 import {formLabel} from '../../lib/dynamic-forms';
@@ -8,15 +8,50 @@ import DynamicFormRenderer from './DynamicFormRenderer';
 export default function FormsOfflineCapture(){
  const [identity,setIdentity]=useState(formsOfflineIdentity);
  const language=identity?.language||'es',w=formsWords[language]||formsWords.es,ew=formsEvidenceWords[language]||formsEvidenceWords.es;
- const [rows,setRows]=useState([]),[capture,setCapture]=useState(null),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false);
- const saving=useRef(false),live=useRef(true),scope=identity?formsScope(identity.org,identity.user):null;
- const selectedScope=useRef(scope);selectedScope.current=scope;
- useEffect(()=>{const update=()=>{setIdentity(formsOfflineIdentity());setCapture(null);setRows([]);setDirty(false);};window.addEventListener('storage',update);return()=>window.removeEventListener('storage',update);},[]);
- useEffect(()=>{let current=true;live.current=true;if(scope)formsOfflineRecords(scope).then(r=>{if(current)setRows(r);}).catch(()=>{if(current)setMessage(ew.storage);});return()=>{current=false;live.current=false;};},[scope]);
- async function save(answers,photos=[]){if(saving.current)return;if(formsOfflineIdentity()?.org!==identity.org||formsOfflineIdentity()?.user!==identity.user){setMessage(ew.offlineUnavailable);return;}saving.current=true;setBusy(true);try{await queueFormsResponse(scope,capture,answers,photos);if(live.current&&selectedScope.current===scope){setCapture(null);setDirty(false);setMessage(ew.local);setRows(await formsOfflineRecords(scope));}}catch{if(live.current&&selectedScope.current===scope)setMessage(ew.storage);}finally{saving.current=false;if(live.current&&selectedScope.current===scope)setBusy(false);}}
+ const scope=identity?formsScope(identity.org,identity.user):null;
+ const [snapshot,setSnapshot]=useState({scope:null,rows:[],scopes:[],loaded:false});
+ const [capture,setCapture]=useState(null),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false);
+ const saving=useRef(false),live=useRef(true),selected=useRef(identity),generation=useRef(0);selected.current=identity;
+ const same=(a,b)=>a?.org===b?.org&&a?.user===b?.user;
+ async function reload(){
+  const target=selected.current;if(!target)return;const key=formsScope(target.org,target.user),gen=++generation.current;
+  setSnapshot(old=>({...old,loaded:false}));
+  try{const [rows,scopes]=await Promise.all([formsOfflineRecords(key),formsOfflineScopes(target.user)]);if(live.current&&gen===generation.current&&same(target,selected.current))setSnapshot({scope:key,rows,scopes,loaded:true});}
+  catch{if(live.current&&gen===generation.current&&same(target,selected.current))setMessage(ew.storage);}
+ }
+ useEffect(()=>{live.current=true;void reload();const refresh=()=>{if(document.visibilityState!=='hidden'&&!saving.current)void reload();};window.addEventListener('pageshow',refresh);document.addEventListener('visibilitychange',refresh);return()=>{live.current=false;generation.current++;window.removeEventListener('pageshow',refresh);document.removeEventListener('visibilitychange',refresh);};},[scope]);
+ useEffect(()=>{const update=event=>{
+  if(event.key!==undefined&&event.key!==null&&event.key!==FORMS_OFFLINE_IDENTITY)return;
+  const next=formsOfflineIdentity();if(same(next,selected.current))return;
+  selected.current=next;generation.current++;setIdentity(next);setCapture(null);setDirty(false);setSnapshot({scope:null,rows:[],scopes:[],loaded:false});setMessage('');
+ };window.addEventListener('storage',update);return()=>window.removeEventListener('storage',update);},[]);
+ async function save(answers,photos=[]){
+  if(saving.current)return;if(!same(formsOfflineIdentity(),identity)){setMessage(ew.offlineUnavailable);return;}
+  saving.current=true;setBusy(true);const target=identity;
+  try{await queueFormsResponse(scope,capture,answers,photos);if(live.current&&same(target,selected.current)){setCapture(null);setDirty(false);setMessage(ew.local);await reload();}}
+  catch{if(live.current&&same(target,selected.current))setMessage(ew.storage);}
+  finally{saving.current=false;if(live.current&&same(target,selected.current))setBusy(false);}
+ }
+ function chooseOrg(org){
+  const item=snapshot.scopes.find(s=>s.org===org);if(!item||!identity||dirty&&!confirm(ew.discard))return;
+  rememberFormsIdentity(org,identity.user,language,{userLabel:identity.userLabel,orgLabel:item.orgLabel});
+  const next=formsOfflineIdentity();selected.current=next;generation.current++;setIdentity(next);setCapture(null);setDirty(false);setMessage('');
+ }
  useEffect(()=>{const warn=e=>{if(dirty){e.preventDefault();e.returnValue='';}};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);},[dirty]);
  if(!identity)return <main className="m-6"><p>{ew.offlineUnavailable}</p><a href="/formularios">{ew.returnOnline}</a></main>;
- return <main className="mx-auto max-w-3xl space-y-5 p-5"><h1 className="text-2xl font-bold">{w.title}</h1><p>{ew.identity}: {identity.userLabel||identity.user} · {identity.orgLabel||identity.org}</p><p>{ew.localOnly}</p><a className="underline" href="/formularios">{ew.returnOnline}</a>{message&&<p role="status">{message}</p>}<h2>{ew.cached}</h2>{rows.filter(r=>r.type==='capture').map(r=><button key={r.key} className="m-2 rounded-xl border p-3" disabled={busy} onClick={()=>{if(dirty&&!confirm(ew.discard))return;if(Date.now()-Date.parse(r.cached_at)>30*86400000){setMessage(ew.versionExpired);return;}setCapture(r.value);setDirty(false);setMessage('');}}>{formLabel(r.value.version.definition.title,language)} · {w.version} {r.value.version.version_number}</button>)}
- {capture&&<DynamicFormRenderer key={capture.assignment.id} definition={capture.version.definition} language={language} w={{...w,submit:ew.saveLocal}} disabled={busy} onDirty={()=>setDirty(true)} onSubmit={save}/>}
- <p>{ew.queue}: {rows.filter(r=>r.type==='operation').length}</p></main>;
+ const loaded=snapshot.loaded&&snapshot.scope===scope,rows=loaded?snapshot.rows:[],otherPending=loaded?snapshot.scopes.filter(s=>s.org!==identity.org).reduce((n,s)=>n+s.pending,0):0;
+ const scopes=loaded?snapshot.scopes:[];
+ return <main className="mx-auto max-w-3xl space-y-5 p-5">
+  <h1 className="text-2xl font-bold">{w.title}</h1><p>{ew.identity}: {identity.userLabel||identity.user} · {identity.orgLabel||identity.org}</p><p>{ew.localOnly}</p>
+  <a className="underline" href="/formularios">{ew.returnOnline}</a> <button className="underline" disabled={busy} onClick={()=>void reload()}>{ew.refreshLocal}</button>
+  {message&&<p role="status">{message}</p>}
+  {!loaded&&<p role="status">{ew.readingLocal}</p>}
+  {loaded&&<><label className="block">{ew.downloadedOrgs}<select className="w-full rounded-xl border p-3" value={identity.org} disabled={busy} onChange={e=>chooseOrg(e.target.value)}>
+   {!scopes.some(s=>s.org===identity.org)&&<option value={identity.org}>{identity.orgLabel||identity.org} · {ew.queue}: 0</option>}
+   {scopes.map(s=><option key={s.org} value={s.org}>{s.orgLabel||s.org.slice(0,8)}{s.title?' · '+s.title:''} · {ew.queue}: {s.pending}</option>)}
+  </select></label>{otherPending>0&&<p className="rounded-xl border border-amber-300 p-3">{ew.otherOrgsPending} {otherPending}</p>}
+  <h2>{ew.cached}</h2>{rows.filter(r=>r.type==='capture').map(r=><button key={r.key} className="m-2 rounded-xl border p-3" disabled={busy} onClick={()=>{if(dirty&&!confirm(ew.discard))return;if(Date.now()-Date.parse(r.cached_at)>30*86400000){setMessage(ew.versionExpired);return;}setCapture(r.value);setDirty(false);setMessage('');}}>{formLabel(r.value.version.definition.title,language)} · {w.version} {r.value.version.version_number}</button>)}
+  <p>{ew.queue}: {rows.filter(r=>r.type==='operation').length}</p></>}
+  {capture&&<DynamicFormRenderer key={capture.assignment.id} definition={capture.version.definition} language={language} w={{...w,submit:ew.saveLocal}} disabled={busy} onDirty={()=>setDirty(true)} onSubmit={save}/>}
+ </main>;
 }
