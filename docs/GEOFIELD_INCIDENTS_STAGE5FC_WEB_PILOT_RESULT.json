@@ -1,0 +1,80 @@
+{
+  "stage": "5F-C",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "runtime_commit": "54e7adce77b641635724593eeae7be9d84601378",
+  "vercel": "success",
+  "web_authenticated": true,
+  "existing_owner_session": true,
+  "new_auth_sessions_created": false,
+  "required_reason_checked": true,
+  "reload_persistence_checked": true,
+  "final_pending_absent": true,
+  "result": {
+    "state": {
+      "org_id": "5500b0ab-fa37-4232-89ae-31d70ccc56a9",
+      "version": 2,
+      "priority": "unassigned",
+      "incident_id": "f1721842-7c27-44f9-bf45-f29e29842ce5",
+      "responsible_id": null,
+      "responsible_snapshot": null
+    },
+    "events": [
+      {
+        "reason": "PILOTO 5F-C — validación de prioridad y responsable en Preview",
+        "version": 1,
+        "after_state": {
+          "version": 1,
+          "priority": "high",
+          "responsible_id": "e4a7c262-4890-4f02-9482-dc4c6372c6f1",
+          "responsible_snapshot": {
+            "id": "e4a7c262-4890-4f02-9482-dc4c6372c6f1",
+            "nombre": "P",
+            "apellido": "M"
+          }
+        },
+        "received_at": "2026-11-30T16:53:37.697383+00:00",
+        "before_state": {
+          "version": 0,
+          "priority": "unassigned",
+          "responsible_id": null,
+          "responsible_snapshot": null
+        },
+        "operation_id": "3449d75b-1ba1-4889-b39a-7a5a054217df"
+      },
+      {
+        "reason": "PILOTO 5F-C — cierre de prueba; sin prioridad ni responsable asignado",
+        "version": 2,
+        "after_state": {
+          "version": 2,
+          "priority": "unassigned",
+          "responsible_id": null,
+          "responsible_snapshot": null
+        },
+        "received_at": "2026-11-30T16:54:14.668029+00:00",
+        "before_state": {
+          "version": 1,
+          "priority": "high",
+          "responsible_id": "e4a7c262-4890-4f02-9482-dc4c6372c6f1",
+          "responsible_snapshot": {
+            "id": "e4a7c262-4890-4f02-9482-dc4c6372c6f1",
+            "nombre": "P",
+            "apellido": "M"
+          }
+        },
+        "operation_id": "2bb7e953-f2b7-477e-afdb-8e4b38827ae7"
+      }
+    ],
+    "incidents": 2,
+    "triage_rows": 1,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "legacy_events": 3,
+    "settings_hash": "4414ebbf42467ec9e970265d52e75261",
+    "triage_events": 2,
+    "triage_operations": 2,
+    "catalog_selections": 1
+  },
+  "tests_passed": 117,
+  "visual_simulations": 6,
+  "sql_applied": false,
+  "production_changed": false
+}

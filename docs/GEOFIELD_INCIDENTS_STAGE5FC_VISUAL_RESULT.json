@@ -1,0 +1,53 @@
+{
+  "simulation": true,
+  "checks": [
+    {
+      "size": "desktop",
+      "lang": "es",
+      "reason_validation": true,
+      "save_confirmation": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "desktop",
+      "lang": "en",
+      "reason_validation": true,
+      "save_confirmation": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "desktop",
+      "lang": "fr",
+      "reason_validation": true,
+      "save_confirmation": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "mobile",
+      "lang": "es",
+      "reason_validation": true,
+      "save_confirmation": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "mobile",
+      "lang": "en",
+      "reason_validation": true,
+      "save_confirmation": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "mobile",
+      "lang": "fr",
+      "reason_validation": true,
+      "save_confirmation": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    }
+  ]
+}
