@@ -41,3 +41,5 @@ Baseline remoto solo lectura: incidencias3/respuestas1/operaciones de respuestas
 - [Supabase Storage access control](https://supabase.com/docs/guides/storage/security/access-control): separación de privilegios y controles RLS.
 
 Resultado SQL final: 61 comprobaciones aprobadas. SHA256 exacto: `d02bb2c3e31e2ac5190d1db5c864872d1f74314817a2ab9dd7e6aae2fcb70f94`. Incluye atomicidad forzada, concurrencia idéntica, recuperación de reserva pendiente tras cierre/desactivación, revocación, journal inmutable y rollback vacío/no vacío. SQL sin aplicar.
+
+Publicación final confirmada: runtime `2fafef6b67dd185584b59327507ffda0c635ffe2` en Preview, Vercel success. HTTP real GET/POST sin sesión401, DELETE405. No hubo carga de fotos ni SQL remoto nuevo. RPC/journal5I-E-B siguen pendientes de autorización y aplicación; interfaz y piloto de fotos pendientes5I-E-C.

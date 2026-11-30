@@ -1,0 +1,17 @@
+{
+  "stage": "5I-E-B",
+  "runtime_commit": "2fafef6b67dd185584b59327507ffda0c635ffe2",
+  "vercel": "success",
+  "sql_applied": false,
+  "sql_sha256": "d02bb2c3e31e2ac5190d1db5c864872d1f74314817a2ab9dd7e6aae2fcb70f94",
+  "checks": {
+    "get_without_session": 401,
+    "post_without_session": 401,
+    "delete": 405,
+    "api_tests": 205,
+    "sql_tests": 61,
+    "build_modules": 2600
+  },
+  "pilot_upload": "not executed; SQL and UI pending",
+  "production_changes": false
+}
