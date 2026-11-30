@@ -33,3 +33,9 @@ Se verificaron el [changelog de Supabase](https://supabase.com/changelog.md) y l
 Inspección Preview de solo lectura: las tres tablas propuestas aún no existen; dos incidencias y gestión1/eventos2/operaciones2 conservados. Hash de incidencias da67fe7a4f2f554ff6b0ab9696777a7a y de gestión4c62de9354b0a614f870ef1b41a91568. No se aplicó SQL remoto, ni se cambió API/UI/APK/Producción. No se ejecutó build de aplicación porque no cambia código runtime.
 
 SHA256 del SQL exacto: 5C1500C9A38EA549625214FD031A2F875FEC08B309E5D19207B78CFDD59E57DD. Archivo de revisión: GEOFIELD_INCIDENTS_STAGE5GA_REVIEW.sql. Aplicación pendiente de autorización concreta según documento maestro, líneas14–15. Siguiente entrega después de aplicar/verificar:5G-B RPC/API atómica y permisos; después5G-C interfaz/piloto.
+
+## Aplicación autorizada y verificada
+
+2026-11-30: SQL exacto autorizado y aplicado exclusivamente en Preview mujwsfhkocsuuahlrssn, migración20261130173619 incidents_corrective_actions_stage5ga_preview. SHA2565C1500C9A38EA549625214FD031A2F875FEC08B309E5D19207B78CFDD59E57DD. Este cierre sustituye el estado inicial de propuesta NO aplicada.
+
+Tres tablas vacías, RLS activo/cero políticas/sin grants directos; dos funciones privadas invoker/search_path vacío sin EXECUTE de clientes/service_role.36 denegaciones reales SELECT/INSERT/UPDATE/DELETE para anon/authenticated/service_role comprobadas en transacción revertida. Hashes de incidencias, gestión y todas las funciones públicas iguales antes/después; dos incidencias conservadas. Asesores WARN idénticos; INFO RLS sin políticas62→65 esperado por tablas cerradas.106 pruebas locales previas conservadas, no equivalen a piloto HTTP. Sin API/interfaz nueva, APK ni Producción. Siguiente5G-B, API/RPC de escritura atómica, auditoría y replay. Evidencia GEOFIELD_INCIDENTS_STAGE5GA_APPLIED.json.

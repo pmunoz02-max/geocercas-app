@@ -1,0 +1,146 @@
+{
+  "stage": "5G-A",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "authorized_sha256": "5C1500C9A38EA549625214FD031A2F875FEC08B309E5D19207B78CFDD59E57DD",
+  "before": {
+    "actions": null,
+    "events": null,
+    "operations": null,
+    "incidents": 2,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+    "rpc_hash": "ba7c89d71a1bb4da190d4d3d70b5e62f",
+    "triage_rows": 1,
+    "triage_events": 2,
+    "triage_operations": 2
+  },
+  "after": {
+    "events": 0,
+    "tables": [
+      {
+        "rls": true,
+        "name": "incident_corrective_actions",
+        "policies": 0,
+        "client_grants": 0
+      },
+      {
+        "rls": true,
+        "name": "incident_corrective_action_events",
+        "policies": 0,
+        "client_grants": 0
+      },
+      {
+        "rls": true,
+        "name": "incident_corrective_action_operations",
+        "policies": 0,
+        "client_grants": 0
+      }
+    ],
+    "actions": 0,
+    "rpc_hash": "ba7c89d71a1bb4da190d4d3d70b5e62f",
+    "functions": [
+      {
+        "anon": false,
+        "name": "guard_action",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "service_role": false,
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "name": "immutable_history",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "service_role": false,
+        "authenticated": false
+      }
+    ],
+    "incidents": 2,
+    "migration": [
+      {
+        "name": "incidents_corrective_actions_stage5ga_preview",
+        "version": "20261130173619"
+      }
+    ],
+    "operations": 0,
+    "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a"
+  },
+  "baseline_unchanged": true,
+  "actual_remote_table_denials": 36,
+  "local_checks_passed": 106,
+  "advisors": {
+    "before": [
+      {
+        "name": "rls_enabled_no_policy",
+        "level": "INFO",
+        "count": 62
+      },
+      {
+        "name": "function_search_path_mutable",
+        "level": "WARN",
+        "count": 85
+      },
+      {
+        "name": "extension_in_public",
+        "level": "WARN",
+        "count": 3
+      },
+      {
+        "name": "anon_security_definer_function_executable",
+        "level": "WARN",
+        "count": 286
+      },
+      {
+        "name": "authenticated_security_definer_function_executable",
+        "level": "WARN",
+        "count": 293
+      },
+      {
+        "name": "auth_leaked_password_protection",
+        "level": "WARN",
+        "count": 1
+      }
+    ],
+    "after": [
+      {
+        "name": "rls_enabled_no_policy",
+        "level": "INFO",
+        "count": 65
+      },
+      {
+        "name": "function_search_path_mutable",
+        "level": "WARN",
+        "count": 85
+      },
+      {
+        "name": "extension_in_public",
+        "level": "WARN",
+        "count": 3
+      },
+      {
+        "name": "anon_security_definer_function_executable",
+        "level": "WARN",
+        "count": 286
+      },
+      {
+        "name": "authenticated_security_definer_function_executable",
+        "level": "WARN",
+        "count": 293
+      },
+      {
+        "name": "auth_leaked_password_protection",
+        "level": "WARN",
+        "count": 1
+      }
+    ]
+  },
+  "new_security_warnings": [],
+  "api_ui_updated": false,
+  "production_changed": false
+}
