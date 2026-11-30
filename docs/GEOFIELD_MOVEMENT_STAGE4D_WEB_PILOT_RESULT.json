@@ -1,0 +1,30 @@
+{
+  "date_local": "2026-11-30",
+  "environment": "Preview mujwsfhkocsuuahlrssn",
+  "runtime_commit": "371b338ed6094fc47b52e7bd4e1e37970e821b31",
+  "deployment": "Vercel success ff5e8cb9b32df2d162127e975e14ac9e2379a5eb",
+  "pilot": "existing owner web session, read-only UI",
+  "window_local": "2026-11-28 15:18 to 16:18 America/Guayaquil",
+  "received": 387,
+  "accepted": 383,
+  "rejected": 4,
+  "intervals": 388,
+  "counts": {
+    "slow": 0,
+    "undetectable": 0,
+    "insufficient": 10,
+    "fast": 0,
+    "indeterminate": 378
+  },
+  "checks": [
+    "rules expanded",
+    "timeline expanded and collapsed",
+    "newest-first local timestamps",
+    "sample intervals around 5 seconds labelled short_interval",
+    "unknown simulation flag warning 383",
+    "grid retained 119 occupied cells"
+  ],
+  "field_validated": false,
+  "remote_mutations": 0,
+  "next": "Evaluate classification windows for dense sampling without bridging quality breaks, then a physical reference pilot"
+}
