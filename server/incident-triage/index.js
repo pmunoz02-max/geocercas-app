@@ -2,9 +2,10 @@ import {createClient} from '@supabase/supabase-js';
 import {uuid} from '../api-lib/visits.js';
 import {identifyOperationsActor,operationsPreview} from '../operations/index.js';
 import {triageCommand,triageRead} from '../../lib/incident-triage.js';
+import {validateManagementReportPage} from '../../lib/incident-management-report.js';
 
 const safe = new Set(['forbidden','module_disabled','invalid_request','operation_conflict','incident_unavailable',
- 'incident_version_conflict','triage_version_conflict','incident_closed','triage_unchanged','responsible_unavailable']);
+ 'incident_version_conflict','triage_version_conflict','incident_closed','triage_unchanged','responsible_unavailable','invalid_cursor']);
 export function triageError(error) {
  if (['42883','42P01','42703','PGRST202','PGRST205'].includes(error?.code)) return {status:503,code:'triage_not_ready'};
  if (['AbortError','TimeoutError'].includes(error?.name) || ['55P03','57014','40P01','40001'].includes(error?.code)) return {status:503,code:'retry_later'};
@@ -36,18 +37,30 @@ export function createIncidentTriageHandler({makeDb,identify=identifyOperationsA
   const token = typeof auth === 'string' ? /^Bearer (\S+)$/i.exec(auth)?.[1] : null;
   if (!token) return res.status(401).json({error:'authentication_required'});
   const runtime = req.headers?.['x-tracker-runtime'] === '1';
-  if (runtime && (req.method === 'POST' || read.mode === 'responsibles')) return res.status(403).json({error:'forbidden'});
+  if (runtime && (req.method === 'POST' || ['responsibles','report'].includes(read.mode))) return res.status(403).json({error:'forbidden'});
   try {
    const db = makeDb(), actor = await identify(db,token,org,runtime);
    if (!actor || !uuid(actor.userId) || (req.headers?.['x-incident-triage-user'] && req.headers['x-incident-triage-user'] !== actor.userId) ||
-    ((req.method === 'POST' || read.mode === 'responsibles') && !actor.manager)) return res.status(403).json({error:'forbidden'});
-   const name = req.method === 'POST' ? 'save_incident_triage' : read.mode === 'responsibles' ? 'list_incident_responsibles' : 'read_incident_triage';
+    ((req.method === 'POST' || ['responsibles','report'].includes(read.mode)) && !actor.manager)) return res.status(403).json({error:'forbidden'});
+   const name = req.method === 'POST' ? 'save_incident_triage' : read.mode === 'report' ? 'read_incident_management_report' : read.mode === 'responsibles' ? 'list_incident_responsibles' : 'read_incident_triage';
    const params = {p_org:org,p_actor:actor.userId,...(req.method === 'POST' ? {p_operation:body.operation_id,p_data:command} : read.params)};
    const call = db.rpc(name,params);
    const result = await (typeof call.abortSignal === 'function' ? call.abortSignal(AbortSignal.timeout(25000)) : call);
    if (result.error) throw result.error;
    if (!result.data || typeof result.data !== 'object' || Array.isArray(result.data)) return res.status(503).json({error:'triage_not_ready'});
    if (Buffer.byteLength(JSON.stringify(result.data),'utf8') > 1000000) return res.status(413).json({error:'response_too_large'});
+   if(read?.mode==='report'){
+    try{validateManagementReportPage(result.data,org,actor.userId,read.params.p_before?{before:read.params.p_before,before_id:read.params.p_before_id}:null);}catch{return res.status(503).json({error:'invalid_report_response'});}
+    const authors=[...new Set(result.data.items.map(item=>item.author_id))];
+    if(authors.length){
+     const people=await db.from('personal').select('user_id,nombre,apellido').eq('org_id',org).in('user_id',authors).order('id');
+     if(people.error)throw people.error;
+     const names=new Map();for(const person of people.data||[])if(!names.has(person.user_id))names.set(person.user_id,[person.nombre,person.apellido].filter(Boolean).join(' ').trim());
+     result.data.items=result.data.items.map(item=>({...item,author_name:names.get(item.author_id)||null}));
+    }
+    if(Buffer.byteLength(JSON.stringify(result.data),'utf8')>1000000)return res.status(413).json({error:'response_too_large'});
+    return res.status(200).json(result.data);
+   }
    return res.status(200).json({...result.data,schema_version:1,kind:'incident_triage',org_id:org,user_id:actor.userId});
   } catch (error) {const {status,code}=triageError(error);return res.status(status).json({error:code});}
  };

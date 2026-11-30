@@ -1,3 +1,5 @@
+import {incidentResponsibleName,managementReportWords} from '../lib/incidentManagementReport';
+import {incidentTriageWords} from '../lib/incidentTriageWords';
 import React, { useEffect, useMemo } from 'react';
 import { CircleMarker, MapContainer, Popup, TileLayer, useMap } from 'react-leaflet';
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -33,7 +35,9 @@ function FitIncidents({ markers }) {
   return null;
 }
 
-export function IncidentMap({ rows, words, language, onOpen }) {
+export function IncidentMap({ rows, words, language, onOpen, management=false }) {
+  const mw=managementReportWords[language?.slice(0,2)]||managementReportWords.es;
+  const tw=incidentTriageWords[language?.slice(0,2)]||incidentTriageWords.es;
   const text = copy[language?.slice(0, 2)] || copy.es;
   const markers = useMemo(() => rows.flatMap(row => {
     const point = mapPoint(row);
@@ -63,6 +67,7 @@ export function IncidentMap({ rows, words, language, onOpen }) {
                 {row.geofence_name_snapshot}<br />
                 {historicalCategory(row,language?.slice(0,2),words.categories)}<br />
                 {words.severities[row.severity]} · {words.states[row.status]}<br />
+                {management&&<><strong>{mw.priority}:</strong> {tw.priorities[row.management.priority]}<br/><strong>{mw.person}:</strong> {incidentResponsibleName(row)||mw.none}<br/>{mw.version}: {row.management.version}<br/></>}
                 <button type="button" className="mt-2 text-emerald-800 underline" onClick={() => onOpen(row.id)}>{words.detail}</button>
               </Popup>
             </CircleMarker>

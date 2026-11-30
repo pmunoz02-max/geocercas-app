@@ -14,6 +14,8 @@ export function filterIncidentReport(items, filters) {
       (!filters.category || item.category === filters.category) &&
       (!filters.classification || incidentClassificationKey(item) === filters.classification) &&
       (!filters.subcategory || item.catalog_selection?.subcategory?.id === filters.subcategory) &&
+      (!filters.priority || item.management?.priority === filters.priority) &&
+      (!filters.responsible || (filters.responsible==='__none__'?item.management?.responsible_id===null:item.management?.responsible_id===filters.responsible)) &&
       (!filters.search || item.title.toLocaleLowerCase().includes(filters.search.trim().toLocaleLowerCase()));
   });
 }

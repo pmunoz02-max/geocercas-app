@@ -1,3 +1,6 @@
+import {triageRequest} from '../lib/incidentTriageClient';
+import {incidentResponsibleName,managementReportWords} from '../lib/incidentManagementReport';
+import {incidentTriageWords} from '../lib/incidentTriageWords';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuthSafe } from '@/context/auth.js';
@@ -27,6 +30,8 @@ export default function IncidentMapPage() {
 
 function IncidentMapView({ org, user, words, language }) {
   const catalog=!window.AndroidBridge&&!window.Android&&!window.GeoFieldIncidents&&(import.meta.env.DEV||window.location.hostname==='preview.tugeocercas.com');
+  const mw=managementReportWords[language?.slice(0,2)]||managementReportWords.es;
+  const tw=incidentTriageWords[language?.slice(0,2)]||incidentTriageWords.es;
   const request = useMemo(() => incidentTransport(org, user), [org, user]);
   const [selection, setSelection] = useState(null);
   const [result, setResult] = useState(null);
@@ -42,7 +47,8 @@ function IncidentMapView({ org, user, words, language }) {
         if (!response.ok) throw new Error('detail_failed');
         const data = await response.json();
         if (data.incident?.id !== selection.id || !Array.isArray(data.events)) throw new Error('invalid_detail');
-        if (!controller.signal.aborted) setResult({ selection, data });
+        const management=catalog?await triageRequest(request,org,user,{id:selection.id},null,controller.signal):null;
+        if (!controller.signal.aborted) setResult({ selection, data:{...data,management:management?.state} });
       } catch {
         if (!controller.signal.aborted) setResult({ selection, error: true });
       }
@@ -61,7 +67,7 @@ function IncidentMapView({ org, user, words, language }) {
   const incident = selectedResult?.data?.incident;
   return (
     <>
-      <IncidentReports catalog={catalog} org={org} user={user} request={request} words={words} language={language} onOpen={id => setSelection({ id })} />
+      <IncidentReports management={catalog} catalog={catalog} org={org} user={user} request={request} words={words} language={language} onOpen={id => setSelection({ id })} />
       {selection && (
         <section ref={detail} tabIndex={-1} aria-label={words.detail} className="scroll-mt-24 space-y-3 rounded-xl border bg-white p-5">
           {!selectedResult && <p role="status">{words.loading}</p>}
@@ -71,6 +77,7 @@ function IncidentMapView({ org, user, words, language }) {
               <h2 className="text-xl font-semibold">{incident.title}</h2>
               <p>{historicalCategory(incident,language?.slice(0,2),words.categories)}</p>
               <p>{incident.geofence_name_snapshot} · {words.severities[incident.severity]} · {words.states[incident.status]}</p>
+              {catalog&&selectedResult.data.management&&<p>{mw.priority}: {tw.priorities[selectedResult.data.management.priority]} · {mw.person}: {incidentResponsibleName(selectedResult.data)||mw.none} · {mw.version}: {selectedResult.data.management.version}</p>}
               <IncidentStatusTimeline events={selectedResult.data.events} words={words} language={language} />
             </>
           )}

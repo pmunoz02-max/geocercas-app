@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import {createIncidentTriageHandler,triageError} from '../../server/incident-triage/index.js';
 import {triageCommand,triageRead} from '../../lib/incident-triage.js';
 import {operationsPreview} from '../../server/operations/index.js';
+import {reportRow,reportPage,reportOrg,reportUser} from './helpers/incidentManagementReport';
 const org='10000000-0000-4000-8000-000000000001',user='20000000-0000-4000-8000-000000000001',id='30000000-0000-4000-8000-000000000001',operation='40000000-0000-4000-8000-000000000001';
 const data={id,expected_version:0,expected_incident_version:1,priority:'high',responsible_id:null,reason:' Operational review '};
 const req=(method='GET')=>({method,headers:{authorization:'Bearer verified','content-type':'application/json'},query:{org_id:org,id},body:method==='POST'?{org_id:org,operation_id:operation,action:'set',data:{...data}}:undefined});
@@ -92,3 +93,17 @@ it('limits responses and protects identity envelope from returned data',async()=
  db.rpc.mockResolvedValue({data:{text:'x'.repeat(1000001)}});const large=res();await handler(req(),large);expect(large.status).toHaveBeenCalledWith(413);
 });
 it('does not expose authentication or unexpected exception details',async()=>{identify.mockRejectedValue(Error('private token detail'));const r=res();await handler(req(),r);expect(r.json).toHaveBeenCalledWith({error:'request_failed'});expect(triageError({name:'AbortError'})).toEqual({status:503,code:'retry_later'});});
+it('uses one batch RPC and one organization-scoped author query for reports',async()=>{
+ identify.mockResolvedValue({userId:reportUser,manager:true});const page=reportPage([reportRow(2),reportRow(1)]);db.rpc.mockResolvedValue({data:page});const calls=[];const people={select:vi.fn().mockReturnThis(),eq:vi.fn((...args)=>{calls.push(args);return people;}),in:vi.fn().mockReturnThis(),order:vi.fn().mockResolvedValue({data:[{user_id:reportUser,nombre:'Nombre',apellido:'Autor'}]})};db.from=vi.fn(()=>people);
+ const q=req();q.query={org_id:reportOrg,mode:'report'};const r=res();await handler(q,r);expect(r.status).toHaveBeenCalledWith(200);expect(db.rpc).toHaveBeenCalledExactlyOnceWith('read_incident_management_report',{p_org:reportOrg,p_actor:reportUser,p_before:null,p_before_id:null});expect(db.from).toHaveBeenCalledExactlyOnceWith('personal');expect(calls).toContainEqual(['org_id',reportOrg]);expect(people.in).toHaveBeenCalledWith('user_id',[reportUser]);expect(r.json.mock.calls[0][0]).toMatchObject({kind:'incident_management_report',items:[{author_name:'Nombre Autor'},{author_name:'Nombre Autor'}]});
+});
+it.each([[false,false],[true,true]])('rejects report reads from tracker or runtime, manager=%s runtime=%s',async(manager,runtime)=>{
+ identify.mockResolvedValue({userId:user,manager});const q=req();q.query={org_id:org,mode:'report'};if(runtime)q.headers['x-tracker-runtime']='1';const r=res();await handler(q,r);expect(r.status).toHaveBeenCalledWith(403);expect(db.rpc).not.toHaveBeenCalled();
+});
+it.each([{id},{after:id},{before:'2026-11-30T10:00:00Z'},{before_id:id},{before:'infinity',before_id:id},{before:['2026-11-30T10:00:00Z'],before_id:id},{before:'2026-11-30T10:00:00+05:00',before_id:id},{before_version:'1'},{limit:'1000'}])('rejects ambiguous report cursor %j',async extra=>{
+ const q=req();q.query={org_id:org,mode:'report',...extra};const r=res();await handler(q,r);expect(r.status).toHaveBeenCalledWith(400);expect(db.rpc).not.toHaveBeenCalled();
+});
+it('preserves all microseconds of the report cursor',()=>{const before='2026-11-30T10:00:00.123456+00:00';expect(triageRead({org_id:org,mode:'report',before,before_id:id})).toEqual({mode:'report',params:{p_before:before,p_before_id:id}});});
+it('does not query or expose author names if the batch response identity is wrong',async()=>{
+ const page=reportPage([],false,{user_id:id});db.rpc.mockResolvedValue({data:page});db.from=vi.fn();const q=req();q.query={org_id:org,mode:'report'};const r=res();await handler(q,r);expect(r.status).toHaveBeenCalledWith(503);expect(r.json).toHaveBeenCalledWith({error:'invalid_report_response'});expect(db.from).not.toHaveBeenCalled();
+});
