@@ -277,3 +277,6 @@ Usuario confirma piloto físico Android v24 de formularios: captura online y off
 
 2026-11-30 — 4D inicial experimental preparada: movimiento GPS neto por series en Cobertura GPS, reglas versionadas y motivos de insuficiencia. Misma fuente completa/snapshot 3A, sin nuevas lecturas ni SQL. No acredita actividad, asistencia ni horas trabajadas; validación física pendiente. Regresión: 773/774 iniciales; único fallo en selector de prueba corregido y repetición UI 14/14 aprobada. Build y seis vistas Chrome aisladas ES/EN/FR desktop/móvil aprobados. Prueba focalizada final y publicación/piloto web en curso. Ver GEOFIELD_MOVEMENT_STAGE4D_REVIEW.md.
 
+
+Cierre 4D inicial 2026-11-30: 58/58 pruebas focalizadas finales aprobadas, incluyendo snapshot común y UI corregida; regresión amplia previa 773/774, único fallo del selector de prueba resuelto en repetición. Build y seis vistas simuladas aprobados. Commit runtime 371b338ed6094fc47b52e7bd4e1e37970e821b31 publicado en preview; Vercel success. Piloto autenticado de consulta pendiente: conexión de pestaña devolvió Debugger unattached y alternativa nativa detectó actividad manual, por lo que se detuvieron los clics. No se cambiaron datos remotos durante esta comprobación. Validación física sigue pendiente.
+
