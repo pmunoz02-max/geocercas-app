@@ -1,0 +1,204 @@
+{
+  "date_local": "2026-11-30",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "sql_sha256": "D415A429D77A73E3C68EEE8BA00152AF963AF138F37D8C8F99DCE90BEC33D64F",
+  "migration": [
+    {
+      "name": "incidents_catalog_api_stage5b_preview",
+      "version": "20261130102441"
+    }
+  ],
+  "verification": {
+    "counts": {
+      "events": 1,
+      "incidents": 1,
+      "positions": 26644,
+      "categories": 0,
+      "operations": 0,
+      "subcategories": 0,
+      "catalog_events": 0
+    },
+    "tables": [
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "incident_catalog_events"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "incident_catalog_operations"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "incident_categories"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "incident_subcategories"
+      }
+    ],
+    "policies": 0,
+    "functions": [
+      {
+        "acl": [
+          "postgres=X/postgres"
+        ],
+        "name": "authorize",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "incident_catalog_private",
+        "definer": false
+      },
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "name": "save_incident_catalog",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=2s",
+          "statement_timeout=15s"
+        ],
+        "schema": "public",
+        "definer": true
+      },
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "name": "read_incident_catalog",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=2s",
+          "statement_timeout=15s"
+        ],
+        "schema": "public",
+        "definer": true
+      }
+    ],
+    "migration": [
+      {
+        "name": "incidents_catalog_api_stage5b_preview",
+        "version": "20261130102441"
+      }
+    ],
+    "schema_usage": [
+      {
+        "role": "anon",
+        "usage": false
+      },
+      {
+        "role": "authenticated",
+        "usage": false
+      },
+      {
+        "role": "service_role",
+        "usage": false
+      }
+    ],
+    "settings_hash": "4414ebbf42467ec9e970265d52e75261",
+    "incidents_hash": "ba2b5930c475fb16d17c9a630872a47f",
+    "legacy_functions": [
+      {
+        "hash": "0eeb1bb7013440c87c1db2c24057d6bd",
+        "name": "finish_incident_evidence"
+      },
+      {
+        "hash": "fa1f27f41339e3825fc255c47a26fc90",
+        "name": "incident_actor_role"
+      },
+      {
+        "hash": "de36c3d798c70b4ecf8f83d467beac26",
+        "name": "read_incident_core"
+      },
+      {
+        "hash": "3b8793ba35a9a764f6097129f34502f6",
+        "name": "record_incident_measure"
+      },
+      {
+        "hash": "ec16f2e8b561b19e14c26a92551b36d5",
+        "name": "reserve_incident_evidence"
+      },
+      {
+        "hash": "b7f221bf1ae64593d31029451929d35e",
+        "name": "save_incident_core"
+      }
+    ]
+  },
+  "preserved": {
+    "legacy_functions": true,
+    "settings": true,
+    "incidents": true
+  },
+  "rpc_validation": {
+    "disposition": "all fixture changes rolled back by enclosing transaction",
+    "checks_passed": 42,
+    "new_auth_users": 0,
+    "new_auth_sessions": 0
+  },
+  "advisor_comparison": [
+    {
+      "name": "rls_enabled_no_policy",
+      "before": 56,
+      "after": 58,
+      "details_equal": false
+    },
+    {
+      "name": "function_search_path_mutable",
+      "before": 85,
+      "after": 85,
+      "details_equal": true
+    },
+    {
+      "name": "extension_in_public",
+      "before": 3,
+      "after": 3,
+      "details_equal": true
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "before": 286,
+      "after": 286,
+      "details_equal": true
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "before": 293,
+      "after": 293,
+      "details_equal": true
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "before": 1,
+      "after": 1,
+      "details_equal": true
+    }
+  ],
+  "new_rls_info": [
+    "public.incident_catalog_events",
+    "public.incident_catalog_operations"
+  ],
+  "advisory_reference": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy",
+  "local_sql_tests": 77,
+  "local_api_regression_tests": 73,
+  "build": "passed before publication",
+  "runtime_commit": "498040cb89453b264ab3a3cb55f1a2090d0ecb62",
+  "scope": "authorized 5B only; rollback of verification fixtures; no seed, Auth users/sessions, UI, APK or Production changes",
+  "pending": "authenticated HTTP/interface pilot with future5C editor; not performed by SQL-level RPC tests"
+}

@@ -1,6 +1,6 @@
 # Incidencias 5B — API de catálogos, auditoría e idempotencia
 
-2026-11-30. Preparada exclusivamente para rama Preview y Supabase `mujwsfhkocsuuahlrssn`. SQL remoto NO aplicado. SHA256 del archivo exacto propuesto: `D415A429D77A73E3C68EEE8BA00152AF963AF138F37D8C8F99DCE90BEC33D64F`.
+2026-11-30. Preparada exclusivamente para rama Preview y Supabase `mujwsfhkocsuuahlrssn`. SQL exacto autorizado y aplicado como20261130102441. La preparación siguiente se conserva como revisión previa; el registro aplicado está al final. SHA256 del archivo exacto propuesto: `D415A429D77A73E3C68EEE8BA00152AF963AF138F37D8C8F99DCE90BEC33D64F`.
 
 ## Alcance y reutilización
 
@@ -48,3 +48,5 @@ SQL principal y rollback de revisión: outputs/GEOFIELD_INCIDENTS_STAGE5B_REVIEW
 La reversión propuesta requiere autorización independiente, bloquea ambas tablas nuevas y se niega si existe journal o auditoría. Elimina solo RPC/schema/helper y dos tablas de5B, sin CASCADE y sin borrar5A/incidencias. Con uso real debe preservarse el historial y preparar una estrategia específica; no ejecutar ese rollback. No se aplicó ningún rollback remoto.
 
 Referencias: [RLS y permisos](https://supabase.com/docs/guides/database/postgres/row-level-security), [control de bloqueos PostgreSQL](https://www.postgresql.org/docs/17/explicit-locking.html). Se conserva la separación Preview/Producción.
+
+2026-11-30 — SQL5B exacto autorizado y aplicado solo en Preview mujwsfhkocsuuahlrssn: incidents_catalog_api_stage5b_preview /20261130102441. SHA256 D415A429D77A73E3C68EEE8BA00152AF963AF138F37D8C8F99DCE90BEC33D64F. Cuatro tablas de catálogo/journal/eventos con RLS y sin acceso directo cliente/service_role; dos RPC EXECUTE solo service_role y helper invoker privado con search_path cerrado. Pasaron42 comprobaciones RPC/permisos reales dentro de transacción revertida: creación, replay idéntico, conflictos de payload/versión, coherencia padre/hijo, paginación y snapshots de auditoría, actor inválido,24 denegaciones de tabla y4 denegaciones RPC cliente. Catálogos/journal/auditoría finales en cero;1 incidencia,1 evento antiguo y26.644 posiciones conservados; hashes de6 funciones antiguas, settings y contenido de incidents iguales antes/después. Asesores WARN idénticos; INFO RLS sin políticas56→58 por las dos tablas cerradas nuevas, sin ampliar grants. Sin nuevas cuentas/sesiones Auth, seed, UI, APK ni Producción. Validado alcance SQL/RPC; API publicada498040c con73 pruebas locales y build, piloto HTTP autenticado/interfaz pendiente de5C. Evidencia GEOFIELD_INCIDENTS_STAGE5B_APPLIED.json.

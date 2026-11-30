@@ -1,7 +1,7 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado actualizado 2026-11-30: Operations 1D/1E y formularios 2B–2C-C validados dentro del alcance registrado; 3A/3B/3C y 4A/4B/4C web verificadas. 4D v2 experimental publicada y consulta web validada; prueba física diferida por el usuario. Fase4 parcial: fichajes y jornadas offline/Android pendientes. 5A aplicada y verificada (catálogos universales cerrados de Incidencias); API/editor pendientes de 5B. Producción sin cambios.
+Estado actualizado 2026-11-30: Operations 1D/1E y formularios 2B–2C-C validados dentro del alcance registrado; 3A/3B/3C y 4A/4B/4C web verificadas. 4D v2 experimental publicada y consulta web validada; prueba física diferida por el usuario. Fase4 parcial: fichajes y jornadas offline/Android pendientes. 5A aplicada y verificada (catálogos universales cerrados de Incidencias); 5B SQL/RPC aplicadas y verificadas; editor/piloto web pendientes de 5C. Producción sin cambios.
 
 ## Objetivo y alcance
 
@@ -135,7 +135,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 2 | Formularios versionados | Respuestas offline y condiciones | 2A/2B/2C aplicadas; editor, versiones, respuestas, fotos, offline y piloto Android v24 validados en el alcance registrado |
 | 3 | Cobertura geográfica | Calidad GPS, huecos y desconocidos | 3A aplicada; pilotos 3B/3C confirmados; contexto histórico y dimensiones futuras pendientes |
 | 4 | Jornadas y clasificación | Evidencia de campo y confianza | Parcial: 4C web y 4D v2 experimental verificadas; piloto físico diferido, fichajes/offline/Android pendientes |
-| 5 | Incidencias universales | Historial compatible y permisos | 5A aplicada/verificada: 20261130095932; catálogos cerrados, API/editor pendientes |
+| 5 | Incidencias universales | Historial compatible y permisos | 5A/5B aplicadas; RPC verificadas y API publicada; editor/piloto web pendientes de 5C |
 | 6 | Productividad y reportes | Fuente, unidades y exportación íntegra | Pendiente |
 | 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | Pendiente |
 | 8 | Monetización | Costos y adopción medidos | Pendiente |
@@ -291,4 +291,7 @@ Cierre 4D inicial 2026-11-30: 58/58 pruebas focalizadas finales aprobadas, inclu
 
 
 2026-11-30 — 5B preparada por solicitud del usuario: API /api/incident-catalog con contrato cerrado, actor verificado y revalidación SQL, read tracker activo y administración owner/admin. RPC nuevas propuestas, journal SHA256/replay y auditoría atómica before/after. Versiones/motivos obligatorios; código/padre inmutables; coherencia padre/hijo por bloqueo organizacional. 77 comprobaciones SQL locales incluidas carreras reales y rollback protegido,73 pruebas Node/API/regresión y build aprobados. SQL NO aplicado: SHA256 D415A429D77A73E3C68EEE8BA00152AF963AF138F37D8C8F99DCE90BEC33D64F. Tablas5A vacías,1 incidencia,1 evento antiguo,26.644 posiciones conservadas. Sin editor, APK, nuevas sesiones/usuarios, facturación o Producción. Endpoint devuelve catalog_not_ready hasta aprobación/aplicación. Ver GEOFIELD_INCIDENTS_STAGE5B_REVIEW.md.
+
+
+2026-11-30 — SQL5B exacto autorizado y aplicado solo en Preview mujwsfhkocsuuahlrssn: incidents_catalog_api_stage5b_preview /20261130102441. SHA256 D415A429D77A73E3C68EEE8BA00152AF963AF138F37D8C8F99DCE90BEC33D64F. Cuatro tablas de catálogo/journal/eventos con RLS y sin acceso directo cliente/service_role; dos RPC EXECUTE solo service_role y helper invoker privado con search_path cerrado. Pasaron42 comprobaciones RPC/permisos reales dentro de transacción revertida: creación, replay idéntico, conflictos de payload/versión, coherencia padre/hijo, paginación y snapshots de auditoría, actor inválido,24 denegaciones de tabla y4 denegaciones RPC cliente. Catálogos/journal/auditoría finales en cero;1 incidencia,1 evento antiguo y26.644 posiciones conservados; hashes de6 funciones antiguas, settings y contenido de incidents iguales antes/después. Asesores WARN idénticos; INFO RLS sin políticas56→58 por las dos tablas cerradas nuevas, sin ampliar grants. Sin nuevas cuentas/sesiones Auth, seed, UI, APK ni Producción. Validado alcance SQL/RPC; API publicada498040c con73 pruebas locales y build, piloto HTTP autenticado/interfaz pendiente de5C. Evidencia GEOFIELD_INCIDENTS_STAGE5B_APPLIED.json.
 
