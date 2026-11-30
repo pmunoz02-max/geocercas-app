@@ -1,0 +1,137 @@
+{
+  "stage": "5G-B",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "authorized_sha256": "46651C078A5EB010BCE8F190015DAC7F0B0001BC5C0A4F6F222BB1BA92968D90",
+  "before": {
+    "writer": null,
+    "reader": null,
+    "detail": null,
+    "actions": 0,
+    "events": 0,
+    "operations": 0,
+    "incidents": 2,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+    "public_rpc_hash": "ba7c89d71a1bb4da190d4d3d70b5e62f"
+  },
+  "metadata": {
+    "tables": [
+      {
+        "rls": true,
+        "name": "incident_corrective_actions",
+        "policies": 0,
+        "client_grants": 0
+      },
+      {
+        "rls": true,
+        "name": "incident_corrective_action_events",
+        "policies": 0,
+        "client_grants": 0
+      },
+      {
+        "rls": true,
+        "name": "incident_corrective_action_operations",
+        "policies": 0,
+        "client_grants": 0
+      }
+    ],
+    "functions": [
+      {
+        "anon": false,
+        "name": "read_incident_corrective_action",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=2s",
+          "statement_timeout=15s"
+        ],
+        "definer": true,
+        "service_role": true,
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "name": "read_incident_corrective_actions",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=2s",
+          "statement_timeout=15s"
+        ],
+        "definer": true,
+        "service_role": true,
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "name": "save_incident_corrective_action",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=2s",
+          "statement_timeout=15s"
+        ],
+        "definer": true,
+        "service_role": true,
+        "authenticated": false
+      }
+    ],
+    "migration": [
+      {
+        "name": "incidents_corrective_actions_api_stage5gb_preview",
+        "version": "20261130175456"
+      }
+    ]
+  },
+  "after": {
+    "actions": 0,
+    "events": 0,
+    "operations": 0,
+    "incidents": 2,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+    "previous_public_rpc_hash": "ba7c89d71a1bb4da190d4d3d70b5e62f"
+  },
+  "baseline_unchanged": true,
+  "remote_rpc_checks": {
+    "passed_checks": 18,
+    "verification": "transaction rolled back after verification"
+  },
+  "local_sql_checks_previously_passed": 55,
+  "api_regression_tests_previously_passed": 270,
+  "new_advisor_findings": [],
+  "advisor_summary": [
+    {
+      "name": "rls_enabled_no_policy",
+      "level": "INFO",
+      "count": 65
+    },
+    {
+      "name": "function_search_path_mutable",
+      "level": "WARN",
+      "count": 85
+    },
+    {
+      "name": "extension_in_public",
+      "level": "WARN",
+      "count": 3
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "level": "WARN",
+      "count": 286
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "level": "WARN",
+      "count": 293
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "level": "WARN",
+      "count": 1
+    }
+  ],
+  "production_changed": false,
+  "ui_updated": false
+}

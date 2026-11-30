@@ -37,3 +37,11 @@ ROLLBACK_REVIEW.sql retira únicamente las tres RPC nuevas, conserva todas las a
 ## Publicación y comprobación HTTP
 
 Runtime375617ddbc2ac846142409cbdce3c1d077c05542 publicado en Preview; Vercel success confirmado. HTTP real sin credenciales: GET401 authentication_required, POST válido401 authentication_required y DELETE405 method_not_allowed. No equivale a piloto autenticado ni a aplicar RPC. Después de la comprobación, las tres RPC siguen ausentes, acciones/eventos/operaciones en cero y hashes de incidencias/triage/todas las funciones públicas idénticos. SQL NO aplicado. Evidencia GEOFIELD_INCIDENTS_STAGE5GB_PUBLICATION_RESULT.json y GEOFIELD_INCIDENTS_STAGE5GB_HTTP_RESULT.json.
+
+## Aplicación autorizada y verificada
+
+2026-11-30: SQL exacto autorizado y aplicado exclusivamente en Supabase Preview mujwsfhkocsuuahlrssn, migración 20261130175456 incidents_corrective_actions_api_stage5gb_preview. SHA25646651C078A5EB010BCE8F190015DAC7F0B0001BC5C0A4F6F222BB1BA92968D90. Este cierre sustituye el estado inicial SQL NO aplicado.
+
+Tres RPC verificadas con EXECUTE exclusivo service_role, search_path vacío, UTC, bloqueo2s y consulta15s; tablas5G-A mantienen RLS/cero políticas/sin grants directos.18 comprobaciones RPC reales dentro de transacción revertida: crear, replay idéntico, conflicto de payload y versión, iniciar/completar, lista/detalle/cursor, coherencia before/after, conteos atómicos, tracker denegado y seis denegaciones RPC de anon/authenticated. Sin nuevas sesiones Auth ni fixtures permanentes.
+
+Conciliación posterior: acciones/eventos/operaciones en cero; dos incidencias y hashes incidents/triage/todas las funciones públicas previas intactos. Asesores de seguridad iguales antes/después, cero hallazgos nuevos. Se conservan55 comprobaciones SQL locales y270 API/regresión anteriores; no se confunden con piloto HTTP autenticado. API Preview ya publicada; interfaz/piloto5G-C pendientes. Sin APK ni Producción. Ver GEOFIELD_INCIDENTS_STAGE5GB_APPLIED.json.
