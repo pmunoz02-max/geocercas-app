@@ -1,0 +1,123 @@
+{
+  "stage": "5D-B",
+  "project": "mujwsfhkocsuuahlrssn",
+  "date_local": "2026-11-30",
+  "migration": "incidents_catalog_capture_stage5db_preview",
+  "version": "20261130151634",
+  "sql_sha256": "6C38C6C643E540869B0477B8BB9B3145581E4147C2C5F861BC35C8654D9AF4B8",
+  "before": {
+    "events": 1,
+    "incidents": 1,
+    "selections": 0,
+    "settings_hash": "4414ebbf42467ec9e970265d52e75261",
+    "writer_absent": true,
+    "incidents_hash": "ba2b5930c475fb16d17c9a630872a47f",
+    "legacy_functions": {
+      "save_incident_core(uuid,uuid,uuid,text,jsonb)": "b7f221bf1ae64593d31029451929d35e",
+      "save_incident_catalog(uuid,uuid,uuid,text,text,jsonb)": "d1dad403f3d033f2ef3de88908b609aa",
+      "read_incident_core(uuid,uuid,uuid,timestamp with time zone,uuid)": "de36c3d798c70b4ecf8f83d467beac26",
+      "read_incident_catalog(uuid,uuid,text,text,uuid,uuid,uuid,bigint,integer)": "e34de4247567b137fe60c019814d583c"
+    }
+  },
+  "after": {
+    "events": 1,
+    "incidents": 1,
+    "selections": 0,
+    "settings_hash": "4414ebbf42467ec9e970265d52e75261",
+    "writer_absent": false,
+    "incidents_hash": "ba2b5930c475fb16d17c9a630872a47f",
+    "legacy_functions": {
+      "save_incident_core(uuid,uuid,uuid,text,jsonb)": "b7f221bf1ae64593d31029451929d35e",
+      "save_incident_catalog(uuid,uuid,uuid,text,text,jsonb)": "d1dad403f3d033f2ef3de88908b609aa",
+      "read_incident_core(uuid,uuid,uuid,timestamp with time zone,uuid)": "de36c3d798c70b4ecf8f83d467beac26",
+      "read_incident_catalog(uuid,uuid,text,text,uuid,uuid,uuid,bigint,integer)": "e34de4247567b137fe60c019814d583c"
+    }
+  },
+  "verification": {
+    "functions": [
+      {
+        "acl": [
+          "postgres=X/postgres"
+        ],
+        "name": "authorize_capture",
+        "definer": false,
+        "settings": [
+          "search_path=\"\""
+        ]
+      },
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "name": "create_incident_with_catalog",
+        "definer": true,
+        "settings": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=2s",
+          "statement_timeout=15s"
+        ]
+      },
+      {
+        "acl": [
+          "postgres=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "name": "read_incident_with_catalog",
+        "definer": true,
+        "settings": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=2s",
+          "statement_timeout=15s"
+        ]
+      }
+    ],
+    "migration": "20261130151634",
+    "table_rls": true,
+    "table_policies": 0
+  },
+  "real_rpc_and_permission_checks_passed": 27,
+  "fixture": "Existing Preview org manager/geofence used; synthetic category/child/incident and catalog changes entirely rolled back. No Auth users/sessions created. No physical GPS claim.",
+  "local_sql_checks": 52,
+  "node_api_regression_tests": 92,
+  "advisors_unchanged": true,
+  "advisors": [
+    {
+      "name": "anon_security_definer_function_executable",
+      "level": "WARN",
+      "count": 286
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "level": "WARN",
+      "count": 1
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "level": "WARN",
+      "count": 293
+    },
+    {
+      "name": "extension_in_public",
+      "level": "WARN",
+      "count": 3
+    },
+    {
+      "name": "function_search_path_mutable",
+      "level": "WARN",
+      "count": 85
+    },
+    {
+      "name": "rls_enabled_no_policy",
+      "level": "INFO",
+      "count": 59
+    }
+  ],
+  "limits": [
+    "RPC/permissions verified; no new authenticated HTTP pilot yet",
+    "No capture selector or APK in this stage",
+    "No Production changes"
+  ]
+}
