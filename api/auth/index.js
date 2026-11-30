@@ -7,6 +7,7 @@
 export const config = { api: { bodyParser: { sizeLimit: "3mb" } } };
 
 const ROUTES = new Set([
+  "incident-triage",
   "incident-catalog",
   "shifts",
   "coverage",
@@ -24,6 +25,8 @@ const ROUTES = new Set([
 
 async function loadHandler(route) {
   switch (route) {
+    case "incident-triage":
+      return (await import("../../server/incident-triage/index.js")).default;
     case "incident-catalog":
       return (await import("../../server/incident-catalog/index.js")).default;
     case "shifts":

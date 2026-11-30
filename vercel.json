@@ -1,6 +1,7 @@
 {
   "version": 2,
   "routes": [
+    { "src": "/api/incident-triage", "dest": "/api/auth?route=incident-triage" },
     { "src": "/api/incident-catalog", "dest": "/api/auth?route=incident-catalog" },
     { "src": "/api/shifts", "dest": "/api/auth?route=shifts" },
     { "src": "/api/coverage", "dest": "/api/auth?route=coverage" },
