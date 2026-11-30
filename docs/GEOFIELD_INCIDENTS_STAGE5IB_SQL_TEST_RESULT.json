@@ -59,6 +59,6 @@
     "form definitions unchanged",
     "previous public functions unchanged"
   ],
-  "sql_sha256": "f0d9a52c7a04cbb548c3ac246f70a2e914ee2b3ec16319d73384981d22d39e29",
+  "sql_sha256": "5be06b6af0fc574b493803e792c1ac9781aa06220d5d221f79584d7ea5be3701",
   "environment": "PostgreSQL17 Docker --network none; synthetic data; no remote mutation"
 }

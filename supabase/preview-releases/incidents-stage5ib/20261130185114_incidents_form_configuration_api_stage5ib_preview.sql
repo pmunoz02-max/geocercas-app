@@ -62,7 +62,6 @@ BEGIN
   RETURN prior.response;
  END IF;
  PERFORM incident_triage_private.authorize_manager(p_org,p_actor,true);
- PERFORM incident_triage_private.authorize_manager(p_org,p_actor,true);
  -- Serialize competing configurations for a category; unique indexes also guard privileged writers.
  PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('incident-form-scope:'||p_org::text||':'||cid::text,0));
  SELECT * INTO old FROM public.incident_form_bindings WHERE org_id=p_org AND id=bid FOR UPDATE;

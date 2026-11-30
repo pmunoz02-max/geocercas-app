@@ -1,6 +1,6 @@
 # 5I-B: API de configuración de formularios de incidencias
 
-Preparada el 30 de noviembre de 2026 para Preview `mujwsfhkocsuuahlrssn`. El SQL NO está aplicado: requiere autorización del archivo exacto `outputs/GEOFIELD_INCIDENTS_STAGE5IB_REVIEW.sql`. SHA256 `f0d9a52c7a04cbb548c3ac246f70a2e914ee2b3ec16319d73384981d22d39e29`.
+Preparada el 30 de noviembre de 2026 para Preview `mujwsfhkocsuuahlrssn`. El SQL NO está aplicado: requiere autorización del archivo exacto `outputs/GEOFIELD_INCIDENTS_STAGE5IB_REVIEW.sql`. SHA256 `5be06b6af0fc574b493803e792c1ac9781aa06220d5d221f79584d7ea5be3701`.
 
 ## Resultado y alcance
 
@@ -34,4 +34,4 @@ Límites HTTP: solicitud16KiB, respuesta1MB, timeout25s; SQL lock_timeout2s/stat
 
 Preview inspeccionado solo lectura: vínculos0, nuevas tablas/RPC ausentes, incidencias2 y respuestas8. Hash incidencias `da67fe7a4f2f554ff6b0ab9696777a7a`, respuestas `310c4eab207d372e7b68e4fbe6337482`, funciones públicas `72692d839ba7762c2f5e9cbcff305be9`.
 
-Publicación y comprobaciones HTTP pendientes al preparar este registro. El piloto autenticado de escritura corresponde a5I-C tras aplicar SQL e interfaz. Sin cambios en APK, GPS, Auth, facturación ni Producción. El rollback propuesto se niega si existen eventos u operaciones y conserva la tabla5I-A.
+Publicación confirmada: runtimee2df61bf8d23b91a10cc13db8a1d777ec459365b en Preview, Vercel success. HTTP real GET/POST sin sesión401 y DELETE405. Conciliación posterior solo lectura conserva los conteos y hashes anteriores; tablas/RPC nuevas ausentes. El piloto autenticado de escritura corresponde a5I-C tras aplicar SQL e interfaz. Sin cambios en APK, GPS, Auth, facturación ni Producción. El rollback propuesto se niega si existen eventos u operaciones y conserva la tabla5I-A.
