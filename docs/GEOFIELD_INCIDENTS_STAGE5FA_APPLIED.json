@@ -1,0 +1,196 @@
+{
+  "stage": "5F-A",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "authorized_sha256": "B4CB71092E26F97BC325EADBF316115D6EE66E7F25782B14E6424E0CE1A1E98B",
+  "migration": [
+    {
+      "name": "incidents_triage_stage5fa_preview",
+      "version": "20261130163004"
+    }
+  ],
+  "before": {
+    "events": 3,
+    "triage": null,
+    "rpc_hash": "4b345ab80ed5987a274dab03fcdd4cb9",
+    "incidents": 2,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "settings_hash": "4414ebbf42467ec9e970265d52e75261",
+    "private_schema": false,
+    "catalog_selections": 1
+  },
+  "after": {
+    "events": 3,
+    "tables": [
+      {
+        "relname": "incident_triage",
+        "policies": 0,
+        "relrowsecurity": true
+      },
+      {
+        "relname": "incident_triage_events",
+        "policies": 0,
+        "relrowsecurity": true
+      },
+      {
+        "relname": "incident_triage_operations",
+        "policies": 0,
+        "relrowsecurity": true
+      }
+    ],
+    "functions": [
+      {
+        "anon": false,
+        "proname": "list_incident_responsibles",
+        "proconfig": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=2s",
+          "statement_timeout=15s"
+        ],
+        "prosecdef": true,
+        "service_role": true,
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "proname": "read_incident_triage",
+        "proconfig": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=2s",
+          "statement_timeout=15s"
+        ],
+        "prosecdef": true,
+        "service_role": true,
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "proname": "save_incident_triage",
+        "proconfig": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=2s",
+          "statement_timeout=15s"
+        ],
+        "prosecdef": true,
+        "service_role": true,
+        "authenticated": false
+      }
+    ],
+    "incidents": 2,
+    "migration": [
+      {
+        "name": "incidents_triage_stage5fa_preview",
+        "version": "20261130163004"
+      }
+    ],
+    "privileges": [
+      {
+        "relname": "incident_triage",
+        "role_name": "anon",
+        "can_delete": false,
+        "can_insert": false,
+        "can_select": false,
+        "can_update": false,
+        "can_truncate": false
+      },
+      {
+        "relname": "incident_triage",
+        "role_name": "authenticated",
+        "can_delete": false,
+        "can_insert": false,
+        "can_select": false,
+        "can_update": false,
+        "can_truncate": false
+      },
+      {
+        "relname": "incident_triage",
+        "role_name": "service_role",
+        "can_delete": false,
+        "can_insert": false,
+        "can_select": false,
+        "can_update": false,
+        "can_truncate": false
+      },
+      {
+        "relname": "incident_triage_events",
+        "role_name": "anon",
+        "can_delete": false,
+        "can_insert": false,
+        "can_select": false,
+        "can_update": false,
+        "can_truncate": false
+      },
+      {
+        "relname": "incident_triage_events",
+        "role_name": "authenticated",
+        "can_delete": false,
+        "can_insert": false,
+        "can_select": false,
+        "can_update": false,
+        "can_truncate": false
+      },
+      {
+        "relname": "incident_triage_events",
+        "role_name": "service_role",
+        "can_delete": false,
+        "can_insert": false,
+        "can_select": false,
+        "can_update": false,
+        "can_truncate": false
+      },
+      {
+        "relname": "incident_triage_operations",
+        "role_name": "anon",
+        "can_delete": false,
+        "can_insert": false,
+        "can_select": false,
+        "can_update": false,
+        "can_truncate": false
+      },
+      {
+        "relname": "incident_triage_operations",
+        "role_name": "authenticated",
+        "can_delete": false,
+        "can_insert": false,
+        "can_select": false,
+        "can_update": false,
+        "can_truncate": false
+      },
+      {
+        "relname": "incident_triage_operations",
+        "role_name": "service_role",
+        "can_delete": false,
+        "can_insert": false,
+        "can_select": false,
+        "can_update": false,
+        "can_truncate": false
+      }
+    ],
+    "triage_rows": 0,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "settings_hash": "4414ebbf42467ec9e970265d52e75261",
+    "triage_events": 0,
+    "triage_operations": 0,
+    "catalog_selections": 1
+  },
+  "runtime": {
+    "triage_rows": 0,
+    "triage_events": 0,
+    "legacy_rpc_hash": "4b345ab80ed5987a274dab03fcdd4cb9",
+    "triage_operations": 0,
+    "unset_version_zero": true,
+    "legacy_states_checked": 2,
+    "directory_fields_minimal": true,
+    "unauthorized_actor_rejected": true
+  },
+  "local_tests_passed": 87,
+  "advisors": {
+    "before_count": 6,
+    "after_count": 6,
+    "new_warnings": []
+  },
+  "production_changed": false,
+  "api_ui_deployed": false
+}

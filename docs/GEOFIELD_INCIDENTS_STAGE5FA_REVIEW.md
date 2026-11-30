@@ -1,6 +1,6 @@
 # Incidencias 5F-A: prioridad y responsable
 
-2026-11-30. Propuesta para Supabase Preview `mujwsfhkocsuuahlrssn`; NO aplicada. SHA256 exacto del SQL: `B4CB71092E26F97BC325EADBF316115D6EE66E7F25782B14E6424E0CE1A1E98B`.
+2026-11-30. SQL autorizado y aplicado exclusivamente en Supabase Preview `mujwsfhkocsuuahlrssn` como migracion `20261130163004`. La preparacion previa se conserva como referencia. SHA256 exacto del SQL: `B4CB71092E26F97BC325EADBF316115D6EE66E7F25782B14E6424E0CE1A1E98B`.
 
 ## Comportamiento previsto
 
@@ -34,3 +34,11 @@ El archivo de reversión se niega si existe cualquier estado, evento u operació
 Esta entrega prepara SQL/RPC y pruebas. Aún no publica el endpoint ni la interfaz. Tras autorización del archivo exacto: aplicar/verificar únicamente Preview; después 5F-B API de sesión/permisos y 5F-C interfaz/filtros/CSV/piloto autenticado. Sin cambios en APK, GPS, Auth, billing ni Producción. Fase 5 permanece parcial.
 
 Referencias técnicas consultadas: [funciones y privilegios de Supabase](https://supabase.com/docs/guides/database/functions), [changelog de Supabase](https://supabase.com/changelog).
+
+## Aplicacion autorizada y verificacion remota
+
+2026-11-30: archivo exacto autorizado, SHA256 B4CB71092E26F97BC325EADBF316115D6EE66E7F25782B14E6424E0CE1A1E98B. Migracion incidents_triage_stage5fa_preview / 20261130163004 aplicada correctamente. Tres tablas RLS, cero politicas abiertas y cero permisos SELECT/INSERT/UPDATE/DELETE/TRUNCATE directos para anon, authenticated o service_role. Tres RPC con search_path cerrado y ejecucion solo para service_role.
+
+Las dos incidencias existentes se consultaron con propietario vigente: prioridad unassigned, sin responsable, version0 y auditoria vacia. Directorio limitado a ID/nombre/apellido; actor no autorizado rechazado. Sin escritura de gestion ni fixtures remotos: tablas de estado, eventos y operaciones siguen vacias. Se mantienen dos incidencias, tres eventos previos y una seleccion de catalogo. Hashes de incidencias/settings y de seis RPC previas sin cambios. Asesores seguridad: seis hallazgos preexistentes antes/despues, ninguna advertencia nueva. Las pruebas de mutacion y concurrencia siguen respaldadas por las 87 comprobaciones locales, no por un piloto HTTP o interfaz ya desplegados.
+
+Resultado: base SQL/RPC 5F-A aplicada y verificada. Pendientes 5F-B API y 5F-C interfaz/piloto; sin APK, Auth nuevo ni Produccion. Evidencia GEOFIELD_INCIDENTS_STAGE5FA_APPLIED.json.
