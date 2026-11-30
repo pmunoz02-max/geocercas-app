@@ -1,0 +1,54 @@
+{
+  "stage": "5H",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "runtime_commit": "004a988ea55b73068dfc5eb9c3c2af2ac6e20242",
+  "vercel_status": "success",
+  "session": "existing owner web, Test Limite Org",
+  "pilot_read_only": true,
+  "before": {
+    "incidents": 2,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+    "actions": 2,
+    "events": 6,
+    "operations": 6,
+    "actions_hash": "41df5eba13922d0bb18262a902e8316d"
+  },
+  "after": {
+    "incidents": 2,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+    "actions": 2,
+    "events": 6,
+    "operations": 6,
+    "actions_hash": "41df5eba13922d0bb18262a902e8316d"
+  },
+  "baseline_unchanged": true,
+  "live_checks": {
+    "all_incidents": 2,
+    "cells_at100m": 2,
+    "change_size250m": true,
+    "historical_catalog_filter_incidents": 1,
+    "historical_catalog_filter_cells": 1,
+    "high_priority_zero_results": true,
+    "empty_export_disabled": true,
+    "clear_filters_restores2": true
+  },
+  "real_csv": {
+    "file": "incidencias-concentracion-250m-2026-11-30.csv",
+    "rows": 2,
+    "count_sum": 2,
+    "grid_size": 250,
+    "invalid_coordinates": 0,
+    "utc_read_times_present": true,
+    "filter_snapshot_present": true
+  },
+  "tests_passed": 83,
+  "simulated_visual_cases": 6,
+  "simulated_csv_files_validated": 6,
+  "build_modules": 2592,
+  "new_sql": false,
+  "api_changed": false,
+  "apk_changed": false,
+  "production_changed": false
+}

@@ -25,3 +25,9 @@ Exportación deshabilitada si no hay celdas; una carga incompleta/fallida no se 
 Piloto autenticado previsto de solo lectura con sesión owner existente en Test Limite Org: dos incidencias anteriores, tamaños, filtro de catálogo histórico y descarga real de concentración. No crear ni modificar registros de prueba para esa comprobación. Publicación/piloto pendientes al preparar este documento. Fase5 continúa parcial: formularios por incidencia, indicadores de resolución e integración Android/offline siguen fuera de5H.
 
 Build final2592 módulos aprobado. Avisos habituales de Browserslist/chunks/plugins y avisos transitorios de tamaño de gráfica durante desmontaje en fixture; sin errores de página ni desbordamiento. Sin cambios de API/SQL.
+
+## Publicación y piloto de lectura completados
+
+Runtime004a988ea55b73068dfc5eb9c3c2af2ac6e20242 publicado en Preview, Vercel success. Sesión owner existente en Test Limite Org: dos incidencias ubicadas en dos celdas100m, cero coordenadas inválidas/fuera de mapa; cambio250m, catálogo histórico devuelve una incidencia/una celda, prioridad Alta devuelve cero y deshabilita exportación, limpiar filtros restituye dos. CSV real incidencias-concentracion-250m-2026-11-30.csv descargado y analizado:2 filas, suma2, tamaño250, exclusión0, horas UTC y filtros JSON presentes. No se abrió un popup de celda durante el piloto real; su contenido se cubre por pruebas locales y vistas simuladas.
+
+Conciliación remota solo lectura: incidentes2, acciones2/eventos6/operaciones6 sin cambios y hashes de incidencias/triage/acciones idénticos antes/después. Sin SQL, API, GPS nuevo, Auth nuevo, APK ni Producción. Registro de avances actualizado. Alcance validado5H web de conteos, no área afectada ni indicadores de resolución. Evidencia GEOFIELD_INCIDENTS_STAGE5H_WEB_PILOT_RESULT.json.
