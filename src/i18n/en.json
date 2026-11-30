@@ -117,6 +117,7 @@
     },
     "tabs": {
       "forms": "Forms",
+      "shifts": "Shifts",
       "gpsCoverage": "GPS coverage",
       "operations": "Operations",
       "actividades": "Activities",
