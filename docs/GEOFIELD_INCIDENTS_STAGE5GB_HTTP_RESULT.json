@@ -1,0 +1,25 @@
+{
+  "stage": "5G-B",
+  "target": "Preview",
+  "authenticated": false,
+  "passed": 3,
+  "checks": [
+    {
+      "method": "GET",
+      "status": 401,
+      "error": "authentication_required"
+    },
+    {
+      "method": "POST",
+      "status": 401,
+      "error": "authentication_required"
+    },
+    {
+      "method": "DELETE",
+      "status": 405,
+      "error": "method_not_allowed"
+    }
+  ],
+  "credentials_sent": false,
+  "expected_writes": 0
+}

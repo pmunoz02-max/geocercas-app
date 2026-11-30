@@ -1,0 +1,48 @@
+{
+  "stage": "5G-B",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "runtime_commit": "375617ddbc2ac846142409cbdce3c1d077c05542",
+  "vercel": {
+    "statuses": [
+      {
+        "context": "Vercel",
+        "state": "success",
+        "target_url": "https://vercel.com/pietros-projects-338208c7/geocercas-app-v3/3z4x6oM6SDbDSmwvvHWXWZ5gLrhN"
+      }
+    ]
+  },
+  "before": {
+    "writer": null,
+    "reader": null,
+    "detail": null,
+    "actions": 0,
+    "events": 0,
+    "operations": 0,
+    "incidents": 2,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+    "public_rpc_hash": "ba7c89d71a1bb4da190d4d3d70b5e62f"
+  },
+  "after": {
+    "writer": null,
+    "reader": null,
+    "detail": null,
+    "actions": 0,
+    "events": 0,
+    "operations": 0,
+    "incidents": 2,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+    "public_rpc_hash": "ba7c89d71a1bb4da190d4d3d70b5e62f"
+  },
+  "baseline_unchanged": true,
+  "sql_sha256": "46651C078A5EB010BCE8F190015DAC7F0B0001BC5C0A4F6F222BB1BA92968D90",
+  "local_sql_checks_passed": 55,
+  "api_regression_tests_passed": 270,
+  "build_modules": 2586,
+  "http_rejection_checks_passed": 3,
+  "remote_sql_applied": false,
+  "authenticated_pilot_completed": false,
+  "ui_updated": false,
+  "production_changed": false
+}
