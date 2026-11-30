@@ -1,0 +1,108 @@
+{
+  "stage": "5D-C",
+  "project": "mujwsfhkocsuuahlrssn",
+  "date_local": "2026-11-30",
+  "runtime_commit": "d20d515b30a7767fa78549c4cb6c7c550b745b0f",
+  "deployment": "Vercel success",
+  "authenticated_pilot": {
+    "session": "Existing owner session; Test Limite Org; no new Auth users/sessions",
+    "user_location_permission": "User explicitly authorized Chrome use and browser location for this pilot in Preview",
+    "workflow": [
+      "Created marked multilingual category and subcategory via authenticated UI",
+      "Selected both in new incident web form",
+      "Captured actual browser location with existing permission; not a physical presence claim",
+      "Submitted once; saw local pending then server confirmation",
+      "Opened persisted incident detail and verified original labels",
+      "Closed pilot incident with reason through web UI",
+      "Renamed category with audit reason through web UI",
+      "Deactivated child then parent through web UI",
+      "Final state and immutable snapshots reconciled read-only in Supabase"
+    ],
+    "browser_limit": "Final optional Chrome state read did not execute: automatic approval review usage limit. Final inactive states verified in Supabase instead. Earlier unrelated-content and unverified-focus reviews rejected actions before execution; safer direct Preview tab and visible dropdown were used."
+  },
+  "reconciliation": {
+    "pilot": {
+      "id": "89ac173e-39e9-4580-8e75-dfbda0ca0ee8",
+      "events": [
+        {
+          "reason": null,
+          "to_status": "detected",
+          "event_type": "created"
+        },
+        {
+          "reason": "Cierre del piloto web autenticado 5D-C; se conserva el registro y su clasificación histórica.",
+          "to_status": "closed",
+          "event_type": "status_changed"
+        }
+      ],
+      "status": "closed",
+      "version": 2,
+      "selection": {
+        "category": {
+          "id": "968a1e5b-912a-4590-9465-29c8fce32768",
+          "code": "piloto_5dc_flotas_20261130",
+          "version": 1,
+          "label_en": "PILOT 5D-C — Fleets",
+          "label_es": "PILOTO 5D-C — Flotas",
+          "label_fr": "PILOTE 5D-C — Flottes"
+        },
+        "subcategory": {
+          "id": "6dfdfdef-9cea-49f9-801f-b538d5abf69a",
+          "code": "piloto_5dc_neumaticos",
+          "version": 1,
+          "label_en": "PILOT 5D-C — Tires",
+          "label_es": "PILOTO 5D-C — Neumáticos",
+          "label_fr": "PILOTE 5D-C — Pneus"
+        }
+      },
+      "received_at": "2026-11-30T15:41:36.265169+00:00",
+      "observations": 1
+    },
+    "events": 3,
+    "category": {
+      "id": "968a1e5b-912a-4590-9465-29c8fce32768",
+      "code": "piloto_5dc_flotas_20261130",
+      "active": false,
+      "org_id": "5500b0ab-fa37-4232-89ae-31d70ccc56a9",
+      "version": 3,
+      "label_en": "PILOT 5D-C — Fleets",
+      "label_es": "PILOTO 5D-C — Flotas revisadas",
+      "label_fr": "PILOTE 5D-C — Flottes",
+      "created_at": "2026-11-30T15:38:19.67993+00:00",
+      "updated_at": "2026-11-30T15:48:04.653194+00:00"
+    },
+    "incidents": 2,
+    "selections": 1,
+    "legacy_hash": "ba2b5930c475fb16d17c9a630872a47f",
+    "subcategory": {
+      "id": "6dfdfdef-9cea-49f9-801f-b538d5abf69a",
+      "code": "piloto_5dc_neumaticos",
+      "active": false,
+      "org_id": "5500b0ab-fa37-4232-89ae-31d70ccc56a9",
+      "version": 2,
+      "label_en": "PILOT 5D-C — Tires",
+      "label_es": "PILOTO 5D-C — Neumáticos",
+      "label_fr": "PILOTE 5D-C — Pneus",
+      "created_at": "2026-11-30T15:39:22.483362+00:00",
+      "updated_at": "2026-11-30T15:47:35.172975+00:00",
+      "category_id": "968a1e5b-912a-4590-9465-29c8fce32768"
+    },
+    "settings_hash": "4414ebbf42467ec9e970265d52e75261",
+    "catalog_events": 10,
+    "catalog_operations": 10,
+    "audit_matches_current": true
+  },
+  "checks": {
+    "relevant_tests": 131,
+    "final_selector_recheck": 12,
+    "simulated_visual_cases": 6,
+    "build_modules": 2580
+  },
+  "limits": [
+    "ES/EN/FR visual cases used simulated HTTP, identity and geolocation in isolated Chrome; separate from live pilot",
+    "No new SQL, APK or Production changes",
+    "No universal CSV/map/statistics changes in this stage",
+    "Offline cache only for already loaded pages; cold offline start not certified"
+  ],
+  "location_privacy": "Report intentionally omits captured coordinates and raw browser telemetry"
+}
