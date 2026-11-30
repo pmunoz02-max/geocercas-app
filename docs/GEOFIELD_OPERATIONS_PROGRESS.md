@@ -78,3 +78,6 @@ Regla gps-displacement-v2: acumula observaciones aceptadas consecutivas en venta
 
 Validación local: 96/96 pruebas de cálculo, API, UI y cobertura aprobadas, incluyendo capturas cada5 s, restos, puntos intermedios rechazados/simulados, duplicados, huecos, presupuesto de ventana, recorrido de retorno y partición temporal. Build Preview correcto. Publicación y consulta autenticada se registrarán a continuación.
 
+
+2026-11-30 — Ajuste 4D v2 publicado como 8e34641 (Vercel success) y consulta owner verificada en Preview. Misma ventana histórica:387 puntos,383 aceptados,4 excluidos, aviso383 sin estado de simulación conocido y cuadrícula119 conservados. Nuevas112 ventanas:19 sin desplazamiento neto detectable,2 lentas,38 rápidas,43 no clasificables,10 insuficientes; son etiquetas heurísticas no validadas físicamente. Detalle muestra ventana30,01 s y resto9,97 s, fechas locales descendentes; paginación100→112 sin truncar cálculo, botón final desaparece. 96 pruebas relevantes y build aprobados. Solo lectura; sin SQL/APK/Producción. Evidencia GEOFIELD_MOVEMENT_STAGE4D_V2_WEB_PILOT_RESULT.json. Siguiente: contraste físico documentado con reposo y caminata conocidos; no inferir trabajo/asistencia.
+

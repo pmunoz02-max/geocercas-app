@@ -1,0 +1,41 @@
+{
+  "date_local": "2026-11-30",
+  "environment": "Preview mujwsfhkocsuuahlrssn",
+  "runtime_commit": "8e34641c6174b5ffeb1a74414084610da3c4a416",
+  "deployment": "Vercel success",
+  "rule_version": "gps-displacement-v2",
+  "pilot": "existing owner browser session, read-only query",
+  "window_local": "2026-11-28 15:18 to 16:18 America/Guayaquil",
+  "received": 387,
+  "accepted": 383,
+  "rejected": 4,
+  "unknown_mock_state": 383,
+  "windows": 112,
+  "counts": {
+    "fast": 38,
+    "indeterminate": 43,
+    "undetectable": 19,
+    "insufficient": 10,
+    "slow": 2
+  },
+  "sample": {
+    "seconds": 30.01,
+    "state": "fast",
+    "heuristic_speed_range_kmh": [
+      19.19,
+      20.1
+    ]
+  },
+  "checks": [
+    "v2 rules visible",
+    "same source point counts and grid119",
+    "local timestamps newest-first",
+    "short tail retained9.97seconds",
+    "classification window30.01seconds",
+    "display100 then112 and no more button"
+  ],
+  "tests_passed": 96,
+  "build": "passed",
+  "remote_mutations": 0,
+  "field_validated": false
+}
