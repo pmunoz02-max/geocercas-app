@@ -1,0 +1,74 @@
+{
+  "stage": "5G-C",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "org_id": "5500b0ab-fa37-4232-89ae-31d70ccc56a9",
+  "runtime_initial": "10db0cf17e702628f96c1f8c038af42c36db7a3b",
+  "runtime_final": "ebcd2055190adc3a8794c66f982d53306c798ea2",
+  "vercel_status": "success",
+  "session": "existing owner web session",
+  "before": {
+    "actions": 0,
+    "events": 0,
+    "operations": 0,
+    "incidents": 2,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+    "rpc_hash": "72692d839ba7762c2f5e9cbcff305be9"
+  },
+  "after": {
+    "events": 6,
+    "states": [
+      {
+        "id": "0b3e0cf2-b1d1-4720-9163-23a233d8a062",
+        "title": "PILOTO 5G-C — Acción de flota",
+        "due_at": "2026-12-02T17:00:00+00:00",
+        "status": "completed",
+        "version": 4,
+        "due_timezone": "America/Guayaquil",
+        "responsible_id": "e4a7c262-4890-4f02-9482-dc4c6372c6f1"
+      },
+      {
+        "id": "8bbd61b2-0f8a-44b8-88fb-3522db6cef09",
+        "title": "PILOTO 5G-C — Cancelación",
+        "due_at": null,
+        "status": "cancelled",
+        "version": 2,
+        "due_timezone": null,
+        "responsible_id": null
+      }
+    ],
+    "actions": 2,
+    "rpc_hash": "72692d839ba7762c2f5e9cbcff305be9",
+    "incidents": 2,
+    "operations": 6,
+    "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "last_audits_match": true,
+    "journals_match_events": true
+  },
+  "checks": {
+    "required_error": true,
+    "create_once": true,
+    "assign_existing_person": true,
+    "edit_description_and_due": true,
+    "due_utc": "2026-12-02T17:00:00+00:00",
+    "due_zone": "America/Guayaquil",
+    "start": true,
+    "completion_explanation_required": true,
+    "completed_read_only": true,
+    "cancel_second_action": true,
+    "reload_persistence": true,
+    "pending_commands_final": 0,
+    "alerts_final": 0,
+    "previous_data_hashes_unchanged": true
+  },
+  "date_input_fix": "onInputCapture captures datetime-local before another field re-renders; first v1 null due corrected explicitly in v2",
+  "automated_tests_passed": 294,
+  "final_date_input_tests_passed": 18,
+  "simulated_visual_cases": 6,
+  "build_modules": 2590,
+  "sql_changed": false,
+  "production_changed": false,
+  "apk_changed": false,
+  "lost_response_replay": "validated in automated tests and isolated browser simulation, not induced in authenticated pilot"
+}
