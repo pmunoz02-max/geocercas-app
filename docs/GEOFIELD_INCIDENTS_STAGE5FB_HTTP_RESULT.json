@@ -1,0 +1,25 @@
+{
+  "environment": "Preview",
+  "authenticated_pilot": false,
+  "valid_credentials_used": false,
+  "checks": [
+    {
+      "check": "detail_without_session",
+      "status": 401,
+      "error": "authentication_required",
+      "cache_control": "no-store, private"
+    },
+    {
+      "check": "directory_invalid_session",
+      "status": 403,
+      "error": "forbidden",
+      "cache_control": "no-store, private"
+    },
+    {
+      "check": "write_without_session",
+      "status": 401,
+      "error": "authentication_required",
+      "cache_control": "no-store, private"
+    }
+  ]
+}

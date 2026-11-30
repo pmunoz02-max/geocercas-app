@@ -29,3 +29,9 @@ No genera UUID, cambia versiones, reasigna a otra persona ni reintenta una escri
 238 pruebas aprobadas: API5F-B, captura/incidencias/catalogos anteriores, Operations y sesiones de Visits. Cubren actor falso, aislamiento, ausencia/cambio de identidad, runtime, directorio restringido, campos/cursos ambiguos, versiones, idempotencia de transporte, Unicode, límites, errores y timeouts. Compilación Preview correcta. Se conservan las87 comprobaciones SQL5F-A de transacciones/concurrencia/replays y permisos; la API delega la atomicidad a esas RPC.
 
 Estas pruebas de handler utilizan dobles de sesión/RPC; no se presentan como un piloto HTTP autenticado de mutación. La verificación de publicación y del rechazo HTTP sin sesión se registra al finalizar. Un piloto autenticado de gestión corresponde a5F-C, junto con interfaz, filtros y CSV. No se extraen credenciales del navegador ni se crean cuentas/sesiones para probar5F-B. Sin APK, GPS, datos nuevos de gestión ni Producción.
+
+## Publicacion y comprobacion remota
+
+Runtime 8082e15a5c9dafa3c7e29360a97eb07081dfd74d, Vercel success: https://vercel.com/pietros-projects-338208c7/geocercas-app-v3/2PWpkjpHQG7B4AFmuv7S531rhwsS . HTTP Preview real: detalle sin sesion401, directorio con token sintetico invalido403 y escritura sin sesion401; todos JSON seguro y no-store/private. No se usaron credenciales validas ni se crearon sesiones Auth. No se presenta esta comprobacion como piloto HTTP autenticado de escritura.
+
+Consulta final: cero filas de gestion, auditoria y journal; dos incidencias existentes. Hashes incident da67fe7a4f2f554ff6b0ab9696777a7a y settings4414ebbf42467ec9e970265d52e75261 intactos. Se mantienen las 87 pruebas SQL locales de5F-A, 238 pruebas API/regresion de5F-B y build Preview correcto. Evidencias TEST_RESULT, HTTP_RESULT y PUBLICATION_RESULT en outputs. Siguiente5F-C interfaz/piloto autenticado; no requiere SQL nuevo por esta entrega.

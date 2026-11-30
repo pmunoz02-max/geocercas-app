@@ -1,0 +1,21 @@
+{
+  "stage": "5F-B",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "runtime_commit": "8082e15a5c9dafa3c7e29360a97eb07081dfd74d",
+  "vercel": "success",
+  "tests_passed": 238,
+  "build_passed": true,
+  "http_checks": 3,
+  "authenticated_write_pilot": false,
+  "sql_applied": false,
+  "ui_implemented": false,
+  "production_changed": false,
+  "remote_final": {
+    "triage_rows": 0,
+    "triage_events": 0,
+    "triage_operations": 0,
+    "incidents": 2,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "settings_hash": "4414ebbf42467ec9e970265d52e75261"
+  }
+}
