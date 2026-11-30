@@ -26,7 +26,7 @@ CREATE FUNCTION public.create_incident_with_catalog(p_org uuid,p_actor uuid,p_op
 LANGUAGE plpgsql SECURITY DEFINER SET search_path='' SET timezone='UTC' SET lock_timeout='2s' SET statement_timeout='15s' AS $$
 DECLARE selection jsonb; prior public.incident_operations%rowtype; result jsonb; snapshot jsonb; digest text; k text;
 BEGIN
- PERFORM incident_catalog_private.authorize_capture(p_org,p_actor,true);
+ PERFORM incident_catalog_private.authorize_capture(p_org,p_actor,false);
  IF p_operation IS NULL OR p_data IS NULL OR jsonb_typeof(p_data)<>'object' OR octet_length(p_data::text)>16384
   OR p_data-ARRAY['id','geofence_id','visit_id','title','category','severity','lat','lng','accuracy_m','location_source','captured_at','observed_at','note','catalog_selection']<>'{}'::jsonb
  THEN RAISE EXCEPTION 'invalid_request' USING ERRCODE='22023'; END IF;
@@ -56,6 +56,9 @@ BEGIN
  -- Same action/body digest as legacy, but including the original catalog selection.
  digest:=encode(extensions.digest(jsonb_build_object('action','create','body',p_data)::text,'sha256'),'hex');
  PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('incidents:'||p_org::text,0));
+ -- Legacy configure takes the incident lock before updating module settings.
+ -- Take the module SHARE lock in that same order, and reauthorize before replay.
+ PERFORM incident_catalog_private.authorize_capture(p_org,p_actor,true);
  SELECT * INTO prior FROM public.incident_operations WHERE org_id=p_org AND actor_id=p_actor AND operation_id=p_operation;
  IF FOUND THEN
   IF prior.request_hash<>digest THEN RAISE EXCEPTION 'operation_conflict' USING ERRCODE='PT409'; END IF;

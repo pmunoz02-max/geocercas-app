@@ -1,7 +1,7 @@
 {
   "stage": "5D-B",
   "environment": "PostgreSQL17 isolated, synthetic fixtures, no network or published ports",
-  "passed": 51,
+  "passed": 52,
   "checks": [
     "new RPCs compile with real legacy core/evidence and 5A/5B/5D-A migrations",
     "four old RPC definitions unchanged",
@@ -40,6 +40,7 @@
     "catalog UUID cannot be reused on legacy request",
     "parallel replay returns one response",
     "one of each record after concurrent delivery",
+    "legacy configure and capture share lock order without deadlock or stale module check",
     "100-row pages keep exact order and exclusive cursor without duplicates",
     "anon cannot create through RPC",
     "anon cannot read through RPC",
@@ -55,6 +56,6 @@
     "rollback refuses used history",
     "empty rollback preserves legacy and permits reapply"
   ],
-  "sql_sha256": "4C8AFB0DEF70DCE476CB84805B5BD04979C8C7CFB6C3453C92EC1E6FCE143404",
+  "sql_sha256": "6C38C6C643E540869B0477B8BB9B3145581E4147C2C5F861BC35C8654D9AF4B8",
   "remote_sql_applied": false
 }

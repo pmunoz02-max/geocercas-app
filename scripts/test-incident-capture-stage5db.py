@@ -85,6 +85,18 @@ try:
  with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:values=list(pool.map(raw,[statement,statement]))
  assert all(v.returncode==0 for v in values) and json.loads(values[0].stdout)==json.loads(values[1].stdout);checks.append('parallel replay returns one response')
  ck('one of each record after concurrent delivery',f"SELECT (SELECT count(*) FROM public.incidents WHERE id='{u(25)}')=1 AND (SELECT count(*) FROM public.incident_catalog_selections WHERE incident_id='{u(25)}')=1 AND (SELECT count(*) FROM public.incident_observations WHERE incident_id='{u(25)}')=1 AND (SELECT count(*) FROM public.incident_events WHERE incident_id='{u(25)}')=1 AND (SELECT count(*) FROM public.incident_operations WHERE operation_id='{u(105)}')=1;")
+ # Legacy module configuration and new capture must use the same lock order.
+ configure=f"SET application_name='5db-configure-test';BEGIN;SELECT pg_advisory_xact_lock(hashtextextended('incidents:{u(1)}',0));SELECT pg_sleep(1);SELECT public.save_incident_core('{u(1)}','{u(4)}','{u(106)}','configure','{{\"enabled\":false}}');COMMIT;"
+ with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+  f=pool.submit(raw,configure)
+  for _ in range(30):
+   if q("SELECT EXISTS(SELECT FROM pg_stat_activity WHERE application_name='5db-configure-test' AND wait_event='PgSleep');")=='t':break
+   time.sleep(.03)
+  else:raise AssertionError('configuration lock not observed')
+  d=body(26);d['catalog_selection']={'category_id':u(14),'category_version':1};r=raw(create(d,op=107));a=f.result()
+ assert a.returncode==0 and r.returncode!=0 and 'module_disabled' in r.stderr,(a.stderr,r.stderr)
+ checks.append('legacy configure and capture share lock order without deadlock or stale module check')
+ q(f"UPDATE public.org_incident_settings SET enabled=true WHERE org_id='{u(1)}';")
  # Test page order/cursor with 101+ real legacy rows, not a mocked RPC.
  q(f"INSERT INTO public.incidents(id,org_id,author_id,geofence_id,geofence_name_snapshot,title,category,severity,lat,lng,location_source,captured_at,observed_at,received_at) SELECT ('00000000-0000-4000-8000-'||lpad(n::text,12,'0'))::uuid,'{u(1)}','{u(3)}','{u(10)}','Synthetic','Page','other','unknown',0,0,'gps',now(),now(),now() FROM generate_series(1000,1100)n;")
  page=obj(read());assert len(page['items'])==100;last=page['items'][-1];page2=obj(f"SET ROLE service_role;SELECT public.read_incident_with_catalog('{u(1)}','{u(3)}',NULL,'{last['received_at']}','{last['id']}');")

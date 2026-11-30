@@ -52,7 +52,7 @@ Los pendientes con versiones antiguas reciben409 category_version_conflict/subca
 
 ## Validación y límites
 
-51 comprobaciones PostgreSQL17 locales, fixture sintético con migraciones reales core/evidencias/5A/5B/5D-A y red Docker deshabilitada: compilación, cuatro RPC antiguas intactas, tracker asignado, creación atómica, replay idéntico después de renombrar/desactivar, conflicto de contenido, privacidad por autor/org, estados/versiones/padre, rollback de fallos, GPS/asignación, etiquetas falsas, revocación/roles/módulo, compatibilidad legacy y conflicto de UUID entre caminos, duplicados simultáneos con una sola incidencia/observación/evento/journal/selección, paginación, ACL cerradas y rollback protegido/reaplicación. Errores de sintaxis iniciales se corrigieron antes del resultado final.
+52 comprobaciones PostgreSQL17 locales, fixture sintético con migraciones reales core/evidencias/5A/5B/5D-A y red Docker deshabilitada: compilación, cuatro RPC antiguas intactas, tracker asignado, creación atómica, replay idéntico después de renombrar/desactivar, conflicto de contenido, privacidad por autor/org, estados/versiones/padre, rollback de fallos, GPS/asignación, etiquetas falsas, revocación/roles/módulo, compatibilidad legacy y conflicto de UUID entre caminos, duplicados simultáneos con una sola incidencia/observación/evento/journal/selección, paginación, ACL cerradas y rollback protegido/reaplicación.
 
 92 pruebas Node/API/cola/transporte aprobadas después de añadir el límite de tiempo de la RPC nueva. Build Preview correcto (2578 módulos). Sin cambios visuales: no se atribuye piloto de interfaz o Android a estas pruebas. HTTP/identidad de pruebas Node simulados; no se ha probado HTTP autenticado5D-B contra Preview ni se ha instalado SQL.
 
@@ -60,8 +60,10 @@ Baseline remoto de solo lectura: cero selecciones, una incidencia, writer/reader
 
 ## Archivo exacto y reversión
 
-SHA256 SQL **4C8AFB0DEF70DCE476CB84805B5BD04979C8C7CFB6C3453C92EC1E6FCE143404**. Archivo generado con Supabase CLI migration new y conservado en preview-releases/incidents-stage5db, fuera de migraciones automáticas. Copia exacta outputs/GEOFIELD_INCIDENTS_STAGE5DB_REVIEW.sql. No usar db push.
+SHA256 SQL **6C38C6C643E540869B0477B8BB9B3145581E4147C2C5F861BC35C8654D9AF4B8**. Archivo generado con Supabase CLI migration new y conservado en preview-releases/incidents-stage5db, fuera de migraciones automáticas. Copia exacta outputs/GEOFIELD_INCIDENTS_STAGE5DB_REVIEW.sql. No usar db push.
 
 Rollback separado elimina solo funciones5D-B, nunca datos ni tablas. Se bloquea y rechaza si ya existe una selección: el código/API y la persistencia utilizados requieren otra revisión compatible, conservando historia. Autorización de instalación no autoriza rollback. Tras aplicar: verificar ACL/metadata, pruebas RPC/permisos acotadas, hashes legacy y conciliación; luego piloto autenticado y selector5D-C. No declarar Fase5 completa.
 
 Referencias verificadas: [funciones de base de datos Supabase](https://supabase.com/docs/guides/database/functions) y [changelog](https://supabase.com/changelog.md). No se actualizó CLI/SDK como parte de esta implementación.
+
+Cierre de preparación5D-B: runtime9a332184dd0956e766d334f3ed5679321d64d253 desplegado en Preview con Vercel success. HTTP real sin credenciales devuelve401 authentication_required, sin acceso a datos; no equivale a piloto autenticado. Prueba adicional real de concurrencia local entre configure legacy y captura valida orden de bloqueos y rechazo module_disabled después de esperar, sin deadlock. Total final52 controles SQL y92 pruebas Node/API/cola/transporte; build correcto. SQL definitivo NO aplicado, SHA2566C38C6C643E540869B0477B8BB9B3145581E4147C2C5F861BC35C8654D9AF4B8. Instalación pendiente de autorización exacta; no habilitar selector antes de verificar RPC remotas.
