@@ -1,0 +1,240 @@
+{
+  "date_local": "2026-11-29",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "authorized_by_user": true,
+  "sql_sha256": "B4599EBAD4DED73CC7AD8DDB6A117E318EFD991311669D3B9EF6B3A17A313874",
+  "applied": true,
+  "migration": {
+    "name": "operations_shifts_api_stage4b_preview",
+    "version": "20261130020143"
+  },
+  "verification": {
+    "rls": [
+      {
+        "table": "operation_shift_plans",
+        "enabled": true
+      },
+      {
+        "table": "operation_shift_operations",
+        "enabled": true
+      },
+      {
+        "table": "operation_shift_events",
+        "enabled": true
+      }
+    ],
+    "counts": {
+      "plans": 0,
+      "events": 0,
+      "positions": 26644,
+      "operations": 0
+    },
+    "functions": [
+      {
+        "name": "authorize",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false
+      },
+      {
+        "name": "save_shift_plan",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=2s",
+          "statement_timeout=15s"
+        ],
+        "definer": true
+      },
+      {
+        "name": "read_shift_plans",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=2s",
+          "statement_timeout=15s"
+        ],
+        "definer": true
+      }
+    ],
+    "migration": [
+      {
+        "name": "operations_shifts_api_stage4b_preview",
+        "version": "20261130020143"
+      }
+    ],
+    "privileges": [
+      {
+        "read": false,
+        "role": "anon",
+        "table": "public.operation_shift_plans",
+        "write": false,
+        "rpc_read": false,
+        "rpc_write": false
+      },
+      {
+        "read": false,
+        "role": "anon",
+        "table": "public.operation_shift_operations",
+        "write": false,
+        "rpc_read": false,
+        "rpc_write": false
+      },
+      {
+        "read": false,
+        "role": "anon",
+        "table": "public.operation_shift_events",
+        "write": false,
+        "rpc_read": false,
+        "rpc_write": false
+      },
+      {
+        "read": false,
+        "role": "authenticated",
+        "table": "public.operation_shift_plans",
+        "write": false,
+        "rpc_read": false,
+        "rpc_write": false
+      },
+      {
+        "read": false,
+        "role": "authenticated",
+        "table": "public.operation_shift_operations",
+        "write": false,
+        "rpc_read": false,
+        "rpc_write": false
+      },
+      {
+        "read": false,
+        "role": "authenticated",
+        "table": "public.operation_shift_events",
+        "write": false,
+        "rpc_read": false,
+        "rpc_write": false
+      },
+      {
+        "read": false,
+        "role": "service_role",
+        "table": "public.operation_shift_plans",
+        "write": false,
+        "rpc_read": true,
+        "rpc_write": true
+      },
+      {
+        "read": false,
+        "role": "service_role",
+        "table": "public.operation_shift_operations",
+        "write": false,
+        "rpc_read": true,
+        "rpc_write": true
+      },
+      {
+        "read": false,
+        "role": "service_role",
+        "table": "public.operation_shift_events",
+        "write": false,
+        "rpc_read": true,
+        "rpc_write": true
+      }
+    ]
+  },
+  "transactional_checks": {
+    "create_draft": true,
+    "exact_replay": true,
+    "overlap_denied": true,
+    "versioned_update": true,
+    "publication_snapshot": true,
+    "stale_version_denied": true,
+    "altered_replay_denied": true,
+    "cancel_keeps_snapshot": true,
+    "one_event_per_version": true,
+    "unprivileged_actor_denied": true,
+    "service_role_rpc_read_and_audit": true
+  },
+  "transaction_rolled_back": true,
+  "counts_after_rollback": {
+    "plans": 0,
+    "events": 0,
+    "positions": 26644,
+    "operations": 0,
+    "asistencias": 0,
+    "attendances": 0,
+    "geofence_events": 0,
+    "attendance_events": 0
+  },
+  "denials": {
+    "anon_rpc": "42501",
+    "authenticated_rpc": "42501",
+    "service_direct_table": "42501"
+  },
+  "advisor_before": [
+    {
+      "name": "rls_enabled_no_policy",
+      "count": 52,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+    },
+    {
+      "name": "function_search_path_mutable",
+      "count": 85,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable"
+    },
+    {
+      "name": "extension_in_public",
+      "count": 3,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0014_extension_in_public"
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "count": 286,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable"
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "count": 293,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "count": 1,
+      "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection"
+    }
+  ],
+  "advisor_after": [
+    {
+      "name": "rls_enabled_no_policy",
+      "count": 54,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+    },
+    {
+      "name": "function_search_path_mutable",
+      "count": 85,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable"
+    },
+    {
+      "name": "extension_in_public",
+      "count": 3,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0014_extension_in_public"
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "count": 286,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable"
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "count": 293,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "count": 1,
+      "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection"
+    }
+  ],
+  "validation_scope": "Administrative connector RPC calls with existing eligible manager/person references; service_role detail/audit read; no new Auth sessions or users; not a web-session HTTP write pilot",
+  "no_persistent_fixture": true,
+  "no_new_ui": true,
+  "no_apk_changes": true,
+  "no_production_changes": true
+}

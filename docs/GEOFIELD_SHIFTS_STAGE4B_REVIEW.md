@@ -1,6 +1,6 @@
 # Fase 4B — API de jornadas planificadas
 
-Fecha local 2026-11-29. Solo rama Preview y Supabase mujwsfhkocsuuahlrssn. SQL propuesto NO APLICADO. SHA256 B4599EBAD4DED73CC7AD8DDB6A117E318EFD991311669D3B9EF6B3A17A313874.
+Fecha local 2026-11-29. Solo rama Preview y Supabase mujwsfhkocsuuahlrssn. SQL exacto autorizado y APLICADO: 20261130020143. SHA256 B4599EBAD4DED73CC7AD8DDB6A117E318EFD991311669D3B9EF6B3A17A313874.
 
 ## Alcance y contrato
 
@@ -47,10 +47,12 @@ No calcula asistencia validada, horas efectivamente trabajadas, retrasos/ausenci
 
 ## Despliegue y reversión
 
-Código listo para Preview; hasta autorizar/aplicar este SQL, las llamadas autorizadas al nuevo API devuelven shifts_not_ready. No se agregan permisos provisionales ni se consulta directamente la tabla 4A como fallback.
+Código publicado y SQL aplicado/verificado solo en Preview; las funciones de jornadas ya están instaladas. No se agregan permisos provisionales ni se consulta directamente la tabla 4A como fallback.
 
 SQL generado con supabase migration new y guardado en preview-releases, fuera de migraciones automáticas. ROLLBACK_EMPTY_ONLY.sql requiere tablas/operaciones/eventos vacíos y ninguna publicación, bloquea las tablas y conserva 4A. Con historia, aborta; no borra datos ni usa CASCADE. Nunca ejecutar rollback contra una entrega con historia sin otro diseño autorizado.
 
-Puerta pendiente: autorización exacta de GEOFIELD_SHIFTS_STAGE4B_REVIEW.sql exclusivamente en Preview mujwsfhkocsuuahlrssn. Después: comprobar permisos/asesores y validar contrato remoto antes de habilitar UI 4C.
+SQL exacto autorizado y aplicado/verificado exclusivamente en Preview. Siguiente puerta funcional: interfaz y piloto de sesión web 4C. No iniciados en este cierre.
 
 Cierre de validación: 716/716 pruebas de regresión completas aprobadas (incluyen las 63 de API/contrato), 62 SQL locales y build Preview aprobado. No sumar suites solapadas.
+
+2026-11-29 — SQL 4B exacto autorizado y aplicado solo en Supabase Preview mujwsfhkocsuuahlrssn: operations_shifts_api_stage4b_preview / 20261130020143. SHA256 B4599EBAD4DED73CC7AD8DDB6A117E318EFD991311669D3B9EF6B3A17A313874. RLS y cierre de acceso directo en tres tablas, RPC EXECUTE solo service_role, funciones/search_path verificados. Pasaron 11 comprobaciones RPC en transacción revertida (creación/replay/edición/publicación/snapshot/solapamiento/versión/cancelación/auditoría/denegación) y tres rechazos reales 42501 por rol. Cero planes/eventos/journal tras ROLLBACK; posiciones 26.644 y fuentes asistencia/eventos en cero conservadas. WARN de asesores iguales; INFO RLS sin políticas 52→54 por dos tablas cerradas nuevas. Sin usuarios/sesiones Auth nuevos, UI, APK ni Producción. 4B validada para SQL/RPC; piloto de escritura por sesión web e interfaz corresponde a 4C, no iniciada por este cierre. Ver GEOFIELD_SHIFTS_STAGE4B_APPLIED.json.
