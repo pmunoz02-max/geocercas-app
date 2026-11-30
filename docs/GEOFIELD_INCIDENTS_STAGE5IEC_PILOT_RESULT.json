@@ -1,0 +1,102 @@
+{
+  "photo": {
+    "id": "df0be9f6-acd0-4e7e-9585-21f29f520fb6",
+    "state": "ready",
+    "org_id": "5500b0ab-fa37-4232-89ae-31d70ccc56a9",
+    "sha256": "89132ca18532dfab93a79ccd6d5cafa335724c48a4131e1a8f7ea4e9bbf6aeaf",
+    "actor_id": "e0075bde-e518-4898-aabe-c34ecc3deb29",
+    "field_id": "q_e46bb6e1",
+    "byte_size": 987,
+    "mime_type": "image/png",
+    "created_at": "2026-11-30T21:52:00.724016+00:00",
+    "response_id": "87126f6a-1ea4-4065-86bc-15dd610ea90e",
+    "confirmed_at": "2026-11-30T21:52:01.721065+00:00"
+  },
+  "counts": {
+    "photos": 1,
+    "bindings": 3,
+    "incidents": 3,
+    "responses": 2,
+    "storage_objects": 1,
+    "photo_operations": 1,
+    "response_operations": 2
+  },
+  "hashes": {
+    "incidents": "73e159576ef78d40ae1bf6c71942ddcb",
+    "old_response": "9c05b51a51b0cee7c5e1c84ff64cc654",
+    "order_photos": "d4175c93fd141d867b1f0e5fe05cc4af"
+  },
+  "bindings": [
+    {
+      "id": "c8bd1278-a449-4964-a1c5-c511989517c1",
+      "active": true,
+      "form_id": "2238415b-bd95-4048-9ecb-02796cc9e680",
+      "revision": 3,
+      "form_version_id": "4c5230a5-aa5e-46ed-9c74-6db0b1ce005f"
+    },
+    {
+      "id": "fb8d8c16-c703-4e2b-9489-41d07db9dab3",
+      "active": false,
+      "form_id": "2238415b-bd95-4048-9ecb-02796cc9e680",
+      "revision": 2,
+      "form_version_id": "39c0eaf1-542d-4780-ae37-33cdb2d91bb0"
+    },
+    {
+      "id": "a21fa7da-1f06-41d0-847c-4d498dfffce4",
+      "active": true,
+      "form_id": "bca1d578-c86e-46f2-afc6-9e07ce68f850",
+      "revision": 1,
+      "form_version_id": "c3aae72b-3aed-46a8-97f0-967956d935d7"
+    }
+  ],
+  "new_response": {
+    "id": "87126f6a-1ea4-4065-86bc-15dd610ea90e",
+    "org_id": "5500b0ab-fa37-4232-89ae-31d70ccc56a9",
+    "answers": {
+      "q_e46bb6e1": [
+        "df0be9f6-acd0-4e7e-9585-21f29f520fb6"
+      ]
+    },
+    "form_id": "bca1d578-c86e-46f2-afc6-9e07ce68f850",
+    "actor_id": "e0075bde-e518-4898-aabe-c34ecc3deb29",
+    "binding_id": "a21fa7da-1f06-41d0-847c-4d498dfffce4",
+    "captured_at": "2026-11-30T21:51:56.324+00:00",
+    "incident_id": "122915f4-edf4-4c0c-b72d-7f016e3ec767",
+    "received_at": "2026-11-30T21:51:59.475666+00:00",
+    "schema_hash": "ee65f1764ccdde0091695ddf3e34f6ae28f9cebf92cc93752b4ccc42a1351bb0",
+    "answers_hash": "c14004e3ba23d6d5b4d70aefb82d39636a5c7f9a7d5ef989919085949bf2fd03",
+    "operation_id": "3d8f3ab4-6029-4c48-941a-200508d26cba",
+    "form_version_id": "c3aae72b-3aed-46a8-97f0-967956d935d7",
+    "binding_revision": 1,
+    "incident_version": 1,
+    "form_version_number": 1
+  },
+  "bucket_private": true,
+  "storage_matches": 1,
+  "stage": "5I-E-C",
+  "environment": "Preview mujwsfhkocsuuahlrssn",
+  "runtime_commit": "ba08333",
+  "ui": {
+    "authenticated_role": "owner",
+    "required_photo_error_verified": true,
+    "server_photo_confirmation": true,
+    "private_image_visible": true,
+    "after_reload": {
+      "visible": true,
+      "width": 256,
+      "height": 144
+    },
+    "signed_urls_persisted": false
+  },
+  "baseline_hashes_unchanged": true,
+  "tests": {
+    "passed": 208,
+    "failed": 0,
+    "visuals": 6,
+    "build_modules": 2602
+  },
+  "limitations": [
+    "Offline y Android pendientes",
+    "Recuperación tras pérdida HTTP validada en simulación, no inducida en piloto real"
+  ]
+}
