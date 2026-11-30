@@ -169,3 +169,5 @@ Cierre5H: runtime004a988ea55b73068dfc5eb9c3c2af2ac6e20242 publicado exclusivamen
 
 
 2026-11-30 — 5I-D-C implementado: captura web, validación por pregunta, historial original, hora local y journal idempotente. Sin SQL nuevo. Publicación/piloto autenticado en curso; fotos/offline/Android de incidencias aún pendientes.
+
+2026-11-30 — 5I-D-C completado en Preview: Vercel success, piloto owner autenticado con ubicación Chrome autorizada, 3 errores obligatorios, una respuesta version1 con 0/false, histórico readonly persistente tras recarga y hora local. DB: una respuesta/una operación; incidencia piloto versión1, respuestas de órdenes8. 141 pruebas y seis simulaciones visuales aprobadas. Sin SQL nuevo/APK/Producción. Fotos/offline/Android de captura de formularios de incidencias pendientes. Evidencia GEOFIELD_INCIDENTS_STAGE5IDC_PILOT_RESULT.json.

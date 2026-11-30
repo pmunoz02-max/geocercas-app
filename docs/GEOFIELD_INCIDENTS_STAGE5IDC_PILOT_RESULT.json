@@ -1,0 +1,42 @@
+{
+  "stage": "5I-D-C",
+  "preview_project": "mujwsfhkocsuuahlrssn",
+  "org_id": "5500b0ab-fa37-4232-89ae-31d70ccc56a9",
+  "runtime_commit": "a47f4716e1e33b449619d66c1950781a7ad70a97",
+  "vercel": "success",
+  "pilot": "authenticated web owner",
+  "incident_id": "122915f4-edf4-4c0c-b72d-7f016e3ec767",
+  "response_id": "7d40e7e6-55a0-42f8-96ce-3f8fe221c3c9",
+  "binding_id": "fb8d8c16-c703-4e2b-9489-41d07db9dab3",
+  "form_version_number": 1,
+  "binding_revision": 1,
+  "answers": {
+    "q_721525f6": "PILOTO 5I-D-C — Sector de prueba",
+    "q_d01ed361": 0,
+    "q_05b9b406": false
+  },
+  "captured_at": "2026-11-30T20:53:15.115Z",
+  "received_at": "2026-11-30T20:53:18.443390Z",
+  "ui_timezone": "America/Guayaquil",
+  "checks": {
+    "required_errors": 3,
+    "zero_false_readonly": true,
+    "reload_history": true,
+    "new_response_count": 1,
+    "journal_operations": 1,
+    "pilot_incident_version_unchanged": 1,
+    "order_responses_count_unchanged": 8,
+    "incidents_total": 3,
+    "bindings_total": 2,
+    "new_sql": false,
+    "production_changes": false
+  },
+  "automated_tests": 141,
+  "visual_simulations": 6,
+  "limits": [
+    "form photos pending",
+    "online web capture only",
+    "Android integration pending",
+    "tracker UI live role not exercised; API authorization tested"
+  ]
+}
