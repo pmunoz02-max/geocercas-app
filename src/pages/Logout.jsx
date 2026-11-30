@@ -2,6 +2,7 @@ import {FORMS_DB,retainFormsOnLogout} from '../lib/formsOffline';
 import {OPERATIONS_DB,retainOperationsOnLogout} from '../lib/operationsOffline';
 import {clearLogoutStorage} from '../lib/formsLogout';
 import {INCIDENT_DB,retainPendingIncidentsOnLogout} from '../lib/incidentQueue';
+import {INCIDENT_RESPONSE_DB,retainIncidentResponsesOnLogout} from '../lib/incidentResponseClient';
 import { useEffect } from "react";
 import { supabase } from "../lib/supabaseClient.js";
 
@@ -39,7 +40,7 @@ function deleteIndexedDb(name) {
   });
 }
 
-async function clearIndexedDb() {
+export async function clearIndexedDb() {
   try {
     if (!window.indexedDB) return;
 
@@ -52,6 +53,7 @@ async function clearIndexedDb() {
       await Promise.allSettled(names.map(async (name) => {
         if(name===FORMS_DB){try{if(await retainFormsOnLogout())return;}catch{return;}}
         if(name===OPERATIONS_DB){try{if(await retainOperationsOnLogout())return;}catch{return;}}
+        if(name===INCIDENT_RESPONSE_DB){try{if(await retainIncidentResponsesOnLogout())return;}catch{return;}}
         if (name === INCIDENT_DB) {
           // Keep unsent records isolated by organization/user, never credentials.
           // If checking storage fails, preserve it rather than losing field work.

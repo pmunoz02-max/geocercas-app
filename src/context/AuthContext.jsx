@@ -1,4 +1,5 @@
 import {forgetFormsIdentity,formsOfflineIdentity} from "@/lib/formsOfflineShell";
+import {clearIncidentCaptures} from "@/lib/incidentResponseOffline";
 // src/context/AuthContext.jsx
 import React, {
   createContext,
@@ -820,6 +821,7 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(async () => {
     forgetFormsIdentity();
+    try { await clearIncidentCaptures(); } catch {}
     try {
       await supabase.auth.signOut();
     } catch {}

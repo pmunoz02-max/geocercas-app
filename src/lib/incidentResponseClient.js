@@ -1,9 +1,12 @@
 import {incidentPhotoClient,packIncidentPhotos,validatePhotoCommand} from './incidentPhotoClient';
 import {authFetch} from './authFetch';
 import {createCommandJournal} from './commandJournal';
+import {storeIncidentCapture,readIncidentCapture} from './incidentResponseOffline';
 import {incidentResponseCommand,incidentResponseRead,validateIncidentResponseResult} from '../../lib/incident-form-responses';
 import {validateFormAnswers} from '../../lib/dynamic-forms';
-const journal=createCommandJournal('geofield-incident-responses-web-v1');
+export const INCIDENT_RESPONSE_DB='geofield-incident-responses-web-v1';
+const journal=createCommandJournal(INCIDENT_RESPONSE_DB);
+export const retainIncidentResponsesOnLogout=()=>journal.hasRecords();
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
 export function incidentResponseClient(org,user,incident,fetcher=authFetch){
  if(![org,user,incident].every(uuid))throw Error('identity_changed');
@@ -27,18 +30,29 @@ export function incidentResponseClient(org,user,incident,fetcher=authFetch){
  }
  async function send(entry,signal){validate(entry);const result=await request({},entry.body,signal);try{for(const photo of entry.photos||[])await photosApi.upload(photo,signal);}catch(e){e.responseConfirmed=true;e.photosPending=true;throw e;}
   try{await journal.confirm(scope,entry.body.operation_id);}catch(e){e.responseConfirmed=true;e.photosPending=false;throw e;}return result.response;}
+ async function reserve(context,answers,selectedPhotos=[],extra={}){
+   const validation=validateFormAnswers(context.version.definition,answers);if(!validation.ok)throw Object.assign(Error('invalid_form_data'),{issues:validation.errors});
+   const refs=context.version.definition.fields.filter(f=>f.type==='photo').flatMap(f=>(answers[f.id]||[]).map(id=>({id,field:f.id})));
+   if(refs.length&&context.photos_supported!==true)throw Error('form_photos_not_supported');
+   if(refs.length!==selectedPhotos.length||refs.some(r=>!selectedPhotos.some(p=>p.id===r.id&&p.field_id===r.field)))throw Error('photo_bytes_required');
+   const d=incidentResponseCommand({id:crypto.randomUUID(),incident_id:incident,incident_version:context.incident.version,binding_id:context.binding.id,binding_revision:context.binding.revision,form_id:context.binding.form_id,form_version_id:context.version.id,schema_hash:context.version.schema_hash,answers:structuredClone(answers),captured_at:new Date().toISOString()});
+   const photos=await packIncidentPhotos(org,incident,d.id,selectedPhotos);const body={org_id:org,operation_id:crypto.randomUUID(),action:'submit',data:d},reserved=await journal.reserve(scope,body,{...extra,photos});if(reserved.existing)throw Error('pending_command');return reserved.command;
+ }
  return {
+  // Foundation only: the offline shell/UI and native transport are separate stages.
+  prepareOffline:async signal=>{if(navigator.onLine===false)throw Error('offline');const value=await request({mode:'capture'},null,signal);return storeIncidentCapture(org,user,incident,value);},
+  preparedOffline:()=>readIncidentCapture(org,user,incident),
+  queueOffline:async(preparedId,answers,selectedPhotos=[])=>{
+   if(window.Android||window.AndroidBridge||window.GeoFieldIncidents)throw Error('web_session_required');
+   const prepared=await readIncidentCapture(org,user,incident);if(!prepared||prepared.id!==preparedId)throw Error('offline_capture_required');
+   return reserve(prepared.context,answers,selectedPhotos,{prepared_id:prepared.id,prepared_at:prepared.prepared_at,context:prepared.context,origin:'prepared-offline'});
+  },
   pending:async()=>{const p=await journal.pending(scope);return p?validate(p):null;},archives:()=>journal.archives(scope),archive:()=>journal.archive(scope),
   photoList:photosApi.list,photoUrl:photosApi.url,
   list:(cursor,signal)=>request({mode:'list',...(cursor||{})},null,signal),capture:signal=>request({mode:'capture'},null,signal),detail:(id,signal)=>request({mode:'detail',id},null,signal),
   write:async(context,answers,signal,selectedPhotos=[])=>{
    if(navigator.onLine===false)throw Error('offline');
-   const validation=validateFormAnswers(context.version.definition,answers);if(!validation.ok)throw Object.assign(Error('invalid_form_data'),{issues:validation.errors});
-   const refs=context.version.definition.fields.filter(f=>f.type==='photo').flatMap(f=>(answers[f.id]||[]).map(id=>({id,field:f.id})));
-   if(refs.length&&context.photos_supported!==true)throw Error('form_photos_not_supported');
-   if(refs.length!==selectedPhotos.length||refs.some(r=>!selectedPhotos.some(p=>p.id===r.id&&p.field_id===r.field)))throw Error('photo_bytes_required');
-   const d=incidentResponseCommand({id:crypto.randomUUID(),incident_id:incident,incident_version:context.incident.version,binding_id:context.binding.id,binding_revision:context.binding.revision,form_id:context.binding.form_id,form_version_id:context.version.id,schema_hash:context.version.schema_hash,answers,captured_at:new Date().toISOString()});
-   const photos=await packIncidentPhotos(org,incident,d.id,selectedPhotos);const body={org_id:org,operation_id:crypto.randomUUID(),action:'submit',data:d},reserved=await journal.reserve(scope,body,{photos});if(reserved.existing)throw Error('pending_command');return send(reserved.command,signal);
+   return send(await reserve(context,answers,selectedPhotos),signal);
   },
   resume:async(entry,signal)=>{if(navigator.onLine===false)throw Error('offline');return send(entry,signal);}
  };
