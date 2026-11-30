@@ -2,7 +2,7 @@
 
 ## Estado
 
-Entrega preparada para Preview mujwsfhkocsuuahlrssn. SQL de revisión fuera de migrations automáticas; no aplicado. Requiere autorización concreta. Sin cambios de UI de fotos, offline, Android, usuarios, GPS o Producción. 5I-E-A ya está aplicada y permanece cerrada.
+SQL exacto autorizado y aplicado en Preview mujwsfhkocsuuahlrssn, migración20261130212501. Archivo conservado fuera de migrations automáticas. Los párrafos de preparación y publicación siguientes registran la evidencia previa. Sin cambios de UI de fotos, offline, Android, usuarios, GPS o Producción. 5I-E-A ya está aplicada y permanece cerrada.
 
 ## Contrato web
 
@@ -43,3 +43,12 @@ Baseline remoto solo lectura: incidencias3/respuestas1/operaciones de respuestas
 Resultado SQL final: 61 comprobaciones aprobadas. SHA256 exacto: `d02bb2c3e31e2ac5190d1db5c864872d1f74314817a2ab9dd7e6aae2fcb70f94`. Incluye atomicidad forzada, concurrencia idéntica, recuperación de reserva pendiente tras cierre/desactivación, revocación, journal inmutable y rollback vacío/no vacío. SQL sin aplicar.
 
 Publicación final confirmada: runtime `2fafef6b67dd185584b59327507ffda0c635ffe2` en Preview, Vercel success. HTTP real GET/POST sin sesión401, DELETE405. No hubo carga de fotos ni SQL remoto nuevo. RPC/journal5I-E-B siguen pendientes de autorización y aplicación; interfaz y piloto de fotos pendientes5I-E-C.
+
+
+## Aplicación autorizada y verificada — 2026-11-30
+
+Migración20261130212501 incidents_form_photo_api_stage5ieb_preview aplicada solo en Preview. SHA256 exacto d02bb2c3e31e2ac5190d1db5c864872d1f74314817a2ab9dd7e6aae2fcb70f94. Journal RLS sin políticas/grants directos y tres RPC service-only con search_path vacío, timezoneUTC y límites2s/15s verificados. Helpers privados invoker sin ejecución concedida; trigger inmutable presente. Capacidad photos_supported=true confirmada mediante RPC real sobre el piloto existente.
+
+Doce comprobaciones remotas en transacción revertida: seis denegaciones RPC anon/authenticated, tres denegaciones SELECT directo al journal incluyendo service_role, lectura autorizada vacía, confirmación sin reserva rechazada y reserva fuera de manifiesto rechazada. Al terminar, fotos/operaciones/objetos0. Hashes de incidencias/respuestas/vínculos y funciones públicas anteriores intactos. Comparación del advisor sin avisos nuevos (no implica ausencia de hallazgos previos). 61 pruebas SQL locales y205 API/regresión anteriores conservadas.
+
+La API y base están disponibles; no se realizó una subida real en este turno. Interfaz y piloto HTTP autenticado de fotos pendientes5I-E-C. Sin fotos personales, GPS, APK ni Producción.

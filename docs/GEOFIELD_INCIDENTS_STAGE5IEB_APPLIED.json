@@ -1,0 +1,36 @@
+{
+  "stage": "5I-E-B",
+  "status": "applied_verified",
+  "project": "mujwsfhkocsuuahlrssn",
+  "migration": "20261130212501",
+  "migration_name": "incidents_form_photo_api_stage5ieb_preview",
+  "sql_sha256": "d02bb2c3e31e2ac5190d1db5c864872d1f74314817a2ab9dd7e6aae2fcb70f94",
+  "checks": {
+    "journal_rls": true,
+    "journal_policies": 0,
+    "direct_grants": false,
+    "service_only_rpcs": 3,
+    "rpc_search_path_empty": true,
+    "rpc_timezone": "UTC",
+    "rpc_lock_timeout": "2s",
+    "rpc_statement_timeout": "15s",
+    "photos_supported": true,
+    "incidents_unchanged": true,
+    "responses_unchanged": true,
+    "bindings_unchanged": true,
+    "prior_public_functions_unchanged": true,
+    "photos": 0,
+    "photo_operations": 0,
+    "objects": 0,
+    "remote_rolled_back_checks": 12,
+    "local_sql_checks": 61,
+    "api_regression_tests": 205,
+    "security_notices_added": 0
+  },
+  "limits": [
+    "No actual Storage upload in this application turn",
+    "UI and authenticated photo pilot pending 5I-E-C",
+    "offline and Android pending"
+  ],
+  "production_changes": false
+}
