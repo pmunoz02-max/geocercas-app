@@ -1,12 +1,12 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado actualizado 2026-11-29: pilotos Operations 1D/1E y formularios 2B–2C-C validados en Preview dentro de su alcance documentado. 3A aplicada y pilotos 3B/3C confirmados: lectura, mapa, cuadrícula y huella GPS. 4A aplicada y verificada como fundación cerrada; 4B SQL/API instalados y RPC verificadas; 4C interfaz y piloto web autenticado validados; fichajes, offline/Android y clasificación pendientes. Producción sin cambios.
+Estado actualizado 2026-11-30: Operations 1D/1E y formularios 2B–2C-C validados dentro del alcance registrado; 3A/3B/3C y 4A/4B/4C web verificadas. 4D v2 experimental publicada y consulta web validada; prueba física diferida por el usuario. Fase4 parcial: fichajes y jornadas offline/Android pendientes. Se prepara 5A (catálogos universales de Incidencias), sin SQL remoto. Producción sin cambios.
 
 ## Objetivo y alcance
 
 Evolucionar GeoField GPS a gestión y productividad universal de operaciones de campo.
-Agricultura, seguridad, construcción, mantenimiento, servicios técnicos, logística y activos
+Agricultura, seguridad, construcción, mantenimiento, servicios técnicos, logística, flotas de vehículos y activos
 son configuraciones del producto, no aplicaciones ni esquemas independientes.
 La primera oportunidad es registrar avances del personal sin maquinaria, complementando
 Wialon/Hecterra sin exigir que el cliente reemplace esos sistemas.
@@ -130,12 +130,12 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 1A | Fundación cerrada, cuatro tablas y referencias | SQL revisado, prueba aislada, autorización exacta | Aplicada/verificada en Preview; 20261127230339 |
 | 1B | RPC/API de unidades y órdenes | Autenticación, roles, concurrencia, denegaciones | Validada: correctivo 20261127234748 y 17 comprobaciones HTTP aprobadas |
 | 1C | Ejecución individual, avances y validación | Idempotencia y estados auditables | Aplicada 20261128034255; 34 comprobaciones HTTP aprobadas y fixtures retirados |
-| 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | SQL 20261128043707 y 47 comprobaciones HTTP aprobadas; revisión visual y Android físico pendientes |
+| 1D | UI, offline, fotos y Android Preview | Prueba física, i18n y regresión GPS | Pilotos físicos online/offline, fotos, persistencia y sincronización validados dentro del alcance registrado |
 | 1E | Cuadrillas e informe piloto | No doble conteo, validación del cliente | Piloto validado en Preview: vínculo, CSV, renombrado y cierre de pertenencia |
-| 2 | Formularios versionados | Respuestas offline y condiciones | Fundación 2A aplicada/verificada en Preview (20261128152834); API/editor/respuestas pendientes de 2B |
+| 2 | Formularios versionados | Respuestas offline y condiciones | 2A/2B/2C aplicadas; editor, versiones, respuestas, fotos, offline y piloto Android v24 validados en el alcance registrado |
 | 3 | Cobertura geográfica | Calidad GPS, huecos y desconocidos | 3A aplicada; pilotos 3B/3C confirmados; contexto histórico y dimensiones futuras pendientes |
-| 4 | Jornadas y clasificación | Evidencia de campo y confianza | 4A/4B aplicadas; 4C web y piloto validados; fichajes/offline/Android y clasificación pendientes |
-| 5 | Incidencias universales | Historial compatible y permisos | Pendiente |
+| 4 | Jornadas y clasificación | Evidencia de campo y confianza | Parcial: 4C web y 4D v2 experimental verificadas; piloto físico diferido, fichajes/offline/Android pendientes |
+| 5 | Incidencias universales | Historial compatible y permisos | 5A preparada: catálogos cerrados; SQL exacto pendiente de autorización |
 | 6 | Productividad y reportes | Fuente, unidades y exportación íntegra | Pendiente |
 | 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | Pendiente |
 | 8 | Monetización | Costos y adopción medidos | Pendiente |
@@ -282,4 +282,7 @@ Cierre 4D inicial 2026-11-30: 58/58 pruebas focalizadas finales aprobadas, inclu
 
 
 2026-11-30 — Ajuste 4D v2 publicado como 8e34641 (Vercel success) y consulta owner verificada en Preview. Misma ventana histórica:387 puntos,383 aceptados,4 excluidos, aviso383 sin estado de simulación conocido y cuadrícula119 conservados. Nuevas112 ventanas:19 sin desplazamiento neto detectable,2 lentas,38 rápidas,43 no clasificables,10 insuficientes; son etiquetas heurísticas no validadas físicamente. Detalle muestra ventana30,01 s y resto9,97 s, fechas locales descendentes; paginación100→112 sin truncar cálculo, botón final desaparece. 96 pruebas relevantes y build aprobados. Solo lectura; sin SQL/APK/Producción. Evidencia GEOFIELD_MOVEMENT_STAGE4D_V2_WEB_PILOT_RESULT.json. Siguiente: contraste físico documentado con reposo y caminata conocidos; no inferir trabajo/asistencia.
+
+
+2026-11-30 — Usuario difiere prueba física4D y pide continuar plan maestro. Se mantiene Fase4 parcial y se prepara5A: dos catálogos cerrados de categorías/subcategorías universales por organización, adecuados también para flotas. Auditoría viva metadata/RLS/grants/constraints/índices/triggers/RPC, sin contenido personal. Cero cambios a incidencias/RPC/historial existentes; tablas nuevas aún ausentes. 52 comprobaciones SQL locales PostgreSQL17 y 33 pruebas de regresión aprobadas. SQL exacto pendiente de autorización, SHA256 DEA7BCF6CF70E942C9E131F7A576C4199415232C711A93209D81FD6265E6B059. Sin SQL remoto, UI, APK, facturación ni Producción. Detalle GEOFIELD_INCIDENTS_STAGE5A_REVIEW.md.
 
