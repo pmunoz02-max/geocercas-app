@@ -1,0 +1,22 @@
+{
+  "stage": "5I-D-A",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "sql_applied": false,
+  "sql_sha256": "85832d578757d97993efa545e6eb694a90152d93da2e98ece84d9d80aa382257",
+  "local_checks": 68,
+  "remote_readonly_after": {
+    "bindings": 1,
+    "incidents": 2,
+    "bindings_hash": "711aa645e816493c7e5f19cfd0df7704",
+    "binding_events": 3,
+    "incidents_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "binding_operations": 3,
+    "order_responses_hash": "310c4eab207d372e7b68e4fbe6337482",
+    "public_functions_hash": "eeb6372d9d927f4eb50361999de1194c",
+    "response_table_absent": true,
+    "existing_order_responses": 8
+  },
+  "previous_baseline_matches": true,
+  "production_changed": false,
+  "capture_api_available": false
+}
