@@ -1,0 +1,60 @@
+{
+  "simulation": true,
+  "map_tiles_mocked": true,
+  "checks": [
+    {
+      "size": "desktop",
+      "lang": "es",
+      "filters_combined": true,
+      "empty_export_disabled": true,
+      "csv_downloaded": true,
+      "no_page_errors": true,
+      "no_page_overflow": true
+    },
+    {
+      "size": "desktop",
+      "lang": "en",
+      "filters_combined": true,
+      "empty_export_disabled": true,
+      "csv_downloaded": true,
+      "no_page_errors": true,
+      "no_page_overflow": true
+    },
+    {
+      "size": "desktop",
+      "lang": "fr",
+      "filters_combined": true,
+      "empty_export_disabled": true,
+      "csv_downloaded": true,
+      "no_page_errors": true,
+      "no_page_overflow": true
+    },
+    {
+      "size": "mobile",
+      "lang": "es",
+      "filters_combined": true,
+      "empty_export_disabled": true,
+      "csv_downloaded": true,
+      "no_page_errors": true,
+      "no_page_overflow": true
+    },
+    {
+      "size": "mobile",
+      "lang": "en",
+      "filters_combined": true,
+      "empty_export_disabled": true,
+      "csv_downloaded": true,
+      "no_page_errors": true,
+      "no_page_overflow": true
+    },
+    {
+      "size": "mobile",
+      "lang": "fr",
+      "filters_combined": true,
+      "empty_export_disabled": true,
+      "csv_downloaded": true,
+      "no_page_errors": true,
+      "no_page_overflow": true
+    }
+  ]
+}
