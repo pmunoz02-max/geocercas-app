@@ -1,0 +1,29 @@
+import {authFetch} from './authFetch';
+import {createCommandJournal} from './commandJournal';
+import {catalogCommand} from '../../lib/incident-catalog';
+const journal=createCommandJournal('geofield-incident-catalog-web-v1');
+const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
+const same=(a,b)=>JSON.stringify(Object.entries(a).sort(([a],[b])=>a.localeCompare(b)))===JSON.stringify(Object.entries(b).sort(([a],[b])=>a.localeCompare(b)));
+export function incidentCatalogClient(org,user,fetcher=authFetch){
+ if(!uuid(org)||!uuid(user))throw Error('identity_changed');
+ const scope=JSON.stringify([org,user]);
+ function row(item,entity){if(!item||item.org_id!==org||!uuid(item.id)||!Number.isSafeInteger(item.version)||item.version<1||item.version>999999999999999||typeof item.active!=='boolean'||typeof item.code!=='string'||!/^[a-z][a-z0-9_]{0,63}$/.test(item.code)||typeof item.label_es!=='string'||!item.label_es.trim()||(entity==='subcategory'&&!uuid(item.category_id)))throw Error('invalid_response');}
+ function row(item,entity){if(!item||item.org_id!==org||typeof item.id!=='string'||!Number.isSafeInteger(item.version)||item.version<1||typeof item.active!=='boolean'||typeof item.label_es!=='string'||(entity==='subcategory'&&typeof item.category_id!=='string'))throw Error('invalid_response');return item;}
+ async function request(query={},body=null,signal){
+  if(window.AndroidBridge||window.Android)throw Error('forbidden');
+  const abort=new AbortController(),stop=()=>abort.abort();signal?.addEventListener('abort',stop,{once:true});if(signal?.aborted)stop();let timer;
+  try{return await Promise.race([(async()=>{const r=await fetcher('/api/incident-catalog'+(body?'':'?'+new URLSearchParams({org_id:org,...query})),{...(body?{method:'POST',body:JSON.stringify(body)}:{}),signal:abort.signal,headers:{'Content-Type':'application/json','x-incident-catalog-user':user}});let value;try{value=await r.json();}catch{throw Error('invalid_response');}if(!r.ok)throw Object.assign(Error(value.error||'request_failed'),{status:r.status});if(value?.schema_version!==1||value.kind!=='incident_catalog')throw Error('invalid_response');return value;})(),new Promise((_,reject)=>{timer=setTimeout(()=>{abort.abort();reject(Error(body?'uncertain_result':'read_timeout'));},35000);})]);}
+  finally{clearTimeout(timer);signal?.removeEventListener('abort',stop);}
+ }
+ async function page(query,signal){const p=await request(query,null,signal);if(p.manager!==true)throw Error('forbidden');if(p.entity!==query.entity||!Array.isArray(p.items)||p.items.length>100||typeof p.has_more!=='boolean'||p.has_more!==!!p.next_cursor)throw Error('invalid_response');const ids=new Set();for(const [n,v] of p.items.entries()){row(v,query.entity);if(ids.has(v.id)||(n&&v.id<=p.items[n-1].id)||(query.category_id&&v.category_id!==query.category_id)||(query.after&&v.id<=query.after))throw Error('invalid_response');ids.add(v.id);}if(p.has_more&&(!p.items.length||p.next_cursor.after!==p.items.at(-1).id))throw Error('invalid_response');return p;}
+ async function events(entity,id,before,signal){const p=await request({entity,mode:'events',id,...(before?{before_version:String(before)}:{})},null,signal);if(p.manager!==true||p.entity!==entity||!Array.isArray(p.items)||p.items.length>100||typeof p.has_more!=='boolean'||p.has_more!==!!p.next_cursor)throw Error('invalid_response');for(let n=0;n<p.items.length;n++){const v=p.items[n];if(v.org_id!==org||v.entity!==entity||(entity==='category'?v.category_id:v.subcategory_id)!==id||!Number.isSafeInteger(v.version)||v.version<1||(n&&v.version!==p.items[n-1].version-1)||(before&&v.version>=before))throw Error('history_changed');row(v.after_state,entity);if(v.after_state.id!==id||v.after_state.version!==v.version)throw Error('history_changed');}if((before>1&&(!p.items.length||p.items[0].version!==before-1))||(!p.has_more&&p.items.length&&p.items.at(-1).version!==1)||(p.has_more&&(!p.items.length||p.next_cursor.before_version!==p.items.at(-1).version)))throw Error('history_changed');return p;}
+ async function send(command,signal,resume){if(command.scope!==scope||command.body.org_id!==org)throw Error('identity_changed');try{const p=await request({},command.body,signal);if(p.operation_id!==command.body.operation_id||p.entity!==command.body.entity||p.item?.id!==command.body.data.id)throw Error('invalid_response');row(p.item,p.entity);try{await journal.confirm(scope,command.body.operation_id);}catch{throw Error('uncertain_result');}return p.item;}catch(e){if(!resume&&[400,401,403,404,409,422].includes(e.status)&&e.message!=='operation_conflict')await journal.confirm(scope,command.body.operation_id);throw e;}}
+ return {
+  pending:()=>journal.pending(scope),archives:()=>journal.archives(scope),archive:()=>journal.archive(scope),
+  list:(entity,category,cursor,signal)=>page({entity,...(category?{category_id:category}:{}),...(cursor?{after:cursor}:{})},signal),
+  events,
+  detail:async(entity,id,signal)=>{const p=await request({entity,mode:'detail',id},null,signal);if(p.manager!==true||p.entity!==entity||p.item?.id!==id)throw Error('invalid_response');row(p.item,entity);const e=await events(entity,id,null,signal);if(!e.items.length||e.items[0].version!==p.item.version||!same(e.items[0].after_state,p.item))throw Error('history_changed');return {item:p.item,events:e.items,cursor:e.next_cursor?.before_version||null};},
+  write:async(entity,action,data,signal)=>{if(navigator.onLine===false)throw Error('offline');const normalized=catalogCommand(entity,action,data),body={org_id:org,operation_id:crypto.randomUUID(),entity,action,data:normalized};const r=await journal.reserve(scope,body);if(r.existing)throw Error('pending_command');return send(r.command,signal,false);},
+  resume:async(command,signal)=>{if(navigator.onLine===false)throw Error('offline');return send(command,signal,true);}
+ };
+}
