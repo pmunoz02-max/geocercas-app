@@ -4,6 +4,8 @@ import {historicalCategory, incidentSelectionWords} from '../lib/incidentSelecti
 import {incidentTriageWords} from '../lib/incidentTriageWords';
 import {loadManagementIncidentReport,incidentResponsibleName,incidentResponsibleOptions,noIncidentResponsible,managementCsvHeaders,managementCsvValues,managementReportWords} from '../lib/incidentManagementReport';
 import {IncidentMap, IncidentObservationChart} from './IncidentVisualizations';
+import IncidentConcentration from './IncidentConcentration';
+import {concentrationWords} from '../lib/incidentConcentration';
 
 const copy = {
  es: {title:'Reportes',load:'Generar / actualizar reporte',from:'Desde',to:'Hasta',author:'Registrado por',all:'Todos',search:'Buscar por título',clear:'Limpiar filtros',export:'Exportar CSV',total:'Resultados',scope:'Fecha de observación · hora local del navegador. Reporte de registros sincronizados. Pulsa Generar para consultar el historial.',error:'No se pudo completar el reporte. Revisa la conexión y vuelve a generar.',limit:'El historial supera 10.000 registros. Solicita un reporte por períodos al administrador.',invalid:'La fecha Desde debe ser anterior o igual a Hasta.',loaded:'Consulta realizada',previous:'Anterior',next:'Siguiente',unknown:'Usuario',empty:'Sin resultados para estos filtros.'},
@@ -15,6 +17,8 @@ export default function IncidentReports({org,user,request,words:w,language,onOpe
  const lang=language?.slice(0,2)||'es';
  const mw={...(managementReportWords[lang]||managementReportWords.es),priorities:(incidentTriageWords[lang]||incidentTriageWords.es).priorities};
  const [reportMeta,setReportMeta]=useState(null);
+ const [mapView,setMapView]=useState('markers');
+ const concentrationText=concentrationWords[lang]||concentrationWords.es;
  const selectionWords=incidentSelectionWords[lang]||incidentSelectionWords.es;
  const text = copy[language?.slice(0,2)] || copy.es;
  const [rows,setRows] = useState(null);
@@ -74,7 +78,8 @@ export default function IncidentReports({org,user,request,words:w,language,onOpe
   {invalid&&<p role="alert" className="text-red-700">{text.invalid}</p>}
   <div className="flex flex-wrap gap-3"><button className={button} onClick={()=>{setFilters(emptyFilters);setPage(0);}}>{text.clear}</button><button className={button} disabled={busy||!rows||!!invalid||!filtered.length||(management&&!reportMeta)} onClick={download}>{text.export}</button></div>
   {rows&&<><p className="font-semibold">{text.total}: {filtered.length}</p><div className="flex flex-wrap gap-4 text-sm">{Object.entries(w.states).map(([state,label])=><span key={state}>{label}: {filtered.filter(row=>row.status===state).length}</span>)}</div>
-   {filtered.length>0&&<IncidentMap management={management} rows={filtered} words={w} language={language} onOpen={onOpen}/>}
+   {management&&<label className="block">{concentrationText.view}<select aria-label={concentrationText.view} className={input} value={mapView} onChange={e=>setMapView(e.target.value)}><option value="markers">{concentrationText.markers}</option><option value="grid">{concentrationText.grid}</option></select></label>}
+   {management&&mapView==='grid'?<IncidentConcentration rows={filtered} complete={!!reportMeta&&!busy&&!error&&!invalid} language={language} metadata={{...reportMeta,filters}}/>:filtered.length>0&&<IncidentMap management={management} rows={filtered} words={w} language={language} onOpen={onOpen}/>}
    {!!filtered.length&&<div className="overflow-x-auto"><table className={management?"min-w-[1000px] w-full text-left text-sm":"w-full text-left text-sm"}><thead className="bg-emerald-50 text-slate-900"><tr>{[w.name,w.observed,w.plot,text.author,w.category,w.severity,w.status,...(management?[mw.priority,mw.person,mw.version]:[])].map(label=><th className="p-2 border-b" key={label}>{label}</th>)}</tr></thead><tbody>{filtered.slice(page*50,page*50+50).map(row=><tr key={row.id}><td className="p-2 border-b"><button className="text-emerald-800 underline" onClick={()=>onOpen(row.id)}>{row.title}</button></td>{[stamp(row.observed_at),row.geofence_name_snapshot,names.get(row.author_id),categoryLabel(row),w.severities[row.severity],w.states[row.status],...(management?[mw.priorities[row.management.priority],incidentResponsibleName(row)||mw.none,row.management.version]:[])].map((cell,index)=><td className="p-2 border-b" key={index}>{cell}</td>)}</tr>)}</tbody></table></div>}
    {filtered.length>50&&<div className="flex items-center gap-3"><button className={button} disabled={page===0} onClick={()=>setPage(page-1)}>{text.previous}</button><span>{page+1} / {Math.ceil(filtered.length/50)}</span><button className={button} disabled={(page+1)*50>=filtered.length} onClick={()=>setPage(page+1)}>{text.next}</button></div>}
    <IncidentObservationChart rows={filtered} language={language} empty={text.empty}/>
