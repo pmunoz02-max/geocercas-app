@@ -1,0 +1,13 @@
+{
+  "download": "C:\\Users\\pmuno\\Downloads\\incidencias-2026-11-30.csv",
+  "checks": {
+    "one_filtered_row": true,
+    "source_catalog": true,
+    "original_category": true,
+    "original_subcategory": true,
+    "category_version": true,
+    "subcategory_version": true,
+    "category_id": true,
+    "subcategory_id": true
+  }
+}

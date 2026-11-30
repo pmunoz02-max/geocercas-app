@@ -1,0 +1,25 @@
+{
+  "stage": "5E",
+  "environment": "Preview",
+  "org_id": "5500b0ab-fa37-4232-89ae-31d70ccc56a9",
+  "session_role": "owner",
+  "authenticated_pilot": "passed",
+  "checks": {
+    "all_incidents": 2,
+    "catalog_filter_results": 1,
+    "catalog_closed_count": 1,
+    "subcategory_selected": true,
+    "legacy_other_results": 1,
+    "legacy_detected_count": 1,
+    "clear_filters_restores_two": true,
+    "map_popup_original_names": true,
+    "detail_original_names": true,
+    "csv_download_and_content": true
+  },
+  "catalog_names": "PILOTO 5D-C — Flotas / PILOTO 5D-C — Neumáticos",
+  "sql_applied": false,
+  "new_incidents": 0,
+  "gps_requested": false,
+  "production_changed": false,
+  "tool_note": "Download completed; browser download event timed out. Verified actual downloaded CSV using its local file and finished UI checks through native Chrome."
+}

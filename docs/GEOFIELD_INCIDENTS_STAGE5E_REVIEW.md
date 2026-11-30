@@ -11,3 +11,10 @@ Validación: 73 pruebas de lógica/API y 2 de interfaz aprobadas; repetición fi
 Producción conserva la consulta anterior y sus columnas CSV. La nueva lectura se activa únicamente en desarrollo o preview.tugeocercas.com, excluyendo puentes Android. Sin APK, SQL ni escrituras en Supabase. Fase 5 permanece parcial: prioridad, responsable y acciones/resolución ampliadas están pendientes. Piloto autenticado específico de 5E pendiente de comprobación en Preview.
 
 Publicacion: primer intento rechazado por una insercion con codificacion no UTF-8; corregida en cbf14a02fd0c486fb649fb70a9f11d142685e505. Compilacion local y 11 pruebas finales repetidas correctamente tras la correccion. Vercel success confirmado para cbf14a02fd0c486fb649fb70a9f11d142685e505: https://vercel.com/pietros-projects-338208c7/geocercas-app-v3/BvrUt74N8NBYWp5tDRENH5WBuBmD .
+
+
+## Piloto web autenticado confirmado
+
+2026-11-30, sesion owner existente de Test Limite Org en Preview. Reporte completo: dos incidencias. Filtro catalogo: una cerrada; subcategoria Neumaticos seleccionada y CSV descargado. Filtro anterior Otro: una detectada, sin mezclar la incidencia universal. Limpiar filtros restituye dos. Marcador y detalle muestran los nombres originales Flotas / Neumaticos. CSV real comprobado: una fila, procedencia catalog, IDs exactos, versiones 1/1 y etiquetas originales; no contiene el nombre posterior Flotas revisadas. No se copian coordenadas al registro de evidencia.
+
+La espera automatica del evento de descarga agoto su tiempo y desconecto la extension; la descarga si termino. Se verifico el archivo local y las comprobaciones restantes se completaron mediante la UI nativa de Chrome. No se crearon incidencias, sesiones Auth ni se solicito GPS. Sin SQL ni Produccion. Evidencias GEOFIELD_INCIDENTS_STAGE5E_WEB_PILOT_RESULT.json y GEOFIELD_INCIDENTS_STAGE5E_CSV_PILOT_RESULT.json. El pendiente de piloto especifico de 5E queda resuelto; Fase 5 completa sigue pendiente.
