@@ -1,0 +1,65 @@
+{
+  "simulation": true,
+  "checks": [
+    {
+      "size": "desktop",
+      "lang": "es",
+      "red_validation": true,
+      "lost_response_replayed_identically": true,
+      "one_binding": true,
+      "three_revisions": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "desktop",
+      "lang": "en",
+      "red_validation": true,
+      "lost_response_replayed_identically": true,
+      "one_binding": true,
+      "three_revisions": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "desktop",
+      "lang": "fr",
+      "red_validation": true,
+      "lost_response_replayed_identically": true,
+      "one_binding": true,
+      "three_revisions": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "mobile",
+      "lang": "es",
+      "red_validation": true,
+      "lost_response_replayed_identically": true,
+      "one_binding": true,
+      "three_revisions": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "mobile",
+      "lang": "en",
+      "red_validation": true,
+      "lost_response_replayed_identically": true,
+      "one_binding": true,
+      "three_revisions": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "mobile",
+      "lang": "fr",
+      "red_validation": true,
+      "lost_response_replayed_identically": true,
+      "one_binding": true,
+      "three_revisions": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    }
+  ]
+}
