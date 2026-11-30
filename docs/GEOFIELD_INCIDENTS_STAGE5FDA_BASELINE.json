@@ -1,0 +1,19 @@
+{
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "proposal_applied": false,
+  "reader_exists": false,
+  "incidents": 2,
+  "triage_rows": 1,
+  "triage_events": 2,
+  "triage_operations": 2,
+  "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+  "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+  "advisors": {
+    "total": 6,
+    "levels": {
+      "INFO": 1,
+      "WARN": 5
+    },
+    "scope": "Existing Preview only; proposed SQL not applied"
+  }
+}
