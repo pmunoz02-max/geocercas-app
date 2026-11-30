@@ -9,11 +9,20 @@ export const removeIncidentEntry=entry=>transact('readwrite',s=>s.delete(entry.k
 export const cacheIncidentContext=(scope,value)=>transact('readwrite',s=>s.put({key:scope+':context',value:{...value,items:[],next:null}}));
 export const cachedIncidentContext=async scope=>(await transact('readonly',s=>s.get(scope+':context')))?.value;
 export const clearIncidentContext=scope=>transact('readwrite',s=>s.delete(scope+':context'));
+export const cacheIncidentCatalog=(scope,parent,value)=>transact('readwrite',s=>s.put({key:scope+':catalog:'+parent,scope,kind:'catalog',value}));
+export const cachedIncidentCatalog=async(scope,parent)=>(await transact('readonly',s=>s.get(scope+':catalog:'+parent)))?.value;
+export const markIncidentEntry=(entry,error)=>transact('readwrite',s=>s.put({...entry,error}));
+export const archiveIncidentEntry=entry=>transact('readwrite',s=>s.put({...entry,kind:'archive',archived_at:new Date().toISOString()}));
+export const incidentArchives=async scope=>(await transact('readonly',s=>s.getAll())).filter(x=>x.scope===scope&&x.kind==='archive');
 // Always replay the same operation and evidence IDs. Never discard the local photos until all acknowledgements arrive.
 export async function deliverIncident(entry,api,active=()=>true){
  if(!active())throw Error('session_changed');
  const result=await api(entry.operation);
  if(result?.ok!==true)throw Error('invalid_response');
+ if(entry.operation.data?.catalog_selection){
+  const s=entry.operation.data.catalog_selection,actual=result.catalog_selection;
+  if(result.id!==entry.operation.data.id||result.operation_id!==entry.operation.operation_id||!result.observation_id||actual?.category?.id!==s.category_id||actual.category.version!==s.category_version||(s.subcategory_id?(actual?.subcategory?.id!==s.subcategory_id||actual.subcategory.version!==s.subcategory_version):actual?.subcategory!=null))throw Error('invalid_response');
+ }
  for(const photo of entry.photos){
   if(!active())throw Error('session_changed');
   if(!result.observation_id)throw Error('missing_observation');
@@ -28,6 +37,6 @@ export async function deliverIncident(entry,api,active=()=>true){
 // Sign-out removes catalog caches, but must not silently erase unsent evidence.
 export async function retainPendingIncidentsOnLogout(){
  const rows=await transact('readonly',s=>s.getAll());
- await transact('readwrite',s=>{for(const row of rows)if(row.kind!=='queue')s.delete(row.key);});
- return rows.some(row=>row.kind==='queue');
+ await transact('readwrite',s=>{for(const row of rows)if(row.kind!=='queue'&&row.kind!=='archive')s.delete(row.key);});
+ return rows.some(row=>row.kind==='queue'||row.kind==='archive');
 }

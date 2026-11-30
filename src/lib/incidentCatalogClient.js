@@ -8,7 +8,6 @@ export function incidentCatalogClient(org,user,fetcher=authFetch){
  if(!uuid(org)||!uuid(user))throw Error('identity_changed');
  const scope=JSON.stringify([org,user]);
  function row(item,entity){if(!item||item.org_id!==org||!uuid(item.id)||!Number.isSafeInteger(item.version)||item.version<1||item.version>999999999999999||typeof item.active!=='boolean'||typeof item.code!=='string'||!/^[a-z][a-z0-9_]{0,63}$/.test(item.code)||typeof item.label_es!=='string'||!item.label_es.trim()||(entity==='subcategory'&&!uuid(item.category_id)))throw Error('invalid_response');}
- function row(item,entity){if(!item||item.org_id!==org||typeof item.id!=='string'||!Number.isSafeInteger(item.version)||item.version<1||typeof item.active!=='boolean'||typeof item.label_es!=='string'||(entity==='subcategory'&&typeof item.category_id!=='string'))throw Error('invalid_response');return item;}
  async function request(query={},body=null,signal){
   if(window.AndroidBridge||window.Android)throw Error('forbidden');
   const abort=new AbortController(),stop=()=>abort.abort();signal?.addEventListener('abort',stop,{once:true});if(signal?.aborted)stop();let timer;
