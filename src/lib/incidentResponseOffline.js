@@ -26,3 +26,8 @@ export async function readIncidentCapture(org,user,incident){
  validateIncidentResponseContext(row.context,{org,incident});return row;
 }
 export const clearIncidentCaptures=()=>transaction('readwrite',s=>s.clear());
+export async function listIncidentCaptures(org,user){
+ scope(org,user,'00000000-0000-4000-8000-000000000001');
+ const rows=await transaction('readonly',(s,done)=>{const r=s.getAll();r.onsuccess=()=>done(r.result.filter(row=>{try{const parts=JSON.parse(row.scope);return parts.length===3&&parts[0]===org&&parts[1]===user&&uuid(parts[2]);}catch{return false;}}));});
+ for(const row of rows){if(!uuid(row.id)||typeof row.prepared_at!=='string')throw Error('invalid_local_command');validateIncidentResponseContext(row.context,{org,incident:JSON.parse(row.scope)[2]});}return rows.sort((a,b)=>b.prepared_at.localeCompare(a.prepared_at));
+}

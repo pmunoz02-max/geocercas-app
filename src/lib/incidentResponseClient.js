@@ -1,9 +1,10 @@
 import {incidentPhotoClient,packIncidentPhotos,validatePhotoCommand} from './incidentPhotoClient';
-import {authFetch} from './authFetch';
 import {createCommandJournal} from './commandJournal';
 import {storeIncidentCapture,readIncidentCapture} from './incidentResponseOffline';
 import {incidentResponseCommand,incidentResponseRead,validateIncidentResponseResult} from '../../lib/incident-form-responses';
 import {validateFormAnswers} from '../../lib/dynamic-forms';
+// The standalone offline entry must not initialize auth or contact the network.
+const authFetch=(...args)=>import('./authFetch').then(m=>m.authFetch(...args));
 export const INCIDENT_RESPONSE_DB='geofield-incident-responses-web-v1';
 const journal=createCommandJournal(INCIDENT_RESPONSE_DB);
 export const retainIncidentResponsesOnLogout=()=>journal.hasRecords();
