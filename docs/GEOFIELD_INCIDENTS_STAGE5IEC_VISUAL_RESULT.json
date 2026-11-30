@@ -1,0 +1,77 @@
+{
+  "simulation": true,
+  "checks": [
+    {
+      "size": "desktop",
+      "lang": "es",
+      "red_errors": 4,
+      "photo_response_replay_identical": true,
+      "one_response": true,
+      "one_photo": true,
+      "private_photo_displayed": true,
+      "zero_false": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "desktop",
+      "lang": "en",
+      "red_errors": 4,
+      "photo_response_replay_identical": true,
+      "one_response": true,
+      "one_photo": true,
+      "private_photo_displayed": true,
+      "zero_false": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "desktop",
+      "lang": "fr",
+      "red_errors": 4,
+      "photo_response_replay_identical": true,
+      "one_response": true,
+      "one_photo": true,
+      "private_photo_displayed": true,
+      "zero_false": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "mobile",
+      "lang": "es",
+      "red_errors": 4,
+      "photo_response_replay_identical": true,
+      "one_response": true,
+      "one_photo": true,
+      "private_photo_displayed": true,
+      "zero_false": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "mobile",
+      "lang": "en",
+      "red_errors": 4,
+      "photo_response_replay_identical": true,
+      "one_response": true,
+      "one_photo": true,
+      "private_photo_displayed": true,
+      "zero_false": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "mobile",
+      "lang": "fr",
+      "red_errors": 4,
+      "photo_response_replay_identical": true,
+      "one_response": true,
+      "one_photo": true,
+      "private_photo_displayed": true,
+      "zero_false": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    }
+  ]
+}
