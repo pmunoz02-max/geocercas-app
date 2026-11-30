@@ -1,0 +1,142 @@
+{
+  "stage": "5D-A",
+  "project": "mujwsfhkocsuuahlrssn",
+  "date_local": "2026-11-30",
+  "migration": "incidents_catalog_selection_stage5da_preview",
+  "version": "20261130145908",
+  "sql_sha256": "17C1A22A92B8DF70B7C097B8AF27444717D2FB26C088727DD60D50B2AB458939",
+  "before": {
+    "absent": true,
+    "events": 1,
+    "functions": {
+      "save_incident_core(uuid,uuid,uuid,text,jsonb)": "b7f221bf1ae64593d31029451929d35e",
+      "save_incident_catalog(uuid,uuid,uuid,text,text,jsonb)": "d1dad403f3d033f2ef3de88908b609aa",
+      "read_incident_core(uuid,uuid,uuid,timestamp with time zone,uuid)": "de36c3d798c70b4ecf8f83d467beac26",
+      "read_incident_catalog(uuid,uuid,text,text,uuid,uuid,uuid,bigint,integer)": "e34de4247567b137fe60c019814d583c"
+    },
+    "incidents": 1,
+    "settings_hash": "4414ebbf42467ec9e970265d52e75261",
+    "incidents_hash": "ba2b5930c475fb16d17c9a630872a47f"
+  },
+  "after": {
+    "absent": false,
+    "events": 1,
+    "functions": {
+      "save_incident_core(uuid,uuid,uuid,text,jsonb)": "b7f221bf1ae64593d31029451929d35e",
+      "save_incident_catalog(uuid,uuid,uuid,text,text,jsonb)": "d1dad403f3d033f2ef3de88908b609aa",
+      "read_incident_core(uuid,uuid,uuid,timestamp with time zone,uuid)": "de36c3d798c70b4ecf8f83d467beac26",
+      "read_incident_catalog(uuid,uuid,text,text,uuid,uuid,uuid,bigint,integer)": "e34de4247567b137fe60c019814d583c"
+    },
+    "incidents": 1,
+    "settings_hash": "4414ebbf42467ec9e970265d52e75261",
+    "incidents_hash": "ba2b5930c475fb16d17c9a630872a47f"
+  },
+  "verification": {
+    "rls": true,
+    "rows": 0,
+    "indexes": [
+      "CREATE UNIQUE INDEX incident_catalog_selections_pkey ON public.incident_catalog_selections USING btree (incident_id)",
+      "CREATE INDEX incident_catalog_selections_incident_org_idx ON public.incident_catalog_selections USING btree (org_id, incident_id)",
+      "CREATE INDEX incident_catalog_selections_category_idx ON public.incident_catalog_selections USING btree (org_id, category_id)",
+      "CREATE INDEX incident_catalog_selections_subcategory_idx ON public.incident_catalog_selections USING btree (org_id, subcategory_id) WHERE (subcategory_id IS NOT NULL)"
+    ],
+    "trigger": "CREATE TRIGGER incident_catalog_selection_guard BEFORE INSERT OR DELETE OR UPDATE ON public.incident_catalog_selections FOR EACH ROW EXECUTE FUNCTION incident_catalog_private.incident_catalog_selection_guard()",
+    "function": {
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ]
+    },
+    "policies": 0,
+    "migration": "20261130145908",
+    "constraints": [
+      "CHECK ((jsonb_typeof(category_snapshot) = 'object'::text))",
+      "CHECK ((category_version > 0))",
+      "CHECK ((((subcategory_id IS NULL) AND (subcategory_version IS NULL) AND (subcategory_snapshot IS NULL)) OR ((subcategory_id IS NOT NULL) AND (subcategory_version IS NOT NULL) AND (subcategory_version > 0) AND (subcategory_snapshot IS NOT NULL) AND (jsonb_typeof(subcategory_snapshot) = 'object'::text))))",
+      "FOREIGN KEY (org_id, category_id) REFERENCES incident_categories(org_id, id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+      "FOREIGN KEY (org_id, incident_id) REFERENCES incidents(org_id, id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+      "FOREIGN KEY (org_id, subcategory_id) REFERENCES incident_subcategories(org_id, id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+      "PRIMARY KEY (incident_id)",
+      "CHECK (isfinite(received_at))"
+    ]
+  },
+  "real_permission_denials_passed": 15,
+  "local_postgresql_tests": 36,
+  "regression_tests": 54,
+  "advisors": {
+    "non_info_unchanged": true,
+    "before": [
+      {
+        "name": "rls_enabled_no_policy",
+        "level": "INFO",
+        "count": 58
+      },
+      {
+        "name": "function_search_path_mutable",
+        "level": "WARN",
+        "count": 85
+      },
+      {
+        "name": "extension_in_public",
+        "level": "WARN",
+        "count": 3
+      },
+      {
+        "name": "anon_security_definer_function_executable",
+        "level": "WARN",
+        "count": 286
+      },
+      {
+        "name": "authenticated_security_definer_function_executable",
+        "level": "WARN",
+        "count": 293
+      },
+      {
+        "name": "auth_leaked_password_protection",
+        "level": "WARN",
+        "count": 1
+      }
+    ],
+    "after": [
+      {
+        "name": "rls_enabled_no_policy",
+        "level": "INFO",
+        "count": 59
+      },
+      {
+        "name": "function_search_path_mutable",
+        "level": "WARN",
+        "count": 85
+      },
+      {
+        "name": "extension_in_public",
+        "level": "WARN",
+        "count": 3
+      },
+      {
+        "name": "anon_security_definer_function_executable",
+        "level": "WARN",
+        "count": 286
+      },
+      {
+        "name": "authenticated_security_definer_function_executable",
+        "level": "WARN",
+        "count": 293
+      },
+      {
+        "name": "auth_leaked_password_protection",
+        "level": "WARN",
+        "count": 1
+      }
+    ],
+    "expected_info": "RLS enabled without policies: 58 to 59; intentionally closed new table"
+  },
+  "limits": [
+    "No RPC/API/selector enabled in 5D-A",
+    "No seed/backfill or incident data changes",
+    "No APK, new Auth session or Production changes"
+  ]
+}
