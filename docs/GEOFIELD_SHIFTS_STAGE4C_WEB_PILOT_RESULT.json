@@ -1,0 +1,77 @@
+{
+  "date_local": "2026-11-29",
+  "scope": "authenticated web-session pilot, Preview only",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "org_id": "5500b0ab-fa37-4232-89ae-31d70ccc56a9",
+  "org_name": "Test Limite Org",
+  "role": "owner",
+  "runtime_commit": "db85c2f77dd2a59edd669f4a26fea8b1c0269e83",
+  "browser": "existing Chrome session through CUA; no token extraction or Auth user/session creation",
+  "observed": {
+    "empty_form_validation": true,
+    "create_and_server_confirmation": true,
+    "edit_with_reason_and_expected_version": true,
+    "datetime_input_matches_UTC_preview_and_persisted_instants": true,
+    "publish_and_historical_snapshot": true,
+    "overlap_rejected_with_specific_visible_error": true,
+    "cancellation_reason_required": true,
+    "both_test_plans_cancelled": true,
+    "audit_before_after_visible": true,
+    "reload_persistence": true,
+    "pending_banner_at_end": 0,
+    "alerts_at_end": 0
+  },
+  "reconciliation": {
+    "plans": [
+      {
+        "id": "211f9fee-6eb8-418d-8ba7-0d490195583d",
+        "title": "PILOTO 4C WEB - PRUEBA A",
+        "events": 4,
+        "status": "cancelled",
+        "actions": [
+          "create",
+          "update",
+          "publish",
+          "cancel"
+        ],
+        "version": 4,
+        "time_zone": "America/Guayaquil",
+        "operations": 4,
+        "planned_end": "2026-12-01T11:00:00+00:00",
+        "planned_start": "2026-12-01T03:00:00+00:00",
+        "publication_preserved": true,
+        "audit_last_matches_current": true
+      },
+      {
+        "id": "1efa01aa-9453-48f2-aa59-887e76d590cc",
+        "title": "PILOTO 4C WEB - PRUEBA B SOLAPAMIENTO",
+        "events": 2,
+        "status": "cancelled",
+        "actions": [
+          "create",
+          "cancel"
+        ],
+        "version": 2,
+        "time_zone": "America/Guayaquil",
+        "operations": 2,
+        "planned_end": "2026-12-01T10:00:00+00:00",
+        "planned_start": "2026-12-01T04:00:00+00:00",
+        "publication_preserved": false,
+        "audit_last_matches_current": true
+      }
+    ],
+    "counts": {
+      "plans": 2,
+      "events": 6,
+      "positions": 26644,
+      "published": 0,
+      "operations": 6,
+      "asistencias": 0,
+      "attendances": 0
+    }
+  },
+  "test_data_retained_as_cancelled_history": true,
+  "new_sql_applied": false,
+  "no_apk_changes": true,
+  "no_production_changes": true
+}
