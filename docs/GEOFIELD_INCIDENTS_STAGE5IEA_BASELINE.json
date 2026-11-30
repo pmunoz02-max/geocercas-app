@@ -1,0 +1,20 @@
+{
+  "project": "mujwsfhkocsuuahlrssn",
+  "incidents": 3,
+  "responses": 1,
+  "response_operations": 1,
+  "bindings": 2,
+  "order_form_photos": 6,
+  "storage_objects_policies": 0,
+  "new_table": null,
+  "new_bucket": 0,
+  "hashes": {
+    "incidents": "73e159576ef78d40ae1bf6c71942ddcb",
+    "responses": "9c05b51a51b0cee7c5e1c84ff64cc654",
+    "bindings": "5d323cad16dd10b487b3a5b02550c1f2",
+    "form_photos": "d4175c93fd141d867b1f0e5fe05cc4af",
+    "public_functions": "27c960740fbac44809e6433a4e412e09"
+  },
+  "hash_serialization": "md5(jsonb_agg(to_jsonb(row) order by id)::text); functions md5(string_agg(pg_get_functiondef(oid), comma order by oid))",
+  "remote_access": "read-only"
+}

@@ -1,0 +1,12 @@
+{
+  "project": "mujwsfhkocsuuahlrssn",
+  "access": "read-only",
+  "incidents_unchanged": true,
+  "responses_unchanged": true,
+  "bindings_unchanged": true,
+  "existing_photos_unchanged": true,
+  "public_functions_unchanged": true,
+  "new_table_absent": true,
+  "new_bucket_absent": true,
+  "sql_applied": false
+}
