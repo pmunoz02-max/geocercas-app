@@ -1,7 +1,7 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado actualizado 2026-11-30: Operations 1D/1E y formularios 2B–2C-C validados dentro del alcance registrado; 3A/3B/3C y 4A/4B/4C web verificadas. 4D v2 experimental publicada y consulta web validada; prueba física diferida por el usuario. Fase4 parcial: fichajes y jornadas offline/Android pendientes. Se prepara 5A (catálogos universales de Incidencias), sin SQL remoto. Producción sin cambios.
+Estado actualizado 2026-11-30: Operations 1D/1E y formularios 2B–2C-C validados dentro del alcance registrado; 3A/3B/3C y 4A/4B/4C web verificadas. 4D v2 experimental publicada y consulta web validada; prueba física diferida por el usuario. Fase4 parcial: fichajes y jornadas offline/Android pendientes. 5A aplicada y verificada (catálogos universales cerrados de Incidencias); API/editor pendientes de 5B. Producción sin cambios.
 
 ## Objetivo y alcance
 
@@ -135,7 +135,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 2 | Formularios versionados | Respuestas offline y condiciones | 2A/2B/2C aplicadas; editor, versiones, respuestas, fotos, offline y piloto Android v24 validados en el alcance registrado |
 | 3 | Cobertura geográfica | Calidad GPS, huecos y desconocidos | 3A aplicada; pilotos 3B/3C confirmados; contexto histórico y dimensiones futuras pendientes |
 | 4 | Jornadas y clasificación | Evidencia de campo y confianza | Parcial: 4C web y 4D v2 experimental verificadas; piloto físico diferido, fichajes/offline/Android pendientes |
-| 5 | Incidencias universales | Historial compatible y permisos | 5A preparada: catálogos cerrados; SQL exacto pendiente de autorización |
+| 5 | Incidencias universales | Historial compatible y permisos | 5A aplicada/verificada: 20261130095932; catálogos cerrados, API/editor pendientes |
 | 6 | Productividad y reportes | Fuente, unidades y exportación íntegra | Pendiente |
 | 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | Pendiente |
 | 8 | Monetización | Costos y adopción medidos | Pendiente |
@@ -285,4 +285,7 @@ Cierre 4D inicial 2026-11-30: 58/58 pruebas focalizadas finales aprobadas, inclu
 
 
 2026-11-30 — Usuario difiere prueba física4D y pide continuar plan maestro. Se mantiene Fase4 parcial y se prepara5A: dos catálogos cerrados de categorías/subcategorías universales por organización, adecuados también para flotas. Auditoría viva metadata/RLS/grants/constraints/índices/triggers/RPC, sin contenido personal. Cero cambios a incidencias/RPC/historial existentes; tablas nuevas aún ausentes. 52 comprobaciones SQL locales PostgreSQL17 y 33 pruebas de regresión aprobadas. SQL exacto pendiente de autorización, SHA256 DEA7BCF6CF70E942C9E131F7A576C4199415232C711A93209D81FD6265E6B059. Sin SQL remoto, UI, APK, facturación ni Producción. Detalle GEOFIELD_INCIDENTS_STAGE5A_REVIEW.md.
+
+
+2026-11-30 — Usuario autoriza SQL5A exacto únicamente en Preview mujwsfhkocsuuahlrssn. Hash DEA7BCF6CF70E942C9E131F7A576C4199415232C711A93209D81FD6265E6B059 comprobado; aplicada incidents_catalog_foundation_stage5a_preview /20261130095932. Dos tablas vacías, RLS activo, cero políticas y privilegios exclusivos postgres. Pasaron24 denegaciones reales SELECT/INSERT/UPDATE/DELETE para anon/authenticated/service_role en ambas tablas, en transacción revertida. Se preservan hashes de las6 funciones y constraints de incidents; conteos1 incidencia,1 evento y26.644 posiciones. Asesores WARN sin cambios; INFO RLS sin políticas54→56, esperado por las2 tablas cerradas. Sin seed, activación, API/escritores nuevos, UI, APK o Producción. 5A aplicada/verificada; siguiente5B API con auditoría/idempotencia antes de habilitar catálogos. Ver GEOFIELD_INCIDENTS_STAGE5A_APPLIED.json.
 

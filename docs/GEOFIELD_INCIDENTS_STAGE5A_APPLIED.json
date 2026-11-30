@@ -1,0 +1,466 @@
+{
+  "date_local": "2026-11-30",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "sql_sha256": "DEA7BCF6CF70E942C9E131F7A576C4199415232C711A93209D81FD6265E6B059",
+  "migration": [
+    {
+      "name": "incidents_catalog_foundation_stage5a_preview",
+      "version": "20261130095932"
+    }
+  ],
+  "scope": "authorized exact SQL 5A only; closed foundation",
+  "verification": {
+    "counts": {
+      "events": 1,
+      "incidents": 1,
+      "positions": 26644,
+      "categories": 0,
+      "subcategories": 0
+    },
+    "tables": [
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "incident_categories"
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "name": "incident_subcategories"
+      }
+    ],
+    "columns": [
+      {
+        "data_type": "uuid",
+        "table_name": "incident_categories",
+        "column_name": "id",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "data_type": "uuid",
+        "table_name": "incident_categories",
+        "column_name": "org_id",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "data_type": "text",
+        "table_name": "incident_categories",
+        "column_name": "code",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "data_type": "text",
+        "table_name": "incident_categories",
+        "column_name": "label_es",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "data_type": "text",
+        "table_name": "incident_categories",
+        "column_name": "label_en",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "data_type": "text",
+        "table_name": "incident_categories",
+        "column_name": "label_fr",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "data_type": "boolean",
+        "table_name": "incident_categories",
+        "column_name": "active",
+        "is_nullable": "NO",
+        "column_default": "true"
+      },
+      {
+        "data_type": "bigint",
+        "table_name": "incident_categories",
+        "column_name": "version",
+        "is_nullable": "NO",
+        "column_default": "1"
+      },
+      {
+        "data_type": "uuid",
+        "table_name": "incident_categories",
+        "column_name": "created_by",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "data_type": "timestamp with time zone",
+        "table_name": "incident_categories",
+        "column_name": "created_at",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "data_type": "timestamp with time zone",
+        "table_name": "incident_categories",
+        "column_name": "updated_at",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "data_type": "uuid",
+        "table_name": "incident_subcategories",
+        "column_name": "id",
+        "is_nullable": "NO",
+        "column_default": "gen_random_uuid()"
+      },
+      {
+        "data_type": "uuid",
+        "table_name": "incident_subcategories",
+        "column_name": "org_id",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "data_type": "uuid",
+        "table_name": "incident_subcategories",
+        "column_name": "category_id",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "data_type": "text",
+        "table_name": "incident_subcategories",
+        "column_name": "code",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "data_type": "text",
+        "table_name": "incident_subcategories",
+        "column_name": "label_es",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "data_type": "text",
+        "table_name": "incident_subcategories",
+        "column_name": "label_en",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "data_type": "text",
+        "table_name": "incident_subcategories",
+        "column_name": "label_fr",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "data_type": "boolean",
+        "table_name": "incident_subcategories",
+        "column_name": "active",
+        "is_nullable": "NO",
+        "column_default": "true"
+      },
+      {
+        "data_type": "bigint",
+        "table_name": "incident_subcategories",
+        "column_name": "version",
+        "is_nullable": "NO",
+        "column_default": "1"
+      },
+      {
+        "data_type": "uuid",
+        "table_name": "incident_subcategories",
+        "column_name": "created_by",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "data_type": "timestamp with time zone",
+        "table_name": "incident_subcategories",
+        "column_name": "created_at",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      },
+      {
+        "data_type": "timestamp with time zone",
+        "table_name": "incident_subcategories",
+        "column_name": "updated_at",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "indexes": [
+      {
+        "indexdef": "CREATE UNIQUE INDEX incident_categories_pkey ON public.incident_categories USING btree (id)",
+        "indexname": "incident_categories_pkey",
+        "tablename": "incident_categories"
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX incident_categories_org_id_id_key ON public.incident_categories USING btree (org_id, id)",
+        "indexname": "incident_categories_org_id_id_key",
+        "tablename": "incident_categories"
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX incident_categories_org_id_code_key ON public.incident_categories USING btree (org_id, code)",
+        "indexname": "incident_categories_org_id_code_key",
+        "tablename": "incident_categories"
+      },
+      {
+        "indexdef": "CREATE INDEX incident_categories_creator_idx ON public.incident_categories USING btree (created_by)",
+        "indexname": "incident_categories_creator_idx",
+        "tablename": "incident_categories"
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX incident_subcategories_pkey ON public.incident_subcategories USING btree (id)",
+        "indexname": "incident_subcategories_pkey",
+        "tablename": "incident_subcategories"
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX incident_subcategories_org_id_id_key ON public.incident_subcategories USING btree (org_id, id)",
+        "indexname": "incident_subcategories_org_id_id_key",
+        "tablename": "incident_subcategories"
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX incident_subcategories_org_id_category_id_code_key ON public.incident_subcategories USING btree (org_id, category_id, code)",
+        "indexname": "incident_subcategories_org_id_category_id_code_key",
+        "tablename": "incident_subcategories"
+      },
+      {
+        "indexdef": "CREATE INDEX incident_subcategories_creator_idx ON public.incident_subcategories USING btree (created_by)",
+        "indexname": "incident_subcategories_creator_idx",
+        "tablename": "incident_subcategories"
+      }
+    ],
+    "policies": 0,
+    "migration": [
+      {
+        "name": "incidents_catalog_foundation_stage5a_preview",
+        "version": "20261130095932"
+      }
+    ],
+    "constraints": [
+      {
+        "name": "incident_categories_code_check",
+        "table": "incident_categories",
+        "definition": "CHECK ((code ~ '^[a-z][a-z0-9_]{0,63}$'::text))"
+      },
+      {
+        "name": "incident_categories_created_at_check",
+        "table": "incident_categories",
+        "definition": "CHECK (isfinite(created_at))"
+      },
+      {
+        "name": "incident_categories_created_by_fkey",
+        "table": "incident_categories",
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+      },
+      {
+        "name": "incident_categories_label_en_check",
+        "table": "incident_categories",
+        "definition": "CHECK (((label_en = btrim(label_en)) AND ((length(label_en) >= 1) AND (length(label_en) <= 120))))"
+      },
+      {
+        "name": "incident_categories_label_es_check",
+        "table": "incident_categories",
+        "definition": "CHECK (((label_es = btrim(label_es)) AND ((length(label_es) >= 1) AND (length(label_es) <= 120))))"
+      },
+      {
+        "name": "incident_categories_label_fr_check",
+        "table": "incident_categories",
+        "definition": "CHECK (((label_fr = btrim(label_fr)) AND ((length(label_fr) >= 1) AND (length(label_fr) <= 120))))"
+      },
+      {
+        "name": "incident_categories_org_id_code_key",
+        "table": "incident_categories",
+        "definition": "UNIQUE (org_id, code)"
+      },
+      {
+        "name": "incident_categories_org_id_fkey",
+        "table": "incident_categories",
+        "definition": "FOREIGN KEY (org_id) REFERENCES organizations(id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+      },
+      {
+        "name": "incident_categories_org_id_id_key",
+        "table": "incident_categories",
+        "definition": "UNIQUE (org_id, id)"
+      },
+      {
+        "name": "incident_categories_pkey",
+        "table": "incident_categories",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "incident_categories_updated_at_check",
+        "table": "incident_categories",
+        "definition": "CHECK (isfinite(updated_at))"
+      },
+      {
+        "name": "incident_categories_version_check",
+        "table": "incident_categories",
+        "definition": "CHECK ((version > 0))"
+      },
+      {
+        "name": "incident_subcategories_code_check",
+        "table": "incident_subcategories",
+        "definition": "CHECK ((code ~ '^[a-z][a-z0-9_]{0,63}$'::text))"
+      },
+      {
+        "name": "incident_subcategories_created_at_check",
+        "table": "incident_subcategories",
+        "definition": "CHECK (isfinite(created_at))"
+      },
+      {
+        "name": "incident_subcategories_created_by_fkey",
+        "table": "incident_subcategories",
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+      },
+      {
+        "name": "incident_subcategories_label_en_check",
+        "table": "incident_subcategories",
+        "definition": "CHECK (((label_en = btrim(label_en)) AND ((length(label_en) >= 1) AND (length(label_en) <= 120))))"
+      },
+      {
+        "name": "incident_subcategories_label_es_check",
+        "table": "incident_subcategories",
+        "definition": "CHECK (((label_es = btrim(label_es)) AND ((length(label_es) >= 1) AND (length(label_es) <= 120))))"
+      },
+      {
+        "name": "incident_subcategories_label_fr_check",
+        "table": "incident_subcategories",
+        "definition": "CHECK (((label_fr = btrim(label_fr)) AND ((length(label_fr) >= 1) AND (length(label_fr) <= 120))))"
+      },
+      {
+        "name": "incident_subcategories_org_id_category_id_code_key",
+        "table": "incident_subcategories",
+        "definition": "UNIQUE (org_id, category_id, code)"
+      },
+      {
+        "name": "incident_subcategories_org_id_category_id_fkey",
+        "table": "incident_subcategories",
+        "definition": "FOREIGN KEY (org_id, category_id) REFERENCES incident_categories(org_id, id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+      },
+      {
+        "name": "incident_subcategories_org_id_fkey",
+        "table": "incident_subcategories",
+        "definition": "FOREIGN KEY (org_id) REFERENCES organizations(id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+      },
+      {
+        "name": "incident_subcategories_org_id_id_key",
+        "table": "incident_subcategories",
+        "definition": "UNIQUE (org_id, id)"
+      },
+      {
+        "name": "incident_subcategories_pkey",
+        "table": "incident_subcategories",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "incident_subcategories_updated_at_check",
+        "table": "incident_subcategories",
+        "definition": "CHECK (isfinite(updated_at))"
+      },
+      {
+        "name": "incident_subcategories_version_check",
+        "table": "incident_subcategories",
+        "definition": "CHECK ((version > 0))"
+      }
+    ],
+    "denial_checks": 24,
+    "legacy_functions": [
+      {
+        "hash": "0eeb1bb7013440c87c1db2c24057d6bd",
+        "name": "finish_incident_evidence"
+      },
+      {
+        "hash": "fa1f27f41339e3825fc255c47a26fc90",
+        "name": "incident_actor_role"
+      },
+      {
+        "hash": "de36c3d798c70b4ecf8f83d467beac26",
+        "name": "read_incident_core"
+      },
+      {
+        "hash": "3b8793ba35a9a764f6097129f34502f6",
+        "name": "record_incident_measure"
+      },
+      {
+        "hash": "ec16f2e8b561b19e14c26a92551b36d5",
+        "name": "reserve_incident_evidence"
+      },
+      {
+        "hash": "b7f221bf1ae64593d31029451929d35e",
+        "name": "save_incident_core"
+      }
+    ],
+    "legacy_constraints": [
+      "CHECK (((accuracy_m >= (0)::numeric) AND (accuracy_m < (1000000)::numeric)))",
+      "FOREIGN KEY (author_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+      "CHECK ((category = ANY (ARRAY['pest'::text, 'disease'::text, 'anomaly'::text, 'other'::text])))",
+      "CHECK (((location_source <> 'manual'::text) OR (accuracy_m IS NULL)))",
+      "FOREIGN KEY (geofence_id) REFERENCES geofences(id) ON DELETE RESTRICT",
+      "FOREIGN KEY (org_id, geofence_id) REFERENCES geofences(org_id, id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+      "CHECK (((lat >= ('-90'::integer)::numeric) AND (lat <= (90)::numeric)))",
+      "CHECK (((lng >= ('-180'::integer)::numeric) AND (lng <= (180)::numeric)))",
+      "CHECK ((location_source = ANY (ARRAY['gps'::text, 'manual'::text])))",
+      "FOREIGN KEY (org_id) REFERENCES organizations(id) ON DELETE RESTRICT",
+      "UNIQUE (org_id, id)",
+      "PRIMARY KEY (id)",
+      "CHECK ((severity = ANY (ARRAY['unknown'::text, 'low'::text, 'medium'::text, 'high'::text])))",
+      "CHECK ((status = ANY (ARRAY['detected'::text, 'treating'::text, 'controlled'::text, 'closed'::text])))",
+      "CHECK (((length(TRIM(BOTH FROM title)) >= 1) AND (length(TRIM(BOTH FROM title)) <= 120)))",
+      "CHECK ((version > 0))",
+      "FOREIGN KEY (visit_id) REFERENCES field_visits(id) ON DELETE RESTRICT",
+      "FOREIGN KEY (org_id, visit_id) REFERENCES field_visits(org_id, id) ON UPDATE RESTRICT ON DELETE RESTRICT"
+    ]
+  },
+  "legacy_functions_unchanged": true,
+  "legacy_constraints_unchanged": true,
+  "advisor_comparison": [
+    {
+      "name": "rls_enabled_no_policy",
+      "before": 54,
+      "after": 56,
+      "details_equal": false
+    },
+    {
+      "name": "function_search_path_mutable",
+      "before": 85,
+      "after": 85,
+      "details_equal": true
+    },
+    {
+      "name": "extension_in_public",
+      "before": 3,
+      "after": 3,
+      "details_equal": true
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "before": 286,
+      "after": 286,
+      "details_equal": true
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "before": 293,
+      "after": 293,
+      "details_equal": true
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "before": 1,
+      "after": 1,
+      "details_equal": true
+    }
+  ],
+  "no_new_seed_or_activation": true,
+  "no_production_changes": true,
+  "next": "5B API and audit before enabling writers; not started"
+}
