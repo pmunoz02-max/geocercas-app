@@ -1,0 +1,39 @@
+import {authFetch} from './authFetch';
+import {createCommandJournal} from './commandJournal';
+import {incidentResponseCommand,incidentResponseRead,validateIncidentResponseResult} from '../../lib/incident-form-responses';
+import {validateFormAnswers} from '../../lib/dynamic-forms';
+const journal=createCommandJournal('geofield-incident-responses-web-v1');
+const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
+export function incidentResponseClient(org,user,incident,fetcher=authFetch){
+ if(![org,user,incident].every(uuid))throw Error('identity_changed');
+ const scope=JSON.stringify([org,user,incident]);
+ function validate(entry){
+  if(entry?.scope!==scope||entry.body?.org_id!==org||entry.body?.action!=='submit'||!uuid(entry.body?.operation_id)||entry.body.data?.incident_id!==incident||Object.keys(entry.body).some(k=>!['org_id','operation_id','action','data'].includes(k)))throw Error('identity_changed');
+  const d=incidentResponseCommand(entry.body.data);if(Object.keys(d).some(k=>d[k]!==entry.body.data[k]))throw Error('invalid_local_command');return entry;
+ }
+ async function request(query={},body=null,signal){
+  if(window.Android||window.AndroidBridge||window.GeoFieldIncidents)throw Error('web_session_required');
+  const c=new AbortController(),stop=()=>c.abort();signal?.addEventListener('abort',stop,{once:true});if(signal?.aborted)stop();let timer;
+  try{return await Promise.race([(async()=>{
+   const r=await fetcher('/api/incident-form-responses'+(body?'':'?'+new URLSearchParams({org_id:org,incident_id:incident,...query})),{signal:c.signal,headers:{'Content-Type':'application/json','x-incident-form-responses-user':user},...(body?{method:'POST',body:JSON.stringify(body)}:{})});
+   let v;try{v=await r.json();}catch{throw Error('invalid_capture_response');}
+   if(!r.ok){const issues=Array.isArray(v?.issues)?v.issues.filter(e=>typeof e?.path==='string'&&typeof e?.code==='string'&&e.path.length<200&&e.code.length<100).slice(0,100):[];throw Object.assign(Error(v?.error||'request_failed'),{status:r.status,issues});}
+   if(v?.schema_version!==1||v.kind!=='incident_form_responses'||v.org_id!==org||v.user_id!==user)throw Error('identity_changed');
+   validateIncidentResponseResult(v,{org,incident,user,command:body?.data,operation:body?.operation_id,read:body?null:incidentResponseRead({incident_id:incident,...query})});return v;
+  })(),new Promise((_,reject)=>{timer=setTimeout(()=>{c.abort();reject(Error(body?'uncertain_result':'read_timeout'));},35000);})]);}
+  finally{clearTimeout(timer);signal?.removeEventListener('abort',stop);}
+ }
+ async function send(entry,signal){validate(entry);const result=await request({},entry.body,signal);await journal.confirm(scope,entry.body.operation_id);return result.response;}
+ return {
+  pending:async()=>{const p=await journal.pending(scope);return p?validate(p):null;},archives:()=>journal.archives(scope),archive:()=>journal.archive(scope),
+  list:(cursor,signal)=>request({mode:'list',...(cursor||{})},null,signal),capture:signal=>request({mode:'capture'},null,signal),detail:(id,signal)=>request({mode:'detail',id},null,signal),
+  write:async(context,answers,signal)=>{
+   if(navigator.onLine===false)throw Error('offline');
+   const validation=validateFormAnswers(context.version.definition,answers);if(!validation.ok)throw Object.assign(Error('invalid_form_data'),{issues:validation.errors});
+   if(context.version.definition.fields.some(f=>f.type==='photo'&&Array.isArray(answers[f.id])&&answers[f.id].length))throw Error('form_photos_not_supported');
+   const d=incidentResponseCommand({id:crypto.randomUUID(),incident_id:incident,incident_version:context.incident.version,binding_id:context.binding.id,binding_revision:context.binding.revision,form_id:context.binding.form_id,form_version_id:context.version.id,schema_hash:context.version.schema_hash,answers,captured_at:new Date().toISOString()});
+   const body={org_id:org,operation_id:crypto.randomUUID(),action:'submit',data:d},reserved=await journal.reserve(scope,body);if(reserved.existing)throw Error('pending_command');return send(reserved.command,signal);
+  },
+  resume:async(entry,signal)=>{if(navigator.onLine===false)throw Error('offline');return send(entry,signal);}
+ };
+}
