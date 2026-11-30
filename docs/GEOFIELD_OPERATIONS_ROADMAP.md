@@ -1,7 +1,7 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado actualizado 2026-11-30: Operations 1D/1E y formularios 2B–2C-C validados dentro del alcance registrado; 3A/3B/3C y 4A/4B/4C web verificadas. 4D v2 experimental publicada y consulta web validada; prueba física diferida por el usuario. Fase4 parcial: fichajes y jornadas offline/Android pendientes. 5A aplicada y verificada (catálogos universales cerrados de Incidencias); 5B SQL/RPC aplicadas y verificadas; editor/piloto web pendientes de 5C. Producción sin cambios.
+Estado actualizado 2026-11-30: Operations 1D/1E y formularios 2B–2C-C validados dentro del alcance registrado; 3A/3B/3C y 4A/4B/4C web verificadas. 4D v2 experimental publicada y consulta web validada; prueba física diferida por el usuario. Fase4 parcial: fichajes y jornadas offline/Android pendientes. 5A aplicada y verificada (catálogos universales cerrados de Incidencias); 5B SQL/RPC aplicadas y verificadas; 5C editor y piloto web autenticado validados; vinculación a captura nueva pendiente. Producción sin cambios.
 
 ## Objetivo y alcance
 
@@ -135,7 +135,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 2 | Formularios versionados | Respuestas offline y condiciones | 2A/2B/2C aplicadas; editor, versiones, respuestas, fotos, offline y piloto Android v24 validados en el alcance registrado |
 | 3 | Cobertura geográfica | Calidad GPS, huecos y desconocidos | 3A aplicada; pilotos 3B/3C confirmados; contexto histórico y dimensiones futuras pendientes |
 | 4 | Jornadas y clasificación | Evidencia de campo y confianza | Parcial: 4C web y 4D v2 experimental verificadas; piloto físico diferido, fichajes/offline/Android pendientes |
-| 5 | Incidencias universales | Historial compatible y permisos | 5A/5B aplicadas; RPC verificadas y API publicada; editor/piloto web pendientes de 5C |
+| 5 | Incidencias universales | Historial compatible y permisos | 5A/5B aplicadas; RPC verificadas y API publicada; 5C editor y piloto web autenticado validados; vinculación a captura nueva pendiente |
 | 6 | Productividad y reportes | Fuente, unidades y exportación íntegra | Pendiente |
 | 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | Pendiente |
 | 8 | Monetización | Costos y adopción medidos | Pendiente |
@@ -298,3 +298,5 @@ Cierre 4D inicial 2026-11-30: 58/58 pruebas focalizadas finales aprobadas, inclu
 
 2026-11-30 — 5C preparada: editor web owner/admin de categorías/subcategorías dentro de Incidencias, nombres ES/EN/FR, estado con motivo, versiones e historial antes/después. Reutiliza RPC5B, sin SQL nuevo ni sustitución del formulario/historial antiguo. Journal durable por cuenta/org para respuesta incierta, retry exacto tras recarga, exportación/archivo conservando; motor común extraído manteniendo DB/API de Jornadas. Pasaron99 pruebas relevantes y7 de repetición UI final, build y6 casos Chrome aislados con HTTP simulado/IndexedDB real; sin errores ni desbordes. Publicación/piloto autenticado pendientes de este registro. Sin APK, Auth nuevo, facturación ni Producción. Ver GEOFIELD_INCIDENTS_STAGE5C_REVIEW.md.
 
+
+2026-11-30 — 5C publicada en Preview, runtime 4548e146b3fb8fefce8dd26e85a014fd121db8a7 y Vercel confirmado correcto. Piloto con sesión owner web existente de Test Limite Org: crear categoría/subcategoría PILOTO 5C de flotas, editar con motivo, errores rojos de requeridos/motivo y bloqueo del padre con hijo activo, desactivar hijo/padre y verificar persistencia tras recarga. Conciliación SQL de solo lectura: cinco operaciones y cinco eventos; categoría inactiva v3 y subcategoría inactiva v2, últimos after_state iguales a filas actuales. Hashes de incidencia/configuración iguales; una incidencia y un evento antiguo. Posiciones aumentaron de 26.644 a 30.411 durante el trabajo: no se afirma invariancia ni causa; el piloto no escribió GPS. Las filas de prueba se conservan inactivas con auditoría. 99 pruebas relevantes, repetición final UI 7/7 y seis casos visuales simulados aprobados; replay por respuesta perdida validado con HTTP simulado, distinto del piloto autenticado normal. Sin SQL nuevo, APK, usuarios/sesiones Auth nuevos ni Producción. Catálogos aún no vinculados a captura de incidencias nuevas. Evidencia GEOFIELD_INCIDENTS_STAGE5C_WEB_PILOT_RESULT.json.
