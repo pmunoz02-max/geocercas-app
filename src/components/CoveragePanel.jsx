@@ -4,12 +4,17 @@ import {coverageWords} from '../lib/coverageWords';
 import {coverageClient,coveragePeriod,coverageQuery,coverageErrorKey} from '../lib/coverageClient';
 import {localTimeZone,localReportTime} from '../lib/reportTime';
 import CoverageMap from './CoverageMap';
+import {observationGrid} from '../lib/coverageGrid';
+import {coverageGridWords} from '../lib/coverageGridWords';
 const input='w-full min-w-0 rounded-xl border border-slate-300 bg-white p-3 text-slate-900';
 const button='rounded-xl bg-emerald-700 px-4 py-3 text-white disabled:opacity-50';
 export default function CoveragePanel({orgId,userId,transport}){
  const {i18n}=useTranslation(),language=i18n.language?.slice(0,2)||'es',w=coverageWords[language]||coverageWords.es;
  const api=useMemo(()=>transport||coverageClient(orgId,userId),[transport,orgId,userId]);
  const [setup,setSetup]=useState(null),[filters,setFilters]=useState({...coveragePeriod(),user:'',geofence:'',accuracy:50,gap:300,speed:180}),[result,setResult]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState(null),[links,setLinks]=useState(false),[reload,setReload]=useState(0);
+ const [gridMode,setGridMode]=useState('points'),[gridSize,setGridSize]=useState(100);
+ const gw=coverageGridWords[language]||coverageGridWords.es;
+ const grid=useMemo(()=>{if(!result)return null;try{return observationGrid(result,gridSize);}catch{return null;}},[result,gridSize]);
  const alive=useRef(true),generation=useRef(0),controller=useRef(null);
  useEffect(()=>{alive.current=true;const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setSetup(null);setResult(null);setError(null);setBusy(true);
   api({mode:'setup'},abort.signal).then(value=>{if(!alive.current||gen!==generation.current)return;if(!Array.isArray(value.geofences)||!Array.isArray(value.people))throw Error('coverage_incomplete');setSetup(value);setFilters({...coveragePeriod(value.latest_recorded_at),user:'',geofence:'',accuracy:50,gap:300,speed:180});}).catch(e=>{if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(coverageErrorKey(e));}).finally(()=>{if(alive.current&&gen===generation.current)setBusy(false);});
@@ -46,8 +51,17 @@ export default function CoveragePanel({orgId,userId,transport}){
    {!!s.unknown_mock_state&&<p className="rounded-xl bg-amber-50 p-3 text-sm">{w.unknownMock}: {s.unknown_mock_state}</p>}
    {!!s.excluded_without_receipt&&<p className="rounded-xl bg-amber-50 p-3 text-sm">{w.unknownReceipt}: {s.excluded_without_receipt}</p>}
    {s.accepted===0&&<p role="status" className="rounded-xl border p-3">{w.empty}</p>}
-   <CoverageMap key={s.context_hash+JSON.stringify(s.quality_options)} result={result} people={people} w={w} language={language} links={links}/>
-   <div className="flex flex-wrap gap-4 text-sm"><span className="text-emerald-800">● {w.legendPoints}</span><span className="text-blue-700">□ {w.legendFence}</span></div>
+   <div className="space-y-3 rounded-xl border border-violet-200 p-3">
+    <h2 className="font-semibold">{gw.title}</h2>
+    <div className="grid gap-3 sm:grid-cols-2">
+     <label className="text-sm">{gw.mode}<select className={input} value={gridMode} onChange={e=>setGridMode(e.target.value)}>{['points','grid','footprint'].map(k=><option key={k} value={k}>{gw[k]}</option>)}</select></label>
+     <label className="text-sm">{gw.size}<select className={input} value={gridSize} onChange={e=>setGridSize(Number(e.target.value))}>{[50,100,250].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+    </div>
+    {grid?<p className="text-sm">{gw.cells}: <strong>{format(grid.cell_count)}</strong> · {gw.observations}: <strong>{format(grid.observation_count)}</strong></p>:<p role="alert" className="text-red-700">{gw.error}</p>}
+    <p className="text-sm text-slate-600">{gw.help}</p><p className="text-sm text-slate-600">{gw.projection}</p><p className="rounded-lg bg-amber-50 p-2 text-sm">{gw.warning}</p>
+   </div>
+   <CoverageMap grid={grid} gridMode={gridMode} gw={gw} key={s.context_hash+JSON.stringify(s.quality_options)} result={result} people={people} w={w} language={language} links={links}/>
+   <div className="flex flex-wrap gap-4 text-sm"><span className="text-emerald-800">● {w.legendPoints}</span><span className="text-blue-700">□ {w.legendFence}</span>{gridMode!=='points'&&<span className="text-violet-700">■ {gw.legend}</span>}</div>
    <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={links} onChange={e=>setLinks(e.target.checked)}/><span>{w.links}<br/><span className="text-slate-600">{w.linksHelp}</span></span></label>
    {(Object.keys(s.excluded).length>0||s.breaks.ambiguous_time>0)&&<details className="rounded-xl border p-3"><summary className="cursor-pointer font-medium">{w.details}</summary>{Object.entries(s.excluded).map(([reason,n])=><p key={reason} className="mt-2 text-sm">{w.reasons[reason]||w.error}: {n}</p>)}{!!s.breaks.ambiguous_time&&<p className="mt-2 text-sm">{w.ambiguous}: {s.breaks.ambiguous_time}</p>}</details>}
   </div>}

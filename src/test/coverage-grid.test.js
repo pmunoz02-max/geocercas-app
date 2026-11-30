@@ -1,0 +1,11 @@
+import {it,expect} from 'vitest';
+import {observationGrid} from '../lib/coverageGrid';
+import {coverageGridWords} from '../lib/coverageGridWords';
+const result=points=>({complete:true,points});
+const p=(id,lat=0,lng=0)=>({id,lat,lng});
+it('counts repeated observations once per distinct ID and fills only occupied cells',()=>{const g=observationGrid(result([p('a'),p('b'),p('c',1,1)]));expect(g.cell_count).toBe(2);expect(g.observation_count).toBe(3);expect(g.cells.map(c=>c.count).sort()).toEqual([1,2]);expect(g.cells.every(c=>c.geometry.coordinates[0].length===5)).toBe(true);});
+it('uses fixed cells when filtering or changing input order',()=>{const a=p('a',-0.2,-78.3),b=p('b',20,30),full=observationGrid(result([a,b])),single=observationGrid(result([a]));expect(full.cells).toContainEqual(single.cells[0]);expect(observationGrid(result([b,a]))).toEqual(full);});
+it('handles dateline equivalence and pole boundaries without invalid coordinates',()=>{for(const size of [50,100,250]){const g=observationGrid(result([p('a',0,180),p('b',0,-180),p('north',90,179.999),p('south',-90,-179.999)]),size);expect(g.observation_count).toBe(4);expect(g.cells.some(c=>c.count===2)).toBe(true);for(const c of g.cells)for(const [lng,lat] of c.geometry.coordinates[0]){expect(Math.abs(lng)).toBeLessThanOrEqual(180.00000001);expect(Math.abs(lat)).toBeLessThanOrEqual(90);}}});
+it('returns an empty footprint without inventing observations',()=>{expect(observationGrid(result([]))).toMatchObject({cell_count:0,observation_count:0,max_count:0,cells:[]});});
+it('rejects partial, duplicate, oversized or malformed samples and unsupported resolution',()=>{for(const r of [{complete:false,points:[]},result([p('a'),p('a')]),result([p('a',NaN)]),result([p('a',91)]),result([p('a',0,181)]),result(Array.from({length:10001},(_,i)=>p(String(i))))])expect(()=>observationGrid(r)).toThrow();expect(()=>observationGrid(result([]),75)).toThrow();});
+it('keeps translations aligned and explicit about interpretation',()=>{expect(Object.keys(coverageGridWords.es).sort()).toEqual(Object.keys(coverageGridWords.en).sort());expect(Object.keys(coverageGridWords.es).sort()).toEqual(Object.keys(coverageGridWords.fr).sort());expect(coverageGridWords.es.warning).toContain('superficie trabajada');});
