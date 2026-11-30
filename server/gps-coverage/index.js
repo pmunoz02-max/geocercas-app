@@ -2,6 +2,7 @@ import {createClient} from '@supabase/supabase-js';
 import {identifyOperationsActor,operationsPreview} from '../operations/index.js';
 import {uuid} from '../api-lib/visits.js';
 import {collectGpsCoveragePages,analyzeGpsPresence} from '../../lib/gps-coverage.js';
+import {classifyGpsMovement} from '../../lib/gps-movement.js';
 const iso=s=>typeof s==='string'&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
 const keys=new Set(['route','org_id','mode','from','to','user','geofence','accuracy','gap','speed']);
 export async function identifyCoverageActor(db,token,org){
@@ -86,7 +87,7 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
    if(checkpoint?.context_hash!==dataset.context_hash||checkpoint.snapshot_at!==dataset.snapshot_at)throw Error('coverage_context_changed');
    if(!(await identify(db,token,org))?.manager)throw Error('forbidden');
    const {points,segments,...summary}=analyzeGpsPresence(dataset,quality);
-   return reply({complete:true,org_id:org,page_count:dataset.page_count,summary,geofences:before.filter(f=>!q.geofence||f.id===q.geofence),points:points.map(p=>({id:p.id,lat:p.lat,lng:p.lng,user_id:p.user_id,geofence_id:p.geofence_id,assignment_id:p.assignment_id,recorded_at:p.recorded_at,accuracy:p.accuracy})),segments:segments.map(s=>s.points.map(p=>p.id))});
+   return reply({complete:true,org_id:org,page_count:dataset.page_count,summary,movement:classifyGpsMovement(dataset,quality),geofences:before.filter(f=>!q.geofence||f.id===q.geofence),points:points.map(p=>({id:p.id,lat:p.lat,lng:p.lng,user_id:p.user_id,geofence_id:p.geofence_id,assignment_id:p.assignment_id,recorded_at:p.recorded_at,accuracy:p.accuracy})),segments:segments.map(s=>s.points.map(p=>p.id))});
   }catch(error){const [status,code]=errorResponse(error,controller.signal.aborted);return res.status(status).json({error:code});}
   finally{clearTimeout(timer);if(heldKey)active.delete(heldKey);req.removeListener?.('aborted',close);res.removeListener?.('close',close);}
  };

@@ -1,0 +1,21 @@
+# 4D inicial: desplazamiento GPS experimental
+
+2026-11-30. Alcance exclusivo Preview: `/cobertura-gps` y la API existente `/api/coverage`, con sesión web owner/admin. Cálculo de solo lectura sobre el conjunto completo 3A y sus controles de autorización, contexto, snapshot, ventana, calidad y presupuesto. Sin migración SQL, APK, nuevas credenciales, cambios de permisos ni Producción.
+
+## Resultado
+
+La sección Movimiento GPS estimado clasifica pares consecutivos como sin desplazamiento neto detectable, lento, rápido, no clasificable o datos insuficientes. No identifica caminar, rondar, vehículo, trabajo ni asistencia. `field_validated` permanece false: la validación física del modelo sigue pendiente.
+
+Regla `gps-displacement-v1`: distancia esférica entre puntos y rango heurístico calculado con la suma de precisiones declaradas. No representa un intervalo de confianza estadístico. Solo se clasifican pares aceptados de al menos 30 segundos y como máximo el menor de 300 segundos y el filtro de continuidad. Rango completo hasta 0,5 km/h: no detectable; entre 0,5 y 7: lento; desde 12 y dentro del filtro de velocidad: rápido. Otros rangos quedan sin clasificar. Un límite menor de 30 s impide clasificar; un filtro de velocidad menor de 12 deshabilita rápido.
+
+Cada serie se separa por organización, persona, geocerca y asignación. Ventana completa por serie: bordes sin observación, huecos, puntos rechazados, saltos y tiempos duplicados conservan su motivo. No se unen puntos a través de rechazos, ni se suman duraciones entre series como horas de una persona. La pantalla muestra conteos y segundos de cada intervalo, orden descendente y carga visual de 100 filas; el cálculo no se trunca. Sin observaciones no se inventa una serie ni se concluye ausencia de trabajo.
+
+## Límites de fuente
+
+Se mantienen las asignaciones y geometrías actuales de 3A, sin atribución histórica inmutable de cuadrilla o trabajo. Los tiempos y precisiones son declarados; las capturas antiguas sin estado de simulación conservan esa incertidumbre. Dos posiciones no describen el trayecto intermedio ni descartan movimientos de ida y vuelta. No usar estas etiquetas para nómina o certificación de presencia.
+
+## Validación
+
+Pruebas deterministas de bandas, incertidumbre, tiempos duplicados, huecos, rechazo de calidad/simulación, antimeridiano, separación de series y particiones aleatorias sin mutar datos. Pruebas de interfaz verifican idiomas, límites, paginación y rechazo de contexto inconsistente. Seis vistas Chrome aisladas ES/EN/FR × escritorio/móvil, con datos explícitamente simulados, sin desbordamiento horizontal ni errores de navegador. Evidencia en `outputs/GEOFIELD_MOVEMENT_STAGE4D_*` del espacio de trabajo. Resultado de regresión, build y piloto web se registra al completar la publicación.
+
+Validación siguiente: contraste con recorrido físico conocido, horarios y estados de referencia, sin convertir las heurísticas en etiquetas de actividad antes de reunir esa evidencia.

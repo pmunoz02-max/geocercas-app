@@ -4,6 +4,7 @@ import {coverageWords} from '../lib/coverageWords';
 import {coverageClient,coveragePeriod,coverageQuery,coverageErrorKey} from '../lib/coverageClient';
 import {localTimeZone,localReportTime} from '../lib/reportTime';
 import CoverageMap from './CoverageMap';
+import MovementPanel from './MovementPanel';
 import {observationGrid} from '../lib/coverageGrid';
 import {coverageGridWords} from '../lib/coverageGridWords';
 const input='w-full min-w-0 rounded-xl border border-slate-300 bg-white p-3 text-slate-900';
@@ -24,7 +25,7 @@ export default function CoveragePanel({orgId,userId,transport}){
  function change(values){generation.current++;controller.current?.abort();setFilters(old=>({...old,...values}));setResult(null);setError(null);setBusy(false);}
  async function query(e){e.preventDefault();if(busy||!setup)return;setResult(null);setError(null);let params;try{params=coverageQuery(filters);}catch{setError('invalid');return;}
   const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setBusy(true);setLinks(false);
-  try{const value=await api(params,abort.signal);if(!alive.current||gen!==generation.current)return;if(value.complete!==true||value.org_id!==orgId||value.summary?.kind!=='observed_gps_presence'||!Array.isArray(value.points)||!Array.isArray(value.segments))throw Error('coverage_incomplete');setResult(value);}
+  try{const value=await api(params,abort.signal);if(!alive.current||gen!==generation.current)return;if(value.complete!==true||value.org_id!==orgId||value.summary?.kind!=='observed_gps_presence'||!Array.isArray(value.points)||!Array.isArray(value.segments))throw Error('coverage_incomplete');if(value.movement&&(value.movement.context_hash!==value.summary.context_hash||Date.parse(value.movement.window_from)!==Date.parse(value.summary.window_from)||Date.parse(value.movement.window_to)!==Date.parse(value.summary.window_to)||JSON.stringify(value.movement.quality_options)!==JSON.stringify(value.summary.quality_options)))throw Error('coverage_incomplete');setResult(value);}
   catch(e){if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(coverageErrorKey(e));}
   finally{if(alive.current&&gen===generation.current)setBusy(false);}
  }
@@ -35,7 +36,7 @@ export default function CoveragePanel({orgId,userId,transport}){
   <form onSubmit={query} className="space-y-4" noValidate>
    <div className="flex flex-wrap gap-2"><button type="button" className="rounded-lg border px-3 py-2" disabled={!setup} onClick={()=>change(coveragePeriod(setup.latest_recorded_at))}>{w.latest}</button><button type="button" className="rounded-lg border px-3 py-2" disabled={!setup} onClick={()=>change(coveragePeriod())}>{w.now}</button></div>
    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-    {['from','to'].map(k=><label key={k} className="min-w-0 text-sm font-medium">{w[k]}<input className={input} type="datetime-local" disabled={!setup} value={filters[k]} onChange={e=>change({[k]:e.target.value})}/></label>)}
+    {['from','to'].map(k=><label key={k} className="min-w-0 text-sm font-medium">{w[k]}<input className={input} type="datetime-local" disabled={!setup} value={filters[k]} onInput={e=>change({[k]:e.target.value})} onChange={e=>change({[k]:e.target.value})}/></label>)}
     <label className="text-sm font-medium">{w.person}<select className={input} disabled={!setup} value={filters.user} onChange={e=>change({user:e.target.value})}><option value="">{w.all}</option>{[...people].map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
     <label className="text-sm font-medium">{w.fence}<select className={input} disabled={!setup} value={filters.geofence} onChange={e=>change({geofence:e.target.value})}><option value="">{w.all}</option>{setup?.geofences.map(g=><option key={g.id} value={g.id}>{g.name||w.fence}</option>)}</select></label>
    </div>
@@ -51,6 +52,7 @@ export default function CoveragePanel({orgId,userId,transport}){
    {!!s.unknown_mock_state&&<p className="rounded-xl bg-amber-50 p-3 text-sm">{w.unknownMock}: {s.unknown_mock_state}</p>}
    {!!s.excluded_without_receipt&&<p className="rounded-xl bg-amber-50 p-3 text-sm">{w.unknownReceipt}: {s.excluded_without_receipt}</p>}
    {s.accepted===0&&<p role="status" className="rounded-xl border p-3">{w.empty}</p>}
+   <MovementPanel movement={result.movement} people={people} geofences={result.geofences} language={language}/>
    <div className="space-y-3 rounded-xl border border-violet-200 p-3">
     <h2 className="font-semibold">{gw.title}</h2>
     <div className="grid gap-3 sm:grid-cols-2">

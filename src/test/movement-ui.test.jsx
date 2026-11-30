@@ -1,0 +1,16 @@
+import React from 'react';
+import {it,expect,afterEach} from 'vitest';
+import {render,screen,cleanup,fireEvent} from '@testing-library/react';
+import MovementPanel from '../components/MovementPanel';
+import {movementWords} from '../lib/movementWords';
+import {classifyGpsMovement} from '../../lib/gps-movement';
+afterEach(cleanup);
+const base=Date.parse('2026-11-30T00:00:00Z');
+const stamp=s=>new Date(base+s*1000).toISOString();
+const fixture=(n=2)=>classifyGpsMovement({complete:true,has_more:false,org_id:'org',context_hash:'a'.repeat(32),snapshot_at:stamp(5000),window_from:stamp(0),window_to:stamp(4000),items:Array.from({length:n},(_,i)=>({id:String(i),org_id:'org',user_id:'user',geofence_id:'fence',assignment_id:'assignment',lat:0,lng:0,accuracy:1,is_mock:false,recorded_at:stamp(i*30),created_at:stamp(4500)}))});
+const show=(movement,language='es')=>render(<MovementPanel movement={movement} language={language} people={new Map([['user','Persona piloto']])} geofences={[{id:'fence',name:'Referencia'}]}/>);
+it('shows experimental limits and leaves the long timeline collapsed',()=>{show(fixture());expect(screen.getByText(/pendiente de validación en campo/)).toBeInTheDocument();expect(screen.getByText(/duraciones no se suman/)).toBeInTheDocument();const summary=screen.getByText(/Intervalos por serie/);expect(summary.closest('details')).not.toHaveAttribute('open');fireEvent.click(summary);expect(screen.getAllByText(/Persona piloto/)).toHaveLength(2);});
+it('does not invent activity for a complete empty window',()=>{show(fixture(0));expect(screen.getByText(movementWords.es.empty)).toBeInTheDocument();expect(document.querySelectorAll('article')).toHaveLength(0);});
+it('rejects inconsistent interval counts',()=>{const m=fixture();m.counts.fast++;show(m);expect(screen.getByRole('alert')).toHaveTextContent(movementWords.es.unavailable);expect(document.querySelectorAll('article')).toHaveLength(0);});
+it('paginates only the display and keeps newest intervals first',()=>{show(fixture(110));expect(document.querySelectorAll('article')).toHaveLength(100);expect(document.querySelector('article')).toHaveTextContent(movementWords.es.window_edge);fireEvent.click(screen.getByRole('button',{name:movementWords.es.more}));expect(document.querySelectorAll('article')).toHaveLength(110);});
+it('keeps all translations aligned and renders each language',()=>{for(const lang of ['es','en','fr']){expect(Object.keys(movementWords[lang]).sort()).toEqual(Object.keys(movementWords.es).sort());const view=show(fixture(),lang);expect(screen.getByRole('heading',{name:movementWords[lang].title})).toBeInTheDocument();view.unmount();}});
