@@ -1,0 +1,40 @@
+{
+  "stage": "5I-E-A",
+  "status": "applied_verified",
+  "project": "mujwsfhkocsuuahlrssn",
+  "migration": "20261130210442",
+  "name": "incidents_form_photos_stage5iea_preview",
+  "sql_sha256": "e220b7d5c54143c0e92477b0fd7d821bb43c707d8d2c57605582cb4558bdd6e5",
+  "rls": true,
+  "policies": 0,
+  "metadata_rows": 0,
+  "storage_objects": 0,
+  "bucket": {
+    "id": "incident-form-evidence-preview",
+    "public": false,
+    "file_size_limit": 2097152,
+    "allowed_mime_types": [
+      "image/jpeg",
+      "image/png"
+    ]
+  },
+  "direct_privileges": {
+    "anon": false,
+    "authenticated": false,
+    "service_role": false
+  },
+  "trigger_invoker": true,
+  "trigger_search_path_empty": true,
+  "actual_denials": 9,
+  "existing_hashes_unchanged": [
+    "incidents",
+    "responses",
+    "bindings",
+    "order_form_photos",
+    "public_functions"
+  ],
+  "advisors_added": 0,
+  "local_checks_previously_passed": 74,
+  "api_photo_capture_enabled": false,
+  "production_changed": false
+}

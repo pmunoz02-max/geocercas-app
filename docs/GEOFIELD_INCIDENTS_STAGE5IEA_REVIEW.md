@@ -34,3 +34,5 @@ Pruebas PostgreSQL17 en Docker --network none con datos sintéticos. Se reutiliz
 - [Supabase changelog](https://supabase.com/changelog.md): revisado durante esta preparación; no se ejecutan cambios de plataforma, CLI, SDK o rama remota de base.
 
 Resultado final: 74 comprobaciones aprobadas. SHA256 exacto del SQL: `e220b7d5c54143c0e92477b0fd7d821bb43c707d8d2c57605582cb4558bdd6e5`. SQL sin aplicar; no hay subida real de fotos en esta etapa.
+
+2026-11-30 — SQL exacto autorizado aplicado exclusivamente en Preview, migración20261130210442. RLS y cero políticas/grants directos verificados; nueve accesos reales SELECT/INSERT/función privada denegados para anon/authenticated/service_role. Bucket privado JPG/PNG2MiB y cero objetos/metadatos. Hashes anteriores de incidencias/respuestas/vínculos/fotos de órdenes/funciones públicas intactos; comparación de advisors sin avisos nuevos. 74 pruebas locales previas conservadas. Captura de fotos todavía no habilitada: siguiente5I-E-B RPC/API. Sin APK ni Producción. Evidencia GEOFIELD_INCIDENTS_STAGE5IEA_APPLIED.json.
