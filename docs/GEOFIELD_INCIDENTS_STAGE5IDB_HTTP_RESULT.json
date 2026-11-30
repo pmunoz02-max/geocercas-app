@@ -1,0 +1,23 @@
+[
+  {
+    "body": {
+      "error": "authentication_required"
+    },
+    "method": "GET",
+    "status": 401
+  },
+  {
+    "body": {
+      "error": "authentication_required"
+    },
+    "method": "POST",
+    "status": 401
+  },
+  {
+    "body": {
+      "error": "method_not_allowed"
+    },
+    "method": "DELETE",
+    "status": 405
+  }
+]
