@@ -110,6 +110,7 @@
     },
     "tabs": {
       "forms": "Formularios",
+      "gpsCoverage": "Cobertura GPS",
       "operations": "Operaciones",
       "actividades": "Actividades",
       "admins": "Administrador",

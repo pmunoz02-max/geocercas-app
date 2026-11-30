@@ -1,6 +1,7 @@
 {
   "version": 2,
   "routes": [
+    { "src": "/api/coverage", "dest": "/api/auth?route=coverage" },
     { "src": "/api/forms", "dest": "/api/auth?route=forms" },
     { "src": "/api/operations", "dest": "/api/auth?route=operations" },
     { "src": "/api/incidents", "dest": "/api/auth?route=incidents" },

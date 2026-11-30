@@ -1,0 +1,55 @@
+import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import {coverageWords} from '../lib/coverageWords';
+import {coverageClient,coveragePeriod,coverageQuery,coverageErrorKey} from '../lib/coverageClient';
+import {localTimeZone,localReportTime} from '../lib/reportTime';
+import CoverageMap from './CoverageMap';
+const input='w-full min-w-0 rounded-xl border border-slate-300 bg-white p-3 text-slate-900';
+const button='rounded-xl bg-emerald-700 px-4 py-3 text-white disabled:opacity-50';
+export default function CoveragePanel({orgId,userId,transport}){
+ const {i18n}=useTranslation(),language=i18n.language?.slice(0,2)||'es',w=coverageWords[language]||coverageWords.es;
+ const api=useMemo(()=>transport||coverageClient(orgId,userId),[transport,orgId,userId]);
+ const [setup,setSetup]=useState(null),[filters,setFilters]=useState({...coveragePeriod(),user:'',geofence:'',accuracy:50,gap:300,speed:180}),[result,setResult]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState(null),[links,setLinks]=useState(false),[reload,setReload]=useState(0);
+ const alive=useRef(true),generation=useRef(0),controller=useRef(null);
+ useEffect(()=>{alive.current=true;const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setSetup(null);setResult(null);setError(null);setBusy(true);
+  api({mode:'setup'},abort.signal).then(value=>{if(!alive.current||gen!==generation.current)return;if(!Array.isArray(value.geofences)||!Array.isArray(value.people))throw Error('coverage_incomplete');setSetup(value);setFilters({...coveragePeriod(value.latest_recorded_at),user:'',geofence:'',accuracy:50,gap:300,speed:180});}).catch(e=>{if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(coverageErrorKey(e));}).finally(()=>{if(alive.current&&gen===generation.current)setBusy(false);});
+  return()=>{alive.current=false;generation.current++;controller.current?.abort();};
+ },[api,orgId,userId,reload]);
+ const people=useMemo(()=>new Map((setup?.people||[]).map((p,i)=>[p.id,p.label||w.unknownName+' '+(i+1)])),[setup,w.unknownName]);
+ function change(values){generation.current++;controller.current?.abort();setFilters(old=>({...old,...values}));setResult(null);setError(null);setBusy(false);}
+ async function query(e){e.preventDefault();if(busy||!setup)return;setResult(null);setError(null);let params;try{params=coverageQuery(filters);}catch{setError('invalid');return;}
+  const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setBusy(true);setLinks(false);
+  try{const value=await api(params,abort.signal);if(!alive.current||gen!==generation.current)return;if(value.complete!==true||value.org_id!==orgId||value.summary?.kind!=='observed_gps_presence'||!Array.isArray(value.points)||!Array.isArray(value.segments))throw Error('coverage_incomplete');setResult(value);}
+  catch(e){if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(coverageErrorKey(e));}
+  finally{if(alive.current&&gen===generation.current)setBusy(false);}
+ }
+ const s=result?.summary,format=n=>new Intl.NumberFormat(language,{maximumFractionDigits:1}).format(n);
+ return <section className="mx-auto my-6 max-w-6xl space-y-5 rounded-2xl border border-emerald-100 bg-white p-4 sm:p-6">
+  <div><h1 className="text-2xl font-bold text-slate-900">{w.title}</h1><p className="mt-1 text-slate-600">{w.intro}</p></div>
+  <p className="text-sm text-slate-600">{w.zone}: {localTimeZone()}</p>
+  <form onSubmit={query} className="space-y-4" noValidate>
+   <div className="flex flex-wrap gap-2"><button type="button" className="rounded-lg border px-3 py-2" disabled={!setup} onClick={()=>change(coveragePeriod(setup.latest_recorded_at))}>{w.latest}</button><button type="button" className="rounded-lg border px-3 py-2" disabled={!setup} onClick={()=>change(coveragePeriod())}>{w.now}</button></div>
+   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {['from','to'].map(k=><label key={k} className="min-w-0 text-sm font-medium">{w[k]}<input className={input} type="datetime-local" disabled={!setup} value={filters[k]} onChange={e=>change({[k]:e.target.value})}/></label>)}
+    <label className="text-sm font-medium">{w.person}<select className={input} disabled={!setup} value={filters.user} onChange={e=>change({user:e.target.value})}><option value="">{w.all}</option>{[...people].map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
+    <label className="text-sm font-medium">{w.fence}<select className={input} disabled={!setup} value={filters.geofence} onChange={e=>change({geofence:e.target.value})}><option value="">{w.all}</option>{setup?.geofences.map(g=><option key={g.id} value={g.id}>{g.name||w.fence}</option>)}</select></label>
+   </div>
+   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{[['accuracy',1,1000],['gap',1,3600],['speed',1,500]].map(([key,min,max])=><label key={key} className="text-sm font-medium">{w[key]}<input className={input} type="number" min={min} max={max} step="1" disabled={!setup} value={filters[key]} onChange={e=>change({[key]:e.target.value})}/></label>)}</div>
+   <p className="text-sm text-slate-600">{w.qualityHelp}</p>
+   <button className={button} disabled={busy||!setup}>{busy?w.loading:w.apply}</button>
+  </form>
+  {error&&<p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-700">{w[error]||w.error} {!setup&&<button type="button" className="underline" onClick={()=>setReload(n=>n+1)}>{w.retry}</button>}</p>}
+  {result&&<div className="space-y-4">
+   <p className="text-sm text-slate-600">{w.selectedPeriod}: {localReportTime(s.window_from,language)} — {localReportTime(s.window_to,language)}<br/>{w.receipt}: {localReportTime(s.snapshot_at,language)}</p>
+   <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">{[['points',s.received],['accepted',s.accepted],['rejected',s.rejected],['gaps',s.breaks.signal_gap],['jumps',s.breaks.speed_jump],['distance',s.estimated_point_distance_m]].map(([key,n])=><div key={key} className="rounded-xl border bg-slate-50 p-3"><p className="text-sm text-slate-600">{w[key]}</p><strong className="text-xl">{format(n)}</strong></div>)}</div>
+   <p className="text-sm text-slate-600">{w.scope}</p>
+   {!!s.unknown_mock_state&&<p className="rounded-xl bg-amber-50 p-3 text-sm">{w.unknownMock}: {s.unknown_mock_state}</p>}
+   {!!s.excluded_without_receipt&&<p className="rounded-xl bg-amber-50 p-3 text-sm">{w.unknownReceipt}: {s.excluded_without_receipt}</p>}
+   {s.accepted===0&&<p role="status" className="rounded-xl border p-3">{w.empty}</p>}
+   <CoverageMap key={s.context_hash+JSON.stringify(s.quality_options)} result={result} people={people} w={w} language={language} links={links}/>
+   <div className="flex flex-wrap gap-4 text-sm"><span className="text-emerald-800">● {w.legendPoints}</span><span className="text-blue-700">□ {w.legendFence}</span></div>
+   <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={links} onChange={e=>setLinks(e.target.checked)}/><span>{w.links}<br/><span className="text-slate-600">{w.linksHelp}</span></span></label>
+   {(Object.keys(s.excluded).length>0||s.breaks.ambiguous_time>0)&&<details className="rounded-xl border p-3"><summary className="cursor-pointer font-medium">{w.details}</summary>{Object.entries(s.excluded).map(([reason,n])=><p key={reason} className="mt-2 text-sm">{w.reasons[reason]||w.error}: {n}</p>)}{!!s.breaks.ambiguous_time&&<p className="mt-2 text-sm">{w.ambiguous}: {s.breaks.ambiguous_time}</p>}</details>}
+  </div>}
+ </section>;
+}

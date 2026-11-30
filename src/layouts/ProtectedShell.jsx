@@ -46,6 +46,7 @@ function buildTabs({ role, isAppRoot, isAdmin, resourcesPath }) {
     { path: "/actividades", labelKey: "app.tabs.actividades" },
     { path: "/asignaciones", labelKey: "app.tabs.asignaciones" },
     ...(formsAvailable ? [{path:"/formularios",labelKey:"app.tabs.forms"}] : []), ...(operationsAvailable ? [{ path: "/operaciones", labelKey: "app.tabs.operations" }] : []),
+    ...(formsAvailable && ["owner", "admin"].includes(r) ? [{path:"/cobertura-gps",labelKey:"app.tabs.gpsCoverage"}] : []),
     { path: "/visitas", labelKey: "app.tabs.visitas" },
     ...(incidentsAvailable ? [{path:"/incidencias",labelKey:"app.tabs.incidents"}] : []),
     ...(incidentsAvailable && ["owner", "admin"].includes(r)

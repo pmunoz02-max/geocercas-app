@@ -7,6 +7,7 @@
 export const config = { api: { bodyParser: { sizeLimit: "3mb" } } };
 
 const ROUTES = new Set([
+  "coverage",
   "forms",
   "operations",
   "incidents",
@@ -21,6 +22,8 @@ const ROUTES = new Set([
 
 async function loadHandler(route) {
   switch (route) {
+    case "coverage":
+      return (await import("../../server/gps-coverage/index.js")).default;
     case "forms":
       return (await import("../../server/forms/index.js")).default;
     case "operations":

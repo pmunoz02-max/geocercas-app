@@ -1,0 +1,4 @@
+import {it,expect} from 'vitest';
+import {coverageGeometry} from '../components/CoverageMap';
+it('preserves interior holes and all components of a canonical MultiPolygon',()=>{const outer=[[0,0],[2,0],[2,2],[0,2],[0,0]],hole=[[0.5,0.5],[1,0.5],[1,1],[0.5,1],[0.5,0.5]],g={type:'MultiPolygon',coordinates:[[outer,hole],[[[3,0],[4,0],[4,1],[3,0]]]]};const projected=coverageGeometry(g,0);expect(projected.coordinates).toEqual(g.coordinates);expect(projected.coordinates[0]).toHaveLength(2);expect(g.coordinates[0][1]).toEqual(hole);});
+it('keeps dateline geometry next to its nearby points without removing holes',()=>{const g={type:'Polygon',coordinates:[[[179,0],[-179,0],[-179,1],[179,0]]]};expect(coverageGeometry(g,179).coordinates[0][1][0]).toBe(181);expect(g.coordinates[0][1][0]).toBe(-179);expect(coverageGeometry(null)).toBeNull();});
