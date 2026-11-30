@@ -13,3 +13,5 @@ Las uniones opcionales son discontinuas y estimadas; pueden atravesar fuera de u
 Validación: 646 pruebas completas sin fallos; compilación Vite configurada para Preview correcta. Seis revisiones visuales sintéticas (ES/EN/FR, escritorio/móvil), sin desbordamiento ni errores JavaScript. Pruebas API/SDK usan HTTP simulado y verifican permisos, cancelación, páginas completas y GeoJSON. Estas evidencias no sustituyen la consulta autenticada real del piloto.
 
 Piloto pendiente: owner/admin de Test Limite Org, abrir Cobertura GPS en Preview, Últimas capturas y Consultar mapa. Confirmar mapa, límites y contadores. No iniciar 3C por este cierre.
+
+2026-11-29 — 3B publicada en Preview, commit c42cf00bc66dde82769f3dcc95a6fe615c208f00, Vercel success. Página HTTP 200; API rechaza anónimo 401, runtime 403, token inválido 403 y POST 405. Cinco comprobaciones remotas aprobadas, sin escritura. Piloto owner/admin autenticado pendiente.
