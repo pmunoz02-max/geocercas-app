@@ -1,6 +1,7 @@
 {
   "version": 2,
   "routes": [
+    { "src": "/api/incident-form-photos", "dest": "/api/auth?route=incident-form-photos" },
     { "src": "/api/incident-form-responses", "dest": "/api/auth?route=incident-form-responses" },
     { "src": "/api/incident-forms", "dest": "/api/auth?route=incident-forms" },
     { "src": "/api/incident-actions", "dest": "/api/auth?route=incident-actions" },

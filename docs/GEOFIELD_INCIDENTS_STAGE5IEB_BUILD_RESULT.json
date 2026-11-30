@@ -1,0 +1,11 @@
+{
+  "stage": "5I-E-B",
+  "status": "passed",
+  "modules": 2600,
+  "command": "node node_modules/vite/bin/vite.js build",
+  "warnings": [
+    "Browserslist data age",
+    "existing bundle size warning"
+  ],
+  "scope": "build only; no photos uploaded"
+}

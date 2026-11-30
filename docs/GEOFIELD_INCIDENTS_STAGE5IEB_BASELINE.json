@@ -1,0 +1,21 @@
+{
+  "project": "mujwsfhkocsuuahlrssn",
+  "remote_access": "read-only",
+  "counts": {
+    "incidents": 3,
+    "responses": 1,
+    "response_operations": 1,
+    "bindings": 2,
+    "photos": 0,
+    "objects": 0
+  },
+  "new_operations_table": null,
+  "capture_context_md5": "49f408c32d68a37e6677ba579baf721f",
+  "capture_context_body_md5_without_CR": "91b2484568a6a5759e1f59006c7f238e",
+  "hashes": {
+    "incidents": "73e159576ef78d40ae1bf6c71942ddcb",
+    "responses": "9c05b51a51b0cee7c5e1c84ff64cc654",
+    "bindings": "5d323cad16dd10b487b3a5b02550c1f2",
+    "public_functions": "27c960740fbac44809e6433a4e412e09"
+  }
+}

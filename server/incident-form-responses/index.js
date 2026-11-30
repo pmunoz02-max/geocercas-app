@@ -42,7 +42,7 @@ export function createIncidentResponseHandler({makeDb,identify=identifyOperation
      const context=validateIncidentResponseContext(prepared.context,{org,incident,command});
      const validation=validateFormAnswers(context.version.definition,command.answers);
      if(!validation.ok)return res.status(422).json({error:'invalid_form_data',issues:validation.errors});
-     if(context.version.definition.fields.some(f=>f.type==='photo'&&Array.isArray(command.answers[f.id])&&command.answers[f.id].length))return res.status(422).json({error:'form_photos_not_supported'});
+     if(!context.photos_supported&&context.version.definition.fields.some(f=>f.type==='photo'&&Array.isArray(command.answers[f.id])&&command.answers[f.id].length))return res.status(422).json({error:'form_photos_not_supported'});
      value=await rpc('save_incident_form_response',params);
     }
    }else value=await rpc(read.mode==='capture'?'read_incident_form_capture':'read_incident_form_responses',read.params);
