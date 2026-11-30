@@ -1,3 +1,5 @@
+import {catalogLabel} from './incidentSelectionWords';
+
 function observationDay(value) {
   const date = new Date(value);
   return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
@@ -8,7 +10,10 @@ export function filterIncidentReport(items, filters) {
     const day = observationDay(item.observed_at);
     return (!filters.from || day >= filters.from) &&
       (!filters.to || day <= filters.to) &&
-      ['geofence_id','author_id','category','severity','status'].every(key => !filters[key] || item[key] === filters[key]) &&
+      ['geofence_id','author_id','severity','status'].every(key => !filters[key] || item[key] === filters[key]) &&
+      (!filters.category || item.category === filters.category) &&
+      (!filters.classification || incidentClassificationKey(item) === filters.classification) &&
+      (!filters.subcategory || item.catalog_selection?.subcategory?.id === filters.subcategory) &&
       (!filters.search || item.title.toLocaleLowerCase().includes(filters.search.trim().toLocaleLowerCase()));
   });
 }
@@ -57,13 +62,13 @@ export function incidentCsv(rows) {
   };
   return '\uFEFF' + rows.map(row => row.map(cell).join(',')).join('\r\n');
 }
-export async function loadIncidentReport(request, org, user, signal) {
+export async function loadIncidentReport(request, org, user, signal, catalog = false) {
   const items = new Map();
   const cursors = new Set();
   let cursor = {};
   do {
     if (signal.aborted) throw new Error('cancelled');
-    const query = new URLSearchParams({org_id:org,report:'1',...cursor});
+    const query = new URLSearchParams({...cursor,org_id:org,report:'1',...(catalog?{catalog:'1'}:{})});
     const response = await request('/api/incidents?' + query,{signal});
     const page = await response.json();
     if (!response.ok || page.user_id !== user || !Array.isArray(page.items)) throw new Error('report_failed');
@@ -77,4 +82,34 @@ export async function loadIncidentReport(request, org, user, signal) {
     }
   } while (cursor);
   return [...items.values()];
+}
+
+export function incidentClassificationKey(row) {
+  return row.catalog_selection?.category?.id ? 'catalog:' + row.catalog_selection.category.id : 'legacy:' + row.category;
+}
+export function incidentClassificationOptions(rows, language, legacy, parent = '') {
+  const categories = new Map(Object.entries(legacy).map(([id,label])=>['legacy:'+id,label]));
+  const children = new Map();
+  for (const row of rows) {
+    const selection = row.catalog_selection;
+    if (!selection?.category?.id) continue;
+    const key = incidentClassificationKey(row);
+    // Include every historical label when a category was renamed between captures.
+    const label = catalogLabel(selection.category,language) + ' [' + selection.category.code + ']';
+    const labels = categories.get(key);
+    if (!labels) categories.set(key,new Set([label])); else labels.add(label);
+    if ((!parent || parent === key) && selection.subcategory?.id) {
+      const child = selection.subcategory;
+      if (!children.has(child.id)) children.set(child.id,new Set());
+      children.get(child.id).add(catalogLabel(child,language)+' ['+child.code+']');
+    }
+  }
+  const entries = map=>[...map].map(([id,labels])=>[id,typeof labels==='string'?labels:[...labels].sort().join(' / ')]);
+  return {categories:entries(categories),children:entries(children)};
+}
+export const incidentCatalogCsvHeaders = ['Classification source','Category ID','Category code','Category version','Category ES','Category EN','Category FR','Subcategory ID','Subcategory code','Subcategory version','Subcategory ES','Subcategory EN','Subcategory FR'];
+export function incidentCatalogCsvValues(row) {
+  const selection=row.catalog_selection;
+  const fields=value=>['id','code','version','label_es','label_en','label_fr'].map(key=>value?.[key]??'');
+  return [selection?.category?'catalog':'legacy',...fields(selection?.category),...fields(selection?.subcategory)];
 }

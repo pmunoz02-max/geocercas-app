@@ -42,3 +42,29 @@ it('refuses repeated pagination instead of producing a partial export',async()=>
  const request=async()=>({ok:true,json:async()=>({user_id:'u',items:[],next:{before:'t',before_id:'id'}})});
  await expect(loadIncidentReport(request,'o','u',new AbortController().signal)).rejects.toThrow('invalid_cursor');
 });
+import {incidentClassificationKey,incidentClassificationOptions,incidentCatalogCsvValues,incidentCatalogCsvHeaders} from '../lib/incidentReport';
+const root={id:'root',code:'fleet',label_es:'Flotas originales',label_en:'Original fleets',version:1};
+const universal={id:'u',title:'Fleet',category:'other',catalog_selection:{category:root,subcategory:{id:'child',code:'tires',label_es:'Neumáticos',version:2}}};
+it('keeps catalog incidents separate from legacy Other and filters children by parent',()=>{
+ const legacy={id:'l',title:'Old',category:'other'};
+ expect(filterIncidentReport([legacy,universal],{classification:'legacy:other'})).toEqual([legacy]);
+ expect(filterIncidentReport([legacy,universal],{classification:'catalog:root',subcategory:'child'})).toEqual([universal]);
+ expect(incidentClassificationKey(universal)).toBe('catalog:root');
+ expect(incidentClassificationOptions([universal],'es',{other:'Otro'},'catalog:else').children).toEqual([]);
+});
+it('retains historical names across renames and distinct IDs with the same code',()=>{
+ const renamed={...universal,catalog_selection:{category:{...root,label_es:'Flotas nuevas',version:2}}};
+ const distinct={...universal,catalog_selection:{category:{...root,id:'second'}}};
+ const options=incidentClassificationOptions([universal,renamed,distinct],'es',{other:'Otro'});
+ expect(options.categories).toHaveLength(3);
+ expect(options.categories.find(([id])=>id==='catalog:root')[1]).toContain('Flotas originales');
+ expect(options.categories.find(([id])=>id==='catalog:root')[1]).toContain('Flotas nuevas');
+ expect(incidentCatalogCsvValues(universal)).toHaveLength(incidentCatalogCsvHeaders.length);
+ expect(incidentCatalogCsvValues(universal)).toContain('Flotas originales');
+ expect(incidentCatalogCsvValues({category:'other'})[0]).toBe('legacy');
+});
+it('opts into the catalog reader on every report page without allowing cursor scope overrides',async()=>{
+ const request=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>({user_id:'u',items:[],next:{before:'t',before_id:'i',org_id:'foreign',catalog:'0'}})}).mockResolvedValueOnce({ok:true,json:async()=>({user_id:'u',items:[],next:null})});
+ await loadIncidentReport(request,'o','u',new AbortController().signal,true);
+ for(const [url] of request.mock.calls){const query=new URL(url,'https://example.test').searchParams;expect(query.get('catalog')).toBe('1');expect(query.get('org_id')).toBe('o');}
+});

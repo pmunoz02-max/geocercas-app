@@ -2,6 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import { CircleMarker, MapContainer, Popup, TileLayer, useMap } from 'react-leaflet';
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { incidentObservationSeries } from '../lib/incidentReport';
+import {historicalCategory} from '../lib/incidentSelectionWords';
 import 'leaflet/dist/leaflet.css';
 
 const severityStyles = {
@@ -60,6 +61,7 @@ export function IncidentMap({ rows, words, language, onOpen }) {
               <Popup>
                 <strong>{row.title}</strong><br />
                 {row.geofence_name_snapshot}<br />
+                {historicalCategory(row,language?.slice(0,2),words.categories)}<br />
                 {words.severities[row.severity]} · {words.states[row.status]}<br />
                 <button type="button" className="mt-2 text-emerald-800 underline" onClick={() => onOpen(row.id)}>{words.detail}</button>
               </Popup>

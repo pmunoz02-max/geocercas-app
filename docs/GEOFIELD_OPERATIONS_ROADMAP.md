@@ -1,7 +1,7 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado actualizado 2026-11-30: Operations 1D/1E y formularios 2B–2C-C validados dentro del alcance registrado; 3A/3B/3C y 4A/4B/4C web verificadas. 4D v2 experimental publicada y consulta web validada; prueba física diferida por el usuario. Fase4 parcial: fichajes y jornadas offline/Android pendientes. 5A aplicada y verificada (catálogos universales cerrados de Incidencias); 5B SQL/RPC aplicadas y verificadas; 5C editor y piloto web autenticado validados; base 5D-A aplicada/verificada; 5D-B aplicada y 5D-C selector/piloto web validados; Fase5 parcial. Producción sin cambios.
+Estado actualizado 2026-11-30: Operations 1D/1E y formularios 2B–2C-C validados dentro del alcance registrado; 3A/3B/3C y 4A/4B/4C web verificadas. 4D v2 experimental publicada y consulta web validada; prueba física diferida por el usuario. Fase4 parcial: fichajes y jornadas offline/Android pendientes. 5A aplicada y verificada (catálogos universales cerrados de Incidencias); 5B SQL/RPC aplicadas y verificadas; 5C editor y piloto web autenticado validados; base 5D-A aplicada/verificada; 5D-B aplicada y 5D-C selector/piloto web validados; 5E cat�logo hist�rico en filtros, mapa y CSV implementado y validado localmente; piloto autenticado 5E pendiente. Fase5 parcial. Producción sin cambios.
 
 ## Objetivo y alcance
 
