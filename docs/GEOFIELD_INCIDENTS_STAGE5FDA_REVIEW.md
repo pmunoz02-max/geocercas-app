@@ -1,6 +1,6 @@
 # Incidencias 5F-D-A: lectura por lotes para reportes de gestión
 
-2026-11-30. Propuesta exclusivamente para Supabase Preview `mujwsfhkocsuuahlrssn`. SQL NO aplicado. SHA256 del archivo exacto: `421FF07769FB19F965FD1C7726A18EFD57D18C49B26A38CCF1CC6E5005EEC9C4`.
+2026-11-30. Propuesta exclusivamente para Supabase Preview `mujwsfhkocsuuahlrssn`. SQL exacto autorizado y aplicado como migracion `20261130170554`. La preparacion anterior se conserva como referencia. SHA256 del archivo exacto: `421FF07769FB19F965FD1C7726A18EFD57D18C49B26A38CCF1CC6E5005EEC9C4`.
 
 ## Problema y alcance
 
@@ -31,3 +31,13 @@ No se publica aún API ni interfaz de reportes nuevos. La entrega posterior inte
 Referencias: [funciones y permisos de Supabase](https://supabase.com/docs/guides/database/functions), [índices multicolumna de PostgreSQL](https://www.postgresql.org/docs/17/indexes-multicolumn.html).
 
 Inspeccion Preview solo lectura: lector nuevo ausente, dos incidencias y una fila de gestion con dos eventos/dos operaciones conservadas. Hash incident da67fe7a4f2f554ff6b0ab9696777a7a, hash gestion4c62de9354b0a614f870ef1b41a91568. Asesores del esquema existente consultados; no se presentan como validacion remota del SQL aun no aplicado. Evidencia GEOFIELD_INCIDENTS_STAGE5FDA_BASELINE.json.
+
+## Aplicacion autorizada y verificacion remota
+
+2026-11-30. Migracion incidents_management_report_stage5fda_preview / 20261130170554 aplicada exclusivamente en mujwsfhkocsuuahlrssn, SHA256 421FF07769FB19F965FD1C7726A18EFD57D18C49B26A38CCF1CC6E5005EEC9C4. Funcion con search_path vacio, timeout15s y ejecucion solo service_role; anon/authenticated denegados. Indice org/recepcion DESC/UUID DESC verificado.
+
+Lectura real con owner vigente: dos incidencias, fin de pagina explicito; gestion restablecida version2 conservada y gestion ausente virtual version0. Catalogo conserva Flotas original, sin tomar el nombre posterior. Cursor exclusivo devuelve pagina vacia al final; infinito rechazado; actor no autorizado y tracker vigentes rechazados. Sin fixtures ni escrituras de datos de negocio.
+
+Conteos y hashes de incidencias, gestion, auditoria y journal sin cambios: incidencias2, gestion1, eventos2, operaciones2. Todas las funciones publicas anteriores conservan hash1038fdd1f0263f5b77a376a251f55c3a. Asesores de seguridad: seis hallazgos preexistentes antes/despues, cero advertencias nuevas. Se conservan las37 pruebas locales de paginacion/seguridad; la comprobacion remota no se presenta como piloto HTTP o interfaz de reportes ya actualizada. Evidencia GEOFIELD_INCIDENTS_STAGE5FDA_APPLIED.json.
+
+Base5F-D-A aplicada/verificada. Siguiente5F-D-B: integrar lectura por lotes en API, mapa/filtros/CSV y piloto autenticado. Sin APK, Auth nuevo ni Produccion.

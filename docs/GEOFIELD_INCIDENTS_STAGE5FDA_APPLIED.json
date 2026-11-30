@@ -1,0 +1,65 @@
+{
+  "stage": "5F-D-A",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "authorized_sha256": "421FF07769FB19F965FD1C7726A18EFD57D18C49B26A38CCF1CC6E5005EEC9C4",
+  "before": {
+    "index": null,
+    "reader": null,
+    "rpc_hash": "1038fdd1f0263f5b77a376a251f55c3a",
+    "incidents": 2,
+    "events_hash": "a0a139a5ae5b570d2fa673c898b124fe",
+    "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+    "triage_rows": 1,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "triage_events": 2,
+    "operations_hash": "236752f0fed163e850a45fd2627eaba3",
+    "triage_operations": 2
+  },
+  "after": {
+    "index": "CREATE INDEX incidents_management_report_cursor_idx ON public.incidents USING btree (org_id, received_at DESC, id DESC)",
+    "function": {
+      "anon": false,
+      "config": [
+        "search_path=\"\"",
+        "TimeZone=UTC",
+        "lock_timeout=2s",
+        "statement_timeout=15s"
+      ],
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    "rpc_hash": "1038fdd1f0263f5b77a376a251f55c3a",
+    "incidents": 2,
+    "migration": [
+      {
+        "name": "incidents_management_report_stage5fda_preview",
+        "version": "20261130170554"
+      }
+    ],
+    "events_hash": "a0a139a5ae5b570d2fa673c898b124fe",
+    "triage_hash": "4c62de9354b0a614f870ef1b41a91568",
+    "triage_rows": 1,
+    "incident_hash": "da67fe7a4f2f554ff6b0ab9696777a7a",
+    "triage_events": 2,
+    "operations_hash": "236752f0fed163e850a45fd2627eaba3",
+    "tracker_rejected": true,
+    "real_manager_read": true,
+    "triage_operations": 2,
+    "exclusive_cursor_checked": true,
+    "infinite_cursor_rejected": true,
+    "catalog_snapshot_retained": true,
+    "unauthorized_actor_rejected": true,
+    "virtual_unset_version0_retained": true,
+    "explicit_unset_version2_retained": true
+  },
+  "baseline_unchanged": true,
+  "local_tests_passed": 37,
+  "advisors": {
+    "before": 6,
+    "after": 6,
+    "new_warnings": []
+  },
+  "api_ui_updated": false,
+  "production_changed": false
+}
