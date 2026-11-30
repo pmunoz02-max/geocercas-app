@@ -1,0 +1,65 @@
+{
+  "simulation": true,
+  "checks": [
+    {
+      "size": "desktop",
+      "lang": "es",
+      "required_error": true,
+      "lost_response_recovery": true,
+      "same_command_replayed": true,
+      "completed_read_only": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "desktop",
+      "lang": "en",
+      "required_error": true,
+      "lost_response_recovery": true,
+      "same_command_replayed": true,
+      "completed_read_only": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "desktop",
+      "lang": "fr",
+      "required_error": true,
+      "lost_response_recovery": true,
+      "same_command_replayed": true,
+      "completed_read_only": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "mobile",
+      "lang": "es",
+      "required_error": true,
+      "lost_response_recovery": true,
+      "same_command_replayed": true,
+      "completed_read_only": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "mobile",
+      "lang": "en",
+      "required_error": true,
+      "lost_response_recovery": true,
+      "same_command_replayed": true,
+      "completed_read_only": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    },
+    {
+      "size": "mobile",
+      "lang": "fr",
+      "required_error": true,
+      "lost_response_recovery": true,
+      "same_command_replayed": true,
+      "completed_read_only": true,
+      "no_overflow": true,
+      "no_page_errors": true
+    }
+  ]
+}
