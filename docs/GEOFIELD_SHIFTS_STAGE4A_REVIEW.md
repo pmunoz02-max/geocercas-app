@@ -1,6 +1,6 @@
 # Fase 4A — base cerrada de jornadas planificadas
 
-Fecha local: 2026-11-29. Destino propuesto exclusivamente Supabase Preview mujwsfhkocsuuahlrssn. NO APLICADA. SHA256 6AFD029A84FC7BB16866E12578FCE616E7F4C2584863B3F6B9C9D7D7AE5B0D5F.
+Fecha local: 2026-11-29. Destino exclusivamente Supabase Preview mujwsfhkocsuuahlrssn. APLICADA con autorización explícita: 20261130014021. SHA256 6AFD029A84FC7BB16866E12578FCE616E7F4C2584863B3F6B9C9D7D7AE5B0D5F.
 
 ## Estado y evidencia
 
@@ -36,4 +36,6 @@ Capturas manuales futuras: UUID estable, hora declarada separada de recepción, 
 
 ROLLBACK_EMPTY_ONLY.sql toma bloqueo exclusivo y rechaza si existen filas. Sin CASCADE; si aparecen datos o dependencias nuevas se diseña reversión conservadora. No aplicar este rollback sin revisión específica. Propuesta generada con supabase migration new y guardada en preview-releases, fuera del conjunto de migraciones ejecutables automáticamente. No se ejecutó db push ni apply_migration remoto.
 
-Siguiente puerta: autorización del SQL concreto GEOFIELD_SHIFTS_STAGE4A_REVIEW.sql, exclusivamente Preview. Después verificar objetos, permisos, conteos y asesores antes de iniciar 4B.
+SQL concreto autorizado, aplicado y verificado solo en Preview. Siguiente: 4B API de jornadas con publicación/auditoría y control de conflictos; no iniciada por esta aplicación.
+
+2026-11-29 — SQL 4A exacto autorizado y aplicado exclusivamente en Supabase Preview mujwsfhkocsuuahlrssn: operations_shifts_foundation_stage4a_preview / 20261130014021. Hash 6AFD029A84FC7BB16866E12578FCE616E7F4C2584863B3F6B9C9D7D7AE5B0D5F. Tabla vacía, RLS activo/cero políticas, cliente y service_role sin privilegios; tres lecturas reales rechazadas con 42501. Trigger invoker privado con search_path vacío, restricciones e índices verificados. Conteos conservados: cuatro fuentes asistencia/eventos en cero y posiciones GPS 26.644. Asesores WARN sin cambios; INFO RLS sin políticas 51→52 por la nueva tabla cerrada intencionalmente. Sin UI/API nueva, APK ni Producción. 4A validada para fundación; siguiente 4B, no iniciada en este cierre. Evidencia GEOFIELD_SHIFTS_STAGE4A_APPLIED.json.

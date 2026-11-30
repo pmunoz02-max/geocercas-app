@@ -1,7 +1,7 @@
 # GeoField Operations: documento maestro
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.
-Estado actualizado 2026-11-29: pilotos Operations 1D/1E y formularios 2B–2C-C validados en Preview dentro de su alcance documentado. 3A aplicada y pilotos 3B/3C confirmados: lectura, mapa, cuadrícula y huella GPS. 4A preparada con SQL cerrado pendiente de autorización. Producción sin cambios.
+Estado actualizado 2026-11-29: pilotos Operations 1D/1E y formularios 2B–2C-C validados en Preview dentro de su alcance documentado. 3A aplicada y pilotos 3B/3C confirmados: lectura, mapa, cuadrícula y huella GPS. 4A aplicada y verificada como fundación cerrada; 4B API pendiente. Producción sin cambios.
 
 ## Objetivo y alcance
 
@@ -134,7 +134,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 1E | Cuadrillas e informe piloto | No doble conteo, validación del cliente | Piloto validado en Preview: vínculo, CSV, renombrado y cierre de pertenencia |
 | 2 | Formularios versionados | Respuestas offline y condiciones | Fundación 2A aplicada/verificada en Preview (20261128152834); API/editor/respuestas pendientes de 2B |
 | 3 | Cobertura geográfica | Calidad GPS, huecos y desconocidos | 3A aplicada; pilotos 3B/3C confirmados; contexto histórico y dimensiones futuras pendientes |
-| 4 | Jornadas y clasificación | Evidencia de campo y confianza | 4A preparada: SQL cerrado pendiente de autorización; sin API/UI ni fichajes nuevos |
+| 4 | Jornadas y clasificación | Evidencia de campo y confianza | 4A aplicada/verificada: 20261130014021; sin API/UI ni fichajes nuevos |
 | 5 | Incidencias universales | Historial compatible y permisos | Pendiente |
 | 6 | Productividad y reportes | Fuente, unidades y exportación íntegra | Pendiente |
 | 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | Pendiente |
@@ -264,3 +264,5 @@ Usuario confirma piloto físico Android v24 de formularios: captura online y off
 2026-11-29 — Usuario confirma piloto 3B y solicita 3C. Implementada cuadrícula fija y huella de celdas ocupadas (50/100/250 m nominales), solo sobre puntos aceptados de 3B. Conteos sin interpolación, sin recorte a geocerca ni cálculo de superficie trabajada. No requiere SQL/APK; sin cambios Producción. Build Preview correcto y seis casos visuales sintéticos aprobados. Regresión completa: 652/653 aprobadas, una espera de carga en formulario offline; repetición aislada de ese archivo y UI cobertura: 16/16 aprobadas. Publicación/piloto 3C pendientes al preparar este registro. Ver GEOFIELD_COVERAGE_STAGE3C_REVIEW.md.
 
 2026-11-29 — Usuario confirma 3C y solicita continuar. Preparada 4A: base cerrada de jornadas planificadas por organización/persona y orden opcional, zona horaria e instantes separados, sin migrar asistencia antigua ni interpretar GPS como trabajo. Hallada incompatibilidad org_id/created_at en helpers de asistencias; archivos preservados. SQL no aplicado, SHA256 6AFD029A84FC7BB16866E12578FCE616E7F4C2584863B3F6B9C9D7D7AE5B0D5F. 42 pruebas SQL locales y 36 de contrato/regresión aprobadas; build correcto. Tabla nueva aún ausente y cuatro fuentes antiguas conservan cero filas. API, UI, fichajes/revisión y clasificación pendientes de 4B–4D. Ver GEOFIELD_SHIFTS_STAGE4A_REVIEW.md.
+
+2026-11-29 — SQL 4A exacto autorizado y aplicado exclusivamente en Supabase Preview mujwsfhkocsuuahlrssn: operations_shifts_foundation_stage4a_preview / 20261130014021. Hash 6AFD029A84FC7BB16866E12578FCE616E7F4C2584863B3F6B9C9D7D7AE5B0D5F. Tabla vacía, RLS activo/cero políticas, cliente y service_role sin privilegios; tres lecturas reales rechazadas con 42501. Trigger invoker privado con search_path vacío, restricciones e índices verificados. Conteos conservados: cuatro fuentes asistencia/eventos en cero y posiciones GPS 26.644. Asesores WARN sin cambios; INFO RLS sin políticas 51→52 por la nueva tabla cerrada intencionalmente. Sin UI/API nueva, APK ni Producción. 4A validada para fundación; siguiente 4B, no iniciada en este cierre. Evidencia GEOFIELD_SHIFTS_STAGE4A_APPLIED.json.

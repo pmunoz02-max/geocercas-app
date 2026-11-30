@@ -1,0 +1,160 @@
+{
+  "date_local": "2026-11-29",
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "sql_sha256": "6AFD029A84FC7BB16866E12578FCE616E7F4C2584863B3F6B9C9D7D7AE5B0D5F",
+  "authorized_by_user": true,
+  "applied": true,
+  "migration": {
+    "name": "operations_shifts_foundation_stage4a_preview",
+    "version": "20261130014021"
+  },
+  "verification": {
+    "rls": true,
+    "rows": 0,
+    "counts": {
+      "positions": 26644,
+      "asistencias": 0,
+      "attendances": 0,
+      "geofence_events": 0,
+      "attendance_events": 0
+    },
+    "indexes": [
+      "CREATE UNIQUE INDEX operation_shift_plans_pkey ON public.operation_shift_plans USING btree (id)",
+      "CREATE UNIQUE INDEX operation_shift_plans_org_id_id_key ON public.operation_shift_plans USING btree (org_id, id)",
+      "CREATE INDEX operation_shift_plans_person_start_idx ON public.operation_shift_plans USING btree (org_id, personal_id, planned_start, id)",
+      "CREATE INDEX operation_shift_plans_order_idx ON public.operation_shift_plans USING btree (org_id, work_order_id) WHERE (work_order_id IS NOT NULL)"
+    ],
+    "trigger": "CREATE TRIGGER operation_shift_plans_zone_check BEFORE INSERT OR UPDATE ON public.operation_shift_plans FOR EACH ROW EXECUTE FUNCTION operation_shifts_private.check_zone()",
+    "function": {
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": false
+    },
+    "policies": 0,
+    "migration": [
+      {
+        "name": "operations_shifts_foundation_stage4a_preview",
+        "version": "20261130014021"
+      }
+    ],
+    "privileges": [
+      {
+        "role": "anon",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "schema_usage": false,
+        "function_execute": false
+      },
+      {
+        "role": "authenticated",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "schema_usage": false,
+        "function_execute": false
+      },
+      {
+        "role": "service_role",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "schema_usage": false,
+        "function_execute": false
+      }
+    ],
+    "constraints": [
+      "CHECK ((isfinite(planned_start) AND isfinite(planned_end) AND (((planned_end - planned_start) >= '00:01:00'::interval) AND ((planned_end - planned_start) <= '36:00:00'::interval))))",
+      "CHECK ((((planned_break_minutes >= 0) AND (planned_break_minutes <= 720)) AND (((planned_break_minutes)::double precision * '00:01:00'::interval) < (planned_end - planned_start))))",
+      "CHECK ((isfinite(created_at) AND isfinite(updated_at)))",
+      "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE RESTRICT",
+      "CHECK (((late_grace_minutes >= 0) AND (late_grace_minutes <= 180)))",
+      "FOREIGN KEY (org_id) REFERENCES organizations(id) ON DELETE RESTRICT",
+      "UNIQUE (org_id, id)",
+      "FOREIGN KEY (org_id, personal_id) REFERENCES personal(org_id, id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+      "FOREIGN KEY (org_id, work_order_id) REFERENCES work_orders(org_id, id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+      "PRIMARY KEY (id)",
+      "CHECK ((status = ANY (ARRAY['draft'::text, 'published'::text, 'cancelled'::text])))",
+      "CHECK ((((length(time_zone) >= 1) AND (length(time_zone) <= 80)) AND (time_zone = btrim(time_zone))))",
+      "CHECK (((length(btrim(title)) >= 1) AND (length(btrim(title)) <= 160)))",
+      "CHECK ((version > 0))"
+    ]
+  },
+  "read_denials": {
+    "anon": "42501",
+    "authenticated": "42501",
+    "service_role": "42501"
+  },
+  "advisor_before": [
+    {
+      "name": "rls_enabled_no_policy",
+      "count": 51,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+    },
+    {
+      "name": "function_search_path_mutable",
+      "count": 85,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable"
+    },
+    {
+      "name": "extension_in_public",
+      "count": 3,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0014_extension_in_public"
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "count": 286,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable"
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "count": 293,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "count": 1,
+      "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection"
+    }
+  ],
+  "advisor_after": [
+    {
+      "name": "rls_enabled_no_policy",
+      "count": 52,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+    },
+    {
+      "name": "function_search_path_mutable",
+      "count": 85,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable"
+    },
+    {
+      "name": "extension_in_public",
+      "count": 3,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0014_extension_in_public"
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "count": 286,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable"
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "count": 293,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "count": 1,
+      "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection"
+    }
+  ],
+  "no_data_seeded": true,
+  "no_ui_enabled": true,
+  "no_apk_changes": true,
+  "no_production_changes": true
+}
