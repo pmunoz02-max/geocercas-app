@@ -136,7 +136,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 3 | Cobertura geográfica | Calidad GPS, huecos y desconocidos | 3A aplicada; pilotos 3B/3C confirmados; contexto histórico y dimensiones futuras pendientes |
 | 4 | Jornadas y clasificación | Evidencia de campo y confianza | Parcial: 4C web y 4D v2 experimental verificadas; piloto físico diferido, fichajes/offline/Android pendientes |
 | 5 | Incidencias universales | Historial compatible y permisos | 5A/5B aplicadas; RPC verificadas y API publicada; 5C editor y piloto web autenticado validados; base 5D-A aplicada/verificada; 5D-B aplicada y 5D-C selector/piloto web validados; Fase5 parcial |
-| 6 | Productividad y reportes | Fuente, unidades y exportación íntegra | 6A–6C verificadas en Preview;6D CSV/XLSX publicados y piloto validados, guardado/QA final PDF pendiente |
+| 6 | Productividad y reportes | Fuente, unidades y exportación íntegra | 6A–6C verificadas en Preview;6D CSV/XLSX y flujo PDF validados, PDF confirmado por el usuario |
 | 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | Pendiente |
 | 8 | Monetización | Costos y adopción medidos | Pendiente |
 
@@ -385,3 +385,5 @@ Cierre de preparación5D-B: runtime9a332184dd0956e766d334f3ed5679321d64d253 desp
 2026-11-30 — 6D exportaciones preparadas: CSV/Excel exactos y vista imprimir/guardarPDF, misma instantánea confirmada y contexto/versiones completos; sin nuevas consultas/escrituras ni dependencias.210 pruebas, build2617 y validación independiente de archivos ES/EN/FR aprobados. Publicación/piloto reales pendientes. Sin SQL/APK/Producción. Ver GEOFIELD_PRODUCTIVITY_STAGE6D_REVIEW.md.
 
 2026-11-30 — 6D publicada en Preview, runtime fb024ec885e9e35e901578672f5a7e5856bdc67e, Vercel success. Piloto owner existente Test Limite Org: CSV real3511 bytes y Excel real16870 bytes descargados,2 filas/37 columnas CSV y3 hojas XLSX; aprobado2+1, versiones11/7 y generación2026-12-01T04:22:54.533269Z idénticos. Lectura independiente valida CRC, cantidades/versiones textuales y contexto America/Guayaquil. Vista imprimir/guardarPDF abierta; gate del navegador impide observar blob: y no se eludió. Guardado/QA PDF y vista nativa Excel pendientes, sin confundir renderizador que coerciona texto con archivo real.210 pruebas/build2617 aprobados.6 órdenes/5 avances y hashes previos idénticos; sin SQL/APK/GPS/Producción. Exportación CSV/XLSX verificada, flujo imprimible implementado con comprobación final manual pendiente. Evidencia GEOFIELD_PRODUCTIVITY_STAGE6D_PILOT_RESULT.json.
+
+2026-11-30 — Usuario confirma «ok funciona» tras la indicación de Imprimir → Guardar como PDF. Verificación funcional manual PDF confirmada por el usuario; no se atribuye inspección automática al navegador.6D cerrada dentro del alcance CSV/XLSX y vista imprimir/guardarPDF. No implica completar otras funciones futuras de Fase6 ni pendientes físicos/Fase4.
