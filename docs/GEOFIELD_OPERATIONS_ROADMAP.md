@@ -137,7 +137,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 4 | Jornadas y clasificación | Evidencia de campo y confianza | Parcial: 4C web y 4D v2 experimental verificadas; piloto físico diferido, fichajes/offline/Android pendientes |
 | 5 | Incidencias universales | Historial compatible y permisos | 5A/5B aplicadas; RPC verificadas y API publicada; 5C editor y piloto web autenticado validados; base 5D-A aplicada/verificada; 5D-B aplicada y 5D-C selector/piloto web validados; Fase5 parcial |
 | 6 | Productividad y reportes | Fuente, unidades y exportación íntegra | 6A–6C verificadas en Preview;6D CSV/XLSX y flujo PDF validados, PDF confirmado por el usuario |
-| 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | 7A fundación cerrada aplicada/verificada en Preview;103 pruebas locales y76 comprobaciones remotas;7B API pendiente, sin ejecución ni envíos |
+| 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | 7A–7D aplicadas/verificadas en Preview; trabajador manual y artefactos privados con piloto real CSV/XLSX aprobados. 7E historial/descarga en preparación. Programación, entregas y retención automáticas pendientes |
 | 8 | Monetización | Costos y adopción medidos | Pendiente |
 
 Adelantar configuración universal básica de Incidencias cuando el piloto lo requiera.

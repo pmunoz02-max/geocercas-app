@@ -1,3 +1,5 @@
+import {verifyAutomationDownload as verifyPilotDownload} from '../lib/automationDownload';
+export {verifyAutomationDownload as verifyPilotDownload} from '../lib/automationDownload';
 import React,{useEffect,useRef,useState} from 'react';
 import {authFetch} from '../lib/authFetch';
 import {localTimeZone} from '../lib/reportTime';
@@ -5,13 +7,6 @@ const testOrg='5500b0ab-fa37-4232-89ae-31d70ccc56a9';
 const uuid=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
 const hash=s=>typeof s==='string'&&/^[0-9a-f]{64}$/.test(s);
 export const pilot7dVisible=(host,search,org)=>host==='preview.tugeocercas.com'&&new URLSearchParams(search).get('pilot7d')==='1'&&org===testOrg;
-export async function verifyPilotDownload(response,manifest){
- if(!response.ok)throw Error('download_failed');
- const length=response.headers.get('content-length'),size=Number(length),expectedType=manifest.format==='csv'?'text/csv':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
- if(length!==null&&!response.headers.get('content-encoding')&&(!Number.isInteger(size)||size<1||size>2097152||size!==manifest.byte_size)||response.headers.get('x-content-sha256')!==manifest.sha256||response.headers.get('content-type')?.split(';')[0]!==expectedType)throw Error('download_manifest_mismatch');
- const bytes=await response.arrayBuffer();const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
- if(bytes.byteLength!==manifest.byte_size||digest!==manifest.sha256)throw Error('download_hash_mismatch');return {bytes,sha256:digest};
-}
 export function pilotManifest(v,org,user,job,format,operation){
  const a=v?.artifact;if(v?.schema_version!==1||v.kind!=='automation_run'||v.org_id!==org||v.user_id!==user||v.job_id!==job||v.operation_id!==operation||v.state!=='succeeded'||!uuid(a?.id)||a.format!==format||!Number.isInteger(a.byte_size)||a.byte_size<1||a.byte_size>2097152||!hash(a.sha256)||!hash(a.source_sha256)||!Number.isFinite(Date.parse(a.verified_at)))throw Error('invalid_pilot_response');return a;
 }

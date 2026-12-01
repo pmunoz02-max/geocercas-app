@@ -1,9 +1,9 @@
+import {uuid,instant} from '../../lib/automation-primitives.js';
+export {uuid,instant} from '../../lib/automation-primitives.js';
 import {isDeepStrictEqual} from 'node:util';
-export const uuid=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
 const groups=['order','person','crew','activity','geofence'],formats=['csv','xlsx'],languages=['es','en','fr'];
 const fail=()=>{throw Error('invalid_request');};
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
-export function instant(value){const m=typeof value==='string'&&/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,6}))?(Z|[+-]\d{2}:\d{2})$/.exec(value);if(!m||m[1].startsWith('0000')||!Number.isFinite(Date.parse(m[1]+m[3]))||new Date(m[1]+'Z').toISOString().slice(0,19)!==m[1])fail();const millis=Date.parse(m[1]+m[3]),iso=new Date(millis).toISOString();if(iso.length!==24)fail();return {micro:BigInt(millis)*1000n+BigInt((m[2]||'').padEnd(6,'0')),text:iso.slice(0,19)+'.'+(m[2]||'').padEnd(6,'0')+'Z'};}
 export function automationRequest(r){
  if(!exact(r,['schema_version','format','group_by','language','time_zone','from','to','orders'])||r.schema_version!==1||!formats.includes(r.format)||!groups.includes(r.group_by)||!languages.includes(r.language)||typeof r.time_zone!=='string'||r.time_zone.length<1||r.time_zone.length>128||(r.from===null)!==(r.to===null)||!Array.isArray(r.orders)||r.orders.length<1||r.orders.length>50)fail();
  let from=null,to=null;if(r.from!==null){const a=instant(r.from),b=instant(r.to);if(a.micro>=b.micro)fail();from=a.text;to=b.text;}
@@ -11,7 +11,7 @@ export function automationRequest(r){
  return {...r,from,to,orders};
 }
 function cursorObject(c){if(!exact(c,['snapshot_at','after_at','after_id'])||!uuid(c.after_id))fail();for(const k of ['snapshot_at','after_at'])if(typeof c[k]!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$/.test(c[k])||instant(c[k]).text!==c[k])fail();if(c.after_at>c.snapshot_at)fail();return c;}
-export function readQuery(q){if(!q||Object.keys(q).some(k=>!['route','org_id','mode','id','cursor'].includes(k))||!uuid(q.org_id)||q.route!==undefined&&q.route!=='automation')fail();const org=q.org_id.toLowerCase(),mode=q.mode||'requests';if(!['requests','request','operation','execution'].includes(mode)||(mode==='requests'?q.id!==undefined:!uuid(q.id)||q.cursor!==undefined))fail();let cursor=null,owner=null;
+export function readQuery(q){if(!q||Object.keys(q).some(k=>!['route','org_id','mode','id','cursor'].includes(k))||!uuid(q.org_id)||q.route!==undefined&&q.route!=='automation')fail();const org=q.org_id.toLowerCase(),mode=q.mode||'requests';if(!['requests','request','operation','execution','artifact'].includes(mode)||(mode==='requests'?q.id!==undefined:!uuid(q.id)||q.cursor!==undefined))fail();let cursor=null,owner=null;
  if(q.cursor!==undefined){if(typeof q.cursor!=='string'||q.cursor.length>1024||!(/^[A-Za-z0-9_-]+$/).test(q.cursor))fail();const raw=Buffer.from(q.cursor,'base64url');if(raw.toString('base64url')!==q.cursor)fail();const c=JSON.parse(raw.toString('utf8'));if(!exact(c,['org_id','user_id','snapshot_at','after_at','after_id'])||c.org_id!==org||!uuid(c.user_id))fail();owner=c.user_id;cursor=cursorObject({snapshot_at:c.snapshot_at,after_at:c.after_at,after_id:c.after_id});}
  return {org,mode,id:q.id?.toLowerCase()||null,cursor,owner};
 }
