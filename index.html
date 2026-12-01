@@ -2,14 +2,6 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      // Temporary isolated 7H branch diagnostic. Removed before promotion.
-      window.addEventListener('error', function(event) {
-        var text = String(event.error && event.error.stack || event.message || 'resource load error').replace(/https?:\/\/[^\s)]+/g, function(url) { return url.split('?')[0]; });
-        var show = function() { var pre = document.createElement('pre'); pre.id = 'boot-diagnostic'; pre.textContent = text; document.body.appendChild(pre); };
-        if (document.body) show(); else window.addEventListener('DOMContentLoaded', show, {once:true});
-      });
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GeoField GPS</title>
   </head>

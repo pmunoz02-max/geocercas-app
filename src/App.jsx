@@ -38,7 +38,7 @@ import TrackerGpsPage from "./pages/TrackerGpsPage.jsx";
 import FormsPage from "./pages/FormsPage.jsx";
 import CoveragePage from "./pages/CoveragePage.jsx";
 import ShiftsPage from "./pages/ShiftsPage.jsx";
-import ProductivityPage from "./pages/ProductivityPage.jsx";
+import ProductivityPage from "./pages/ProductivityRoute.jsx";
 import OperationsPage from "./pages/OperationsPage.jsx";
 import VisitsPage from "./pages/VisitsPage.jsx";
 import IncidentsPage from "./pages/IncidentsPage.jsx";

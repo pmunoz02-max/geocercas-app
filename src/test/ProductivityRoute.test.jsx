@@ -1,0 +1,10 @@
+import React from 'react';
+import {it,expect,vi,afterEach} from 'vitest';
+import {render,screen,cleanup} from '@testing-library/react';
+vi.mock('react-i18next',()=>({useTranslation:()=>({i18n:{language:'es'}})}));
+vi.mock('../pages/ProductivityPage',()=>{throw Error('simulated unavailable module');});
+import ProductivityRoute,{ProductivityBoundary} from '../pages/ProductivityRoute';
+afterEach(()=>{cleanup();vi.restoreAllMocks();});
+it('contains a lazy module load failure while preserving the surrounding application',async()=>{vi.spyOn(console,'error').mockImplementation(()=>{});render(<><nav>Inicio disponible</nav><ProductivityRoute/></>);expect(await screen.findByRole('alert')).toHaveTextContent('Los demás módulos siguen disponibles');expect(screen.getByText('Inicio disponible')).toBeInTheDocument();expect(screen.queryByText('simulated unavailable module')).toBeNull();expect(screen.getByRole('button',{name:'Volver a cargar'})).toBeInTheDocument();});
+it('contains render errors without exposing their details or removing sibling modules',()=>{vi.spyOn(console,'error').mockImplementation(()=>{});function Broken(){throw Error('private diagnostic');}render(<><h1>Aplicación</h1><ProductivityBoundary><Broken/></ProductivityBoundary></>);expect(screen.getByRole('heading',{name:'Aplicación'})).toBeInTheDocument();expect(screen.getByRole('alert')).toBeInTheDocument();expect(screen.queryByText('private diagnostic')).toBeNull();});
+it('renders a working module unchanged',()=>{render(<ProductivityBoundary><h2>Productividad disponible</h2></ProductivityBoundary>);expect(screen.getByRole('heading')).toHaveTextContent('Productividad disponible');expect(screen.queryByRole('alert')).toBeNull();});
