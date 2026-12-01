@@ -579,12 +579,19 @@ export function AuthProvider({ children }) {
         preferredOrgId = localStorage.getItem(LS_ORG_KEY);
       } catch {}
 
-      const { pickedId, preferredOrgIdValid } = pickBestOrgId({
+      let { pickedId, preferredOrgIdValid } = pickBestOrgId({
         serverOrgId: null,
         preferredOrgId,
         orgs: organizationsResolved,
         allowPreferred: !isTrackerUiPath(path),
       });
+
+      // Preserve the same membership-checked session selection during SDK fallback hydration.
+      try {
+        const key=formsOrgKey(sessionUser?.id);
+        const selected=formsTrackerOrg(typeof window!=="undefined"?window.location.pathname:path,organizationsResolved,key?sessionStorage.getItem(key):null);
+        if(selected)pickedId=selected.id;
+      } catch {}
 
       if (preferredOrgId && !preferredOrgIdValid && pickedId) {
         console.warn("[AUTHCTX] invalid stored currentOrgId replaced", {
