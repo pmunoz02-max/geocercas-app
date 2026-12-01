@@ -19,3 +19,6 @@ Siguiente puerta: autorización del SQL exacto antes de migrar Preview. Después
 Referencias consultadas: [PostgreSQL17 fecha/hora](https://www.postgresql.org/docs/17/functions-datetime.html), [changelog Supabase](https://supabase.com/changelog.md). No se actualizan SDK ni configuración de Supabase en esta entrega.
 
 Resultado:91 comprobaciones aprobadas, cero fallos. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7JA_SQL_TESTS.json. SHA256 del SQL exacto: 1235773dd5582dc8ec61eac6e82d86d127afadbf2aeb7d15ecfdb3177b541e4b. No requiere build porque no hay cambios de aplicación.
+
+2026-12-01 — SQL exacto autorizado/aplicado exclusivamente Preview mujwsfhkocsuuahlrssn: automation_stage7ja_preview /20261201163044, SHA2561235773dd5582dc8ec61eac6e82d86d127afadbf2aeb7d15ecfdb3177b541e4b. Verificadas creación pausada, activación/pausa/retiro, cuatro instantáneas, rechazo terminal, RLS y helpers cerrados;30 denegaciones directas reales para anon/authenticated/service_role. Transacción de pruebas revertida; reglas/eventos0/0, programaciones7/solicitudes9/artefactos3 y hashes previos idénticos.91 pruebas locales conservadas. Sin cron, resolutor, ocurrencias, trabajador o Producción. Siguiente7J-B: contrato de lectura y resolución determinista. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7JA_APPLIED.json.
+
