@@ -10,6 +10,7 @@
     { "src": "/api/shifts", "dest": "/api/auth?route=shifts" },
     { "src": "/api/coverage", "dest": "/api/auth?route=coverage" },
     { "src": "/api/forms", "dest": "/api/auth?route=forms" },
+    { "src": "/api/automation", "dest": "/api/auth?route=automation" },
     { "src": "/api/productivity", "dest": "/api/auth?route=productivity" },
     { "src": "/api/operations", "dest": "/api/auth?route=operations" },
     { "src": "/api/incidents", "dest": "/api/auth?route=incidents" },

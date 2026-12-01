@@ -1,0 +1,56 @@
+{
+  "job": {
+    "id": "20228bb8-41ac-4e03-aecb-e88e98111935",
+    "kind": "productivity_export",
+    "org_id": "10000000-0000-4000-8000-000000000001",
+    "status": "requested",
+    "request": {
+      "to": null,
+      "from": null,
+      "format": "csv",
+      "orders": [
+        {
+          "id": "30000000-0000-4000-8000-000000000001",
+          "version": "9007199254740993"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000002",
+          "version": "3"
+        }
+      ],
+      "group_by": "order",
+      "language": "es",
+      "time_zone": "America/Guayaquil",
+      "schema_version": 1
+    },
+    "operation_id": "35c68bcb-bcc0-4e7c-a0cb-2101c640c05f",
+    "requested_at": "2026-12-01T11:06:25.699470Z",
+    "requested_by": "20000000-0000-4000-8000-000000000001",
+    "request_sha256": "89fef5695096a54f9ac27e6eee03a571be025a198020970521b6289cc57db32a"
+  },
+  "kind": "automation_request",
+  "events": [
+    {
+      "id": "99317c4c-7b30-4cc7-9d17-bcf681bd8e00",
+      "type": "requested",
+      "version": 1,
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:06:25.699470Z",
+      "request_sha256": "89fef5695096a54f9ac27e6eee03a571be025a198020970521b6289cc57db32a"
+    }
+  ],
+  "orders": [
+    {
+      "work_order_id": "30000000-0000-4000-8000-000000000001",
+      "expected_version": "9007199254740993"
+    },
+    {
+      "work_order_id": "30000000-0000-4000-8000-000000000002",
+      "expected_version": "3"
+    }
+  ],
+  "org_id": "10000000-0000-4000-8000-000000000001",
+  "user_id": "20000000-0000-4000-8000-000000000001",
+  "schema_version": 1,
+  "execution_enabled": false
+}
