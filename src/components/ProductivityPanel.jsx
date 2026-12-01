@@ -3,6 +3,8 @@ import {useTranslation} from 'react-i18next';
 import {productivityClient,productivityFilters,exactQuantity,validateProductivity} from '../lib/productivityClient';
 import {productivityWords} from '../lib/productivityWords';
 import {localReportTime,localTimeZone} from '../lib/reportTime';
+import ProductivityExports from './ProductivityExports';
+import {productivityLabel} from '../lib/productivityExport';
 const input='w-full min-w-0 rounded-xl border border-slate-300 bg-white p-3 text-slate-900',button='rounded-xl bg-emerald-700 px-4 py-3 text-white disabled:opacity-50';
 const metrics=['declared','approved','pending_review','rejected','unapproved_after_review'];
 export default function ProductivityPanel(props){return <Panel key={JSON.stringify([props.orgId,props.userId])} {...props}/>;}
@@ -21,7 +23,7 @@ function Panel({orgId,userId,transport}){
   const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setBusy(true);
   try{const value=await api.report(q,abort.signal);if(alive.current&&gen===generation.current)setResult(validateProductivity(value,orgId,userId,q));}catch(e){if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(e.message);}finally{if(alive.current&&gen===generation.current)setBusy(false);}
  }
- function label(row){const id=row.dimension_id;if(id===null)return w.none;if(group==='order')return setup.orders.find(o=>o.id===id)?.title||w.order;if(group==='person'){const names=[...new Set(setup.people.filter(p=>p.user_id===id).map(p=>[p.nombre,p.apellido].filter(Boolean).join(' ')).filter(Boolean))];if(names.length===1)return names[0];}if(group==='activity'){const a=setup.activities.find(a=>a.id===id);if(a)return a.name||a.nombre||w.activity;}return w[group];}
+ function label(row){return productivityLabel(row,group,setup,w);}
  const fmt=n=>exactQuantity(n,language),targets=result?.group_by==='order'&&!result?.period.from;
  return <section className="mx-auto my-6 min-w-0 max-w-7xl space-y-5 rounded-2xl border border-emerald-100 bg-white p-4 text-slate-900 sm:p-6">
   <header><h1 className="text-2xl font-bold">{w.title}</h1><p className="text-slate-600">{w.intro}</p></header>
@@ -38,6 +40,7 @@ function Panel({orgId,userId,transport}){
   <p className="text-sm text-slate-600">{w.limits}</p>
   {result&&<div className="space-y-4" aria-live="polite"><p>{w.scope}: <strong>{result.order_count}</strong><br/>{w.generated}: {localReportTime(result.generated_at,language)}</p>{result.period.from&&<p>{w.from}: {localReportTime(result.period.from,language)}<br/>{w.to}: {localReportTime(result.period.to,language)}</p>}
    {result.rows.length===0?<p role="status" className="rounded-xl border p-3">{w.empty}</p>:<div className="overflow-x-auto rounded-xl border" role="region" aria-label={w.title} tabIndex={0}><table className="w-full text-left text-sm"><caption className="sr-only">{w.title} · {w[group]}</caption><thead className="bg-emerald-50"><tr>{[w[group],w.unit,...metrics.map(k=>w[k]),...(targets?[w.target,w.completion]:[]),w.entries].map((v,i)=><th className="p-3 align-top" key={i} scope="col">{v}</th>)}</tr></thead><tbody>{result.rows.map(r=><tr className="border-t" key={JSON.stringify([r.unit_id,r.dimension_id])}><th scope="row" className="min-w-44 p-3 font-medium">{label(r)}{r.dimension_id&&<span className="mt-1 block break-all text-xs font-normal text-slate-500">{r.dimension_id}</span>}</th><td className="min-w-36 p-3">{r.unit_symbol}<span className="block break-all text-xs text-slate-500">{w.unitId}: {r.unit_id}</span></td>{metrics.map(k=><td className="whitespace-nowrap p-3 tabular-nums" key={k}>{fmt(r[k])}</td>)}{targets&&<><td className="whitespace-nowrap p-3">{fmt(r.target_quantity)}</td><td className="whitespace-nowrap p-3">{fmt(r.approved_completion_percent)}{r.approved_completion_percent!==null?'%':''}</td></>}<td className="p-3">{r.entry_count}</td></tr>)}</tbody></table></div>}
+   <ProductivityExports key={JSON.stringify([result.generated_at,language])} result={result} orgId={orgId} userId={userId} query={productivityFilters({selected,group,period,from,to})} setup={setup} language={language}/>
    <details className="rounded-xl border p-3"><summary className="cursor-pointer">{w.detail}</summary>{result.source_versions.map(v=><p className="mt-2 break-all text-sm" key={v.order_id}>{setup.orders.find(o=>o.id===v.order_id)?.title} · {v.order_id} · v{v.version}</p>)}</details>
   </div>}
   <aside className="space-y-2 rounded-xl bg-slate-50 p-4 text-sm text-slate-600"><p>{w.meaning}</p><p>{w.targets}</p><p>{w.sources}</p><p>{w.historical}</p></aside>
