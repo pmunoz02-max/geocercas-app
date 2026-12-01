@@ -419,3 +419,6 @@ Cierre de preparación5D-B: runtime9a332184dd0956e766d334f3ed5679321d64d253 desp
 
 2026-12-01 — Incidente de carga general tras7H confirmado por usuario. RETIRADA7H mediante revert d04d1a8e6fa93d8b0519879219aba0497266440b; runtime vuelve a7G (diff src/server/lib vacío contra f1c11ba). Despliegue success y navegación autenticada Productividad→Inicio comprobadas en Chrome.7H no se considera completada; causa exacta y corrección pendientes antes de republicar. Sin SQL nuevo/borrado ni Producción.
 
+
+2026-12-01 — 7H restablecida con aislamiento de Productividad (lazy/Suspense/límite de errores), tras candidata aislada.266 pruebas y build2633 aprobados. Preview runtime dce614c364f288f5619ac389e7eb59f44cebf800: Inicio, navegación y recarga directa de Productividad con sesión owner verificados. Piloto cancela XLSX de prueba: cancelled/0 intentos/version1, una acción; total4 solicitudes/3 fuentes/3 artefactos/3 objetos. Sin SQL nuevo ni Producción. Causa exacta anterior no afirmada; recuperación real verificada. Nuevos intentos probados automáticamente, sin inducir fallo real. Ver GEOFIELD_AUTOMATION_STAGE7H_REVIEW.md.
+
