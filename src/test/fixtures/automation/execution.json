@@ -1,0 +1,376 @@
+{
+  "kind": "automation_execution",
+  "job_id": "45315d7c-7fd5-46a7-adb9-c6d7d094bfbe",
+  "org_id": "10000000-0000-4000-8000-000000000001",
+  "user_id": "20000000-0000-4000-8000-000000000001",
+  "execution": {
+    "fence": "1",
+    "state": "reserved",
+    "job_id": "45315d7c-7fd5-46a7-adb9-c6d7d094bfbe",
+    "org_id": "10000000-0000-4000-8000-000000000001",
+    "reason": null,
+    "version": "53",
+    "attempts": 1,
+    "worker_id": "d59d99bc-996b-41ff-a100-4ff12eed3ab3",
+    "updated_at": "2026-12-01T11:27:43.525462Z",
+    "lease_until": "2026-12-01T11:28:43.525462Z",
+    "max_attempts": 3,
+    "next_attempt_at": null,
+    "attempt_started_at": "2026-12-01T11:27:29.366124Z"
+  },
+  "latest_events": [
+    {
+      "action": "renew",
+      "version": "53",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:43.525462Z",
+      "operation_id": "04b92ddc-df65-4096-b70b-f2bf76623a11"
+    },
+    {
+      "action": "renew",
+      "version": "52",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:43.299418Z",
+      "operation_id": "0322702f-ea49-4ddb-a31a-65c2c976e3c6"
+    },
+    {
+      "action": "renew",
+      "version": "51",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:43.067365Z",
+      "operation_id": "e6d4e689-3be9-4fc2-92d1-e8451301b0f2"
+    },
+    {
+      "action": "renew",
+      "version": "50",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:42.834132Z",
+      "operation_id": "0293225f-215f-4b7f-b4d8-71f7360fcdcc"
+    },
+    {
+      "action": "renew",
+      "version": "49",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:42.580379Z",
+      "operation_id": "c3860b3b-e3d0-419c-9022-96dec2633e14"
+    },
+    {
+      "action": "renew",
+      "version": "48",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:42.323197Z",
+      "operation_id": "ba5b0c87-53b0-4d42-bf65-b4a7aba527c4"
+    },
+    {
+      "action": "renew",
+      "version": "47",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:42.052962Z",
+      "operation_id": "da6079fe-60d1-463c-9d41-84ba5671b052"
+    },
+    {
+      "action": "renew",
+      "version": "46",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:41.820067Z",
+      "operation_id": "b7c30cea-6dcc-4177-a7d1-ead2a60280f5"
+    },
+    {
+      "action": "renew",
+      "version": "45",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:41.584951Z",
+      "operation_id": "0cc2fa80-a298-465b-a09b-e7b66a4b25a0"
+    },
+    {
+      "action": "renew",
+      "version": "44",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:41.363873Z",
+      "operation_id": "446398c9-184a-47b7-ad99-00c96ac3b9cb"
+    },
+    {
+      "action": "renew",
+      "version": "43",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:41.104707Z",
+      "operation_id": "154ef541-84c2-490b-aa9b-19dbbd7b398e"
+    },
+    {
+      "action": "renew",
+      "version": "42",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:40.825069Z",
+      "operation_id": "45b84f87-2c92-4494-bf30-1035274f2a28"
+    },
+    {
+      "action": "renew",
+      "version": "41",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:40.562608Z",
+      "operation_id": "921a7d63-a913-49d0-abf4-f72c062e7d2a"
+    },
+    {
+      "action": "renew",
+      "version": "40",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:40.317195Z",
+      "operation_id": "6f07771a-33a5-4683-bd24-32ad635ab9eb"
+    },
+    {
+      "action": "renew",
+      "version": "39",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:40.088552Z",
+      "operation_id": "3af2ee88-98c4-40a2-ac78-e20bcbf95218"
+    },
+    {
+      "action": "renew",
+      "version": "38",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:39.871973Z",
+      "operation_id": "e125f218-1e59-47f6-8b01-551a444d2469"
+    },
+    {
+      "action": "renew",
+      "version": "37",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:39.630448Z",
+      "operation_id": "76bc0859-a39f-4ca8-bc46-f21c9952f1ec"
+    },
+    {
+      "action": "renew",
+      "version": "36",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:38.922712Z",
+      "operation_id": "832f3be0-bc4e-43bf-8053-bc1d9d7df45b"
+    },
+    {
+      "action": "renew",
+      "version": "35",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:38.692510Z",
+      "operation_id": "42b35085-a571-436b-9d60-1de6fb5f4921"
+    },
+    {
+      "action": "renew",
+      "version": "34",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:38.454921Z",
+      "operation_id": "4813ebe4-86c1-49cb-97d6-aa5a2bb629f1"
+    },
+    {
+      "action": "renew",
+      "version": "33",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:38.216497Z",
+      "operation_id": "6667d26d-58e6-4bfa-9669-3f734d6254d1"
+    },
+    {
+      "action": "renew",
+      "version": "32",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:37.922829Z",
+      "operation_id": "060f7e40-87d0-4b65-b3e1-1845e3503562"
+    },
+    {
+      "action": "renew",
+      "version": "31",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:37.615278Z",
+      "operation_id": "4db8868f-c20d-4683-8f44-4d34ac330287"
+    },
+    {
+      "action": "renew",
+      "version": "30",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:37.310544Z",
+      "operation_id": "414f1ed6-982a-4243-8145-33b8672af729"
+    },
+    {
+      "action": "renew",
+      "version": "29",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:36.985651Z",
+      "operation_id": "ca9edc0f-6601-4046-8d51-492ee5e4f19b"
+    },
+    {
+      "action": "renew",
+      "version": "28",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:36.706082Z",
+      "operation_id": "aa519f0c-099d-4f2f-858b-fbc994b81825"
+    },
+    {
+      "action": "renew",
+      "version": "27",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:36.442265Z",
+      "operation_id": "fb118a93-206f-4381-aaf7-5ca01db4c2a1"
+    },
+    {
+      "action": "renew",
+      "version": "26",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:36.176402Z",
+      "operation_id": "c7e18ec9-89f6-4433-99e8-c19f85b82057"
+    },
+    {
+      "action": "renew",
+      "version": "25",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:35.772638Z",
+      "operation_id": "5860d357-4fcc-4157-b32b-30eaaf5e0a83"
+    },
+    {
+      "action": "renew",
+      "version": "24",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:35.420337Z",
+      "operation_id": "a5011c9c-5c16-4f56-85fa-209690a032d0"
+    },
+    {
+      "action": "renew",
+      "version": "23",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:35.170550Z",
+      "operation_id": "4d865d44-8d80-4344-96cb-3ac0af106dd6"
+    },
+    {
+      "action": "renew",
+      "version": "22",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:34.872082Z",
+      "operation_id": "6ea0f2bb-130d-4520-96fb-a887a61279ea"
+    },
+    {
+      "action": "renew",
+      "version": "21",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:34.494916Z",
+      "operation_id": "a674329a-157f-45ae-b6f0-b3e480296c3d"
+    },
+    {
+      "action": "renew",
+      "version": "20",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:34.212338Z",
+      "operation_id": "9ff2212f-acec-4d00-8803-c52f5fcc1bc0"
+    },
+    {
+      "action": "renew",
+      "version": "19",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:34.003871Z",
+      "operation_id": "87b9de9f-5399-4ab5-9444-af4b7960f106"
+    },
+    {
+      "action": "renew",
+      "version": "18",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:33.774524Z",
+      "operation_id": "0c82ecc5-7e40-4048-91ed-5d71f0db7b10"
+    },
+    {
+      "action": "renew",
+      "version": "17",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:33.521194Z",
+      "operation_id": "d727ecc7-aad3-4665-8056-39c5084e81c0"
+    },
+    {
+      "action": "renew",
+      "version": "16",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:33.232227Z",
+      "operation_id": "516506ba-5284-47ff-8b03-ef0575042765"
+    },
+    {
+      "action": "renew",
+      "version": "15",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:32.899835Z",
+      "operation_id": "6e8dc041-6218-411c-9246-fac410503846"
+    },
+    {
+      "action": "renew",
+      "version": "14",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:32.630382Z",
+      "operation_id": "68d63778-8ac4-4af1-a75c-6b432aa3a1ce"
+    },
+    {
+      "action": "renew",
+      "version": "13",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:32.396543Z",
+      "operation_id": "618b6d77-cc8a-4adc-992d-21de7fd74cd2"
+    },
+    {
+      "action": "renew",
+      "version": "12",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:32.174301Z",
+      "operation_id": "f743b31e-34dd-4392-9c93-7b5c69baff72"
+    },
+    {
+      "action": "renew",
+      "version": "11",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:31.923906Z",
+      "operation_id": "71133635-5d02-462e-b31a-93ec2ac5920f"
+    },
+    {
+      "action": "renew",
+      "version": "10",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:31.711807Z",
+      "operation_id": "cd0af0e2-a954-4730-8d2d-29fa29bcb224"
+    },
+    {
+      "action": "renew",
+      "version": "9",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:31.456943Z",
+      "operation_id": "f493d097-1780-40e7-83f7-e09d95289cd3"
+    },
+    {
+      "action": "renew",
+      "version": "8",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:31.242598Z",
+      "operation_id": "a9e6716f-492e-4037-a2c8-d7c04913baf0"
+    },
+    {
+      "action": "renew",
+      "version": "7",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:30.881047Z",
+      "operation_id": "8476752b-228e-46eb-915a-229981afb244"
+    },
+    {
+      "action": "renew",
+      "version": "6",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:30.615602Z",
+      "operation_id": "6fa6cb06-828f-4f12-9e63-c70891b62108"
+    },
+    {
+      "action": "renew",
+      "version": "5",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:30.341271Z",
+      "operation_id": "a2f0f158-21c3-4923-8cac-1aefe5cebbe9"
+    },
+    {
+      "action": "renew",
+      "version": "4",
+      "actor_id": "20000000-0000-4000-8000-000000000001",
+      "recorded_at": "2026-12-01T11:27:30.092006Z",
+      "operation_id": "4deea0d0-f67f-42cb-a19e-557fc641c705"
+    }
+  ],
+  "schema_version": 1,
+  "history_truncated": true,
+  "artifact_execution_enabled": false
+}

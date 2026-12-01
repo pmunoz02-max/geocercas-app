@@ -11,7 +11,7 @@ export function automationRequest(r){
  return {...r,from,to,orders};
 }
 function cursorObject(c){if(!exact(c,['snapshot_at','after_at','after_id'])||!uuid(c.after_id))fail();for(const k of ['snapshot_at','after_at'])if(typeof c[k]!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$/.test(c[k])||instant(c[k]).text!==c[k])fail();if(c.after_at>c.snapshot_at)fail();return c;}
-export function readQuery(q){if(!q||Object.keys(q).some(k=>!['route','org_id','mode','id','cursor'].includes(k))||!uuid(q.org_id)||q.route!==undefined&&q.route!=='automation')fail();const org=q.org_id.toLowerCase(),mode=q.mode||'requests';if(!['requests','request','operation'].includes(mode)||(mode==='requests'?q.id!==undefined:!uuid(q.id)||q.cursor!==undefined))fail();let cursor=null,owner=null;
+export function readQuery(q){if(!q||Object.keys(q).some(k=>!['route','org_id','mode','id','cursor'].includes(k))||!uuid(q.org_id)||q.route!==undefined&&q.route!=='automation')fail();const org=q.org_id.toLowerCase(),mode=q.mode||'requests';if(!['requests','request','operation','execution'].includes(mode)||(mode==='requests'?q.id!==undefined:!uuid(q.id)||q.cursor!==undefined))fail();let cursor=null,owner=null;
  if(q.cursor!==undefined){if(typeof q.cursor!=='string'||q.cursor.length>1024||!(/^[A-Za-z0-9_-]+$/).test(q.cursor))fail();const raw=Buffer.from(q.cursor,'base64url');if(raw.toString('base64url')!==q.cursor)fail();const c=JSON.parse(raw.toString('utf8'));if(!exact(c,['org_id','user_id','snapshot_at','after_at','after_id'])||c.org_id!==org||!uuid(c.user_id))fail();owner=c.user_id;cursor=cursorObject({snapshot_at:c.snapshot_at,after_at:c.after_at,after_id:c.after_id});}
  return {org,mode,id:q.id?.toLowerCase()||null,cursor,owner};
 }
