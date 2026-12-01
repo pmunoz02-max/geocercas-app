@@ -17,3 +17,6 @@ Consulta remota de solo lectura: ambas RPC propuestas ausentes, reglas/eventos0/
 Referencias: [PostgreSQL17 ambigüedad temporal](https://www.postgresql.org/docs/17/datetime-invalid-input.html), [funciones de fecha/hora](https://www.postgresql.org/docs/17/functions-datetime.html), [changelog Supabase](https://supabase.com/changelog.md). No se actualizan SDK ni configuración.
 
 SHA256 del SQL exacto: 2b4aff9d0a09f3e0b3426653929760bc8a64ee8cf989cdc16e3b40e5119248b1.
+
+2026-12-01 — SQL exacto autorizado/aplicado exclusivamente Preview mujwsfhkocsuuahlrssn: automation_stage7jb_preview /20261201164139, SHA2562b4aff9d0a09f3e0b3426653929760bc8a64ee8cf989cdc16e3b40e5119248b1. Detalle/versiones textuales, proyección7 días/límite3, ventana exacta, NY salto/repetición, Lord Howe30min y Samoa verificados en transacción revertida. Denegados anon/authenticated en ambas RPC y tracker; lectura service_role BEGIN READ ONLY aprobada. RPC STABLE/definer/grants exclusivos verificados. Reglas/eventos0/0, programaciones7/solicitudes9/artefactos3 y hashes previos idénticos.48 controles locales conservados. Sin API HTTP/UI, materialización, cron, trabajador o Producción. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7JB_APPLIED.json. Siguiente7J-C: API HTTP de lectura/proyección con actor autenticado y contrato estricto; escrituras de reglas y materialización siguen pendientes.
+
