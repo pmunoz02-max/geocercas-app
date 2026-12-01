@@ -1,0 +1,14 @@
+# 7J-G-C — Interfaz de historial y detalle
+
+2026-12-01, exclusivamente Preview. Historial ES/EN/FR bajo Recurrencias de Productividad. Sin peticiones automáticas. Consulta explícita, filtro opcional UUID de regla y botón para copiar la regla consultada, página siguiente y actualización desde un nuevo corte. Cambiar filtro limpia lista/detalle y aborta consulta anterior. Se muestran fecha/hora local de regla, zona, registro confirmado, ventana y versión materializada, separados de estado/versión actuales de regla/programación. Cada fila conserva su hora de consulta, incluso al cargar páginas sucesivas; el corte de creación no se presenta como snapshot de estados.
+
+Detalle por UUID con actor, plantilla y programación vinculada, consulta actual y actualización explícita. No incluye controles de escritura, despacho, cancelación o recuperación privada de recibos. Fechas confirmadas en hora local con zona/desfase. Lista ordenada como el servidor, límite25 por página y250 por vista con aviso; detecta cursores repetidos, cambio de corte y duplicados de UUID/regla-fecha/programación entre páginas. Sin truncado silencioso.
+
+Cliente GET no-store con identidad autenticada, validadores compartidos7J-G-B, deadline30s y abort incluso con transporte no cooperativo. Contexto remonta por org/usuario. Offline limpia resultados, reconexión no consulta automáticamente; revocación oculta datos y notifica al panel padre. Sin almacenamiento persistente adicional ni acceso Android/runtime.
+
+146 pruebas aprobadas, incluyendo filtros, detalle, lectura explícita, páginas/corte/duplicados/cap250, revocación, offline/contexto/respuesta tardía/doble clic, cliente GET/deadline/abort y regresión de materialización/lectura. Build2657 módulos aprobado; advertencias conocidas de bundle/Browserslist/esbuild-oxc. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7JGC_TESTS.json. Runtime25e145282845b24ea1694b097d021c16efa112ed enviado a Preview. Piloto autenticado real completado en Chrome con owner de Test Limite Org: consulta explícita sin filtro, filtro por regla, detalle y actualización del detalle verificados. La consulta actualiza su hora local y conserva la materialización histórica v4, separada de regla pausada v5 y programación cancelada v2. Revisión visual de la lista y apertura del detalle correctas.
+
+No requiere SQL nuevo, cron, trabajador o cambios de Producción. La paginación de varias filas y el límite250 se prueban con fixtures locales; el historial remoto actual contiene una sola ocurrencia.
+
+
+Verificación remota posterior: ocurrencias1, solicitudes9 y programaciones8. Hash de ocurrencias399f18e29ba5f04d348207c5ed320439 y programaciones1b58664db6df7454375a6a90f7c12047 idénticos al inicio. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7JGC_PILOT.json. Vercel runtime confirmado success. Piloto exclusivamente de lectura, sin escrituras.
