@@ -1,0 +1,123 @@
+{
+  "job": {
+    "job": {
+      "id": "3ec9a3c2-9ffb-44b9-9173-8b4aec73aa9e",
+      "kind": "productivity_export",
+      "org_id": "10000000-0000-4000-8000-000000000001",
+      "status": "requested",
+      "request": {
+        "to": null,
+        "from": null,
+        "format": "csv",
+        "orders": [
+          {
+            "id": "30000000-0000-4000-8000-000000000001",
+            "version": "9007199254740993"
+          }
+        ],
+        "group_by": "order",
+        "language": "es",
+        "time_zone": "America/Guayaquil",
+        "schema_version": 1
+      },
+      "operation_id": "b7030fe5-d08f-40ff-8306-d8344474c27c",
+      "requested_at": "2026-12-01T11:50:31.769692Z",
+      "requested_by": "20000000-0000-4000-8000-000000000001",
+      "request_sha256": "64ac0a92728a7f7b9f4e8a180c2eca202eb0d7beecd4263200f8ee30b9f9bae2"
+    },
+    "kind": "automation_request",
+    "events": [
+      {
+        "id": "47573bff-42d9-492f-9e68-87b5ba866066",
+        "type": "requested",
+        "version": 1,
+        "actor_id": "20000000-0000-4000-8000-000000000001",
+        "recorded_at": "2026-12-01T11:50:31.769692Z",
+        "request_sha256": "64ac0a92728a7f7b9f4e8a180c2eca202eb0d7beecd4263200f8ee30b9f9bae2"
+      }
+    ],
+    "orders": [
+      {
+        "work_order_id": "30000000-0000-4000-8000-000000000001",
+        "expected_version": "9007199254740993"
+      }
+    ],
+    "org_id": "10000000-0000-4000-8000-000000000001",
+    "user_id": "20000000-0000-4000-8000-000000000001",
+    "schema_version": 1,
+    "execution_enabled": false
+  },
+  "kind": "automation_artifact_source",
+  "lease": {
+    "fence": "1",
+    "state": "reserved",
+    "job_id": "3ec9a3c2-9ffb-44b9-9173-8b4aec73aa9e",
+    "org_id": "10000000-0000-4000-8000-000000000001",
+    "reason": null,
+    "version": "1",
+    "attempts": 1,
+    "lease_id": "e8205faf-6ff3-4699-b6de-7345e101e5e1",
+    "worker_id": "4f3e1ea9-fb5e-48e1-8619-b5a507c95d36",
+    "updated_at": "2026-12-01T11:50:32.083683Z",
+    "lease_until": "2026-12-01T11:51:32.083683Z",
+    "max_attempts": 3,
+    "next_attempt_at": null,
+    "attempt_started_at": "2026-12-01T11:50:32.083683Z"
+  },
+  "bucket": "automation-artifacts-preview",
+  "org_id": "10000000-0000-4000-8000-000000000001",
+  "source": {
+    "kind": "operations_productivity_source",
+    "org_id": "10000000-0000-4000-8000-000000000001",
+    "reports": [
+      {
+        "unit": {
+          "id": "40000000-0000-4000-8000-000000000001",
+          "org_id": "10000000-0000-4000-8000-000000000001",
+          "symbol": "u",
+          "dimension": "count",
+          "decimal_places": 6
+        },
+        "order": {
+          "id": "30000000-0000-4000-8000-000000000001",
+          "title": "=Synthetic title",
+          "org_id": "10000000-0000-4000-8000-000000000001",
+          "unit_id": "40000000-0000-4000-8000-000000000001",
+          "version": "9007199254740993",
+          "activity_id": null,
+          "geofence_id": null,
+          "target_quantity": "100"
+        },
+        "totals": {
+          "scope": "order",
+          "pending": "0",
+          "approved": "1.000001",
+          "declared": "2.000001",
+          "rejected": "0"
+        },
+        "entries": [
+          {
+            "id": "30000000-0000-4000-8000-000000000001",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "crew_id": null,
+            "actor_id": "20000000-0000-4000-8000-000000000001",
+            "session_id": "30000000-0000-4000-8000-000000000001",
+            "recorded_at": "2026-12-01T01:00:00.000001Z",
+            "review_status": "approved",
+            "participant_id": "20000000-0000-4000-8000-000000000001",
+            "approved_quantity": "1.000001",
+            "declared_quantity": "2.000001",
+            "crew_name_snapshot": null
+          }
+        ]
+      }
+    ],
+    "user_id": "20000000-0000-4000-8000-000000000001",
+    "generated_at": "2026-12-01T11:50:32.321337Z",
+    "schema_version": 1
+  },
+  "user_id": "20000000-0000-4000-8000-000000000001",
+  "object_path": "10000000-0000-4000-8000-000000000001/3ec9a3c2-9ffb-44b9-9173-8b4aec73aa9e/1/e8205faf-6ff3-4699-b6de-7345e101e5e1.csv",
+  "source_sha256": "fdfdef2cea69344fff2a534bc0a6b7ace00902b3d3d24a2cc566b7de8ca4cc23",
+  "schema_version": 1
+}

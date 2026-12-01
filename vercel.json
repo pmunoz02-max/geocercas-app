@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "functions": { "api/auth/index.js": { "maxDuration": 60 } },
   "routes": [
     { "src": "/api/incident-form-photos", "dest": "/api/auth?route=incident-form-photos" },
     { "src": "/api/incident-form-responses", "dest": "/api/auth?route=incident-form-responses" },
@@ -10,6 +11,7 @@
     { "src": "/api/shifts", "dest": "/api/auth?route=shifts" },
     { "src": "/api/coverage", "dest": "/api/auth?route=coverage" },
     { "src": "/api/forms", "dest": "/api/auth?route=forms" },
+    { "src": "/api/automation-worker", "dest": "/api/auth?route=automation-worker" },
     { "src": "/api/automation", "dest": "/api/auth?route=automation" },
     { "src": "/api/productivity", "dest": "/api/auth?route=productivity" },
     { "src": "/api/operations", "dest": "/api/auth?route=operations" },

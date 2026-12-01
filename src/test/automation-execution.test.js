@@ -5,6 +5,7 @@ import {validateExecutionRead} from '../../server/automation/execution-read.js';
 import {readQuery} from '../../server/automation/contract.js';
 const sample=JSON.parse(fs.readFileSync('src/test/fixtures/automation/execution.json','utf8'));
 const {org_id:org,user_id:user,job_id:job}=sample;
+it('accepts actual 7D succeeded state and completion journal without lease token',()=>{const s=JSON.parse(fs.readFileSync('src/test/fixtures/automation/execution-succeeded.json','utf8'));expect(s.execution.state).toBe('succeeded');expect(s.artifact_execution_enabled).toBe(true);expect(validateExecutionRead(s,s.org_id,s.user_id,s.job_id)).toBe(s);});
 const req=()=>({method:'GET',query:{org_id:org,mode:'execution',id:job},headers:{authorization:'Bearer verified'}});
 const res=()=>({setHeader:vi.fn(),status:vi.fn().mockReturnThis(),json:vi.fn()});
 let db,identify,handler;
@@ -17,9 +18,9 @@ it('denies runtime before looking up actor',async()=>{const q=req();q.headers['x
 it('cannot use execution query as a write command',async()=>{const q=req();q.method='POST';q.headers['content-type']='application/json';q.body={org_id:org,job_id:job,action:'claim'};expect((await run(q)).status).toHaveBeenCalledWith(400);expect(db.rpc).not.toHaveBeenCalled();});
 it.each([{}, {id:undefined},{cursor:'anything'},{worker_id:user},{actor_id:user}])('validates execution query %#',patch=>{const q={org_id:org,mode:'execution',id:job,...patch};if(Object.keys(patch).length===0)expect(readQuery(q).mode).toBe('execution');else expect(()=>readQuery(q)).toThrow();});
 it.each([
- s=>s.org_id=user,s=>s.user_id=org,s=>s.job_id=org,s=>s.artifact_execution_enabled=true,
+ s=>s.org_id=user,s=>s.user_id=org,s=>s.job_id=org,s=>s.artifact_execution_enabled="true",
  s=>s.execution.lease_id='secret-token',s=>s.execution.attempts=4,s=>s.execution.attempts=-1,s=>s.execution.fence='2',
- s=>s.execution.version=53,s=>s.execution.max_attempts=9,s=>s.execution.state='succeeded',s=>s.execution.reason='secret-internal-error',
+ s=>s.execution.version=53,s=>s.execution.max_attempts=9,s=>s.execution.state='unknown',s=>s.execution.reason='secret-internal-error',
  s=>s.execution.worker_id=null,s=>s.execution.attempt_started_at=null,s=>s.execution.lease_until=s.execution.updated_at,
  s=>s.execution.next_attempt_at=s.execution.updated_at,s=>s.latest_events.reverse(),s=>s.latest_events.pop(),
  s=>s.latest_events[0].version='1',s=>s.latest_events[0].action='cancel',s=>s.latest_events[0].recorded_at='bad',

@@ -7,6 +7,7 @@
 export const config = { api: { bodyParser: { sizeLimit: "3mb" } } };
 
 const ROUTES = new Set([
+  "automation-worker",
   "automation",
   "productivity",
   "incident-form-photos",
@@ -31,6 +32,8 @@ const ROUTES = new Set([
 
 async function loadHandler(route) {
   switch (route) {
+    case "automation-worker":
+      return (await import("../../server/automation/worker-api.js")).default;
     case "automation":
       return (await import("../../server/automation/index.js")).default;
     case "productivity":

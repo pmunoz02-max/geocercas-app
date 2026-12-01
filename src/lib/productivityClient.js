@@ -1,21 +1,12 @@
+import {validateProductivity} from '../../lib/productivity-result.js';
+export {validateProductivity,exactQuantity} from '../../lib/productivity-result.js';
 import {authFetch} from './authFetch';
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
-const quantities=['declared','approved','pending_review','rejected','unapproved_after_review'];
-const decimal=v=>typeof v==='string'&&/^\d+(?:\.\d{1,6})?$/.test(v);
 export function productivityFilters({selected,group,period,from,to}){
  if(!Array.isArray(selected)||!selected.length||selected.length>50||selected.some(id=>!uuid(id))||new Set(selected).size!==selected.length||!['order','person','crew','activity','geofence'].includes(group))throw Error('invalid_request');
  const query={order_ids:[...selected].sort().join(','),group_by:group};
  if(period){const dates=[from,to].map(v=>{if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(v))throw Error('invalid_request');const d=new Date(v);if(!Number.isFinite(d.getTime()))throw Error('invalid_request');const pad=n=>String(n).padStart(2,'0'),local=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}${v.length===19?':'+pad(d.getSeconds()):''}`;if(local!==v)throw Error('invalid_request');return d;});if(dates[0]>=dates[1])throw Error('invalid_request');query.from=dates[0].toISOString();query.to=dates[1].toISOString();}
  return query;
-}
-export function exactQuantity(value,language){if(value===null)return '—';if(!decimal(value))throw Error('invalid_response');const separator=new Intl.NumberFormat(language).formatToParts(1.1).find(p=>p.type==='decimal')?.value||'.';return value.replace('.',separator);}
-export function validateProductivity(value,org,user,query){
- const orders=query.order_ids.split(',');
- if(value?.schema_version!==1||value.kind!=='operations_productivity'||value.org_id!==org||value.user_id!==user||value.group_by!==query.group_by||value.time_basis!=='server_received_at'||value.scope!=='selected_complete_orders'||value.order_count!==orders.length||value.period?.from!==(query.from||null)||value.period?.to!==(query.to||null)||value.period?.bounds!=='[from,to)'||!Number.isFinite(Date.parse(value.generated_at))||!Array.isArray(value.rows)||value.rows.length>10000||!Array.isArray(value.source_versions)||value.source_versions.length!==orders.length)throw Error('invalid_response');
- const seen=new Set();for(const v of value.source_versions){if(!orders.includes(v.order_id)||seen.has(v.order_id)||typeof v.version!=='string'||!/^\d+$/.test(v.version))throw Error('invalid_response');seen.add(v.order_id);}
- const keys=new Set();for(const row of value.rows){const key=JSON.stringify([row.unit_id,row.dimension_id]);if(!uuid(row.unit_id)||row.dimension_id!==null&&!uuid(row.dimension_id)||query.group_by==='order'&&!orders.includes(row.dimension_id)||keys.has(key)||typeof row.unit_symbol!=='string'||!row.unit_symbol.trim()||!Number.isInteger(row.decimal_places)||row.decimal_places<0||row.decimal_places>6||quantities.some(k=>!decimal(row[k]))||!Number.isSafeInteger(row.entry_count)||row.entry_count<0||!Number.isSafeInteger(row.order_count)||row.order_count<1||row.order_count>orders.length||row.units_per_validated_hour!==null||row.cost_per_unit!==null)throw Error('invalid_response');keys.add(key);
-  if(query.group_by!=='order'||query.from){if(row.target_quantity!==null||row.approved_completion_percent!==null)throw Error('invalid_response');}else if(!decimal(row.target_quantity)||!decimal(row.approved_completion_percent))throw Error('invalid_response');
- }return value;
 }
 export function productivityClient(org,user){
  async function read(path,query,signal){
