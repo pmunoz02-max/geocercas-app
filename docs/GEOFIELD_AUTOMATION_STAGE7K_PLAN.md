@@ -46,3 +46,5 @@ La materialización posterior reutilizará el escritor 7J-F con operation_id est
 ## Estado al cerrar esta preparación
 
 Se revisaron los contratos y documentación de 7J-B, 7J-F-A, 7J-G-C y 7I-D-A. No se ejecutó SQL, no se modificó la aplicación ni se desplegó código. El diseño no equivale a una RPC implementada o validada. Cron, trabajador automático, entregas externas, retención, Android, GPS, facturación y Producción permanecen fuera de esta preparación.
+
+Actualización2026-12-01: preparación SQL7K-A y reversión completadas con65 controles locales aprobados. Cursor limitado a30min desde la consulta inicial. Aplicación en Preview pendiente de autorización del archivo exacto. Ver GEOFIELD_AUTOMATION_STAGE7KA_REVIEW.md.
