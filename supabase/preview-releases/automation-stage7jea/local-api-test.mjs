@@ -1,0 +1,21 @@
+import {execFileSync} from 'node:child_process';import fs from 'node:fs';import {randomUUID} from 'node:crypto';
+import {createAutomationRecurrenceHandler} from '../../../server/automation/recurrence-api.js';
+const f=JSON.parse(fs.readFileSync('src/test/fixtures/automation-recurrences/write.json','utf8')).create,org=f.org_id,user=f.user_id,container='geofield-stage7ja-local';
+if(execFileSync('docker',['inspect','--format','{{.HostConfig.NetworkMode}}',container],{encoding:'utf8'}).trim()!=='none')throw Error('network required none');
+const quote=v=>"'"+(typeof v==='object'?JSON.stringify(v):String(v)).replaceAll("'","''")+"'";
+const sql=q=>execFileSync('docker',['exec','-i',container,'psql','-X','-qAt','-U','postgres','-v','ON_ERROR_STOP=1','-v','VERBOSITY=verbose'],{input:q,encoding:'utf8',timeout:20000,stdio:['pipe','pipe','pipe']}).trim();
+const db={rpc:async(name,args)=>{if(!['write_operation_automation_recurrence','read_operation_automation_recurrence_operation'].includes(name))throw Error('unexpected RPC');try{return {data:JSON.parse(sql(`set request.jwt.claims='{"role":"service_role"}';set role service_role;select public.${name}(${[args.p_org,args.p_actor,args.p_operation,...(name.startsWith('write_')?[args.p_command]:[])].map(quote).join(',')})`))};}catch(e){return {error:{code:/ERROR:\s+([A-Z0-9]{5}):/.exec(String(e.stderr))?.[1]||'unknown',message:/source_version_conflict/.test(String(e.stderr))?'source_version_conflict':'database_rejection'}};}}};
+const checks=[];async function call(label,{command,operation,actor=user,read=false},expected=200){let status,body;const handler=createAutomationRecurrenceHandler({makeDb:()=>db,identify:async()=>({manager:true,userId:actor}),preview:()=>true});await handler({method:read?'GET':'POST',query:read?{org_id:org,mode:'operation',id:operation}:{},headers:{authorization:'Bearer injected-local-identity','content-type':'application/json'},body:read?undefined:{org_id:org,operation_id:operation,command}},{setHeader(){},status(v){status=v;return this;},json(v){body=v;}});if(status!==expected)throw Error(JSON.stringify({label,status,expected,body}));checks.push({label,status,passed:true});return body;}
+const operation=randomUUID(),first=await call('create',{operation,command:f.command}),id=first.recurrence.id;
+const repeated=await call('same operation replay',{operation,command:f.command});if(JSON.stringify(first)!==JSON.stringify(repeated))throw Error('replay mismatch');
+await call('changed command conflict',{operation,command:{...f.command,window_minutes:61}},409);
+await call('activate',{operation:randomUUID(),command:{action:'activate',recurrence_id:id,expected_version:'1'}});
+const recovered=await call('historical receipt GET',{operation,read:true});if(JSON.stringify(first)!==JSON.stringify(recovered))throw Error('history mismatch');
+await call('pause',{operation:randomUUID(),command:{action:'pause',recurrence_id:id,expected_version:'2'}});
+await call('retire',{operation:randomUUID(),command:{action:'retire',recurrence_id:id,expected_version:'3'}});
+await call('terminal conflict',{operation:randomUUID(),command:{action:'activate',recurrence_id:id,expected_version:'4'}},409);
+await call('tracker denied',{operation:randomUUID(),command:f.command,actor:'20000000-0000-4000-8000-000000000003'},403);
+await call('other actor receipt denied',{operation,read:true,actor:'20000000-0000-4000-8000-000000000002'},403);
+await call('unknown operation',{operation:randomUUID(),read:true},404);
+if(sql('select (select count(*) from operation_automation_jobs)=1 and (select count(*) from operation_automation_schedules)=0')!=='t')throw Error('unexpected generated work');
+fs.writeFileSync(process.argv[2],JSON.stringify({network:'none',identity:'injected synthetic; not live HTTP pilot',postgres_role:'service_role',passed:checks.length,checks,created_rule:id,no_jobs_or_schedules_generated:true},null,2));console.log(JSON.stringify({passed:checks.length}));
