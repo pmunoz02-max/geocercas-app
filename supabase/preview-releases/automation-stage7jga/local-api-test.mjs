@@ -1,0 +1,19 @@
+import {execFileSync} from 'node:child_process';import fs from 'node:fs';import {randomUUID} from 'node:crypto';
+import {createAutomationOccurrenceHandler} from '../../../server/automation/occurrence-api.js';import {encodeOccurrenceCursor} from '../../../lib/automation-occurrence-history.js';
+const container='geofield-stage7ja-local',org='10000000-0000-4000-8000-000000000001',user='20000000-0000-4000-8000-000000000001';
+if(execFileSync('docker',['inspect','--format','{{.HostConfig.NetworkMode}}',container],{encoding:'utf8'}).trim()!=='none')throw Error('network must be none');
+const quote=v=>v==null?'null':"'"+(typeof v==='object'?JSON.stringify(v):String(v)).replaceAll("'","''")+"'";
+const sql=q=>execFileSync('docker',['exec','-i',container,'psql','-X','-qAt','-U','postgres','-v','ON_ERROR_STOP=1','-v','VERBOSITY=verbose'],{input:q,encoding:'utf8',timeout:20000,stdio:['pipe','pipe','pipe']}).trim();
+const before=sql("select (select count(*) from operation_automation_jobs)||':'||(select count(*) from operation_automation_schedules)||':'||(select md5(string_agg(to_jsonb(o)::text,'' order by id)) from operation_automation_occurrences o)");
+const db={rpc:async(name,a)=>{if(name!=='read_operation_automation_occurrences')throw Error('unexpected mutation RPC');try{return {data:JSON.parse(sql(`begin read only;set request.jwt.claims='{"role":"service_role"}';set role service_role;select public.${name}(${[a.p_org,a.p_actor,a.p_id,a.p_recurrence,a.p_before,a.p_limit].map(quote).join(',')});rollback;`))};}catch(e){return {error:{code:/ERROR:\s+([A-Z0-9]{5}):/.exec(String(e.stderr))?.[1]||'unknown',message:'database_rejection'}};}}};
+const checks=[];async function call(label,query={},actor=user,expected=200){let status,body;await createAutomationOccurrenceHandler({makeDb:()=>db,identify:async()=>({manager:true,userId:actor}),preview:()=>true})({method:'GET',query:{org_id:org,...query},headers:{authorization:'Bearer injected-local-identity'}},{setHeader(){},status(v){status=v;return this;},json(v){body=v;}});if(status!==expected)throw Error(JSON.stringify({label,status,body}));checks.push({label,status,passed:true});return body;}
+const history=await call('org history'),page=await call('first page',{limit:'2'}),nextPage=await call('next page',{limit:'2',cursor:encodeOccurrenceCursor(page.next_cursor)});
+if(new Set([...page.items,...nextPage.items].map(i=>i.id)).size!==4)throw Error('pagination duplicate');
+const cancelled=history.items.find(i=>i.current_schedule.status==='cancelled');if(!cancelled)throw Error('cancelled fixture missing');
+const detail=await call('cancelled detail',{mode:'detail',id:cancelled.id});
+await call('rule filter',{recurrence_id:cancelled.recurrence_id});await call('other manager org history',{},'20000000-0000-4000-8000-000000000002');
+await call('tracker denied',{},'20000000-0000-4000-8000-000000000003',403);await call('unknown detail',{mode:'detail',id:randomUUID()},user,404);
+await call('cursor filter change',{recurrence_id:cancelled.recurrence_id,cursor:encodeOccurrenceCursor(page.next_cursor)},user,400);
+if(before!==sql("select (select count(*) from operation_automation_jobs)||':'||(select count(*) from operation_automation_schedules)||':'||(select md5(string_agg(to_jsonb(o)::text,'' order by id)) from operation_automation_occurrences o)"))throw Error('read changed data');
+fs.mkdirSync('src/test/fixtures/automation-occurrence-history',{recursive:true});fs.writeFileSync('src/test/fixtures/automation-occurrence-history/postgres.json',JSON.stringify({history,page,nextPage,detail},null,2));
+fs.writeFileSync(process.argv[2],JSON.stringify({network:'none',identity:'injected synthetic; not live authenticated HTTP pilot',postgres_role:'service_role',read_only_transactions:true,passed:checks.length,checks,data_unchanged:true},null,2));console.log(JSON.stringify({passed:checks.length}));

@@ -2,7 +2,8 @@ import {createClient} from '@supabase/supabase-js';
 import {identifyOperationsActor,operationsPreview} from '../operations/index.js';
 import {uuid} from '../../lib/automation-primitives.js';
 import {automationError} from './index.js';
-import {occurrenceQuery,occurrenceBody,occurrenceReceipt} from '../../lib/automation-occurrences.js';
+import {occurrenceBody,occurrenceReceipt} from '../../lib/automation-occurrences.js';
+import {occurrenceReadQuery,occurrenceHistoryResponse} from '../../lib/automation-occurrence-history.js';
 const timeout=()=>Object.assign(Error('occurrence_timeout'),{code:'57014'});
 function bounded(start,signal){return new Promise((resolve,reject)=>{
  const stop=()=>reject(timeout());if(signal.aborted){stop();return;}signal.addEventListener('abort',stop,{once:true});
@@ -20,19 +21,20 @@ export function createAutomationOccurrenceHandler({makeDb,identify=identifyOpera
   if(Object.keys(req.query||{}).some(k=>k!=='route')||req.query?.route!==undefined&&req.query.route!=='automation-occurrences')throw Error();
   if(!/^application\/json(?:;|$)/i.test(req.headers?.['content-type']||''))return res.status(415).json({error:'json_required'});
   const raw=typeof req.body==='string'?req.body:JSON.stringify(req.body??null);if(Buffer.byteLength(raw)>8192)return res.status(413).json({error:'request_too_large'});q=occurrenceBody(JSON.parse(raw));
- }else q=occurrenceQuery(req.query);}catch{return res.status(400).json({error:'invalid_request'});}
+ }else q=occurrenceReadQuery(req.query);}catch{return res.status(400).json({error:'invalid_request'});}
  const c=new AbortController(),stop=()=>c.abort(),timer=setTimeout(stop,deadlineMs);req.once?.('aborted',stop);res.once?.('close',stop);
  if(req.aborted||res.destroyed||res.writableEnded)stop();
  let attempted=false;try{
   const db=makeDb(c.signal),actor=await bounded(()=>identify(db,token,q.org,false),c.signal);
   if(c.signal.aborted)throw timeout();
   if(actor?.manager!==true||!uuid(actor.userId)||req.headers?.['x-automation-user']!==undefined&&req.headers['x-automation-user']!==actor.userId)throw Object.assign(Error('forbidden'),{code:'42501'});
-  const name=write?'materialize_operation_automation_occurrence':'read_operation_automation_occurrence_operation';
-  const args={p_org:q.org,p_actor:actor.userId,p_operation:q.operation,...(write?{p_command:q.command}:{})};
+  const history=!write&&q.mode!=='operation';
+  const name=write?'materialize_operation_automation_occurrence':history?'read_operation_automation_occurrences':'read_operation_automation_occurrence_operation';
+  const args=history?{p_org:q.org,p_actor:actor.userId,p_id:q.id??null,p_recurrence:q.rule??null,p_before:q.cursor??null,p_limit:q.limit??25}:{p_org:q.org,p_actor:actor.userId,p_operation:q.operation,...(write?{p_command:q.command}:{})};
   const result=await bounded(()=>{attempted=true;const call=db.rpc(name,args);return typeof call.abortSignal==='function'?call.abortSignal(c.signal):call;},c.signal);
   if(c.signal.aborted)throw timeout();if(result.error)throw result.error;
-  if(Buffer.byteLength(JSON.stringify(result.data??null))>65536)throw Error('invalid_source');
-  return res.status(200).json(occurrenceReceipt(result.data,q.org,actor.userId,{operation:q.operation,command:write?q.command:null}));
+  if(Buffer.byteLength(JSON.stringify(result.data??null))>(history?200000:65536))throw Error('invalid_source');
+  return res.status(200).json(history?occurrenceHistoryResponse(result.data,q,actor.userId):occurrenceReceipt(result.data,q.org,actor.userId,{operation:q.operation,command:write?q.command:null}));
  }catch(e){if(req.aborted||res.destroyed||res.writableEnded)return;
   const missing=['42883','42P01','PGRST202','PGRST205'].includes(e?.code),known=missing||['42501','P0002','PT409','23505','23514','54000'].includes(e?.code)||String(e?.code||'').startsWith('22')||e?.code==='40001'&&e?.message==='source_version_conflict';
   const mapped=write&&attempted&&!known?{status:503,error:'uncertain_result',retry_same_operation:true}:automationError(e,false);
