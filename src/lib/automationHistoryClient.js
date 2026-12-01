@@ -15,15 +15,15 @@ export function automationPublicManifest(v,org,user,job,format){
  const a=v?.artifact;if(!exact(v,['schema_version','kind','org_id','user_id','job_id','artifact'])||v.schema_version!==1||v.kind!=='automation_artifact'||v.org_id!==org||v.user_id!==user||v.job_id!==job||!exact(a,['id','format','byte_size','sha256','source_sha256','verified_at'])||!uuid(a.id)||a.format!==format||!['csv','xlsx'].includes(a.format)||!Number.isInteger(a.byte_size)||a.byte_size<1||a.byte_size>2097152||!hash(a.sha256)||!hash(a.source_sha256)||!utc(a.verified_at))bad();return a;
 }
 export function automationHistoryClient(org,user,request=authFetch){
- async function get(path,query,signal,binary=false){
+ async function get(path,query,signal,binary=false,consume=null){
   if(window.AndroidBridge||window.Android)throw Error('forbidden');if(navigator.onLine===false)throw Error('offline');
   const controller=new AbortController(),stop=()=>controller.abort();signal?.addEventListener('abort',stop,{once:true});if(signal?.aborted)stop();let timer;
-  try{return await Promise.race([(async()=>{const response=await request(path+'?'+new URLSearchParams({org_id:org,...query}),{cache:'no-store',signal:controller.signal,headers:{'x-automation-user':user}});if(!response.ok){let value;try{value=await response.json();}catch{}throw Error(value?.error||'request_failed');}return binary?response:await response.json();})(),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('read_timeout'));},binary?45000:30000);})]);}finally{clearTimeout(timer);signal?.removeEventListener('abort',stop);}
+  try{return await Promise.race([(async()=>{const response=await request(path+'?'+new URLSearchParams({org_id:org,...query}),{cache:'no-store',signal:controller.signal,headers:{'x-automation-user':user}});if(!response.ok){let value;try{value=await response.json();}catch{}throw Error(value?.error||'request_failed');}return binary?(consume?await consume(response):response):await response.json();})(),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('read_timeout'));},binary?45000:30000);})]);}finally{clearTimeout(timer);signal?.removeEventListener('abort',stop);}
  }
  return {
   list:async(options={},signal)=>automationHistoryPage(await get('/api/automation',{...(options.cursor?{cursor:options.cursor}:{})},signal),org,user,options),
   detail:async(job,signal)=>{if(!uuid(job))bad();return validateExecutionRead(await get('/api/automation',{mode:'execution',id:job},signal),org,user,job);},
   manifest:async(job,format,signal)=>{if(!uuid(job))bad();return automationPublicManifest(await get('/api/automation',{mode:'artifact',id:job},signal),org,user,job,format);},
-  download:async(job,manifest,signal)=>{if(!uuid(job))bad();return verifyAutomationDownload(await get('/api/automation-worker',{job_id:job},signal,true),manifest);}
+  download:async(job,manifest,signal)=>{if(!uuid(job))bad();return get('/api/automation-worker',{job_id:job},signal,true,response=>verifyAutomationDownload(response,manifest));}
  };
 }
