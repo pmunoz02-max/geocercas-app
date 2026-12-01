@@ -1,3 +1,4 @@
+import {claimTrackerPairing} from '../lib/claimTrackerPairing';
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -68,32 +69,6 @@ function setStorageItem(key, value) {
   } catch {
     // no-op
   }
-}
-
-function readSupabaseAccessToken() {
-  if (typeof window === "undefined") return "";
-
-  const stores = [window.localStorage, window.sessionStorage].filter(Boolean);
-
-  for (const store of stores) {
-    try {
-      for (let i = 0; i < store.length; i += 1) {
-        const key = store.key(i);
-        if (!key || !key.startsWith("sb-") || !key.endsWith("-auth-token")) continue;
-
-        const raw = store.getItem(key);
-        if (!raw) continue;
-
-        const parsed = JSON.parse(raw);
-        const accessToken = parsed?.access_token || parsed?.currentSession?.access_token || "";
-        if (accessToken) return accessToken;
-      }
-    } catch {
-      // try next storage
-    }
-  }
-
-  return "";
 }
 
 function removeStorageItem(key) {
@@ -400,36 +375,14 @@ export default function TrackerInviteStart() {
       return null;
     }
 
-    const accessToken = readSupabaseAccessToken();
-
-    if (!accessToken) {
-      setPairingClaimError("Primero inicia sesion con Magic Link y luego ingresa el codigo.");
-      return null;
-    }
-
     try {
       setPairingSubmitting(true);
       setPairingClaimError("");
       setAcceptError("");
       setStatus("claiming_pairing_code");
 
-      const response = await fetch("/api/accept-tracker-invite", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + accessToken,
-        },
-        body: JSON.stringify({
-          action: "claim_pairing_code",
-          pairing_code: pairingCode,
-        }),
-      });
-
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok || !data?.ok) {
-        throw new Error(data?.message || data?.code || data?.error || "claim_pairing_code_failed");
-      }
+      const {supabase} = await import('../lib/supabaseClient');
+      const data = await claimTrackerPairing(pairingCode, {auth: supabase.auth});
 
       const session = await persistTrackerSessionFromResponse(data);
       setStatus("accepted");
