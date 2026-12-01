@@ -47,6 +47,7 @@ function buildTabs({ role, isAppRoot, isAdmin, resourcesPath }) {
     { path: "/asignaciones", labelKey: "app.tabs.asignaciones" },
     ...(formsAvailable ? [{path:"/formularios",labelKey:"app.tabs.forms"}] : []), ...(operationsAvailable ? [{ path: "/operaciones", labelKey: "app.tabs.operations" }] : []),
     ...(operationsAvailable && !window.AndroidBridge && !window.Android && ["owner", "admin"].includes(r) ? [{path:"/jornadas",labelKey:"app.tabs.shifts"}] : []),
+    ...(operationsAvailable && !window.AndroidBridge && !window.Android && ["owner", "admin"].includes(r) ? [{path:"/productividad",labelKey:"app.tabs.productivity"}] : []),
     ...(formsAvailable && ["owner", "admin"].includes(r) ? [{path:"/cobertura-gps",labelKey:"app.tabs.gpsCoverage"}] : []),
     { path: "/visitas", labelKey: "app.tabs.visitas" },
     ...(incidentsAvailable ? [{path:"/incidencias",labelKey:"app.tabs.incidents"}] : []),
