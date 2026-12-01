@@ -1,6 +1,6 @@
 # Fase 7D — Trabajador y artefactos privados verificables
 
-2026-12-01. Preparada exclusivamente para Preview mujwsfhkocsuuahlrssn. SQL NO aplicado; requiere aprobación exacta. No se ha creado un bucket remoto ni ejecutado una exportación real en Supabase. Producción sin cambios.
+2026-12-01. Exclusivamente Preview mujwsfhkocsuuahlrssn. SQL exacto autorizado y aplicado; ver cierre remoto siguiente. Bucket privado creado; subida real aún pendiente del piloto. Producción sin cambios.
 
 ## Resultado
 
@@ -56,3 +56,17 @@ Si un intento falla después de subir, puede quedar un objeto privado sin manifi
 Resultados locales en outputs/GEOFIELD_AUTOMATION_STAGE7D_SQL_TESTS.json, GEOFIELD_AUTOMATION_STAGE7D_API_TESTS.json y GEOFIELD_AUTOMATION_STAGE7D_WORKER_INTEGRATION.json. La publicación Preview del código y sus guardas públicas se registra en GEOFIELD_AUTOMATION_STAGE7D_PREPARED.json. Hasta autorizar/aplicar SQL, el trabajador no puede consumir intentos. Después corresponde verificar SQL remoto y completar un piloto autenticado con Storage real, antes de afirmar que la subida real está validada. Sin cron, APK/GPS, facturación o Producción.
 
 Referencias: [Storage privado Supabase](https://supabase.com/docs/guides/storage/buckets/fundamentals), [duración de funciones Vercel](https://vercel.com/docs/functions/configuring-functions/duration) y [changelog Supabase](https://supabase.com/changelog.md).
+
+## Aplicación autorizada y verificación remota
+
+2026-12-01: aplicado el archivo exacto autorizado, SHA256a41654d9d8fcfce8fe49a325d1b1fe834dcf840798ab0701c2bc32ef2ba267e5, únicamente en Supabase Preview mujwsfhkocsuuahlrssn. Historial remoto automation_stage7d_preview /20261201120652. No se alteró el SQL revisado ni sus copias.
+
+Bucket automation-artifacts-preview public=false, límite2097152 y dos MIME previstos; política storage.objects RESTRICTIVE TO PUBLIC con USING/WITH CHECK que excluyen este bucket. Dos tablas RLS/cero políticas y sin acceso directo cliente/servicio; tres RPC nuevas EXECUTE solo service_role y helper privado invoker sin EXECUTE de esos roles. Search_path cerrado en cuatro funciones nuevas.
+
+Verificación en transacción revertida: alta/reserva temporal, captura real6B y SHA256 calculado por PostgreSQL, repetición idéntica de captura, rechazo de finalización sin objeto, huella incorrecta, ruta inyectada, tracker, ejecutor distinto y reserva cancelada. Lectura de ejecución anuncia capacidad7D y oculta lease_id; un manifiesto no confirmado no se puede leer.42 denegaciones efectivas de tablas/helpers/RPC/inmutabilidad. La primera consulta de prueba tenía un nombre de variable ambiguo y se corrigió con un alias; no se modificó la migración.
+
+No se insertaron filas falsas en storage.objects ni se simuló un éxito remoto. Después del rollback: cero jobs/ejecuciones/journal/fuentes/artefactos/objetos de prueba; hashes de órdenes93922c8f1f163bce621043652e507949 y avances9c75938eb945a82a6537748c476143b9 intactos. Asesores WARN y hallazgos idénticos; INFO RLS sin políticas77→79 esperado por las dos tablas nuevas cerradas.
+
+Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7D_APPLIED.json y GEOFIELD_AUTOMATION_STAGE7D_REMOTE_VERIFICATION.sql. Se conservan80 controles SQL,284 pruebas API y5 recorridos integrados locales previos; no se presentan como pruebas de Storage remoto. Código Preview90cdce3 ya publicado con Vercel success y HTTP401/403/405 verificado en preparación. No se repitió build porque este cierre solo documenta aplicación/verificación SQL.
+
+Siguiente paso necesario para cerrar el piloto7D: ejecutar CSV/XLSX mediante sesión web autorizada, subir realmente al bucket privado, verificar checksum en descarga y conciliar una repetición. Esa subida real todavía no se ha probado. Sin cron, envíos externos, APK/GPS o Producción.
