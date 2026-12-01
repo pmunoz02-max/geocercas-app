@@ -1,3 +1,9 @@
+ESTADO ACTUAL: SQL exacto autorizado y aplicado solo en Preview mujwsfhkocsuuahlrssn el 2026-12-01. Migración automation_stage7ia_preview /20261201141315. SHA25623adb43c78e03053d9034541c43d9452eb6d2c7932920481734eeb44fbb4676f verificado antes de aplicar.
+
+Verificación remota: tablas RLS/cero políticas/cero grants a clientes y service_role; tres funciones invoker privadas con search_path vacío/cero EXECUTE. Prueba funcional revertida: creación/huella/auditoría, unicidad, fechas inmutables, versión, expiración/despacho prematuros, cancelación terminal, congelación y tracker.33 denegaciones reales de tablas/funciones para anon/authenticated/service_role. Tablas nuevas0/0;4 jobs/3 fuentes/3 artefactos/3 objetos conservados. Hashes de órdenes93922c8f1f163bce621043652e507949, avances9c75938eb945a82a6537748c476143b9 y funciones anteriores2bd5fd385b4a8c0b45cacf044834d033 iguales antes/después. Conservadas64 pruebas locales; sin cron/cola activa, UI nueva ni Producción. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7IA_APPLIED.json. Siguiente7I-B RPC/API idempotente y despacho controlado.
+
+DOCUMENTO ORIGINAL DE PREPARACIÓN:
+
 # Fase 7I-A — Fundación de programaciones únicas
 
 2026-12-01. Propuesta SQL exclusivamente para Supabase Preview mujwsfhkocsuuahlrssn. NO aplicada. La aplicación publicada conserva 7H; esta entrega no modifica frontend, API, Android ni Producción.
@@ -27,4 +33,5 @@ Evidencia: outputs/GEOFIELD_AUTOMATION_STAGE7IA_SQL_TESTS.json. No se declara pi
 Fuentes consultadas: [RLS Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security), [changelog](https://supabase.com/changelog.md). No se actualizaron SDK ni CLI.
 
 Cierre de preparación:64/64 comprobaciones locales aprobadas. SHA256 del SQL de revisión:23adb43c78e03053d9034541c43d9452eb6d2c7932920481734eeb44fbb4676f. SQL NO aplicado; no hubo push/deploy de aplicación en esta entrega. La prueba de ventanas vencidas utiliza desplazamiento de fixtures solo en la base local efímera, sin afirmar una espera real de reloj ni un piloto de ejecución programada.
+
 

@@ -137,7 +137,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 4 | Jornadas y clasificación | Evidencia de campo y confianza | Parcial: 4C web y 4D v2 experimental verificadas; piloto físico diferido, fichajes/offline/Android pendientes |
 | 5 | Incidencias universales | Historial compatible y permisos | 5A/5B aplicadas; RPC verificadas y API publicada; 5C editor y piloto web autenticado validados; base 5D-A aplicada/verificada; 5D-B aplicada y 5D-C selector/piloto web validados; Fase5 parcial |
 | 6 | Productividad y reportes | Fuente, unidades y exportación íntegra | 6A–6C verificadas en Preview;6D CSV/XLSX y flujo PDF validados, PDF confirmado por el usuario |
-| 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | 7A–7D aplicadas/verificadas en Preview; trabajador manual y artefactos privados con piloto real CSV/XLSX aprobados. 7E historial/descarga verificados con sesión autenticada. Programación, entregas y retención automáticas pendientes |
+| 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | 7A–7D aplicadas/verificadas en Preview; trabajador manual y artefactos privados con piloto real CSV/XLSX aprobados. 7E–7H verificadas en sesión autenticada;7I-A fundación de programación aplicada. API/activación de programación, entregas y retención automáticas pendientes |
 | 8 | Monetización | Costos y adopción medidos | Pendiente |
 
 Adelantar configuración universal básica de Incidencias cuando el piloto lo requiera.
@@ -424,4 +424,7 @@ Cierre de preparación5D-B: runtime9a332184dd0956e766d334f3ed5679321d64d253 desp
 
 
 2026-12-01 — 7I-A preparada: fundación cerrada para programaciones únicas de informes, plantillas inmutables7B, fecha UTC y ventana limitada, cupo100 pending por organización, transiciones/auditoría y vínculo a despacho único.64 controles PostgreSQL17 local sin red, carrera de último cupo y reversión vacía/con datos aprobados. SHA25623adb43c78e03053d9034541c43d9452eb6d2c7932920481734eeb44fbb4676f. SQL NO aplicado, pendiente autorización exacta. Preview sigue4 solicitudes/3 artefactos/3 objetos y tablas propuestas ausentes. Sin cambios frontend/API, despliegue, cron ni Producción. Siguiente autorización de fundación; después7I-B RPC/API idempotente y despacho controlado.
+
+
+2026-12-01 — SQL7I-A exacto autorizado/aplicado exclusivamente Preview mujwsfhkocsuuahlrssn: automation_stage7ia_preview /20261201141315. SHA25623adb43c78e03053d9034541c43d9452eb6d2c7932920481734eeb44fbb4676f. RLS sin políticas/grants, funciones invoker privadas y33 denegaciones de tablas/helpers verificadas. Creación, huella, auditoría, cancelación y rechazos en transacción revertida. Nuevas tablas0/0;4 solicitudes/3 fuentes/3 artefactos/3 objetos y hashes órdenes/avances/funciones existentes intactos.64 pruebas SQL locales conservadas. No cron, programación activa, UI ni Producción. Siguiente7I-B RPC/API de programación idempotente y despacho controlado. Evidencia GEOFIELD_AUTOMATION_STAGE7IA_APPLIED.json.
 
