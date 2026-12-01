@@ -41,3 +41,6 @@ Integración local API→PostgreSQL17 sin red:13 escenarios aprobados con commit
 Preflight remoto de solo lectura: selector7I-D-A presente;2 programaciones terminales/0 pendientes,5 solicitudes/3 fuentes/3 artefactos/3 objetos. Sin escrituras remotas de prueba ni migraciones en esta entrega. Piloto HTTP autenticado del nuevo endpoint pendiente de7I-D-C; la evidencia local no lo sustituye. Sin Producción, GPS/APK ni facturación.
 
 Reversión de código: retirar la ruta API nueva y sus módulos, conservando la interfaz7I-C, las RPC7I-D-A/7I-B, programaciones, solicitudes y recibos. No borrar datos generados por futuros lotes. Documentación oficial consultada: [Supabase abortSignal](https://supabase.com/docs/reference/javascript/using-modifiers-abortsignal).
+
+
+Cierre7I-D-B: runtime f504743dd5967d3f736e76c1ad6d959699b0a1d2 publicado en Preview con Vercel success. GET y POST anónimos reales devuelven401/authentication_required con Cache-Control:no-store,private, Pragma:no-cache y nosniff. Conteos remotos de cierre2 programaciones terminales/0 pendientes/5 solicitudes/3 fuentes/3 artefactos/3 objetos, iguales al preflight. Entorno local detenido y retirado. No se afirma un piloto HTTP autenticado de lotes; sigue pendiente de7I-D-C, interfaz con persistencia y confirmación. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7IDB_RESULT.json.
