@@ -1,6 +1,6 @@
 # Fase 7B — API de solicitudes, repetición y conflictos
 
-2026-12-01. Exclusivamente Preview mujwsfhkocsuuahlrssn. SQL preparado, NO aplicado; requiere autorización exacta antes de migrar. Producción sin cambios.
+2026-12-01. Exclusivamente Preview mujwsfhkocsuuahlrssn. SQL exacto autorizado y aplicado; ver cierre abajo. Producción sin cambios.
 
 ## Resultado y límites
 
@@ -33,4 +33,16 @@ rollback.sql elimina solo las dos RPC y tres helpers nuevos, conserva solicitude
 -Vite build aprobado,2617 módulos; advertencias de tamaño de bundle y Browserslist antiguo. No se cambiaron dependencias.
 -Antes de preparar: Preview con cero jobs/referencias/eventos7A;6 órdenes y5 avances. Hashes de fuentes93922c8f1f163bce621043652e507949 /9c75938eb945a82a6537748c476143b9; cuatro helpers7A59ff1de80cf955a94c8a1a089058d8c0. RPC7B ausentes. No se ejecutó SQL7B remoto ni piloto HTTP autenticado de creación.
 
-Evidencia local en outputs/GEOFIELD_AUTOMATION_STAGE7B_SQL_TESTS.json y GEOFIELD_AUTOMATION_STAGE7B_API_TESTS.json. La publicación del código Preview puede verificarse por separado; hasta aplicar SQL autorizado, la creación autenticada devolverá automation_not_ready. La validación remota de permisos/idempotencia se realiza después de autorizar/aplicar el SQL exacto.
+Evidencia local en outputs/GEOFIELD_AUTOMATION_STAGE7B_SQL_TESTS.json y GEOFIELD_AUTOMATION_STAGE7B_API_TESTS.json. Código Preview publicado en f5cf713, Vercel success; guardas HTTP401/403/405 verificadas. Los resultados anteriores describen la preparación previa a la aplicación autorizada siguiente.
+
+## Aplicación autorizada y verificación remota
+
+2026-12-01: aplicado el archivo exacto autorizado, SHA256590d5e5fc8b4ee6351b6c2143f5c30e9f7664755ad5b858e07e70dd38d575eae, exclusivamente en mujwsfhkocsuuahlrssn. Historial remoto automation_stage7b_preview /20261201111634. No se modificó el SQL revisado ni sus copias.
+
+RPC públicas ejecutables solo por service_role; tres helpers privados invoker sin EXECUTE para anon/authenticated/service_role. search_path vacío en cinco funciones; tres tablas7A conservan RLS, cero políticas y cero SELECT de esos roles.
+
+Prueba real en transacción revertida: alta atómica, documento original al repetir, lectura por ID/operación, conflicto de contenido, conflicto de versión fuente, tracker denegado, claims incorrectos, ID ausente, campos/cursor no admitidos y49 denegaciones efectivas de tablas/helpers/RPC. Lectura vía service_role comprobada. La prueba inicial esperaba ver la fila recién creada en el listado del mismo bloque SQL; se corrigió esa expectativa porque statement_timestamp fija el corte antes de la creación. No fue necesario cambiar la migración. Paginación multipágina y concurrencia ya estaban probadas en PostgreSQL local con sentencias separadas.
+
+Al finalizar: cero jobs/referencias/eventos;6 órdenes y5 avances. Hashes de fuentes y cuatro helpers7A idénticos al baseline. Asesores de seguridad sin cambio, incluidos hallazgos y cantidades. Evidencia GEOFIELD_AUTOMATION_STAGE7B_APPLIED.json y SQL de verificación reproducible GEOFIELD_AUTOMATION_STAGE7B_REMOTE_VERIFICATION.sql en outputs.
+
+No se afirma piloto HTTP autenticado de escritura ni ejecución de exportaciones. La siguiente entrega7C corresponde al contrato revisable de ejecución, claim/lease, fencing, intentos limitados y conflictos de fuentes antes de ejecutar.
