@@ -408,3 +408,5 @@ Cierre de preparación5D-B: runtime9a332184dd0956e766d334f3ed5679321d64d253 desp
 
 2026-12-01 — 7E completada en Preview: historial, estado real, hora local y descargas privadas CSV/XLSX con SHA256. Piloto owner sin crear nuevas solicitudes ni intentos;212 pruebas/build2625 aprobados. Sin SQL nuevo ni Producción. Ver GEOFIELD_AUTOMATION_STAGE7E_REVIEW.md.
 
+
+2026-12-01 — 7F completada en Preview: solicitudes CSV/XLSX desde Productividad consultada, operación persistida en la pestaña antes del POST, replay sin duplicados y validación compartida.222 pruebas/build2628 aprobados. Piloto owner confirma CSV y repetición con mismo job42a0dfd8-455b-45d3-a17b-04dfdb6b8a41; historial3 solicitudes y estado Aún no ejecutada. Sin SQL nuevo ni ejecución automática. Siguiente interfaz general de ejecución manual/control del trabajador. Ver GEOFIELD_AUTOMATION_STAGE7F_REVIEW.md.
