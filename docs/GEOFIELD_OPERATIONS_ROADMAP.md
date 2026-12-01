@@ -413,3 +413,6 @@ Cierre de preparación5D-B: runtime9a332184dd0956e766d334f3ed5679321d64d253 desp
 
 2026-12-01 — 7G completada en Preview: inicio manual desde historial y reconciliación de la misma operación; sin SQL nuevo. Piloto autenticado ejecuta solicitud7F, succeeded/1 intento, CSV2041 bytes descargado y SHA256 verificado.243 pruebas y build2630 aprobados. Nuevos intentos tras fallo conocido, cancelación, programación y limpieza siguen pendientes. Ver GEOFIELD_AUTOMATION_STAGE7G_REVIEW.md.
 
+
+2026-12-01 — 7H publicada en Preview: API cancelación, confirmación de interfaz y nuevos intentos por número/reserva/espera.263 pruebas y build2632 aprobados. Cancelación/replay/rechazo de succeeded comprobados como service_role en transacción revertida, conteos3/3/3/3 conservados. Piloto autenticado pendiente: pestañas controladas en blanco; paquete público arranca en DOM local. Solicitada comprobación de Chrome del usuario. Sin SQL nuevo ni Producción. Ver GEOFIELD_AUTOMATION_STAGE7H_REVIEW.md.
+
