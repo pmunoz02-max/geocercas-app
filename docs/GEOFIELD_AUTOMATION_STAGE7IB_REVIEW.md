@@ -28,3 +28,4 @@ Documentación consultada: [Supabase RPC](https://supabase.com/docs/reference/ja
 
 Cierre de preparación: runtime aac79445c47358a46d3484f838afc0f7835d653c publicado en Preview con Vercel success. GET anónimo de la API devuelve401/no-store. Arranque autenticado de Productividad verificado en Chrome sin escrituras nuevas. SQL aún NO aplicado; SHA256 del archivo de revisión según Get-FileHash registrado en outputs/GEOFIELD_AUTOMATION_STAGE7IB_PREPARED.json. Sin prueba HTTP autenticada de escritura nueva hasta aprobación/aplicación. Se conservan68 SQL/208 API y build2633 anteriores.
 
+SHA256 exacto del SQL autorizado pendiente: 3bc4007f6a5fd6bcb1a7fc6ca18c63bd964d7d47548dfc8e1c78ca71c729bbf7.
