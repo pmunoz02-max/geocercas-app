@@ -50,3 +50,5 @@ Se revisaron los contratos y documentación de 7J-B, 7J-F-A, 7J-G-C y 7I-D-A. No
 Actualización2026-12-01: preparación SQL7K-A y reversión completadas con65 controles locales aprobados. Cursor limitado a30min desde la consulta inicial. Aplicación en Preview pendiente de autorización del archivo exacto. Ver GEOFIELD_AUTOMATION_STAGE7KA_REVIEW.md.
 
 Cierre7K-A2026-12-01: SQL exacto autorizado aplicado exclusivamente Preview, migración20261201191409.18 controles remotos READ ONLY aprobados y hashes conservados. Siguiente7K-B API autenticada;7K-C interfaz/piloto continúa pendiente.
+
+Continuación7K-D-A2026-12-01: base de lote persistente y coordinador secuencial implementados,296 pruebas locales aprobadas. Selección máxima de cinco candidatas de una página; preservación de operaciones inciertas, GET de recuperación y retry explícito. Sin UI o escrituras remotas en esta entrega. Siguiente7K-D-B integra revisión/confirmación, recuperación tras cierre y piloto real.
