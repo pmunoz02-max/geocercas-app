@@ -1,3 +1,7 @@
+ESTADO ACTUAL: SQL autorizado, aplicado y verificado exclusivamente en Preview el2026-12-01; migración20261201151626. Ver cierre de aplicación al final.
+
+DOCUMENTO ORIGINAL DE PREPARACIÓN:
+
 # Fase 7I-D-A — Selección acotada para despacho
 
 2026-12-01. Preparada exclusivamente para Supabase Preview `mujwsfhkocsuuahlrssn`. SQL adicional NO aplicado; requiere autorización del archivo exacto. La interfaz y API publicadas siguen en 7I-C.
@@ -23,3 +27,6 @@ Documentación oficial consultada: [Database Functions](https://supabase.com/doc
 Después de autorización/aplicación: verificar lectura real y permisos en Preview. La integración API y el despacho supervisado de lotes son entregas posteriores; activar una tarea periódica requiere autorización específica.
 
 SHA256 exacto del SQL pendiente: `803558e8cac669b23ade3a27813b4f3612a04e65235374c385509714c0be9b4c`.
+
+
+2026-12-01 — SQL exacto autorizado/aplicado exclusivamente Preview mujwsfhkocsuuahlrssn: automation_stage7ida_preview /20261201151626; SHA256803558e8cac669b23ade3a27813b4f3612a04e65235374c385509714c0be9b4c. Verificadas lectura real BEGIN READ ONLY con rol service_role y8 rechazos (anon/authenticated, tracker, organización ajena/inexistente, límites0/6/null y ausencia de JWT service_role). Prueba de programación futura excluida con next_due_at correcto en transacción revertida. RPC STABLE/SECURITY DEFINER con search_path vacío, UTC y límites15s/2s; EXECUTE solo service_role. Se conservan2 programaciones terminales/0 pendientes/5 solicitudes/3 fuentes/3 artefactos/3 objetos. Hash de programaciones8b20ef108f690d5bf796ed2f39a374ee y recibosf50deae9fe6ace58d800c981fe6f254f iguales antes/después.35 controles locales conservados; la selección con elementos vencidos/listos fue probada localmente, no con fixtures persistentes en Preview. Sin cron, despacho, cambios de UI/API ni Producción. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7IDA_APPLIED.json. Siguiente7I-D-B: API de selección e integración de despacho supervisado con operaciones conservadas y límites por lote.
