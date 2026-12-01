@@ -1,6 +1,6 @@
 # Fase 7C — Reservas y límite de intentos
 
-2026-12-01. Exclusivamente Preview mujwsfhkocsuuahlrssn. SQL preparado y probado localmente; NO aplicado. La aprobación de7B no autoriza esta migración nueva. Producción sin cambios.
+2026-12-01. Exclusivamente Preview mujwsfhkocsuuahlrssn. SQL exacto7C autorizado y aplicado; ver cierre siguiente. Producción sin cambios.
 
 ## Resultado
 
@@ -61,3 +61,17 @@ rollback-empty.sql retira solo objetos7C y solo cuando ambas tablas están vací
 Resultados en outputs/GEOFIELD_AUTOMATION_STAGE7C_SQL_TESTS.json y GEOFIELD_AUTOMATION_STAGE7C_API_TESTS.json. Compilación Vite aprobada:2617 módulos, con advertencias existentes de tamaño de bundle y Browserslist antiguo; sin cambios de dependencias. Contenedor local detenido. Relectura remota confirma hashes7AB/fuentes intactos y ambas tablas7C ausentes. La publicación de la lectura Preview se registra por separado al cerrar la preparación. Los controles nuevos remotos solo se podrán verificar tras autorizar/aplicar el SQL exacto.
 
 Referencias primarias consultadas: [bloqueos PostgreSQL17](https://www.postgresql.org/docs/17/explicit-locking.html) y [changelog Supabase](https://supabase.com/changelog.md); sin cambio relevante al contrato SQL usado.
+
+## Aplicación autorizada y cierre remoto
+
+2026-12-01 — Aplicado el SQL7C exacto autorizado con SHA256225c659d21021e8216416d9fbb94485097316227e44c72fb8520c1b609539797, únicamente en mujwsfhkocsuuahlrssn. Historial remoto automation_stage7c_preview /20261201113514. No se modificó el archivo autorizado ni sus copias.
+
+Dos tablas con RLS, cero políticas y sin acceso directo de anon/authenticated/service_role. Dos RPC definer ejecutables solo por service_role y dos helpers privados invoker sin EXECUTE de esos roles; search_path vacío en las cuatro funciones. Verificación real de43 denegaciones de tabla/helper/RPC/inmutabilidad, además de rechazo tracker y contratos no admitidos.
+
+Dentro de una transacción revertida: estado inicial nulo, primera reserva, recibo idéntico sin segundo intento/evento, conflicto de contenido, rechazo de otro ejecutor, renovación, consulta sin lease_id, rechazo de fence antiguo, vencimiento simulado, nueva reserva con token distinto, máximo3 y bloqueo del cuarto, cancelación y esperas30/120s tras fallos transitorios. Para simular el tiempo se cambiaron fechas exclusivamente en las filas de ejecución creadas por esta prueba; no se alteró ninguna orden ni avance. La prueba no ejecutó exportaciones reales ni acreditó tiempos físicos de espera.
+
+Final: cero jobs/referencias/eventos7A y cero ejecuciones/operaciones7C. Seis órdenes/cinco avances, hashes de fuentes93922c8f1f163bce621043652e507949 /9c75938eb945a82a6537748c476143b9 y hash de funciones7AB090e09a5a39aef9f4cec3a78b5e45f5f sin cambios. Avisos WARN y sus hallazgos idénticos. INFO RLS sin políticas75→77 corresponde a las dos tablas nuevas cerradas; no se abren políticas para silenciar ese aviso.
+
+Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7C_APPLIED.json y GEOFIELD_AUTOMATION_STAGE7C_REMOTE_VERIFICATION.sql. Se conservan los resultados locales94 SQL/143 API y compilación previa, sin atribuirlos a una repetición en este cierre. Código de consulta Preview51f94c9 desplegado con Vercel success y guardas HTTP401/403/405 verificadas en preparación; no se afirma piloto HTTP autenticado nuevo.
+
+Siguiente entrega: trabajador controlado, lectura consistente de fuentes y artefactos privados verificables. No existe generación automática, transición de éxito ni entrega externa habilitada en7C.
