@@ -25,3 +25,6 @@ API no-store, cuerpo máximo8192 bytes y resultado máximo1MB. Deadline total30s
 Lectura remota de preparación: tablas7I-A vacías; recibos/RPC7I-B ausentes;4 jobs/3 artefactos/3 objetos y hashes de órdenes93922c8f1f163bce621043652e507949/avances9c75938eb945a82a6537748c476143b9 conservados. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7IB_SQL_TESTS.json y GEOFIELD_AUTOMATION_STAGE7IB_API_TESTS.json. Hash exacto de SQL y publicación se registran al cerrar la preparación.
 
 Documentación consultada: [Supabase RPC](https://supabase.com/docs/reference/javascript/rpc) y [changelog](https://supabase.com/changelog.md). No se actualizaron SDK ni dependencias.
+
+Cierre de preparación: runtime aac79445c47358a46d3484f838afc0f7835d653c publicado en Preview con Vercel success. GET anónimo de la API devuelve401/no-store. Arranque autenticado de Productividad verificado en Chrome sin escrituras nuevas. SQL aún NO aplicado; SHA256 del archivo de revisión según Get-FileHash registrado en outputs/GEOFIELD_AUTOMATION_STAGE7IB_PREPARED.json. Sin prueba HTTP autenticada de escritura nueva hasta aprobación/aplicación. Se conservan68 SQL/208 API y build2633 anteriores.
+
