@@ -12,6 +12,7 @@
     { "src": "/api/coverage", "dest": "/api/auth?route=coverage" },
     { "src": "/api/forms", "dest": "/api/auth?route=forms" },
     { "src": "/api/automation-recurrences", "dest": "/api/auth?route=automation-recurrences" },
+    { "src": "/api/automation-occurrences", "dest": "/api/auth?route=automation-occurrences" },
     { "src": "/api/automation-dispatch", "dest": "/api/auth?route=automation-dispatch" },
     { "src": "/api/automation-schedules", "dest": "/api/auth?route=automation-schedules" },
     { "src": "/api/automation-worker", "dest": "/api/auth?route=automation-worker" },
