@@ -31,7 +31,7 @@ function Panel({orgId,userId,transport}){
    <label className="block max-w-md">{w.group}<select className={input} disabled={!setup} value={group} onChange={e=>change(()=>setGroup(e.target.value))}>{['order','person','crew','activity','geofence'].map(g=><option key={g} value={g}>{w[g]}</option>)}</select></label>
    <label className="flex items-start gap-2"><input type="checkbox" checked={period} disabled={!setup} onChange={e=>change(()=>setPeriod(e.target.checked))}/><span>{w.period}</span></label>
    <p className="text-sm text-slate-600">{w.zone}: {localTimeZone()}</p>
-   {period&&<div className="grid gap-3 sm:grid-cols-2">{[['from',from,setFrom],['to',to,setTo]].map(([k,v,set])=><label className="min-w-0" key={k}>{w[k]}<input type="datetime-local" step="1" className={input} value={v} onChange={e=>change(()=>set(e.target.value))}/></label>)}</div>}
+   {period&&<div className="grid gap-3 sm:grid-cols-2">{[['from',from,setFrom],['to',to,setTo]].map(([k,v,set])=><label className="min-w-0" key={k}>{w[k]}<input type="datetime-local" step="1" className={input} value={v} onInput={e=>change(()=>set(e.target.value))} onChange={e=>change(()=>set(e.target.value))}/></label>)}</div>}
    <button className={button} disabled={busy||!setup}>{busy?w.loading:w.apply}</button>
   </form>
   {error&&<p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-700">{typeof w[error]==='string'?w[error]:w.error}</p>}
