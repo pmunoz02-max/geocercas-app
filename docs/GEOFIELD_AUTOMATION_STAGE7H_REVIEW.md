@@ -1,3 +1,5 @@
+ESTADO: RETIRADA DE PREVIEW el 2026-12-01. Usuario confirmó fallo de carga general. Revertido runtime7H en d04d1a8e6fa93d8b0519879219aba0497266440b; código src/server/lib idéntico al cierre7G f1c11ba. Vercel success y carga autenticada de Productividad e Inicio verificadas. Pruebas unitarias/DOM local no bastaron para validar arranque real. Causa exacta pendiente; no volver a publicar7H sin reproducción y verificación de arranque real. Sin cambios de base de datos ni borrado de datos.
+
 # Fase 7H — Cancelación y nuevos intentos controlados
 
 2026-12-01. Preview exclusivamente. Sin nueva migración, grants, cron ni Producción.
@@ -13,4 +15,5 @@ Prueba remota service_role en transacción revertida: cancelación nueva con0 in
 Documentación RPC consultada: https://supabase.com/docs/reference/javascript/rpc. Compilación2632 módulos aprobada tras corregir codificación de un archivo. Regresión final y piloto web se registran al cierre.
 
 Publicada en Preview runtime f85baf30adfd881a6250976b181b54d8bf749844, Vercel success. Regresión final263/263 aprobadas (12 archivos), outputs/GEOFIELD_AUTOMATION_STAGE7H_TESTS.json. Recursos HTTP200 y sintaxis JavaScript válidos. Paquete público arranca en DOM local con red bloqueada y llega a pantalla de acceso tras rechazo de bootstrap esperado; no se usó sesión real. Las pestañas controladas permanecen en blanco, sin errores de consola capturados. Piloto web autenticado pendiente de confirmar carga en Chrome del usuario; no se afirma cancelación persistente ni nuevo intento real. Sin nuevas filas u objetos persistentes en la comprobación remota revertida.
+
 

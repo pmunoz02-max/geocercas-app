@@ -416,3 +416,6 @@ Cierre de preparación5D-B: runtime9a332184dd0956e766d334f3ed5679321d64d253 desp
 
 2026-12-01 — 7H publicada en Preview: API cancelación, confirmación de interfaz y nuevos intentos por número/reserva/espera.263 pruebas y build2632 aprobados. Cancelación/replay/rechazo de succeeded comprobados como service_role en transacción revertida, conteos3/3/3/3 conservados. Piloto autenticado pendiente: pestañas controladas en blanco; paquete público arranca en DOM local. Solicitada comprobación de Chrome del usuario. Sin SQL nuevo ni Producción. Ver GEOFIELD_AUTOMATION_STAGE7H_REVIEW.md.
 
+
+2026-12-01 — Incidente de carga general tras7H confirmado por usuario. RETIRADA7H mediante revert d04d1a8e6fa93d8b0519879219aba0497266440b; runtime vuelve a7G (diff src/server/lib vacío contra f1c11ba). Despliegue success y navegación autenticada Productividad→Inicio comprobadas en Chrome.7H no se considera completada; causa exacta y corrección pendientes antes de republicar. Sin SQL nuevo/borrado ni Producción.
+
