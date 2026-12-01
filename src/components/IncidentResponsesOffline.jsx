@@ -1,3 +1,4 @@
+import {incidentNativePresent} from '../lib/incidentResponseTransport';
 import React,{useEffect,useRef,useState} from 'react';
 import {incidentResponseClient} from '../lib/incidentResponseClient';
 import {listIncidentCaptures} from '../lib/incidentResponseOffline';
@@ -7,6 +8,7 @@ import {formsWords} from '../lib/formsWords';
 import {formLabel} from '../../lib/dynamic-forms';
 import DynamicFormRenderer from './DynamicFormRenderer';
 
+const returnPath=()=>incidentNativePresent()?'/tracker-gps':'/incidencias';
 const same=(a,b)=>a?.org===b?.org&&a?.user===b?.user;
 const button='rounded-xl border border-emerald-300 bg-white p-3 text-left disabled:opacity-50';
 export default function IncidentResponsesOffline(){
@@ -32,8 +34,8 @@ export default function IncidentResponsesOffline(){
  function exportRecord(entry){const url=URL.createObjectURL(new Blob([JSON.stringify(entry,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='incident-response-'+entry.body.operation_id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  useEffect(()=>{live.current=true;void reload();const refresh=()=>{if(!saving.current&&document.visibilityState!=='hidden')void reload();},changed=e=>{if(e.key!==undefined&&e.key!==null&&e.key!==INCIDENT_OFFLINE_IDENTITY)return;const next=incidentOfflineIdentity();if(same(next,current.current))return;current.current=next;generation.current++;setIdentity(next);setRows([]);setCapture(null);setLoaded(false);setDirty(false);setBusy(false);setMessage('');};window.addEventListener('storage',changed);window.addEventListener('pageshow',refresh);document.addEventListener('visibilitychange',refresh);return()=>{live.current=false;generation.current++;window.removeEventListener('storage',changed);window.removeEventListener('pageshow',refresh);document.removeEventListener('visibilitychange',refresh);};},[identity?.org,identity?.user]);
  useEffect(()=>{const leave=e=>{if(dirty){e.preventDefault();e.returnValue='';}};window.addEventListener('beforeunload',leave);return()=>window.removeEventListener('beforeunload',leave);},[dirty]);
- if(!identity)return <main className="mx-auto max-w-3xl space-y-4 p-5"><h1 className="text-2xl font-bold">{w.title}</h1><p>{w.unavailable}</p><a href="/incidencias" className="underline">{w.returnOnline}</a></main>;
- return <main className="mx-auto max-w-3xl space-y-5 p-5 text-slate-900"><h1 className="text-2xl font-bold">{w.title}</h1><p>{w.intro}</p><p className="break-all">{w.identity}: {identity.user} · {identity.org}</p><p>{w.privacy}</p><p>{w.days}</p><a className="block underline" href="/incidencias">{w.returnOnline}</a><button className={button} disabled={busy} onClick={()=>void reload()}>{w.refresh}</button>
+ if(!identity)return <main className="mx-auto max-w-3xl space-y-4 p-5"><h1 className="text-2xl font-bold">{w.title}</h1><p>{w.unavailable}</p><a href={returnPath()} className="underline">{w.returnOnline}</a></main>;
+ return <main className="mx-auto max-w-3xl space-y-5 p-5 text-slate-900"><h1 className="text-2xl font-bold">{w.title}</h1><p>{w.intro}</p><p className="break-all">{w.identity}: {identity.user} · {identity.org}</p><p>{w.privacy}</p><p>{w.days}</p><a className="block underline" href={returnPath()}>{w.returnOnline}</a><button className={button} disabled={busy} onClick={()=>void reload()}>{w.refresh}</button>
   {message&&<p role={message===w.saved?'status':'alert'} className={message===w.saved?'text-emerald-800':'text-red-700'}>{message}</p>}
   {!loaded&&<p role="status">{w.loading}</p>}{loaded&&<><p className="font-bold">{w.pending}: {rows.filter(r=>r.pending).length}</p>{!rows.length&&<p>{w.empty}</p>}<ul className="space-y-3">{rows.map(row=><li key={row.scope} className="rounded-xl border p-4 space-y-3"><p className="font-bold">{formLabel(row.context.version.definition.title,lang)} · {w.version} {row.context.version.version_number}</p><p className="break-all">{w.incident}: {row.incident}</p><button className={button} disabled={busy||!!row.pending||!!capture} onClick={()=>void open(row)}>{w.choose}</button>
    {row.pending&&<div className="space-y-2 rounded-xl border border-amber-400 p-3"><h3 className="font-bold">{w.pending}</h3><p className="break-all">{row.pending.body.operation_id}</p><p>{w.retryHelp}</p><button className="underline" disabled={busy} onClick={()=>exportRecord(row.pending)}>{w.export}</button></div>}

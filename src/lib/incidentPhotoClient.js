@@ -1,3 +1,4 @@
+import {assertIncidentDeviceIdentity} from './incidentResponseTransport';
 import {incidentPhotoCommand,incidentPhotoPath,validateIncidentPhoto,publicIncidentPhoto} from '../../lib/incident-form-photos';
 import {prepareFormPhoto} from './formsEvidence';
 export async function packIncidentPhotos(org,incident,response,photos){
@@ -16,7 +17,7 @@ export function validatePhotoCommand(body,org,incident,response){
 }
 export function incidentPhotoClient(org,user,incident,fetcher,storageOrigin=import.meta.env.VITE_SUPABASE_URL){
  async function request(query,body,signal){
-  if(window.Android||window.AndroidBridge||window.GeoFieldIncidents)throw Error('web_session_required');
+  assertIncidentDeviceIdentity(org,user);
   const c=new AbortController(),stop=()=>c.abort();if(signal?.aborted)stop();signal?.addEventListener('abort',stop,{once:true});let timer;
   try{return await Promise.race([(async()=>{const r=await fetcher('/api/incident-form-photos'+(body?'':'?'+new URLSearchParams({org_id:org,incident_id:incident,...query})),{signal:c.signal,headers:{'Content-Type':'application/json','x-incident-form-photos-user':user},...(body?{method:'POST',body:JSON.stringify(body)}:{})});const v=await r.json();if(!r.ok)throw Object.assign(Error(v.error||'request_failed'),{status:r.status});if(v.schema_version!==1||v.kind!=='incident_form_photos'||v.org_id!==org||v.user_id!==user)throw Error('identity_changed');return v;})(),new Promise((_,reject)=>{timer=setTimeout(()=>{c.abort();reject(Error('uncertain_result'));},body?55000:30000);})]);}
   finally{clearTimeout(timer);signal?.removeEventListener('abort',stop);}
