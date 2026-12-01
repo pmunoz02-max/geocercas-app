@@ -1,0 +1,22 @@
+# 7J-E-A — Escritura idempotente de reglas
+
+2026-12-01. Propuesta exclusivamente Preview mujwsfhkocsuuahlrssn. SQL NO aplicado. Añade un journal inmutable y dos RPC: write_operation_automation_recurrence(org,actor,operation,command) y read_operation_automation_recurrence_operation(org,actor,operation). No cambia tablas/triggers7J-A ni lectores/resolutor7J-B; no añade API HTTP/UI, ocurrencias, materialización, programaciones, despachos, trabajador, cron o entregas.
+
+Comandos cerrados de máximo4096 bytes:
+
+- create: template_job_id, cadence daily/weekly, iso_weekday null/número1–7, time_zone IANA, local_time HH:MM:SS sin fracciones, starts_on/ends_on ISO, window_minutes entero1–1440, dst_policy skip_gap_once_earlier y missed_policy skip. No acepta actor, estado, ejecución o versiones de fuentes del cliente. Se normaliza UUID y representación JSONB; se conserva la zona/hora y definición original. La regla nace paused/version1 y la plantilla se valida/congela mediante7J-A. Fechas futuras, duración y cupo se vuelven a comprobar en los guards existentes.
+- activate/pause/retire: recurrence_id y expected_version como cadena bigint positiva, excluyendo el máximo sin sucesor. No permite editar definición. Retired es terminal; repetir un estado con otra operación es conflicto.
+
+El escritor exige JWT service_role y owner/admin vigente según ambas membresías/organización mediante require_actor7B. El actor real deberá derivarse de Auth en la API futura; la RPC no se concede a clientes. Bloqueo advisory por org+UUID de operación y row lock por regla para cambios de estado. El cupo25 no retiradas sigue serializado por7J-A. Revalida fuentes y creador al activar; pausar/retirar no requieren que la fuente o el creador sigan vigentes si quien actúa es un gestor vigente. Las funciones tienen search_path vacío, UTC y límites15s/2s.
+
+Mismo org+UUID+actor+comando canónico devuelve exactamente el recibo persistido, aun después de otras transiciones o cambios de fuente. Actor o comando distinto produce PT409. La autorización actual del actor se verifica antes de devolver replay. No se adoptan reglas legacy creadas fuera del escritor ni se reconstruyen recibos faltantes. Solo las operaciones confirmadas guardan journal; los rechazos no equivalen a un recibo de éxito.
+
+Fila, versión, snapshot de auditoría7J-A y recibo se confirman en la misma transacción. Journal con PK(org,operation), unicidad(org,regla,versión), FK al evento y actor del mismo ámbito, SHA256 de comando canónico, hora y recibo histórico. El guard comprueba igualdad con regla actual, acción/comando y documento esperado. No acepta recibos fabricados. El recibo conserva banderas de fuente/creador del momento original: historical_receipt=true y execution_enabled=false; no certifica el estado actual. GET del recibo usa autorización READ ONLY sin row locks y solo permite al mismo actor consultar sus operaciones.
+
+RLS del journal sin políticas ni grants directos PUBLIC/anon/authenticated/service_role; helpers invoker privados sin EXECUTE cliente. RPC SECURITY DEFINER EXECUTE solo service_role. UPDATE/DELETE/TRUNCATE bloqueados; rollback sin CASCADE toma ACCESS EXCLUSIVE y aborta si el journal contiene historia. No elimina reglas o eventos previos.
+
+82 controles PostgreSQL17 local con --network none aprobados: compilación/reversión/reaplicación, creación diaria/semanal, canonicalización/replay, cambio de actor/comando, permisos/JWT/cross-org/revocación, fuentes obsoletas, comandos malformados, versiones/estados terminales, recuperación READ ONLY, denegaciones de tablas/RPC/helpers, inmutabilidad/recibo fabricado, dos carreras reales (UUID idéntico y versión esperada en competencia), fallo sintético del journal con rollback atómico de regla/evento, rollback con datos rechazado, preservación de funciones previas y ausencia de solicitudes/programaciones generadas. Dependencias mínimas sintéticas y trigger de fallo solo en base local desechable. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7JEA_SQL_TESTS.json. No requiere build de aplicación: entrega SQL exclusivamente.
+
+Comprobación remota de solo lectura: writer/journal propuestos ausentes; reglas/eventos0/0, solicitudes9 y programaciones7 conservadas. SQL aún no aplicado ni piloto de escritura HTTP/autenticado. Siguiente puerta: autorización del archivo exacto; después controles remotos revertidos y, en otra entrega, integración HTTP/UI con operación conservada antes del envío.
+
+SHA256 del SQL exacto: 30087973ae07ead9f6d2d6309b2bdba44a1cc00ade5c09dc1c7211e545b110d2.
