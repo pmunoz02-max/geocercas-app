@@ -1,0 +1,11 @@
+import {createOccurrenceBatch,occurrenceCandidateKey} from '../../lib/automationOccurrenceBatch';
+import {candidateQuery} from '../../../lib/automation-occurrence-candidates.js';
+import {occurrenceReceipt} from '../../../lib/automation-occurrences.js';
+import source from './automation-occurrences/postgres.json';import candidates from './automation-occurrence-candidates/postgres.json';
+const org=source.org_id,user=source.user_id,clone=v=>structuredClone(v),ID=(n,i)=>n+'0000000-0000-4000-8000-'+String(i).padStart(12,'0');
+export function batchFixtures(count=2){
+ const receipts=Array.from({length:count},(_,i)=>{const r=clone(source),n=i+1;r.operation_id=ID('6',n);r.command.recurrence_id=ID('4',n);r.occurrence.recurrence_id=ID('4',n);r.recurrence_snapshot.id=ID('4',n);r.recurrence_snapshot.operation_id=ID('7',n);r.occurrence.id=ID('5',n);r.occurrence.schedule_id=ID('8',n);r.schedule_receipt.operation_id=r.occurrence.id;r.schedule_receipt.schedule.operation_id=r.occurrence.id;r.schedule_receipt.schedule.id=r.occurrence.schedule_id;occurrenceReceipt(r,org,user,{operation:r.operation_id,command:r.command});return r;});
+ const page={...clone(candidates.first),org_id:org,user_id:user,snapshot_at:'2026-12-01T18:00:00.000000Z',from:'2026-12-01T18:02:00.000000Z',until:'2026-12-02T18:02:00.000000Z',has_more:false,next_cursor:null,examined_count:count,candidate_count:count,rules:receipts.map(r=>({id:r.command.recurrence_id,version:'2',creator_active:true,source_versions_current:true,eligible:true,resolved_count:1,already_materialized_count:0})),items:receipts.map(r=>({local_date:r.command.local_date,local_time:r.recurrence_snapshot.local_time,due_at:r.occurrence.due_at,expires_at:r.occurrence.expires_at,org_id:org,recurrence_id:r.command.recurrence_id,recurrence_version:'2',time_zone:r.recurrence_snapshot.time_zone,template_job_id:r.recurrence_snapshot.template_job_id,request_sha256:r.recurrence_snapshot.request_sha256,creator_active:true,source_versions_current:true}))};
+ const ids=[ID('9',1),...receipts.map(r=>r.operation_id)],randomUUID=()=>ids.shift();
+ const plan=createOccurrenceBatch({org,user,query:candidateQuery({org_id:org}),page,selected:page.items.map(occurrenceCandidateKey),randomUUID,createdAt:()=>page.snapshot_at});return {plan,receipts,page};
+}

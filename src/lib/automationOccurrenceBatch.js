@@ -1,4 +1,4 @@
-//7K-D-A: dormant foundation. No automatic execution or UI entry point.
+//7K-D-A foundation;7K-D-B exposes explicit review/confirmation only. No automatic execution.
 import {candidateQuery,candidateResponse,encodeCandidateCursor} from '../../lib/automation-occurrence-candidates.js';
 import {occurrenceCommand,occurrenceReceipt} from '../../lib/automation-occurrences.js';
 import {uuid,instant} from '../../lib/automation-primitives.js';
@@ -6,6 +6,7 @@ import {automationOccurrenceClient} from './automationOccurrenceClient';
 const fail=(message='storage')=>{throw Error(message);};
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const id=v=>uuid(v)&&v===v.toLowerCase(),copy=v=>JSON.parse(JSON.stringify(v)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const sameDocument=(a,b)=>a===b||!!a&&!!b&&typeof a==='object'&&typeof b==='object'&&Array.isArray(a)===Array.isArray(b)&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&sameDocument(a[k],b[k]));
 export const occurrenceBatchKey=(org,user)=>'geofield-occurrence-batch-v1:'+JSON.stringify([org,user]);
 export const occurrenceCandidateKey=x=>x.recurrence_id+':'+x.local_date;
 function selection(v,org,user){
@@ -79,7 +80,7 @@ export async function runOccurrenceBatch(org,user,batchId,{action,operationId=nu
   if(action==='retry'&&!plan.items.some(x=>x.operation_id===operationId&&x.status==='missing'))fail('needs_recovery');
   const update=(index,fields)=>{const next=copy(plan);Object.assign(next.items[index],fields);plan=put(org,user,plan,next);};
   for(let index=0;index<plan.items.length;index++){
-   checkContext(signal);const item=plan.items[index];if(item.status==='confirmed')continue;
+   checkContext(signal);const item=plan.items[index];if(item.status==='confirmed'&&action!=='recover')continue;
    if(action==='recover'&&item.status==='queued')continue;
    if(action==='retry'&&item.operation_id!==operationId)continue;
    if(action==='send'&&item.status!=='queued')return result('needs_recovery');
@@ -92,9 +93,10 @@ export async function runOccurrenceBatch(org,user,batchId,{action,operationId=nu
     receipt=await network(s=>action==='recover'?api.operation(item.operation_id,s):api.write(item.operation_id,item.command,s),signal);
     checkContext(signal);
     occurrenceReceipt(receipt,org,user,{operation:item.operation_id,command:item.command});
+    if(item.status==='confirmed'){if(!sameDocument(receipt,item.receipt))fail('invalid_source');continue;}
     update(index,{status:'confirmed',receipt});
    }catch(e){
-    if(action==='recover'&&e.status===404){update(index,{status:'missing',receipt:null});continue;}
+    if(action==='recover'&&e.status===404){if(item.status==='confirmed')return result('receipt_unavailable');update(index,{status:'missing',receipt:null});continue;}
     // A denied retry does not prove a previous uncertain attempt never committed.
     return result(e.name==='AbortError'?'aborted':e.status===401||e.status===403?'forbidden':e.status===409?'conflict':e.status===422?'rejected':e.message==='storage_conflict'?'storage_conflict':'uncertain');
    }
