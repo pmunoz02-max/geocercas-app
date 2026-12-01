@@ -7,6 +7,7 @@
 export const config = { api: { bodyParser: { sizeLimit: "3mb" } } };
 
 const ROUTES = new Set([
+  "automation-occurrence-candidates",
   "automation-recurrences",
   "automation-occurrences",
   "automation-dispatch",
@@ -38,6 +39,8 @@ async function loadHandler(route) {
   switch (route) {
     case "automation-recurrences":
       return (await import("../../server/automation/recurrence-api.js")).default;
+    case "automation-occurrence-candidates":
+      return (await import("../../server/automation/occurrence-candidates-api.js")).default;
     case "automation-occurrences":
       return (await import("../../server/automation/occurrence-api.js")).default;
     case "automation-dispatch":

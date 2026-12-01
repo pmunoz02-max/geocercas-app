@@ -1,0 +1,22 @@
+import {execFileSync} from 'node:child_process';import fs from 'node:fs';
+import {createOccurrenceCandidatesHandler} from '../../../server/automation/occurrence-candidates-api.js';
+import {encodeCandidateCursor} from '../../../lib/automation-occurrence-candidates.js';
+const container='geofield-stage7ja-local',org='10000000-0000-4000-8000-000000000001',user='20000000-0000-4000-8000-000000000001',admin='20000000-0000-4000-8000-000000000002';
+if(execFileSync('docker',['inspect','--format','{{.HostConfig.NetworkMode}}',container],{encoding:'utf8'}).trim()!=='none')throw Error('network must be none');
+const quote=v=>v==null?'null':"'"+(typeof v==='object'?JSON.stringify(v):String(v)).replaceAll("'","''")+"'";
+const sql=q=>execFileSync('docker',['exec','-i',container,'psql','-X','-qAt','-U','postgres','-v','ON_ERROR_STOP=1','-v','VERBOSITY=verbose'],{input:q,encoding:'utf8',timeout:20000,stdio:['pipe','pipe','pipe']}).trim();
+const hash=()=>sql("select md5(string_agg(x::text,'' order by x::text)) from (select to_jsonb(r) x from operation_automation_recurrences r union all select to_jsonb(o) from operation_automation_occurrences o union all select to_jsonb(s) from operation_automation_schedules s union all select to_jsonb(j) from operation_automation_jobs j) z");
+const before=hash(),checks=[];let prelude='';
+const db={rpc:async(name,a)=>{if(name!=='read_operation_automation_occurrence_candidates')throw Error('unexpected RPC');try{return {data:JSON.parse(sql(`begin;${prelude}set transaction read only;set statement_timeout='15s';set request.jwt.claims='{"role":"service_role"}';set role service_role;select public.${name}(${[a.p_org,a.p_actor,a.p_cursor,a.p_limit].map(quote).join(',')});rollback;`))};}catch(e){return {error:{code:/ERROR:\s+([A-Z0-9]{5}):/.exec(String(e.stderr))?.[1]||'unknown'}};}}};
+async function call(label,query={},actor=user,expected=200){let status,body;await createOccurrenceCandidatesHandler({makeDb:()=>db,identify:async()=>({manager:true,userId:actor}),preview:()=>true})({method:'GET',query:{org_id:org,...query},headers:{authorization:'Bearer injected-local-identity'}},{setHeader(){},status(v){status=v;return this;},json(v){body=v;}});if(status!==expected)throw Error(JSON.stringify({label,status,body}));checks.push({label,status,passed:true});return body;}
+const first=await call('first five rules'),page=await call('first two rules',{limit:'2'}),next=await call('next two rules',{limit:'2',cursor:encodeCandidateCursor(page.next_cursor)}),last=await call('last two rules',{limit:'2',cursor:encodeCandidateCursor(next.next_cursor)});
+if(new Set([...page.rules,...next.rules,...last.rules].map(x=>x.id)).size!==6||last.has_more)throw Error('pagination inconsistent');
+const foreignCursor=await call('cursor account mismatch',{limit:'2',cursor:encodeCandidateCursor(page.next_cursor)},admin,400);
+await call('tracker denied',{},'20000000-0000-4000-8000-000000000003',403);await call('foreign org',{org_id:'10000000-0000-4000-8000-000000000002'},user,403);
+await call('invalid query',{limit:'6'},user,400);await call('expired cursor',{limit:'2',cursor:encodeCandidateCursor({...page.next_cursor,from:'2000-01-02T00:00:00.000000Z'})},user,422);
+// Blocked sources use a transaction-local fixture then rollback, not a READ ONLY claim.
+const blocked=JSON.parse(sql(`begin;update work_orders set version=2;set request.jwt.claims='{"role":"service_role"}';set role service_role;select public.read_operation_automation_occurrence_candidates('${org}','${user}',null,5);rollback;`));
+const {candidateQuery,candidateResponse}=await import('../../../lib/automation-occurrence-candidates.js');candidateResponse(blocked,candidateQuery({org_id:org}),user);checks.push({label:'blocked source response validated from PostgreSQL rolled-back fixture',passed:true});
+if(before!==hash())throw Error('data changed');
+fs.mkdirSync('src/test/fixtures/automation-occurrence-candidates',{recursive:true});fs.writeFileSync('src/test/fixtures/automation-occurrence-candidates/postgres.json',JSON.stringify({first,page,next,last,blocked},null,2));
+fs.writeFileSync(process.argv[2],JSON.stringify({network:'none',identity:'injected synthetic; not live authenticated HTTP pilot',postgres_role:'service_role',api_calls_read_only_transactions:true,blocked_fixture_rolled_back:true,passed:checks.length,checks,data_unchanged:true},null,2));console.log(JSON.stringify({passed:checks.length}));

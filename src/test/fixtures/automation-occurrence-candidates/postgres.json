@@ -1,0 +1,438 @@
+{
+  "first": {
+    "from": "2026-12-01T19:23:08.163086Z",
+    "kind": "automation_occurrence_candidates",
+    "items": [
+      {
+        "due_at": "2026-12-01T19:30:00.000000Z",
+        "org_id": "10000000-0000-4000-8000-000000000001",
+        "time_zone": "Pacific/Apia",
+        "expires_at": "2026-12-01T20:30:00.000000Z",
+        "local_date": "2026-12-02",
+        "local_time": "08:30:00",
+        "recurrence_id": "4d68dbaf-647f-4e50-8783-33a583689d9f",
+        "creator_active": true,
+        "request_sha256": "1a6779aa3a22577aff0963bed51653718134d109c35346aa3875aac5e2eac287",
+        "template_job_id": "5fb3f9bd-8997-45c5-a68e-534042020950",
+        "recurrence_version": "2",
+        "source_versions_current": true
+      },
+      {
+        "due_at": "2026-12-01T21:30:00.000000Z",
+        "org_id": "10000000-0000-4000-8000-000000000001",
+        "time_zone": "Australia/Lord_Howe",
+        "expires_at": "2026-12-01T22:30:00.000000Z",
+        "local_date": "2026-12-02",
+        "local_time": "08:30:00",
+        "recurrence_id": "124b11f1-524e-470b-8002-d6609e7e28ba",
+        "creator_active": true,
+        "request_sha256": "1a6779aa3a22577aff0963bed51653718134d109c35346aa3875aac5e2eac287",
+        "template_job_id": "5fb3f9bd-8997-45c5-a68e-534042020950",
+        "recurrence_version": "2",
+        "source_versions_current": true
+      },
+      {
+        "due_at": "2026-12-02T02:45:00.000000Z",
+        "org_id": "10000000-0000-4000-8000-000000000001",
+        "time_zone": "Asia/Kathmandu",
+        "expires_at": "2026-12-02T03:45:00.000000Z",
+        "local_date": "2026-12-02",
+        "local_time": "08:30:00",
+        "recurrence_id": "5ff0c61e-5ed0-4c72-81ba-983ce688c1d3",
+        "creator_active": true,
+        "request_sha256": "1a6779aa3a22577aff0963bed51653718134d109c35346aa3875aac5e2eac287",
+        "template_job_id": "5fb3f9bd-8997-45c5-a68e-534042020950",
+        "recurrence_version": "2",
+        "source_versions_current": true
+      },
+      {
+        "due_at": "2026-12-02T08:30:00.000000Z",
+        "org_id": "10000000-0000-4000-8000-000000000001",
+        "time_zone": "UTC",
+        "expires_at": "2026-12-02T09:30:00.000000Z",
+        "local_date": "2026-12-02",
+        "local_time": "08:30:00",
+        "recurrence_id": "8f223c39-4f8d-4cc9-ab40-77d193853e8d",
+        "creator_active": true,
+        "request_sha256": "1a6779aa3a22577aff0963bed51653718134d109c35346aa3875aac5e2eac287",
+        "template_job_id": "5fb3f9bd-8997-45c5-a68e-534042020950",
+        "recurrence_version": "2",
+        "source_versions_current": true
+      },
+      {
+        "due_at": "2026-12-02T13:30:00.000000Z",
+        "org_id": "10000000-0000-4000-8000-000000000001",
+        "time_zone": "America/New_York",
+        "expires_at": "2026-12-02T14:30:00.000000Z",
+        "local_date": "2026-12-02",
+        "local_time": "08:30:00",
+        "recurrence_id": "2cf7d85b-402d-47d1-9e86-e64be6ad52d9",
+        "creator_active": true,
+        "request_sha256": "1a6779aa3a22577aff0963bed51653718134d109c35346aa3875aac5e2eac287",
+        "template_job_id": "5fb3f9bd-8997-45c5-a68e-534042020950",
+        "recurrence_version": "2",
+        "source_versions_current": true
+      }
+    ],
+    "limit": 5,
+    "rules": [
+      {
+        "id": "124b11f1-524e-470b-8002-d6609e7e28ba",
+        "version": "2",
+        "eligible": true,
+        "creator_active": true,
+        "resolved_count": 1,
+        "source_versions_current": true,
+        "already_materialized_count": 0
+      },
+      {
+        "id": "2cf7d85b-402d-47d1-9e86-e64be6ad52d9",
+        "version": "2",
+        "eligible": true,
+        "creator_active": true,
+        "resolved_count": 1,
+        "source_versions_current": true,
+        "already_materialized_count": 0
+      },
+      {
+        "id": "4d68dbaf-647f-4e50-8783-33a583689d9f",
+        "version": "2",
+        "eligible": true,
+        "creator_active": true,
+        "resolved_count": 1,
+        "source_versions_current": true,
+        "already_materialized_count": 0
+      },
+      {
+        "id": "5ff0c61e-5ed0-4c72-81ba-983ce688c1d3",
+        "version": "2",
+        "eligible": true,
+        "creator_active": true,
+        "resolved_count": 1,
+        "source_versions_current": true,
+        "already_materialized_count": 0
+      },
+      {
+        "id": "8f223c39-4f8d-4cc9-ab40-77d193853e8d",
+        "version": "2",
+        "eligible": true,
+        "creator_active": true,
+        "resolved_count": 1,
+        "source_versions_current": true,
+        "already_materialized_count": 0
+      }
+    ],
+    "until": "2026-12-02T19:23:08.163086Z",
+    "org_id": "10000000-0000-4000-8000-000000000001",
+    "user_id": "20000000-0000-4000-8000-000000000001",
+    "has_more": true,
+    "next_cursor": {
+      "from": "2026-12-01T19:23:08.163086Z",
+      "limit": 5,
+      "org_id": "10000000-0000-4000-8000-000000000001",
+      "user_id": "20000000-0000-4000-8000-000000000001",
+      "after_id": "8f223c39-4f8d-4cc9-ab40-77d193853e8d"
+    },
+    "snapshot_at": "2026-12-01T19:21:08.163086Z",
+    "examined_count": 5,
+    "ordering_scope": "page",
+    "schema_version": 1,
+    "selection_only": true,
+    "candidate_count": 5,
+    "execution_enabled": false,
+    "states_as_of_query": true,
+    "requires_revalidation": true
+  },
+  "page": {
+    "from": "2026-12-01T19:23:10.386433Z",
+    "kind": "automation_occurrence_candidates",
+    "items": [
+      {
+        "due_at": "2026-12-01T21:30:00.000000Z",
+        "org_id": "10000000-0000-4000-8000-000000000001",
+        "time_zone": "Australia/Lord_Howe",
+        "expires_at": "2026-12-01T22:30:00.000000Z",
+        "local_date": "2026-12-02",
+        "local_time": "08:30:00",
+        "recurrence_id": "124b11f1-524e-470b-8002-d6609e7e28ba",
+        "creator_active": true,
+        "request_sha256": "1a6779aa3a22577aff0963bed51653718134d109c35346aa3875aac5e2eac287",
+        "template_job_id": "5fb3f9bd-8997-45c5-a68e-534042020950",
+        "recurrence_version": "2",
+        "source_versions_current": true
+      },
+      {
+        "due_at": "2026-12-02T13:30:00.000000Z",
+        "org_id": "10000000-0000-4000-8000-000000000001",
+        "time_zone": "America/New_York",
+        "expires_at": "2026-12-02T14:30:00.000000Z",
+        "local_date": "2026-12-02",
+        "local_time": "08:30:00",
+        "recurrence_id": "2cf7d85b-402d-47d1-9e86-e64be6ad52d9",
+        "creator_active": true,
+        "request_sha256": "1a6779aa3a22577aff0963bed51653718134d109c35346aa3875aac5e2eac287",
+        "template_job_id": "5fb3f9bd-8997-45c5-a68e-534042020950",
+        "recurrence_version": "2",
+        "source_versions_current": true
+      }
+    ],
+    "limit": 2,
+    "rules": [
+      {
+        "id": "124b11f1-524e-470b-8002-d6609e7e28ba",
+        "version": "2",
+        "eligible": true,
+        "creator_active": true,
+        "resolved_count": 1,
+        "source_versions_current": true,
+        "already_materialized_count": 0
+      },
+      {
+        "id": "2cf7d85b-402d-47d1-9e86-e64be6ad52d9",
+        "version": "2",
+        "eligible": true,
+        "creator_active": true,
+        "resolved_count": 1,
+        "source_versions_current": true,
+        "already_materialized_count": 0
+      }
+    ],
+    "until": "2026-12-02T19:23:10.386433Z",
+    "org_id": "10000000-0000-4000-8000-000000000001",
+    "user_id": "20000000-0000-4000-8000-000000000001",
+    "has_more": true,
+    "next_cursor": {
+      "from": "2026-12-01T19:23:10.386433Z",
+      "limit": 2,
+      "org_id": "10000000-0000-4000-8000-000000000001",
+      "user_id": "20000000-0000-4000-8000-000000000001",
+      "after_id": "2cf7d85b-402d-47d1-9e86-e64be6ad52d9"
+    },
+    "snapshot_at": "2026-12-01T19:21:10.386433Z",
+    "examined_count": 2,
+    "ordering_scope": "page",
+    "schema_version": 1,
+    "selection_only": true,
+    "candidate_count": 2,
+    "execution_enabled": false,
+    "states_as_of_query": true,
+    "requires_revalidation": true
+  },
+  "next": {
+    "from": "2026-12-01T19:23:10.386433Z",
+    "kind": "automation_occurrence_candidates",
+    "items": [
+      {
+        "due_at": "2026-12-01T19:30:00.000000Z",
+        "org_id": "10000000-0000-4000-8000-000000000001",
+        "time_zone": "Pacific/Apia",
+        "expires_at": "2026-12-01T20:30:00.000000Z",
+        "local_date": "2026-12-02",
+        "local_time": "08:30:00",
+        "recurrence_id": "4d68dbaf-647f-4e50-8783-33a583689d9f",
+        "creator_active": true,
+        "request_sha256": "1a6779aa3a22577aff0963bed51653718134d109c35346aa3875aac5e2eac287",
+        "template_job_id": "5fb3f9bd-8997-45c5-a68e-534042020950",
+        "recurrence_version": "2",
+        "source_versions_current": true
+      },
+      {
+        "due_at": "2026-12-02T02:45:00.000000Z",
+        "org_id": "10000000-0000-4000-8000-000000000001",
+        "time_zone": "Asia/Kathmandu",
+        "expires_at": "2026-12-02T03:45:00.000000Z",
+        "local_date": "2026-12-02",
+        "local_time": "08:30:00",
+        "recurrence_id": "5ff0c61e-5ed0-4c72-81ba-983ce688c1d3",
+        "creator_active": true,
+        "request_sha256": "1a6779aa3a22577aff0963bed51653718134d109c35346aa3875aac5e2eac287",
+        "template_job_id": "5fb3f9bd-8997-45c5-a68e-534042020950",
+        "recurrence_version": "2",
+        "source_versions_current": true
+      }
+    ],
+    "limit": 2,
+    "rules": [
+      {
+        "id": "4d68dbaf-647f-4e50-8783-33a583689d9f",
+        "version": "2",
+        "eligible": true,
+        "creator_active": true,
+        "resolved_count": 1,
+        "source_versions_current": true,
+        "already_materialized_count": 0
+      },
+      {
+        "id": "5ff0c61e-5ed0-4c72-81ba-983ce688c1d3",
+        "version": "2",
+        "eligible": true,
+        "creator_active": true,
+        "resolved_count": 1,
+        "source_versions_current": true,
+        "already_materialized_count": 0
+      }
+    ],
+    "until": "2026-12-02T19:23:10.386433Z",
+    "org_id": "10000000-0000-4000-8000-000000000001",
+    "user_id": "20000000-0000-4000-8000-000000000001",
+    "has_more": true,
+    "next_cursor": {
+      "from": "2026-12-01T19:23:10.386433Z",
+      "limit": 2,
+      "org_id": "10000000-0000-4000-8000-000000000001",
+      "user_id": "20000000-0000-4000-8000-000000000001",
+      "after_id": "5ff0c61e-5ed0-4c72-81ba-983ce688c1d3"
+    },
+    "snapshot_at": "2026-12-01T19:21:11.205906Z",
+    "examined_count": 2,
+    "ordering_scope": "page",
+    "schema_version": 1,
+    "selection_only": true,
+    "candidate_count": 2,
+    "execution_enabled": false,
+    "states_as_of_query": true,
+    "requires_revalidation": true
+  },
+  "last": {
+    "from": "2026-12-01T19:23:10.386433Z",
+    "kind": "automation_occurrence_candidates",
+    "items": [
+      {
+        "due_at": "2026-12-02T08:30:00.000000Z",
+        "org_id": "10000000-0000-4000-8000-000000000001",
+        "time_zone": "UTC",
+        "expires_at": "2026-12-02T09:30:00.000000Z",
+        "local_date": "2026-12-02",
+        "local_time": "08:30:00",
+        "recurrence_id": "8f223c39-4f8d-4cc9-ab40-77d193853e8d",
+        "creator_active": true,
+        "request_sha256": "1a6779aa3a22577aff0963bed51653718134d109c35346aa3875aac5e2eac287",
+        "template_job_id": "5fb3f9bd-8997-45c5-a68e-534042020950",
+        "recurrence_version": "2",
+        "source_versions_current": true
+      },
+      {
+        "due_at": "2026-12-02T18:45:00.000000Z",
+        "org_id": "10000000-0000-4000-8000-000000000001",
+        "time_zone": "Pacific/Chatham",
+        "expires_at": "2026-12-02T19:45:00.000000Z",
+        "local_date": "2026-12-03",
+        "local_time": "08:30:00",
+        "recurrence_id": "d1dcb1c6-1d8d-4d2d-b04c-354e5583099b",
+        "creator_active": true,
+        "request_sha256": "1a6779aa3a22577aff0963bed51653718134d109c35346aa3875aac5e2eac287",
+        "template_job_id": "5fb3f9bd-8997-45c5-a68e-534042020950",
+        "recurrence_version": "2",
+        "source_versions_current": true
+      }
+    ],
+    "limit": 2,
+    "rules": [
+      {
+        "id": "8f223c39-4f8d-4cc9-ab40-77d193853e8d",
+        "version": "2",
+        "eligible": true,
+        "creator_active": true,
+        "resolved_count": 1,
+        "source_versions_current": true,
+        "already_materialized_count": 0
+      },
+      {
+        "id": "d1dcb1c6-1d8d-4d2d-b04c-354e5583099b",
+        "version": "2",
+        "eligible": true,
+        "creator_active": true,
+        "resolved_count": 1,
+        "source_versions_current": true,
+        "already_materialized_count": 0
+      }
+    ],
+    "until": "2026-12-02T19:23:10.386433Z",
+    "org_id": "10000000-0000-4000-8000-000000000001",
+    "user_id": "20000000-0000-4000-8000-000000000001",
+    "has_more": false,
+    "next_cursor": null,
+    "snapshot_at": "2026-12-01T19:21:11.990404Z",
+    "examined_count": 2,
+    "ordering_scope": "page",
+    "schema_version": 1,
+    "selection_only": true,
+    "candidate_count": 2,
+    "execution_enabled": false,
+    "states_as_of_query": true,
+    "requires_revalidation": true
+  },
+  "blocked": {
+    "from": "2026-12-01T19:23:13.616686Z",
+    "kind": "automation_occurrence_candidates",
+    "items": [],
+    "limit": 5,
+    "rules": [
+      {
+        "id": "124b11f1-524e-470b-8002-d6609e7e28ba",
+        "version": "2",
+        "eligible": false,
+        "creator_active": true,
+        "resolved_count": null,
+        "source_versions_current": false,
+        "already_materialized_count": 0
+      },
+      {
+        "id": "2cf7d85b-402d-47d1-9e86-e64be6ad52d9",
+        "version": "2",
+        "eligible": false,
+        "creator_active": true,
+        "resolved_count": null,
+        "source_versions_current": false,
+        "already_materialized_count": 0
+      },
+      {
+        "id": "4d68dbaf-647f-4e50-8783-33a583689d9f",
+        "version": "2",
+        "eligible": false,
+        "creator_active": true,
+        "resolved_count": null,
+        "source_versions_current": false,
+        "already_materialized_count": 0
+      },
+      {
+        "id": "5ff0c61e-5ed0-4c72-81ba-983ce688c1d3",
+        "version": "2",
+        "eligible": false,
+        "creator_active": true,
+        "resolved_count": null,
+        "source_versions_current": false,
+        "already_materialized_count": 0
+      },
+      {
+        "id": "8f223c39-4f8d-4cc9-ab40-77d193853e8d",
+        "version": "2",
+        "eligible": false,
+        "creator_active": true,
+        "resolved_count": null,
+        "source_versions_current": false,
+        "already_materialized_count": 0
+      }
+    ],
+    "until": "2026-12-02T19:23:13.616686Z",
+    "org_id": "10000000-0000-4000-8000-000000000001",
+    "user_id": "20000000-0000-4000-8000-000000000001",
+    "has_more": true,
+    "next_cursor": {
+      "from": "2026-12-01T19:23:13.616686Z",
+      "limit": 5,
+      "org_id": "10000000-0000-4000-8000-000000000001",
+      "user_id": "20000000-0000-4000-8000-000000000001",
+      "after_id": "8f223c39-4f8d-4cc9-ab40-77d193853e8d"
+    },
+    "snapshot_at": "2026-12-01T19:21:13.616686Z",
+    "examined_count": 5,
+    "ordering_scope": "page",
+    "schema_version": 1,
+    "selection_only": true,
+    "candidate_count": 0,
+    "execution_enabled": false,
+    "states_as_of_query": true,
+    "requires_revalidation": true
+  }
+}
