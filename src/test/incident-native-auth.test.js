@@ -1,0 +1,8 @@
+import {it,expect,vi} from 'vitest';
+import {createIncidentResponseHandler} from '../../server/incident-form-responses/index.js';
+import {createIncidentPhotoHandler} from '../../server/incident-form-photos/index.js';
+const org='10000000-0000-4000-8000-000000000001',user='20000000-0000-4000-8000-000000000001',incident='30000000-0000-4000-8000-000000000001';
+for(const [name,create,query] of [['responses',createIncidentResponseHandler,{mode:'capture',incident_id:incident}],['photos',createIncidentPhotoHandler,{incident_id:incident,response_id:user}]]){
+ it.each(['0','invalid','',['1']])(`${name} rejects malformed runtime marker %j`,async value=>{const identify=vi.fn(),db={rpc:vi.fn()},r={setHeader:vi.fn(),status:vi.fn().mockReturnThis(),json:vi.fn()};await create({makeDb:()=>db,identify,preview:()=>true})({method:'GET',headers:{authorization:'Bearer native','x-tracker-runtime':value},query:{org_id:org,...query}},r);expect(r.status).toHaveBeenCalledWith(400);expect(identify).not.toHaveBeenCalled();expect(db.rpc).not.toHaveBeenCalled();});
+ it.each([null,{userId:user,manager:true}])(`${name} refuses unverified or manager runtime %j`,async actor=>{const identify=vi.fn().mockResolvedValue(actor),db={rpc:vi.fn(),storage:{from:vi.fn()}},r={setHeader:vi.fn(),status:vi.fn().mockReturnThis(),json:vi.fn()};await create({makeDb:()=>db,identify,preview:()=>true})({method:'GET',headers:{authorization:'Bearer native','x-tracker-runtime':'1'},query:{org_id:org,...query}},r);expect(identify).toHaveBeenCalledWith(db,'native',org,true);expect(r.status).toHaveBeenCalledWith(403);expect(db.rpc).not.toHaveBeenCalled();expect(db.storage.from).not.toHaveBeenCalled();});
+}

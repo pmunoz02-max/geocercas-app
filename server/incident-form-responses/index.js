@@ -28,10 +28,12 @@ export function createIncidentResponseHandler({makeDb,identify=identifyOperation
   const requested=req.method==='POST'?body.org_id:req.query.org_id;if(!uuid(requested))return res.status(400).json({error:'invalid_org'});
   const org=requested.toLowerCase(),incident=command?.incident_id??read.params.p_incident,auth=req.headers?.authorization,token=typeof auth==='string'?/^Bearer (\S+)$/i.exec(auth)?.[1]:null;
   if(!token)return res.status(401).json({error:'authentication_required'});
-  if(req.headers?.['x-tracker-runtime']!==undefined)return res.status(403).json({error:'web_session_required'});
+  const runtimeHeader=req.headers?.['x-tracker-runtime'];
+  if(runtimeHeader!==undefined&&runtimeHeader!=='1')return res.status(400).json({error:'invalid_request'});
+  const runtime=runtimeHeader==='1';
   try{
-   const db=makeDb(),actor=await identify(db,token,org,false);
-   if(!actor||!uuid(actor.userId)||(req.headers?.['x-incident-form-responses-user']&&req.headers['x-incident-form-responses-user']!==actor.userId))return res.status(403).json({error:'forbidden'});
+   const db=makeDb(),actor=await identify(db,token,org,runtime);
+   if(!actor||!uuid(actor.userId)||(runtime&&actor.manager)||(req.headers?.['x-incident-form-responses-user']&&req.headers['x-incident-form-responses-user']!==actor.userId))return res.status(403).json({error:'forbidden'});
    const rpc=async(name,params)=>{const call=db.rpc(name,{p_org:org,p_actor:actor.userId,...params}),r=await(typeof call.abortSignal==='function'?call.abortSignal(AbortSignal.timeout(25000)):call);if(r.error)throw r.error;if(Buffer.byteLength(JSON.stringify(r.data??null),'utf8')>1000000)throw Error('invalid_capture_response');return r.data;};
    let value;
    if(command){

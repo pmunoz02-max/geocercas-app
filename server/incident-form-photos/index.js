@@ -34,12 +34,14 @@ export function createIncidentPhotoHandler({makeDb,identify=identifyOperationsAc
   }catch(e){return res.status(e?.code==='PT409'?409:400).json({error:e?.code==='PT409'?'photo_hash_conflict':'invalid_request'});}
   const token=typeof req.headers?.authorization==='string'?/^Bearer (\S+)$/i.exec(req.headers.authorization)?.[1]:null;
   if(!token)return res.status(401).json({error:'authentication_required'});
-  if(req.headers?.['x-tracker-runtime']!==undefined)return res.status(403).json({error:'web_session_required'});
+  const runtimeHeader=req.headers?.['x-tracker-runtime'];
+  if(runtimeHeader!==undefined&&runtimeHeader!=='1')return res.status(400).json({error:'invalid_request'});
+  const runtime=runtimeHeader==='1';
   const controller=new AbortController(),deadline=Date.now()+45000;
   async function step(fn){if(controller.signal.aborted||Date.now()>=deadline)throw {code:'57014'};let timer;try{return await Promise.race([Promise.resolve().then(fn),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject({code:'57014'});},Math.min(15000,deadline-Date.now()));})]);}finally{clearTimeout(timer);}}
   try{
-   const db=makeDb(controller.signal),actor=await step(()=>identify(db,token,org,false));
-   if(!actor||!uuid(actor.userId)||(req.headers?.['x-incident-form-photos-user']&&req.headers['x-incident-form-photos-user']!==actor.userId))return res.status(403).json({error:'forbidden'});
+   const db=makeDb(controller.signal),actor=await step(()=>identify(db,token,org,runtime));
+   if(!actor||!uuid(actor.userId)||(runtime&&actor.manager)||(req.headers?.['x-incident-form-photos-user']&&req.headers['x-incident-form-photos-user']!==actor.userId))return res.status(403).json({error:'forbidden'});
    const rpc=async(name,args)=>{const r=await step(()=>{const call=db.rpc(name,{p_org:org,p_actor:actor.userId,...args});return typeof call.abortSignal==='function'?call.abortSignal(controller.signal):call;});if(r.error)throw r.error;if(Buffer.byteLength(JSON.stringify(r.data??null))>1000000)invalid();return r.data;};
    const context=validatePhotoContext(await rpc('read_incident_form_responses',{p_incident:incident,p_id:response,p_before:null,p_before_id:null}),{org,incident,response,actor:actor.userId,write:!!command});
    const check=p=>validateIncidentPhoto(p,{org,incident,response,context,command});
