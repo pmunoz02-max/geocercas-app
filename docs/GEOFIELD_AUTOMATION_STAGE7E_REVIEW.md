@@ -22,8 +22,9 @@ Se extrajeron uuid/instantes y validación de ejecución a módulos puros compar
 
 ## Verificación y cierre
 
-211 pruebas aprobadas: historial/API/metadatos, paginación, integridad, cambio de organización, revocación, respuesta tardía, ausencia de ejecución al montar, locales y regresiones7B/7C/7D/piloto/Productividad. La fixture SQL de paginación se transforma mediante el validador real del servidor antes de probar el cliente, incluyendo el cursor opaco del contrato HTTP. Build Vite aprobado,2625 módulos; advertencias conocidas de tamaño de bundle y Browserslist antiguo. Sin nuevas dependencias.
+212 pruebas aprobadas: historial/API/metadatos, paginación, integridad, cambio de organización, revocación, respuesta tardía, ausencia de ejecución al montar, locales y regresiones7B/7C/7D/piloto/Productividad. La fixture SQL de paginación se transforma mediante el validador real del servidor antes de probar el cliente, incluyendo el cursor opaco del contrato HTTP. Build Vite aprobado,2625 módulos; advertencias conocidas de tamaño de bundle y Browserslist antiguo. Sin nuevas dependencias.
 
-Publicación y piloto autenticado se registran al terminar en outputs/GEOFIELD_AUTOMATION_STAGE7E_WEB_PILOT.json. Hasta verificarlo no se afirma comprobación web real. Criterio: leer las dos solicitudes7D existentes, confirmar succeeded/1 intento, descargar y comprobar un archivo, mantener2 jobs/2 fuentes/2 artefactos/2 objetos y hashes de órdenes/avances intactos. No se necesita migración ni aprobación adicional de SQL.
+Publicada en Preview, runtime96afb66acf29c6630c5f19f722479e0d6a6f8eb2. Piloto Chrome owner en Test Limite Org: dos solicitudes en orden descendente, hora America/Guayaquil y ambos estados succeeded con1/3 intentos. CSV2041 bytes y XLSX15263 bytes descargados y verificados con WebCrypto y hashes locales coincidentes. Conciliación posterior conserva2 jobs/2 fuentes/2 artefactos/2 objetos y attempts1/version4. UI real en ES; EN/FR cubiertos por pruebas automatizadas. Sin SQL nuevo ni escrituras del piloto7E.
 
 Esta entrega es historial/lectura/descarga. Crear solicitudes desde una interfaz general, cancelar/reintentar desde esa interfaz, programación horaria, entrega y limpieza automática siguen fuera de7E; el trabajador manual y los controles del piloto7D conservan su alcance anterior.
+
