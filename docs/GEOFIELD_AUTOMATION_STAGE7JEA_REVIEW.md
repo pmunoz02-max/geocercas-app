@@ -20,3 +20,6 @@ RLS del journal sin políticas ni grants directos PUBLIC/anon/authenticated/serv
 Comprobación remota de solo lectura: writer/journal propuestos ausentes; reglas/eventos0/0, solicitudes9 y programaciones7 conservadas. SQL aún no aplicado ni piloto de escritura HTTP/autenticado. Siguiente puerta: autorización del archivo exacto; después controles remotos revertidos y, en otra entrega, integración HTTP/UI con operación conservada antes del envío.
 
 SHA256 del SQL exacto: 30087973ae07ead9f6d2d6309b2bdba44a1cc00ade5c09dc1c7211e545b110d2.
+
+2026-12-01 — SQL exacto autorizado/aplicado exclusivamente Preview mujwsfhkocsuuahlrssn: automation_stage7jea_preview /20261201171027, SHA25630087973ae07ead9f6d2d6309b2bdba44a1cc00ade5c09dc1c7211e545b110d2. Creación/replay, conflicto de comando/versión, activar/pausar/retirar, cuatro eventos/recibos e histórico verificados en transacción revertida; tracker y15 accesos directos denegados. RPC exclusivas service_role/helpers privados comprobados. Reglas/eventos/recibos0/0/0; solicitudes9/programaciones7 y hashes anteriores idénticos.82 controles locales conservados. Sin HTTP/UI de escritura, materialización, cron o Producción. Siguiente7J-E-B: integración HTTP autenticada de escritura y recuperación de operaciones. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7JEA_APPLIED.json.
+
