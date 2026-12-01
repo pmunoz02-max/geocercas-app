@@ -1,0 +1,35 @@
+{
+  "kind": "automation_schedule_receipt",
+  "org_id": "10000000-0000-4000-8000-000000000001",
+  "command": {
+    "action": "cancel",
+    "schedule_id": "a748868a-e2e3-42ac-8d69-67e0fd0272cb",
+    "expected_version": "1"
+  },
+  "user_id": "20000000-0000-4000-8000-000000000002",
+  "schedule": {
+    "id": "a748868a-e2e3-42ac-8d69-67e0fd0272cb",
+    "due_at": "2026-12-02T14:29:57.611985Z",
+    "format": "csv",
+    "org_id": "10000000-0000-4000-8000-000000000001",
+    "status": "cancelled",
+    "version": "2",
+    "group_by": "order",
+    "language": "es",
+    "time_zone": "America/Guayaquil",
+    "created_at": "2026-12-01T14:29:57.848414Z",
+    "expires_at": "2026-12-02T15:29:57.611985Z",
+    "updated_at": "2026-12-01T14:30:04.496033Z",
+    "order_count": 1,
+    "operation_id": "59c4507a-e993-4002-9eb3-c894090b6e3e",
+    "scheduled_by": "20000000-0000-4000-8000-000000000001",
+    "last_actor_id": "20000000-0000-4000-8000-000000000002",
+    "request_sha256": "64ac0a92728a7f7b9f4e8a180c2eca202eb0d7beecd4263200f8ee30b9f9bae2",
+    "template_job_id": "ff1fc71d-f031-43f2-9f53-6d6d52098df8",
+    "dispatched_job_id": null
+  },
+  "operation_id": "868d74b6-6a5f-4b4c-a607-afdd3eef77e3",
+  "schema_version": 1,
+  "execution_enabled": false,
+  "historical_receipt": true
+}
