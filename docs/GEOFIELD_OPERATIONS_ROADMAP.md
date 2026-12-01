@@ -137,7 +137,7 @@ No conceder permisos directos genéricos para evitar errores de acceso.
 | 4 | Jornadas y clasificación | Evidencia de campo y confianza | Parcial: 4C web y 4D v2 experimental verificadas; piloto físico diferido, fichajes/offline/Android pendientes |
 | 5 | Incidencias universales | Historial compatible y permisos | 5A/5B aplicadas; RPC verificadas y API publicada; 5C editor y piloto web autenticado validados; base 5D-A aplicada/verificada; 5D-B aplicada y 5D-C selector/piloto web validados; Fase5 parcial |
 | 6 | Productividad y reportes | Fuente, unidades y exportación íntegra | 6A–6C verificadas en Preview;6D CSV/XLSX y flujo PDF validados, PDF confirmado por el usuario |
-| 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | 7A–7D aplicadas/verificadas en Preview; trabajador manual y artefactos privados con piloto real CSV/XLSX aprobados. 7E–7H verificadas en sesión autenticada;7I-A fundación de programación aplicada. API/activación de programación, entregas y retención automáticas pendientes |
+| 7 | Automatización/integraciones | Trabajos idempotentes y conciliación | 7A–7D aplicadas/verificadas en Preview; trabajador manual y artefactos privados con piloto real CSV/XLSX aprobados. 7E–7H y7I-A–C verificadas; programaciones únicas con despacho manual, recuperación y auditoría probadas en sesión autenticada.7I-D-A selección acotada preparada, SQL pendiente de autorización. Tareas periódicas, entregas y retención automáticas pendientes |
 | 8 | Monetización | Costos y adopción medidos | Pendiente |
 
 Adelantar configuración universal básica de Incidencias cuando el piloto lo requiera.
@@ -436,3 +436,6 @@ Cierre de preparación5D-B: runtime9a332184dd0956e766d334f3ed5679321d64d253 desp
 
 
 2026-12-01 — 7I-C completada exclusivamente Preview: panel ES/EN/FR de programaciones con fechas locales, confirmación de operaciones, auditoría y recuperación idempotente en la pestaña.93 pruebas UI/API/regresión y build2637 aprobados. Corrección read-only autorizada /20261201145827: mismo control de acceso, sin FOR SHARE en lectura STABLE;72 controles PostgreSQL locales. Piloto owner Test Limite Org: una cancelada, una despachada a10:04:49 local dentro de ventana real; replay tras recarga sin duplicados y recuperación de recibo/detalle aprobados.5 solicitudes/3 fuentes/3 artefactos/3 objetos; nueva solicitud sin ejecución;0 programaciones pendientes. Sin cron ni Producción. Ver GEOFIELD_AUTOMATION_STAGE7IC_REVIEW.md y outputs/GEOFIELD_AUTOMATION_STAGE7IC_PILOT.json.
+
+
+2026-12-01 — 7I-D-A preparada: RPC STABLE de selección informativa con reloj de servidor,1–5 pendientes dentro de ventana, orden due_at/id, conteos y banderas de membresía/fuentes vigentes. Sin reservas, mutaciones, despachos ni cron.35 controles PostgreSQL17 local sin red aprobados; rollback con datos y hashes previos conservados. SQL NO aplicado, SHA256803558e8cac669b23ade3a27813b4f3612a04e65235374c385509714c0be9b4c. Preview mantiene2 programaciones terminales/0 pendientes/5 solicitudes/3 fuentes/3 artefactos/3 objetos. API/UI continúan7I-C. Ver GEOFIELD_AUTOMATION_STAGE7IDA_REVIEW.md y outputs/GEOFIELD_AUTOMATION_STAGE7IDA_REVIEW.sql.
