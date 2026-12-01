@@ -1,6 +1,6 @@
 # Fase 7D — Trabajador y artefactos privados verificables
 
-2026-12-01. Exclusivamente Preview mujwsfhkocsuuahlrssn. SQL exacto autorizado y aplicado; ver cierre remoto siguiente. Bucket privado creado; subida real aún pendiente del piloto. Producción sin cambios.
+2026-12-01. Exclusivamente Preview mujwsfhkocsuuahlrssn. SQL exacto autorizado y aplicado. Piloto autenticado de subida/descarga real CSV y XLSX aprobado; ver cierre final. Producción sin cambios.
 
 ## Resultado
 
@@ -70,3 +70,23 @@ No se insertaron filas falsas en storage.objects ni se simuló un éxito remoto.
 Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7D_APPLIED.json y GEOFIELD_AUTOMATION_STAGE7D_REMOTE_VERIFICATION.sql. Se conservan80 controles SQL,284 pruebas API y5 recorridos integrados locales previos; no se presentan como pruebas de Storage remoto. Código Preview90cdce3 ya publicado con Vercel success y HTTP401/403/405 verificado en preparación. No se repitió build porque este cierre solo documenta aplicación/verificación SQL.
 
 Siguiente paso necesario para cerrar el piloto7D: ejecutar CSV/XLSX mediante sesión web autorizada, subir realmente al bucket privado, verificar checksum en descarga y conciliar una repetición. Esa subida real todavía no se ha probado. Sin cron, envíos externos, APK/GPS o Producción.
+
+## Piloto autenticado con Storage real aprobado
+
+2026-12-01 — Usuario solicita completar el piloto real. Sesión Chrome existente de propietario, organización Test Limite Org5500b0ab-fa37-4232-89ae-31d70ccc56a9. Se usó la orden PRUEBA1D móvil ya finalizada, con2 declarados/2 aprobados, sin modificarla. Las llamadas salieron de la aplicación mediante authFetch y la sesión normal; no se extrajeron credenciales ni se pasaron claves de servicio al navegador.
+
+Se añadieron controles explícitos de piloto bajo /productividad?lang=es&pilot7d=1, visibles solo en preview.tugeocercas.com y esa organización de prueba. No ejecutan nada al montar, conservan IDs en sessionStorage por identidad/filtros/versiones, permiten repetir con el mismo ID y verifican SHA256 con WebCrypto antes de guardar el archivo descargado. El backend conserva toda la autorización.79 pruebas UI/API/regresión aprobadas y build2619 módulos; Preview812dfc0 desplegado con Vercel success.
+
+| Formato | Job | Artefacto | Bytes | Intentos / confirmaciones |
+| --- | --- | --- | --- | --- |
+| CSV | e01f924b-94db-4b30-8394-7600305a4e15 |0536e65f-fe5b-46cf-b405-580e316c2edb |2041 |1 /1 |
+| XLSX | e93c113b-900b-4fac-92d6-649902adf99b |142e1d31-51f6-4c01-a2d9-dc0c53fe9398 |15263 |1 /1 |
+
+SHA256 CSV: be594937f76cab9d91cebf1273d4d8cbf4cd80050dbcd843ff6c0dc118fde89f.
+SHA256 XLSX: bb3226e9b0fed48d02349ea567547b87f2da5ce63b165134e1dc39604eaf6166.
+
+Ambos coinciden en manifiesto SQL, comprobación del trabajador, navegador y archivos realmente guardados en Descargas. Se pulsó Repetir para cada formato: mismo artefacto y hash; cada ejecución mantiene attempts1, version4 y un solo evento complete. Resultado total2 solicitudes,2 fuentes,2 manifiestos y2 objetos reales de Storage, sin duplicados. Se conservan estos registros/archivos del piloto para revisión; no se purgó historial inmutable.
+
+Descarga anónima por API rechazada401; rutas públicas de Storage de ambos archivos rechazadas400; bucket sigue public=false. El CSV tiene37 columnas y una fila de resultados, con declarado/aprobado2. XLSX ZIP/CRC y XML válidos,3 hojas, cantidades como texto y cero fórmulas activas en resultados. Órdenes y avances conservan exactamente sus hashes anteriores.
+
+Evidencia en outputs/GEOFIELD_AUTOMATION_STAGE7D_REAL_PILOT.json, GEOFIELD_AUTOMATION_STAGE7D_DOWNLOADED_FILES.json, GEOFIELD_AUTOMATION_STAGE7D_PUBLIC_ACCESS.json y GEOFIELD_AUTOMATION_STAGE7D_FILE_QA.json. Los archivos permanecen en Descargas con nombre piloto7d-JOB.csv/xlsx; la pestaña del resultado queda abierta.7D validada dentro del alcance de trabajador manual autenticado y artefactos privados; no implica cron, programación, entrega externa, limpieza automática ni completar todos los pendientes del plan maestro.
