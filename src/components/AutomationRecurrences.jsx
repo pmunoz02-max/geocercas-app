@@ -1,4 +1,5 @@
 import AutomationRecurrenceEditor from './AutomationRecurrenceEditor';
+import AutomationOccurrenceMaterializer from './AutomationOccurrenceMaterializer';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {automationRecurrenceClient} from '../lib/automationRecurrenceClient';
 import {recurrenceWords} from '../lib/automationRecurrenceWords';
@@ -32,6 +33,7 @@ function Recurrences({orgId,userId,language='es',transport}){
    <details><summary>{w.audit}</summary>{detail.events_has_more&&<p>{w.auditMore}</p>}<ol>{detail.events.map(e=><li className="my-2 break-all" key={e.id}>{w.version}: {e.version} · {w[e.snapshot.status]} · {time(e.recorded_at)} · {e.actor_id}</li>)}</ol></details>
   </article>}
   {projection&&<article aria-label={w.projection} className="space-y-3 rounded-xl border border-amber-300 p-4"><h3 className="font-semibold">{w.projection}</h3><p>{w[projection.item.status]} · {w.version}: {projection.item.version}</p>{!projection.item.creator_active&&<p className="text-red-700">{w.creatorBlocked}</p>}{!projection.item.source_versions_current&&<p className="text-red-700">{w.sourceBlocked}</p>}{projection.item.status!=="active"&&<p className="text-amber-800">{w.pausedHint}</p>}<p>{w.from}: {projection.from}</p><p>{w.until}: {time(projection.until)}</p><p>{w.snapshot}: {time(projection.snapshot_at)}</p><p>{w.count}: {projection.count} · {w.gap}: {projection.gap_dates_checked}</p>{projection.has_more&&<p className="text-amber-800">{w.truncated}</p>}{projection.slots.length===0&&<p>{w.noSlots}</p>}<ol className="space-y-3">{projection.slots.map(s=><li className="rounded-xl border p-3" key={s.due_at}><p>{w.local}: {s.local_date} {s.local_time} · {projection.item.time_zone}</p><p>{w.due}: {time(s.due_at)}</p><p>{w.expires}: {time(s.expires_at)}</p></li>)}</ol></article>}
+  <AutomationOccurrenceMaterializer orgId={orgId} userId={userId} language={language} projection={projection} onChanged={()=>setProjection(null)} onDenied={()=>{setDenied(true);setItems([]);setPage(null);setDetail(null);setProjection(null);setError('forbidden');}}/>
   </>}
  </section>;
 }

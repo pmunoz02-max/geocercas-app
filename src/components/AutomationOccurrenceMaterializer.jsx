@@ -1,0 +1,47 @@
+import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {automationOccurrenceClient} from '../lib/automationOccurrenceClient';import {automationScheduleClient} from '../lib/automationScheduleClient';
+import {occurrenceCommand,occurrenceReceipt} from '../../lib/automation-occurrences.js';import {recurrenceResponse} from '../../lib/automation-recurrences.js';
+import {occurrencePlanKey,readOccurrencePlan,saveOccurrencePlan,clearOccurrencePlan} from '../lib/automationOccurrencePlan';
+import {occurrenceWords} from '../lib/automationOccurrenceWords';import {recurrenceWords} from '../lib/automationRecurrenceWords';import {localReportTime} from '../lib/reportTime';
+const button='rounded-xl border border-emerald-600 px-4 py-2 text-emerald-900 disabled:opacity-50';
+export default function AutomationOccurrenceMaterializer(props){return <Materializer key={JSON.stringify([props.orgId,props.userId])} {...props}/>;}
+function Materializer({orgId,userId,language='es',projection,transport,schedulesTransport,onChanged,onDenied}){
+ const w=occurrenceWords[language]||occurrenceWords.es,rw=recurrenceWords[language]||recurrenceWords.es,api=useMemo(()=>transport||automationOccurrenceClient(orgId,userId),[transport,orgId,userId]),schedules=useMemo(()=>schedulesTransport||automationScheduleClient(orgId,userId),[schedulesTransport,orgId,userId]);
+ const key=occurrencePlanKey(orgId,userId),active=useRef(false),lock=useRef(false),controller=useRef(null);
+ const [pending,setPending]=useState(null),[review,setReview]=useState(null),[receipt,setReceipt]=useState(null),[current,setCurrent]=useState(null),[selected,setSelected]=useState(''),[resolved,setResolved]=useState(false),[broken,setBroken]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(null),[denied,setDenied]=useState(false),[online,setOnline]=useState(navigator.onLine!==false);
+ function reload(){try{setPending(readOccurrencePlan(orgId,userId));setReview(null);setReceipt(null);setCurrent(null);setResolved(false);setBroken(false);}catch{setBroken(true);setReview(null);setReceipt(null);setCurrent(null);setError('storage');}}
+ useEffect(()=>{active.current=true;reload();const storage=e=>{if((e.key===key||e.key===null)&&!lock.current)reload();},offline=()=>{controller.current?.abort();setOnline(false);setReceipt(null);setCurrent(null);setResolved(false);setReview(null);setError('offline');},connected=()=>setOnline(true);window.addEventListener('storage',storage);window.addEventListener('offline',offline);window.addEventListener('online',connected);return()=>{active.current=false;controller.current?.abort();window.removeEventListener('storage',storage);window.removeEventListener('offline',offline);window.removeEventListener('online',connected);};},[key]);
+ useEffect(()=>{setReview(null);setSelected('');},[projection]);
+ const live=signal=>active.current&&!signal.aborted;
+ async function perform(fn,write=false){if(lock.current)return;lock.current=true;setBusy(true);setError(null);const c=new AbortController();controller.current=c;
+  try{await fn(c.signal);}catch(e){if(active.current&&e.name!=='AbortError'){
+   if(e.status===401||e.status===403||['forbidden','authentication_required','manager_required'].includes(e.message)){setDenied(true);setReceipt(null);setCurrent(null);setReview(null);setError('forbidden');onDenied?.();}
+   else if(e.message==='storage_conflict'){reload();setError('storage_conflict');}
+   else if(['storage','offline','invalid'].includes(e.message))setError(e.message);
+   else if(write&&[400,409,413,415,422].includes(e.status)){setResolved(true);setError(e.status===409?'conflict':e.message==='schedule_limit'?'limit':'rejected');}
+   else setError(e.message==='occurrences_not_ready'?'notReady':write?'unknown':'error');
+  }}finally{lock.current=false;if(active.current)setBusy(false);}
+ }
+ function candidate(date){try{
+  if(!projection)throw Error();const p=recurrenceResponse(projection,{org:orgId,mode:'projection',id:projection.item.id,from:projection.from,days:projection.days,limit:projection.limit},userId),r=p.item,s=p.slots.find(s=>s.local_date===date);
+  if(!p.rule_authorized_and_current||!s||Date.parse(s.due_at)-Date.parse(p.snapshot_at)<60000||Date.parse(s.due_at)-Date.parse(p.snapshot_at)>7*86400000)throw Error();
+  return {command:occurrenceCommand({action:'materialize',recurrence_id:r.id,expected_version:r.version,local_date:s.local_date,expected_due_at:s.due_at}),rule:r,slot:s,snapshot:p.snapshot_at};
+ }catch{throw Error('invalid');}}
+ function prepare(){try{setReview(candidate(selected));setError(null);}catch{setReview(null);setError('invalid');}}
+ async function accept(v,p,signal){if(live(signal)){occurrenceReceipt(v,orgId,userId,{operation:p.operation,command:p.command});setReceipt(v);setCurrent(null);setResolved(true);setReview(null);onChanged?.(v);}}
+ function confirm(){perform(async signal=>{if(pending||!review||broken)throw Error('storage');const checked=candidate(review.command.local_date);if(JSON.stringify(checked.command)!==JSON.stringify(review.command))throw Error('invalid');const p={schema_version:1,org_id:orgId,user_id:userId,operation:crypto.randomUUID(),command:review.command};await saveOccurrencePlan(p);if(!live(signal))return;setPending(p);setReceipt(null);setCurrent(null);setResolved(false);await accept(await api.write(p.operation,p.command,signal),p,signal);},true);}
+ function recover(){perform(async signal=>{await accept(await api.operation(pending.operation,signal),pending,signal);});}
+ function retry(){perform(async signal=>{await saveOccurrencePlan(pending);if(live(signal))await accept(await api.write(pending.operation,pending.command,signal),pending,signal);},true);}
+ function close(){perform(async signal=>{if(!resolved)throw Error('storage');await clearOccurrencePlan(pending);if(live(signal)){setPending(null);setReceipt(null);setCurrent(null);setResolved(false);setReview(null);}});}
+ function showCurrent(){perform(async signal=>{setCurrent(null);const v=await schedules.detail(receipt.occurrence.schedule_id,signal);if(live(signal))setCurrent(v);});}
+ const disabled=busy||denied||!online,blocked=disabled||!!pending||broken,ready=projection?.rule_authorized_and_current===true,time=v=>localReportTime(v,language),status=s=>w[s==='pending'?'pendingStatus':s]||s;
+ return <section aria-label={w.title} className="space-y-3 rounded-xl border border-emerald-200 p-4"><h3 className="font-semibold">{w.title}</h3><p>{w.intro}</p><p>{w.hint}</p><p className="text-sm">{w.notice}</p>{busy&&<p role="status">{rw.busy}</p>}{error&&<p role="alert" className="text-red-700">{w[error]||rw[error]||rw.error}</p>}
+ {!denied&&<>
+ {pending&&<article className="space-y-3 rounded-xl border border-amber-300 p-3"><p>{receipt?w.saved:w.pending}</p><p className="break-all">{w.operation}: {pending.operation}</p><p>{pending.command.local_date} · {time(pending.command.expected_due_at)}</p><div className="flex flex-wrap gap-3"><button className={button} disabled={disabled} onClick={recover}>{w.recover}</button><button className={button} disabled={disabled||resolved||broken} onClick={retry}>{w.retry}</button>{resolved&&<button className={button} disabled={disabled} onClick={close}>{w.close}</button>}</div></article>}
+ {receipt&&<article aria-label={w.receipt} className="space-y-2 rounded-xl border p-3"><h4 className="font-semibold">{w.receipt}</h4><p>{w.schedule}: <span className="break-all">{receipt.occurrence.schedule_id}</span> · {w.pendingStatus}</p><p>{rw.version}: {receipt.occurrence.recurrence_version} · {receipt.occurrence.local_date}</p><p>{rw.due}: {time(receipt.occurrence.due_at)}</p><p>{rw.expires}: {time(receipt.occurrence.expires_at)}</p><p>{time(receipt.occurrence.recorded_at)}</p><p>{w.cancelHint}</p><button className={button} disabled={disabled} onClick={showCurrent}>{w.current}</button></article>}
+ {current&&<article aria-label={w.currentTitle} className="rounded-xl border p-3"><h4>{w.currentTitle}</h4><p>{status(current.schedule.status)} · {rw.version}: {current.schedule.version}</p><p className="break-all">{current.schedule.id}</p><p>{time(current.schedule.updated_at)}</p></article>}
+ {!ready?<p>{w.need}</p>:<div className="space-y-3"><label className="block">{w.choose}<select className="w-full rounded-xl border border-slate-300 bg-white p-3" disabled={blocked} value={selected} onChange={e=>{setSelected(e.target.value);setReview(null);}}><option value="">—</option>{projection.slots.map(s=><option key={s.local_date} value={s.local_date}>{s.local_date} {s.local_time} · {projection.item.time_zone}</option>)}</select></label><button className={button} disabled={blocked} onClick={prepare}>{w.review}</button></div>}
+ {review&&!pending&&<article aria-label={w.review} className="space-y-3 rounded-xl border border-amber-300 p-4"><h4>{w.review}</h4><p className="break-all">{review.command.recurrence_id} · {rw.version}: {review.command.expected_version}</p><p className="break-all">{rw.template}: {review.rule.template_job_id}</p><p>{rw.local}: {review.slot.local_date} {review.slot.local_time} · {review.rule.time_zone}</p><p>{rw.due}: {time(review.slot.due_at)}</p><p>{rw.expires}: {time(review.slot.expires_at)}</p><p>{rw.snapshot}: {time(review.snapshot)}</p><p>{w.intro}</p><div className="flex flex-wrap gap-3"><button className={button} disabled={blocked} onClick={confirm}>{w.confirm}</button><button disabled={disabled} onClick={()=>setReview(null)}>{w.back}</button></div></article>}
+ </>}
+ </section>;
+}
