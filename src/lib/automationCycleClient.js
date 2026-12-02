@@ -1,0 +1,11 @@
+import {authFetch} from './authFetch';
+import {uuid} from '../../lib/automation-primitives.js';
+import {cycleBody,cycleQuery,cycleReceipt,cycleDetail} from '../../lib/automation-cycles.js';
+export function automationCycleClient(org,user,request=authFetch){
+ async function call(query,signal,plan=null){
+  if(window.AndroidBridge||window.Android)throw Error('forbidden');if(navigator.onLine===false)throw Error('offline');if(!uuid(user))throw Error('invalid_request');
+  const q=plan?cycleBody({org_id:org,operation_id:plan.operation,command:plan.command}):cycleQuery({org_id:org,...query}),c=new AbortController(),stop=()=>c.abort();if(signal?.aborted)throw Object.assign(Error('aborted'),{name:'AbortError'});signal?.addEventListener('abort',stop,{once:true});let timer,onAbort;
+  try{return await Promise.race([(async()=>{const r=await request('/api/automation-cycles'+(plan?'':'?'+new URLSearchParams({org_id:q.org,mode:q.mode,id:q.id})),{method:plan?'POST':'GET',cache:'no-store',signal:c.signal,headers:{'x-automation-user':user,...(plan?{'Content-Type':'application/json'}:{})},...(plan?{body:JSON.stringify({org_id:q.org,operation_id:q.operation,command:q.command})}:{})});if(c.signal.aborted)throw Object.assign(Error('aborted'),{name:'AbortError'});const v=await r.json();if(!r.ok){const e=Error(v.error||'request_failed');e.status=r.status;throw e;}if(JSON.stringify(v).length>(q.mode==='cycle'?262144:65536))throw Error('invalid_response');return q.mode==='cycle'?cycleDetail(v,q.org,user,q.id):cycleReceipt(v,q.org,user,{operation:plan?q.operation:q.id,command:plan?q.command:null});})(),new Promise((_,reject)=>{timer=setTimeout(()=>{reject(Error(plan?'uncertain_result':'read_timeout'));c.abort();},30000);}),new Promise((_,reject)=>{onAbort=()=>reject(Object.assign(Error('aborted'),{name:'AbortError'}));c.signal.addEventListener('abort',onAbort,{once:true});})]);}finally{clearTimeout(timer);signal?.removeEventListener('abort',stop);if(onAbort)c.signal.removeEventListener('abort',onAbort);}
+ }
+ return {detail:(id,signal)=>call({mode:'cycle',id},signal),operation:(id,signal)=>call({mode:'operation',id},signal),write:(operation,command,signal)=>call(null,signal,{operation,command})};
+}

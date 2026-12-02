@@ -2,6 +2,7 @@
   "version": 2,
   "functions": { "api/auth/index.js": { "maxDuration": 60 } },
   "routes": [
+    { "src": "/api/automation-cycles", "dest": "/api/auth?route=automation-cycles" },
     { "src": "/api/automation-occurrence-candidates", "dest": "/api/auth?route=automation-occurrence-candidates" },
     { "src": "/api/incident-form-photos", "dest": "/api/auth?route=incident-form-photos" },
     { "src": "/api/incident-form-responses", "dest": "/api/auth?route=incident-form-responses" },
