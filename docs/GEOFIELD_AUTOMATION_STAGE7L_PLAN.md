@@ -28,3 +28,5 @@ El futuro coordinador procesará una sola página de hasta cinco reglas/candidat
 Cierre7L-A2026-12-02: SQL exacto autorizado/aplicado exclusivamente Preview, migration20261202165704. Pruebas remotas revertidas,30 denegaciones directas, tablas nuevas vacías y hashes previos intactos. Siguiente7L-B; ninguna ejecución periódica habilitada.
 
 Preparación7L-B2026-12-02: contrato RPC y journal/planes implementados y verificados con133 controles locales sin red. RPC HTTP/UI siguen en7L-C. SQL exacto pendiente de autorización y aplicación; no se habilita ejecución periódica. Ver GEOFIELD_AUTOMATION_STAGE7LB_REVIEW.md.
+
+Cierre7L-B2026-12-02: SQL exacto autorizado/aplicado Preview, migration20261202171533. Materialización/replay/recuperación y cierre verificados con candidata temporal en transacción revertida.45 denegaciones directas/4 RPC y hashes intactos; tablas de coordinación vacías. Siguiente7L-C HTTP/interfaz y piloto. No habilita ejecución periódica.
