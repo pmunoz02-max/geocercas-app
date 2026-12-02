@@ -26,3 +26,5 @@ El futuro coordinador procesará una sola página de hasta cinco reglas/candidat
 7L-A no incorpora RPC pública, permisos directos de servicio, filas de configuración, tareas cron, HTTP, trabajador, selección, materialización o despacho. No cambia las reglas pausadas del piloto ni sus programaciones canceladas. No certifica disponibilidad, rendimiento de un trabajador periódico ni funcionamiento en Android. Producción y facturación quedan fuera.
 
 Cierre7L-A2026-12-02: SQL exacto autorizado/aplicado exclusivamente Preview, migration20261202165704. Pruebas remotas revertidas,30 denegaciones directas, tablas nuevas vacías y hashes previos intactos. Siguiente7L-B; ninguna ejecución periódica habilitada.
+
+Preparación7L-B2026-12-02: contrato RPC y journal/planes implementados y verificados con133 controles locales sin red. RPC HTTP/UI siguen en7L-C. SQL exacto pendiente de autorización y aplicación; no se habilita ejecución periódica. Ver GEOFIELD_AUTOMATION_STAGE7LB_REVIEW.md.
