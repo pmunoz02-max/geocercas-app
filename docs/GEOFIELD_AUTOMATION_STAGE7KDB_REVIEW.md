@@ -1,5 +1,17 @@
 # 7K-D-B — Revisión, confirmación y piloto de lote
 
+## Cierre autenticado — 2026-12-02
+
+Piloto completado con autorización específica del usuario exclusivamente en Test Limite Org de Preview. La segunda regla 774a0022-b689-45fa-8869-6361cf78ef32 se creó para el 2 de diciembre a las 16:35 America/Guayaquil, ventana de 60 minutos. Se activaron ambas reglas del piloto, 16:30 y 16:35, en versión 2. La regla original 26a6005f-bb49-4dde-a959-88761ec625ab permanece pausada en versión 5.
+
+Lote 261628d5-8f87-4225-97da-745a71940900: dos candidatas revisadas y guardadas sin enviar. Se cerró físicamente la pestaña de Chrome y se abrió otra en Productividad; ambas entradas se restauraron sin enviar, con cero intentos. Tras revisión y confirmación explícitas, se materializaron ambas con un envío por entrada. Recuperar recibos confirmó los dos resultados sin repetir materializaciones. Se conservó el archivo local completo del lote.
+
+Operaciones de materialización: 9b070b39-4c0d-48ea-82a0-629464ef8a07 y 3725149b-e702-4f3a-a4df-f56c6deaab2e. Programaciones resultantes: 7d924f6e-af57-4355-bfbb-27c1a4d29898 y 9b2e5e59-07f2-47d0-bef6-e8616ec2a64e. Ambas quedaron canceladas en versión 2; ambas reglas del piloto quedaron pausadas en versión 3. Ninguna programación fue despachada ni se generaron informes.
+
+Verificación remota posterior: 3 ocurrencias, 10 programaciones, 9 solicitudes y 4 ejecuciones. Hashes de los registros anteriores de ocurrencias/programaciones y de todas las solicitudes idénticos al corte previo. Sin cambios SQL o de Producción. Las 224 pruebas y el build de 2664 módulos corresponden al runtime b05f6f63 ya publicado; este cierre solo actualiza evidencia y documentación. Evidencia: outputs/GEOFIELD_AUTOMATION_STAGE7KDB_PILOT.json. El estado incompleto descrito abajo corresponde al intento anterior del 1 de diciembre, superado por esta autorización y piloto.
+
+## Registro anterior — 2026-12-01
+
 2026-12-01. Interfaz ES/EN/FR de materialización por lote bajo Recurrencias de Productividad en Preview. Reutiliza RPC/API existentes. Sin SQL nuevo, trabajador, cron, despacho, generación de informes, Android o Producción.
 
 Seleccionar hasta cinco candidatas de una sola página y revisar crea un plan en memoria: no guarda ni envía. Cambiar la selección o actualizar la consulta elimina la revisión anterior. La revisión conserva UUID/comando por candidata, versión, origen, fecha/hora de regla, zona y ventanas locales. Dos botones separados permiten guardar para continuar después o guardar y materializar explícitamente. El usuario ve que solo se crean programaciones pendientes, sin despacho.
