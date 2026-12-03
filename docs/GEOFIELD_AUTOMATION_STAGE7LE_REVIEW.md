@@ -1,6 +1,6 @@
 # 7L-E — Equidad entre páginas delegadas
 
-2026-12-03, America/Guayaquil. Preparación exclusivamente para Supabase Preview `mujwsfhkocsuuahlrssn`. SQL no aplicado. El disparador periódico continúa fuera del alcance.
+2026-12-03, America/Guayaquil. Preparación exclusivamente para Supabase Preview `mujwsfhkocsuuahlrssn`. SQL autorizado, aplicado y verificado en Preview; ver el cierre al final. El piloto web de rotación sigue pendiente. El disparador periódico continúa fuera del alcance.
 
 ## Problema y comportamiento propuesto
 
@@ -31,7 +31,7 @@ Se conservan los rechazos por desbordamiento de resolución/candidatas: un error
 
 Evidencia: `outputs/GEOFIELD_AUTOMATION_STAGE7LE_SQL_TESTS.json`, `GEOFIELD_AUTOMATION_STAGE7LE_CONTRACTS.json`, `GEOFIELD_AUTOMATION_STAGE7LE_REGRESSION.json` y `GEOFIELD_AUTOMATION_STAGE7LE_REVIEW.json`. Generador reproducible, SQL estático y reversión en `supabase/preview-releases/automation-stage7le/`.
 
-## Aplicación y reversión pendientes
+## Plan de aplicación y reversión preparado antes de autorizar
 
 Archivo para revisar: `outputs/GEOFIELD_AUTOMATION_STAGE7LE_REVIEW.sql`; SHA256 en el JSON de revisión. Antes de aplicarlo: comprobar proyecto exacto y núcleo previo MD5 `2985649561bc3ffca5db8de480345413`; detenerse ante divergencia. Lectura remota de preparación: objetos nuevos ausentes, política v6 deshabilitada, ciclos3/ocurrencias5/programaciones12/solicitudes9/ejecuciones4. No se escribió en Preview.
 
@@ -42,3 +42,13 @@ La reversión vacía restaura el núcleo anterior y elimina los objetos nuevos, 
 Siguiente puerta: validar en Preview la rotación aplicada y la recuperación durable; diseñar después, por separado, el disparador con parada ante comandos inciertos y errores. No hay cron, trabajador, despacho, informes, credenciales, cambios Android/GPS, facturación ni Producción.
 
 Referencias de revisión: [bloqueos PostgreSQL](https://www.postgresql.org/docs/17/explicit-locking.html) y [RLS de Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security). La evidencia del cambio procede de las pruebas locales y lecturas indicadas.
+
+## Aplicada en Preview — 2026-12-03
+
+Archivo exacto autorizado aplicado como `20261203144151_automation_stage7le_preview.sql`, SHA256 `6cb210fad3b429a2b0284ff0d627127ef7585c37f81edda7a30564a07d949a54`. Núcleo previo comprobado por su MD5; objetos nuevos ausentes y cero ciclos running/políticas habilitadas antes de aplicar. Registro local creado mediante CLI y alineado con la versión real del historial remoto; su contenido coincide byte a byte con el archivo autorizado.
+
+Comprobación remota posterior en solo lectura aprobada: tablas nuevas vacías 0/0, RLS sin políticas, grants directos cerrados y cuatro helpers privados sin SECURITY DEFINER ni EXECUTE para los roles de API. Treinta intentos reales de SELECT/INSERT/UPDATE/DELETE/TRUNCATE, para anon/authenticated/service_role en ambos objetos, denegados en transacción revertida. Se conservaron configuración v6 deshabilitada y sin delegado, ciclos3, ocurrencias5, programaciones12, solicitudes9, ejecuciones4 y sus huellas previas; también la huella de todas las funciones anteriores salvo el núcleo sustituido. Nueva huella del núcleo `7b6d11575834ad36b07343deafdffda2`.
+
+Advisors: dos INFO `rls_enabled_no_policy` para los objetos nuevos, esperados porque son tablas internas cerradas sin acceso de API. No se deben crear políticas para silenciar esos avisos. Referencia: https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy.
+
+Evidencia `outputs/GEOFIELD_AUTOMATION_STAGE7LE_APPLIED.json`; 76 controles SQL locales, 14 selecciones y 198 regresiones previas conservados. La aplicación/verificación SQL queda cerrada. No se concedió delegación ni se hizo un piloto web de rotación; ese piloto sigue pendiente con alcance temporal separado. Disparador periódico, despacho, informes y Producción sin cambios.
