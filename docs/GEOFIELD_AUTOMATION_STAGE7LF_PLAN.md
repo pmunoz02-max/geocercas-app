@@ -126,3 +126,5 @@ Documentación oficial consultada el3 de diciembre de2026:
 
 7L-F-A autorizada/aplicada y verificada el3 de diciembre en Preview, migración20261203172513. Cinco tablas privadas vacías, seis helpers cerrados,75 denegaciones remotas y prueba de auditoría/activación revertidas;130 controles locales conservados. Configuración y hashes anteriores intactos. Sin ejecutor ni cron. Ver GEOFIELD_AUTOMATION_STAGE7LFA_REVIEW.md y outputs/GEOFIELD_AUTOMATION_STAGE7LFA_APPLIED.json. Siguiente7L-F-B: ejecutor transaccional sin instalar cron.
 
+7L-F-B preparada el3 de diciembre: ejecutor SQL privado atómico, deduplicación por minuto y lectura de recuperación, límites por piloto y organización, bloqueo de errores y preservación de ciclos previos. Contexto de infraestructura directo postgres separado de JWT, con membresías conservadas.68 pruebas PostgreSQL17.12 sin red aprobadas, incluidas fallas, cancelación, concurrencia y rotación5→1→5. SQL NO aplicado; SHA256b86205ad95cedca9b401eb8ef2dde1e2eb1fe8d76dd78a88e6c80fd514833335. Ver GEOFIELD_AUTOMATION_STAGE7LFB_REVIEW.md. No configura, instala ni activa cron.
+
