@@ -4,6 +4,7 @@ import AutomationOccurrenceHistory from './AutomationOccurrenceHistory';
 import AutomationOccurrenceBatch from './AutomationOccurrenceBatch';
 import AutomationCycles from './AutomationCycles';
 import AutomationPolicy from './AutomationPolicy';
+import AutomationTrigger from './AutomationTrigger';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {automationRecurrenceClient} from '../lib/automationRecurrenceClient';
 import {recurrenceWords} from '../lib/automationRecurrenceWords';
@@ -41,6 +42,7 @@ function Recurrences({orgId,userId,language='es',transport}){
   <AutomationOccurrenceBatch orgId={orgId} userId={userId} language={language} onDenied={()=>{setDenied(true);setItems([]);setPage(null);setDetail(null);setProjection(null);setError('forbidden');}}/>
   <AutomationCycles orgId={orgId} userId={userId} language={language} onDenied={()=>{setDenied(true);setItems([]);setPage(null);setDetail(null);setProjection(null);setError('forbidden');}}/>
   <AutomationPolicy orgId={orgId} userId={userId} language={language}/>
+  <AutomationTrigger orgId={orgId} userId={userId} language={language}/>
   <AutomationOccurrenceHistory orgId={orgId} userId={userId} language={language} ruleId={r?.id} onDenied={()=>{setDenied(true);setItems([]);setPage(null);setDetail(null);setProjection(null);setError('forbidden');}}/>
   </>}
  </section>;

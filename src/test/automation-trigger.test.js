@@ -1,0 +1,30 @@
+import {describe,it,expect,vi,beforeEach,afterEach} from 'vitest';
+import {EventEmitter} from 'node:events';
+import {triggerQuery,triggerResponse} from '../../lib/automation-trigger.js';
+import {settingsDetail,settingsReceipt} from '../../lib/automation-policy.js';
+import {createAutomationTriggerHandler} from '../../server/automation/trigger-api.js';
+import f from './fixtures/automation-trigger/postgres.json';
+const org=f.org,user=f.user,clone=v=>structuredClone(v);
+const query=(mode='status')=>({org_id:org,mode,...(mode==='history'?{limit:'1'}:mode==='detail'?{id:f.detail.tick.id}:{})});
+const request=(mode='status')=>Object.assign(new EventEmitter(),{method:'GET',headers:{authorization:'Bearer verified','x-automation-user':user},query:query(mode)});
+const response=()=>Object.assign(new EventEmitter(),{setHeader:vi.fn(),status:vi.fn().mockReturnThis(),json:vi.fn()});
+let db,makeDb,identify,h;
+beforeEach(()=>{db={rpc:vi.fn().mockResolvedValue({data:clone(f.status_disabled)})};makeDb=vi.fn(()=>db);identify=vi.fn().mockResolvedValue({manager:true,userId:user});h=createAutomationTriggerHandler({makeDb,identify,preview:()=>true});});
+afterEach(()=>{vi.restoreAllMocks();vi.useRealTimers();});
+describe('trigger read contracts',()=>{
+ it.each(['status_disabled','status_preliminary','status_bad_scheduler','status_ready'])('accepts PostgreSQL %s',key=>{expect(triggerResponse(f[key],triggerQuery(query()),user)).toBe(f[key]);});
+ it.each(['history','history_second'])('accepts bounded PostgreSQL page %s',key=>{const q=key==='history'?query('history'):{...query('history'),before:f.history.next_before,cutoff:f.history.history_cutoff};triggerResponse(f[key],triggerQuery(q),user);});
+ it('accepts detail and new boolean scheduler receipt while preserving old contracts',()=>{triggerResponse(f.detail,triggerQuery(query('detail')),user);settingsReceipt(f.new_settings_receipt,org,user,{operation:f.new_settings_receipt.operation_id});settingsDetail(f.current_settings_detail,org,user);});
+ it.each([{actor:user},{org_id:[org]},{mode:'execute'},{route:'other'},{limit:'0'},{limit:'51'},{limit:'020'},{before:'2026-01-01T00:00:00Z'},{before:'infinity',cutoff:'infinity'}])('rejects query %j',change=>expect(()=>triggerQuery({...query('history'),...change})).toThrow('invalid_request'));
+ it.each([v=>v.org_id=user,v=>v.user_id=org,v=>v.extra=true,v=>v.dispatch_enabled=true,v=>v.report_execution_enabled=true,v=>v.state.authorization_ready=true,v=>v.state.scheduler_active=true,v=>v.state.delegation_valid=true,v=>v.state.consecutive_failures=4,v=>v.state.budget_available='yes'])('rejects altered state %#',mut=>{const v=clone(f.status_disabled);mut(v);expect(()=>triggerResponse(v,triggerQuery(query()),user)).toThrow('invalid_source');});
+ it.each([t=>t.org_id=user,t=>t.settings_version=3,t=>t.accepted_cycles=0,t=>t.cycle_id=null,t=>t.control_version='0',t=>t.materializations=6,t=>t.lease_token=user,t=>t.finished_at='2099-01-01T00:00:00Z'])('rejects altered tick %#',mut=>{const v=clone(f.detail);mut(v.tick);expect(()=>triggerResponse(v,triggerQuery(query('detail')),user)).toThrow('invalid_source');});
+ it('rejects wrong recovery id and mismatched history cutoff',()=>{expect(()=>triggerResponse(f.detail,triggerQuery({...query('detail'),id:org}),user)).toThrow();expect(()=>triggerResponse(f.history_second,triggerQuery({...query('history'),before:f.history.next_before,cutoff:'2026-01-01T00:00:00Z'}),user)).toThrow();});
+});
+describe('trigger HTTP reads',()=>{
+ it.each([['status','status_disabled'],['history','history'],['detail','detail']])('binds authenticated %s',async(mode,key)=>{db.rpc.mockResolvedValue({data:clone(f[key])});const r=response();await h(request(mode),r);expect(r.status).toHaveBeenCalledWith(200);expect(r.setHeader).toHaveBeenCalledWith('Cache-Control','no-store, private');expect(db.rpc).toHaveBeenCalledExactlyOnceWith('read_operation_automation_trigger',expect.objectContaining({p_org:org,p_actor:user,p_mode:mode}));});
+ it.each([[q=>q.method='POST',405],[q=>delete q.headers.authorization,401],[q=>q.headers['x-tracker-runtime']='x',403],[q=>q.headers['x-automation-user']=org,403],[q=>q.query.actor=user,400],[q=>q.body={action:'execute'},400]])('rejects invalid envelope %#',async(mut,status)=>{const q=request(),r=response();mut(q);await h(q,r);expect(r.status).toHaveBeenCalledWith(status);expect(db.rpc).not.toHaveBeenCalled();});
+ it('rejects Production and trackers',async()=>{let r=response();await createAutomationTriggerHandler({makeDb,identify,preview:()=>false})(request(),r);expect(r.status).toHaveBeenCalledWith(404);expect(makeDb).not.toHaveBeenCalled();identify.mockResolvedValue({manager:false,userId:user});r=response();await h(request(),r);expect(r.status).toHaveBeenCalledWith(403);expect(db.rpc).not.toHaveBeenCalled();});
+ it.each([['42501',403],['P0002',404],['PGRST202',503],['57014',503],['22023',400]])('maps %s without database details',async(code,status)=>{db.rpc.mockResolvedValue({error:{code,message:'PRIVATE DETAIL'}});const r=response();await h(request(),r);expect(r.status).toHaveBeenCalledWith(status);expect(JSON.stringify(r.json.mock.calls)).not.toContain('PRIVATE');});
+ it('fails closed on wrong-org RPC success',async()=>{db.rpc.mockResolvedValue({data:{...clone(f.status_disabled),org_id:user}});const r=response();await h(request(),r);expect(r.status).toHaveBeenCalledWith(503);});
+ it('read deadline aborts without retry or write',async()=>{vi.useFakeTimers();db.rpc.mockImplementation(()=>new Promise(()=>{}));const r=response(),p=createAutomationTriggerHandler({makeDb,identify,preview:()=>true,deadlineMs:10})(request(),r);await vi.advanceTimersByTimeAsync(15);await p;expect(r.status).toHaveBeenCalledWith(503);expect(db.rpc).toHaveBeenCalledTimes(1);expect(db.rpc.mock.calls[0][0]).toBe('read_operation_automation_trigger');});
+});

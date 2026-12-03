@@ -99,6 +99,8 @@ Un job por minuto produce hasta1440 entradas diarias de infraestructura, además
 | 7L-F-D | Instalación de job inicialmente inactive, identidad real y timeout del scheduler comprobados |
 | Piloto | Autorización específica de activación temporal y delegación; primero página vacía, luego una candidata, fallo y recuperación, corte y limpieza |
 
+2026-12-03 — 7L-F-C preparada localmente: RPC de estado/historial/detalle por organización, API GET autenticada y UI ES/EN/FR de recuperación. Dos helpers de política actualizan el flag real de instalación conservando recibos históricos.40 controles SQL y249 pruebas JS/React aprobados; build Node24 y seis vistas simuladas escritorio/móvil revisados. SQL NO aplicado y web NO publicada; ver GEOFIELD_AUTOMATION_STAGE7LFC_REVIEW.md y outputs/GEOFIELD_AUTOMATION_STAGE7LFC_REVIEW.sql. Siguiente puerta: autorización exacta del SQL de lectura antes de publicar y pilotar. Sin cron ni Producción.
+
 Aplicar cada SQL exacto solo después de la autorización correspondiente. Instalación no implica activación. Piloto futuro limitado a Test Limite Org Preview, hasta30min, máximo dos ciclos aceptados y una materialización total, independientemente de cuotas superiores; materialización crea solo una programación pendiente. Estos límites requieren contadores explícitos, no solo expiración. Preservar el job inactivo y controles deshabilitados al finalizar; pausar reglas y cancelar la programación de prueba sin borrar historia.
 
 ## Pruebas de aceptación
