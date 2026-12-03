@@ -1,6 +1,6 @@
 # 7L-F-D — Instalación inicialmente inactiva
 
-2026-12-03, America/Guayaquil. Preparación exclusiva para Supabase Preview `mujwsfhkocsuuahlrssn`. SQL todavía NO aplicado. No concede delegación, habilita controles, activa trabajos ni materializa programaciones en Preview.
+2026-12-03, America/Guayaquil. SQL exacto autorizado y aplicado exclusivamente en Supabase Preview `mujwsfhkocsuuahlrssn`, migración20261203223925. Programador instalado inactivo y piloto autenticado de lectura aprobado. No concede delegación, habilita controles, activa trabajos ni materializa programaciones en Preview.
 
 ## Cambio concreto
 
@@ -49,3 +49,13 @@ Siguiente puerta tras instalar y revisar: autorización específica de activaci�
 SHA256 del archivo exacto: dcacd2232750c96df50d69cee4dd1ed8c78461e2c5bdaeae235af5c227eaa647. Evidencia y SQL revisable en outputs/GEOFIELD_AUTOMATION_STAGE7LFD_REVIEW.sql, _SQL_TESTS.json, _LOCAL_RUNTIME.json y _REVIEW.json del workspace.
 
 Lectura remota22:35:31Z: reservado ausente; cinco tablas privadas vacías; política14 apagada sin delegado; cero running. Se conserva el trabajo hardware-pilot-retention-preview id1 activo con command_md5 efb076724e735bc5c85fd91f04326e89. No se ejecutaron escrituras remotas.
+
+## Aplicación remota y cierre
+
+El3 de diciembre de2026 se aplicó el archivo exacto autorizado, SHA256 dcacd2232750c96df50d69cee4dd1ed8c78461e2c5bdaeae235af5c227eaa647, con migración20261203223925_automation_stage7lfd_preview. Job reservado id2, cada minuto, usuario/base postgres, localhost5432, active=false. Cero entradas cron.job_run_details y cero ticks de dominio. Los controles siguen sin inicializarse y la política14 deshabilitada sin delegado.
+
+Verificación SQL posterior aprobada; nueve intentos reales de acceso API a helper/runner/alter_job denegados, dentro de transacción read-only revertida. Sin nuevos avisos de seguridad. Las once tablas de dominio/control verificadas conservan recuentos y hashes exactos, así como las funciones ajenas al único helper sustituido (digest243dcc48cad9912a751301dfbe532b8e). El job de mantenimiento id1 sigue intacto.
+
+Chrome con sesión propietaria en Test Limite Org: lectura17:42:12 y corte de historial17:42:20 America/Guayaquil. Programador instalado Sí, activo No, configuración válida Sí; permiso global/admisión/delegación/presupuesto/entrada No. Historial vacío. No se ejecutó trabajo ni se otorgó delegación. Evidencia detallada: outputs/GEOFIELD_AUTOMATION_STAGE7LFD_APPLIED.json del workspace.
+
+7L-F-D cierra instalación inactiva y verificación de metadatos. Sigue pendiente demostrar identidad y tiempos de una sesión real del scheduler EN PREVIEW, lo que exige activación temporal separadamente autorizada. La prueba local no la sustituye. Siguiente: preparar un piloto acotado empezando por página vacía; conservar las puertas del plan, sin despacho ni informes.
