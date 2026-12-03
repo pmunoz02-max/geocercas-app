@@ -11,6 +11,8 @@
 
 El primer trabajador se limitará a materializar; el despacho de programaciones, generación de archivos, distribución y retención seguirán teniendo contratos separados. No encadenarlos implícitamente al terminar un ciclo.
 
+2026-12-03 — Después del cierre 7L-E se preparó el diseño 7L-F en GEOFIELD_AUTOMATION_STAGE7LF_PLAN.md: Cron interno con una transacción acotada por tick, lista explícita de organizaciones, deduplicación por minuto, rotación global, bloqueo ante ciclos inciertos y materialización atómica sin despacho. Contrato de estado actual versionado antes de instalar, cortes y piloto temporal con topes explícitos. Solo diseño; no hay SQL nuevo aplicado ni job instalado/activo. Siguiente: 7L-F-A, base cerrada y pruebas locales.
+
 ## Contrato inicial
 
 Una organización admite como máximo un ciclo `running`, incluso si su reserva ha caducado. Debe recuperarse ese ciclo o cerrarse explícitamente; empezar otro no permite saltar una incertidumbre. El minuto UTC del servidor deduplica inicios de la misma organización. La identidad de operación, creador, organización, tipo y fecha inicial son inmutables.

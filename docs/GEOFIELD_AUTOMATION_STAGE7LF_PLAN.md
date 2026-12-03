@@ -1,0 +1,128 @@
+# 7L-F — Diseño del disparador periódico controlado
+
+Fecha: 2026-12-03, America/Guayaquil. Estado: diseño para revisión e implementación posterior. Exclusivamente Preview mujwsfhkocsuuahlrssn. No se instala cron, no se concede delegación ni se modifica SQL remoto por este documento.
+
+## Decisión y resultado esperado
+
+Usar Supabase Cron (pg_cron) para invocar una función SQL privada, sin HTTP, JWT de usuario, cuenta técnica nueva ni secretos de transporte. El primer ejecutor solo materializa programaciones pendientes mediante el coordinador delegado existente. Despacho, generación de archivos, entrega y retención permanecen separados.
+
+La invocación se autentica por el rol PostgreSQL que ejecuta el job; la autorización funcional continúa siendo la delegación explícita del propietario, con actor, organización, generación, vigencia y presupuestos comprobados por 7L-D-B. La identidad del job no sustituye la identidad delegada ni permite escoger un actor proporcionado por el cliente.
+
+Preferimos una transacción corta por invocación que incluya adquisición, hasta cinco efectos y cierre. Todos esos efectos ya son SQL en la misma base. Evita un trabajador HTTP de varios pasos cuyo resultado pueda quedar incierto entre llamadas. No promete exactly-once delivery: usa transacciones y journals idempotentes existentes.
+
+## Evidencia y compatibilidad revisadas
+
+- 7L-E cerró el piloto autenticado con visitas 5→1→5, cambio de generación, recuperación tras cerrar pestaña y limpieza. Evidencia: outputs/GEOFIELD_AUTOMATION_STAGE7LE_PILOT_COMPLETED.json. Es evidencia del coordinador, todavía no de un cron.
+- public.write_operation_automation_delegated_cycle conserva los controles de intervalo, hora móvil, día UTC, actor y generación y el orden actor → política → operación → ciclo → efecto.
+- Ciclos: reserva60s, hasta3 reservas y plazo600s. La primera versión periódica terminará dentro de una transacción de como máximo15s; no ampliará esos valores.
+- lib/automation-policy.js exige trigger_installed=false. policy.sql produce ese valor y la interfaz ES/EN/FR dice que no hay disparador. Activarlo sin actualizar lectura/contratos/UI produciría información falsa o invalid_source.
+- vercel.json no contiene cron. Este diseño no añade cron a Vercel ni conecta las rutas web autenticadas a una identidad artificial.
+- No se inspeccionaron extensiones ni jobs vivos en esta entrega de diseño. Su disponibilidad, roles y configuración deben verificarse antes de preparar la instalación.
+
+## Límites iniciales propuestos
+
+| Control | Primera entrega |
+|---|---|
+| Job | Uno exclusivo del proyecto Preview, nombre geofield-preview-materialize-v1 |
+| Frecuencia de despertar | Cada minuto UTC; despertar no equivale a adquirir un ciclo |
+| Organizaciones por transacción | Una; piloto limitado a Test Limite Org |
+| Alcance inicial | Lista explícita de organizaciones, vacía y deshabilitada por defecto |
+| Páginas por adquisición | Una, con rotación 7L-E |
+| Candidatas | Máximo vigente de política, nunca más de cinco |
+| Tiempo total de sentencia | 15s aplicado al comando de entrada; lock_timeout2s |
+| Reserva/ciclo | Sin alterar60s/600s ni máximo3 reservas |
+| Reintento por fallo transitorio | Próximo despertar; sin bucle ni compensación de ticks perdidos |
+| Piloto activo | Ventana explícita hasta30min; vencimiento independiente del cron |
+
+15s es presupuesto propuesto, no rendimiento medido. Si cinco efectos no caben, se reduce la carga después de medir; no se prolonga la reserva por conveniencia. El límite debe aplicarse a la sentencia de entrada real del cron: no confiar solo en SET statement_timeout dentro de una función.
+
+El reloj PostgreSQL decide UTC, intervalo y vencimientos. La zona de la recurrencia conserva su significado actual. No hay catch-up ilimitado, ni recreación de ocurrencias canceladas, ni garantía de procesar cada fecha antes de vencer su ventana.
+
+## Objetos propuestos, todos cerrados
+
+1. Control global privado: enabled=false, pilot_expires_at, project guard y versión de configuración. No permite configurar funciones, SQL dinámico, destinos o URLs.
+2. Registro de organizaciones admitidas: org_id, ventana y estado de bloqueo operativo. Vacío por defecto. Ser propietario con delegación activa no incluye automáticamente a la organización.
+3. Posición global para elegir organizaciones admitidas en orden UUID y rotar. Avanza después de un resultado registrado, incluidos skip y fallo aislado. No reinicia la posición de reglas 7L-E.
+4. Journal por tick: UUID, slot UTC de minuto único por job, organización, actor/generación observados, operación/ciclo si existen, estado, código de resultado y tiempos del servidor. Sin lease_token, credenciales, contenido del informe ni datos personales en logs.
+5. Función privada de entrada sin argumentos de actor, org o comando. Ejecutable solo por el rol propietario del job. Sin RPC nueva accesible por PostgREST.
+
+Tablas con RLS y sin políticas/grants para anon/authenticated/service_role. Helpers con privilegio mínimo, search_path vacío y objetos cualificados. Preferir SECURITY INVOKER con el rol de ejecución existente; justificar y probar cualquier SECURITY DEFINER necesario. No crear un rol/login nuevo en esta preparación. El propietario del cron es un operador de infraestructura privilegiado; no se pretende aislarlo de postgres.
+
+No falsificar request.jwt.claims ni desactivar require_actor para llamar al escritor. Revisar las dependencias efectivas de identidad antes de implementar; si el camino interno requiere adaptación, conservar las comprobaciones de membresía vigentes y probar equivalencia con las RPC actuales.
+
+## Secuencia de cada despertar
+
+1. Tomar un advisory lock transaccional global no bloqueante, exclusivo de este job. Si otro ejecutor sigue activo, salir sin trabajo. La toma de ese lock no invierte el orden de bloqueos existente porque ninguna ruta web lo adquiere.
+2. Comprobar proyecto exacto y control global activo/no vencido. No habilitarlo si faltan objetos o configuración esperados. No acceder a Producción.
+3. Insertar/adquirir el journal del minuto. Un slot ya confirmado devuelve su resultado y no inicia otro ciclo. Tras rollback sin commit puede intentarse de nuevo; nunca inventar un nuevo slot para eludir deduplicación.
+4. Elegir una organización admitida usando el cursor global. Como máximo una. Releer su delegación, actor y generación, corte y fuentes actuales mediante el contrato existente.
+5. Si está bloqueada, sin autorización efectiva, dentro del intervalo o sin presupuesto, registrar skip y siguiente elegibilidad cuando pueda calcularse. La lectura preliminar solo evita carga; el escritor vuelve a validar de forma atómica.
+6. Si hay un ciclo running previo, no adquirir otro ni apropiarse de él. Registrar needs_attention y bloquear esa organización hasta resolver el ciclo por las rutas existentes. Incluso con reserva caducada no se lo salta. Primera versión no recupera automáticamente ciclos supervisados ni cambia de creador.
+7. En un subbloque transaccional: generar UUID de adquisición una vez y llamar al escritor delegado. Leer su plan durable; usar exactamente los UUID/comandos de los elementos, versión y token del ciclo. Materializar hasta el límite incluido en el plan, no seleccionar más candidatas.
+8. Completar mediante el escritor delegado; una página vacía también se completa. Guardar resultado del tick, referencias y avance global en la misma transacción. El cursor de reglas avanza solo según 7L-E.
+9. Ante excepción determinista, revertir el subbloque entero: ciclo, cursor de reglas, efectos y sus journals se revierten juntos. Registrar fuera de ese subbloque el código normalizado y bloquear la organización hasta revisión. No preservar una adquisición si uno de sus efectos falló.
+10. Ante deadlock/timeout de bloqueo u otro transitorio clasificado, revertir el trabajo y registrar retry_later, con máximo tres fallos consecutivos por organización antes de bloquear. Un aborto total de la sentencia no permite guardar ese diagnóstico: queda en cron.job_run_details y requiere monitorización independiente.
+
+La respuesta SQL perdida después de commit no exige repetir comandos desde memoria: se consulta el journal por slot. Si no se sabe si la transacción sigue ejecutándose, el lock y la unicidad del slot impiden otro trabajo concurrente. No identificar ausencia inmediata de recibo con fracaso definitivo.
+
+## Cortes, concurrencia y recuperación
+
+El corte por organización sigue compartiendo bloqueo con cada efecto. Una transacción periódica ya en curso puede confirmar antes de que el corte obtenga el bloqueo; cuando el corte confirma, ninguna ejecución posterior pasa con la generación anterior. Mostrar esta semántica, no prometer interrupción instantánea de SQL ya confirmado.
+
+Corte global: deshabilitar control privado y poner el job inactive; no cancelar automáticamente programaciones ya creadas. Un tick en curso puede terminar antes de que confirme el control global. Para incidente grave, la intervención de infraestructura sobre la sesión requiere un procedimiento separado; no prometer rollback de efectos previamente confirmados.
+
+Un resultado incierto no libera un ciclo running para avanzar. Resolver por recibo/estado actual y cierre seguro, conservar auditoría y después desbloquear explícitamente la organización. El desbloqueo no concede delegación ni vuelve a habilitar el job.
+
+Revocación de delegado, caducidad, organización inactiva o cambio de generación: sin nuevos efectos. Errores de contrato, fuente alterada, resolución desbordada, permisos y UUID con comando diferente: needs_attention. No reclasificarlos como página vacía ni reenviar comandos modificados.
+
+## Lectura e interfaz antes de activar
+
+Mantener recibos históricos con trigger_installed=false tal como se emitieron; no reescribirlos. Introducir una lectura de estado actual versionada separada: instalación del job, activo/inactivo, autorización efectiva, ventana piloto, último tick, próxima elegibilidad estimada y error/bloqueo. Instalado, habilitado y autorizado son estados distintos.
+
+Actualizar validadores, API, UI y ES/EN/FR antes de instalar el job: la lectura actual pasa a un contrato versionado que declara el estado real del disparador. Los recibos históricos conservan su formato; un cliente antiguo incompatible recibe un error de actualización requerida, nunca una lectura actual falsa con trigger_installed=false. Las acciones manuales no deben ignorar un ciclo periódico ni reutilizar sus UUID sin el estado actual. No mostrar completed como informe generado o entrega realizada.
+
+## Observabilidad y retención
+
+Cron ofrece historial de ejecución, no evidencia suficiente de éxito funcional. Conciliar tick, ciclo, visitas y recibos de materialización. Diferenciar idle, skipped, completed, retry_later, needs_attention y fallo de infraestructura.
+
+Alertas operativas mínimas: ausencia de ticks durante tres intervalos con job activo, fallo de entrada/timeout, bloqueo por organización y discrepancia journal/efectos. No añadir correo, webhook ni destinatarios en esta fase. Verificar que la monitorización detecta también fallos donde la transacción no pudo escribir journal.
+
+Un job por minuto produce hasta1440 entradas diarias de infraestructura, además del journal de dominio cuando corresponda. pg_cron no limpia automáticamente su historial. Medir tamaño y preparar después una política de retención autorizada; esta entrega no borra ni programa borrados de auditoría.
+
+## Plan de implementación y puertas
+
+| Entrega | Resultado verificable |
+|---|---|
+| 7L-F-A | Base privada, control apagado, allowlist vacía, journal/cursor global y reversión protegida; SQL y pruebas locales para revisión |
+| 7L-F-B | Ejecutor SQL atómico sin cron instalado: cuotas, concurrencia, fallos, rollback y deduplicación por slot |
+| 7L-F-C | Lectura/API/UI compatibles y controles de operación, auditoría y bloqueo |
+| 7L-F-D | Instalación de job inicialmente inactive, identidad real y timeout del scheduler comprobados |
+| Piloto | Autorización específica de activación temporal y delegación; primero página vacía, luego una candidata, fallo y recuperación, corte y limpieza |
+
+Aplicar cada SQL exacto solo después de la autorización correspondiente. Instalación no implica activación. Piloto futuro limitado a Test Limite Org Preview, hasta30min, máximo dos ciclos aceptados y una materialización total, independientemente de cuotas superiores; materialización crea solo una programación pendiente. Estos límites requieren contadores explícitos, no solo expiración. Preservar el job inactivo y controles deshabilitados al finalizar; pausar reglas y cancelar la programación de prueba sin borrar historia.
+
+## Pruebas de aceptación
+
+- Sin control/allowlist, caducidad, proyecto incorrecto y roles no autorizados: cero efectos.
+- Duplicado simultáneo de slot, dos slots concurrentes y fallo después de cada escritura: un solo commit o rollback íntegro.
+- Repetición después de respuesta perdida consulta el resultado del mismo tick.
+- Seis reglas con límite5:5→1→5; tres organizaciones con presupuesto de una por tick: rotación sin inanición, incluidos skips.
+- Intervalo300s y hora móvil exactos; cambio de generación, presupuesto diario UTC y corte concurrente.
+- Candidata inválida entre válidas: rollback de todo el ciclo, cursor de reglas sin avanzar y atención persistente.
+- Ciclo manual running/caducado: no robo, no nueva adquisición ni movimiento del cursor de reglas.
+- Timeout total y reinicio de conexión: rollback o commit conciliable por slot; alerta por ausencia de journal.
+- Página vacía completa; reglas desaparecidas y ninguna activa; misma ocurrencia cancelada no recreada.
+- Histórico y contrato anterior conservados; nueva lectura distingue instalación, activación y autorización.
+- Piloto real del cron: evidencia del rol ejecutor, límites efectivos de sentencia, corte y limpieza; no sustituirlo por una llamada manual.
+- Regresión de rutas manuales, productividad, GPS y Android cuando corresponda; sin cambio de despacho, informes o Producción.
+
+## Fuentes y siguiente acción
+
+Documentación oficial consultada el3 de diciembre de2026:
+- https://supabase.com/docs/guides/cron — ejecución SQL interna e historial.
+- https://supabase.com/docs/guides/cron/quickstart — nombres únicos/upsert, activación separada e historial sin limpieza automática.
+- https://supabase.com/docs/guides/functions/schedule-functions — alternativa HTTP/Edge, descartada para este alcance SQL.
+- https://supabase.com/changelog.md — índice consultado; sin adoptar actualizaciones SDK/CLI por esta entrega.
+
+Siguiente acción: preparar 7L-F-A localmente con SQL cerrado, reversión y pruebas. Este documento no es SQL aplicable ni autorización para instalar o activar el job.
+
