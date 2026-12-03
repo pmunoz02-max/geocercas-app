@@ -555,3 +555,5 @@ Limpieza con sesión real confirmada por lectura17:06:29Z: política14 deshabili
 2026-12-03 — 7L-F-C SQL aplicada y API/interfaz publicadas en Preview (migración20261203220225, commit918afd6). Controles remotos y datos intactos; piloto web autenticado pendiente por Chrome desconectado. No cron, delegación ni ejecución. Completar lectura con sesión real antes de cerrar C y avanzar a instalación inactiva7L-F-D. Ver GEOFIELD_AUTOMATION_STAGE7LFC_REVIEW.md.
 
 2026-12-03,17:17 America/Guayaquil — 7L-F-C cerrada: Chrome reconectado y piloto autenticado owner en Test Limite Org aprobado. Estado real leído e historial vacío confirmado. Solo lectura, sin cron, delegación ni ejecución. Siguiente7L-F-D: preparación de instalación inicialmente inactiva.
+
+2026-12-03 — 7L-F-D preparada: instalación inactiva atómica con pg_cron1.6.4, lectura endurecida de metadatos, reversión protegida.57 controles SQL y contratos JS aprobados; pruebas reales de scheduler solo locales sin red. SQL NO aplicado, sin job ni activación en Preview. Pendiente autorización del archivo exacto GEOFIELD_AUTOMATION_STAGE7LFD_REVIEW.sql. Ver GEOFIELD_AUTOMATION_STAGE7LFD_REVIEW.md.
