@@ -1,6 +1,6 @@
 # 7L-F-C — Lectura, operación y recuperación
 
-2026-12-03, America/Guayaquil. Implementación local preparada exclusivamente para Preview mujwsfhkocsuuahlrssn. SQL NO aplicado; API/interfaz todavía NO publicadas. No hay instalación de cron, habilitación, nueva delegación ni ejecución remota.
+2026-12-03, America/Guayaquil. SQL autorizado aplicado y API/interfaz publicadas exclusivamente en Preview mujwsfhkocsuuahlrssn. Verificación remota aprobada; piloto web autenticado pendiente por desconexión de Chrome. Sin instalación/activación de cron, nueva delegación ni ejecución remota.
 
 ## Comportamiento preparado
 
@@ -60,3 +60,11 @@ SHA256: **d4b165258723d3eea5eeb5d2a42be0123583648ce95a88a4b28f30b2f1f2de0d**.
 Después de autorización exacta: verificar proyecto y huellas, registrar/aplicar solo esta migración en Preview, ejecutar remote-readonly-checks.sql y denegaciones revertidas, publicar API/interfaz en Preview y completar un piloto autenticado exclusivamente de lectura con la sesión existente. No generar ticks artificiales en Preview para que haya historial. El historial vacío es un resultado válido del estado actual.
 
 Reversión restaura los dos helpers anteriores y retira únicamente la RPC/helpers de lectura; conserva tablas, configuración y auditoría. Rechaza un programador instalado para no restaurar flags falsos. No instala, habilita ni borra cron. Producción y GPS/Android sin cambios.
+
+## Aplicación y publicación verificadas
+
+El SQL exacto autorizado se aplicó como migración 20261203220225_automation_stage7lfc_preview. API y panel publicados en commit 918afd62beec428de2b33197143ce65cb9fe28b1, despliegue Vercel success. Lecturas remotas status/history pasan los contratos compartidos; ocho accesos indebidos denegados en transacciones revertidas. HTTP público: anónimo401, POST405 y runtime403, todos privados/no-store. Sin avisos nuevos de seguridad.
+
+Datos y configuración intactos: cinco tablas privadas vacías, cero ciclos running; solicitudes9/programaciones12/ocurrencias5/ejecuciones4. Política14 deshabilitada, sin delegado. Huella de funciones ajenas conservada ffaba88122887069c5acc8c34b0f1f77. Evidencia detallada: outputs/GEOFIELD_AUTOMATION_STAGE7LFC_APPLIED.json y LIVE_CONTRACT.json en el workspace.
+
+Pendiente: piloto HTTP/UI con sesión real. Chrome no está disponible en el inventario de Codex; no se sustituye este piloto por las lecturas SQL service-role ni por pruebas visuales sintéticas. No existen ticks reales y no se generaron para poblar historial. Recuperación positiva por tick sigue acreditada solo localmente. Tras reconectar Chrome, consultar estado e historial de Test Limite Org sin escrituras. Después: 7L-F-D, instalación inicialmente inactiva y verificación del programador; no activarlo en esta entrega.
