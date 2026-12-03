@@ -1,0 +1,37 @@
+# 7L-D — Configuración, límites y corte de emergencia
+
+2026-12-02, America/Guayaquil. Exclusivamente Preview mujwsfhkocsuuahlrssn. El piloto positivo 7L-C y la recuperación tras caducidad están verificados. Esta etapa prepara ejecución delegada limitada a materializar; habilitar una regla no despacha ni genera archivos.
+
+## Entregas y puertas
+
+1. **7L-D-A:** base SQL cerrada de configuración y auditoría. Dos tablas con RLS sin políticas/grants directos; helpers privados. SQL exacto, reversión protegida y pruebas locales antes de pedir su aplicación. No modifica las RPC 7L-B ni el piloto supervisado 7L-C.
+2. **7L-D-B:** escritura idempotente y recuperación de configuración, lectura autenticada, integración atómica del corte y presupuestos en la futura admisión/efectos delegados. Propietario configura, asigna/renueva delegación, habilita y restablece; administrador vigente puede activar el corte. Validar permisos actuales antes de recuperar recibos. Una bandera guardada por 7L-D-A no constituye todavía un corte operativo.
+3. **7L-D-C:** HTTP/interfaz ES/EN/FR, revisión/confirmación, conflictos por versión y piloto autenticado; estado actual separado del recibo histórico. Probar revocación, agotamiento de límites, corte concurrente, reinicio y recuperación antes de afirmar disponibilidad del trabajador.
+4. **Disparador de Preview separado:** solo con revisión y autorización explícita posteriores. Exige equidad entre páginas y recuperación durable sin saltar comandos inciertos; no instalar cron al terminar A/B/C. Despacho, informes y distribución continúan separados.
+
+## Política propuesta
+
+Sin fila equivale a ejecución periódica desactivada; no se inicializan todas las organizaciones ni se hereda permiso de otra. La primera fila nace desactivada, sin corte activo ni delegado. Las cantidades tienen límites de base de datos y no aceptan valores ilimitados.
+
+| Parámetro | Inicial | Rango |
+|---|---:|---:|
+| Intervalo mínimo entre ciclos aceptados | 300 s | 300–3600 s |
+| Ciclos por hora móvil del servidor | 6 | 1–12 |
+| Candidatas por ciclo | 5 | 1–5 |
+| Materializaciones por día UTC | 100 | 1–100 |
+
+Delegado explícito de la misma organización, vigente como owner/admin en ambos catálogos de membresía. Caducidad obligatoria mayor al reloj del servidor y como máximo 30 días al asignar/renovar/habilitar. No hay creación de cuenta técnica, credenciales ni concesiones automáticas. La API futura debe exigir confirmación explícita del propietario para la delegación y activación. Revocación, organización suspendida o caducidad impiden nuevo trabajo aunque una bandera siga habilitada.
+
+Cambiar delegado, caducidad o límites exige que la configuración ya esté desactivada y continúe así en esa escritura. Activar es una segunda operación. El administrador solo puede pasar a corte activo y ejecución desactivada, manteniendo los demás parámetros. El corte se enclava: un propietario lo limpia en una escritura que permanece desactivada y habilita en otra. Motivo obligatorio de 1–240 caracteres sin espacios exteriores. Cada escritura aceptada incrementa exactamente una versión y conserva snapshot exacto, actor y hora del servidor; la versión sirve como generación para invalidar autorizaciones antiguas incluso si se apaga y vuelve a encender.
+
+## Contrato de integración obligatorio para 7L-D-B
+
+Antes de cada admisión o efecto delegado: permisos actuales, fila de política bloqueada, versión/generación, delegado, caducidad y corte, además del bloqueo de ciclo y su token. Mantener un orden único de bloqueos; no comprobar el corte en una petición anterior y luego escribir sin protección. Un efecto ya confirmado puede recuperarse por GET sin volver a consumir presupuesto; los comandos pendientes conservan UUID y recibo. Una reserva de una generación anterior no recupera autorización tras desactivar/reactivar.
+
+El corte debe serializar con el efecto: si el efecto confirma primero queda en el historial; cuando confirma el corte ningún efecto delegado posterior puede pasar con la configuración anterior. No promete abortar una transacción ya confirmada ni cancelar programaciones existentes. Lectura, recuperación de recibos y cierre seguro deben seguir disponibles. El alcance previsto es la ejecución delegada; cualquier cambio del comportamiento manual de 7L-C debe ser explícito y probado.
+
+Adquisiciones aceptadas consumen el límite de hora aunque el ciclo esté vacío o después se detenga; replay/reclaim no cuentan como otro ciclo. Materializaciones confirmadas consumen el día UTC del servidor una vez; fallos revertidos y replay no duplican consumo. El control y el registro del efecto deben compartir transacción y bloqueo por organización. No basta con contadores del navegador ni con leer un contador antes de tomar el bloqueo. La selección debe respetar el máximo de candidatas y resolver la equidad entre páginas antes de ejecución periódica; la base A aún no implementa estos contadores ni el recorrido.
+
+## Estado
+
+7L-D-A autorizada/aplicada el2 de diciembre de2026 en Preview, migration20261203023502.109 controles PostgreSQL17.12 locales sin red conservados. Verificación remota de transiciones/auditoría y30 denegaciones revertida completa; nuevas tablas0/0, datos y funciones anteriores intactos. Dos INFO RLS sin políticas intencionales. Siguiente7L-D-B RPC idempotentes y aplicación atómica de política/presupuestos. No hay RPC pública, trabajador ni disparador nuevo. Producción, facturación y Android/GPS quedan fuera. Ver GEOFIELD_AUTOMATION_STAGE7LDA_REVIEW.md y outputs/GEOFIELD_AUTOMATION_STAGE7LDA_APPLIED.json.
