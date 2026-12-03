@@ -1,6 +1,6 @@
 # 7L-F-B — Ejecutor transaccional privado
 
-2026-12-03, America/Guayaquil. Preparado para Preview mujwsfhkocsuuahlrssn. SQL NO aplicado. Sin cron, endpoint HTTP, configuración inicial, organizaciones admitidas ni nueva delegación.
+2026-12-03, America/Guayaquil. SQL autorizado, aplicado y verificado en Preview mujwsfhkocsuuahlrssn; ver cierre al final. Sin cron, endpoint HTTP, configuración inicial, organizaciones admitidas ni nueva delegación.
 
 ## Resultado y alcance
 
@@ -74,3 +74,7 @@ La reversión rechaza cualquier configuración o historial y restaura A y sus ga
 Siguiente7L-F-C: lectura e interfaz de operación y recuperación compatibles. Después7L-F-D, instalación inactiva y prueba del rol/timeout reales, antes del piloto temporal autorizado. Producción permanece fuera.
 
 Referencias oficiales consultadas: https://www.postgresql.org/docs/17/functions-info.html y https://www.postgresql.org/docs/17/runtime-config-client.html.
+
+## Cierre de aplicación
+
+2026-12-03 — 7L-F-B exacta autorizada/aplicada exclusivamente Preview, migración20261203175028_automation_stage7lfb_preview.sql, SHA256b86205ad95cedca9b401eb8ef2dde1e2eb1fe8d76dd78a88e6c80fd514833335. Verificación remota de solo lectura aprobada: nueve funciones privadas invoker cerradas;84 intentos reales de API sobre tablas/funciones denegados en transacción revertida. Cinco tablas privadas vacías; política14 deshabilitada sin delegado y cero running. Solicitudes9/programaciones12/ocurrencias5/ejecuciones4 y hashes de datos intactos; huella de funciones ajenas a las cuatro sustituciones0196123989f28b8110a5f91e94387c6b conservada. Sin avisos nuevos de seguridad.68 pruebas locales conservadas. No se ejecutó un ciclo remoto, no se concedió delegación ni se instaló cron. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7LFB_APPLIED.json. Siguiente7L-F-C: lectura e interfaz de operación/recuperación; Producción sin cambios.
