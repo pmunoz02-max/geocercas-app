@@ -1,6 +1,6 @@
 # 7L-E — Equidad entre páginas delegadas
 
-2026-12-03, America/Guayaquil. Preparación exclusivamente para Supabase Preview `mujwsfhkocsuuahlrssn`. SQL autorizado, aplicado y verificado en Preview; ver el cierre al final. El piloto web de rotación sigue pendiente. El disparador periódico continúa fuera del alcance.
+2026-12-03, America/Guayaquil. Exclusivamente Supabase Preview `mujwsfhkocsuuahlrssn`. SQL autorizado, aplicado y verificado; piloto web de rotación y recuperación completado con limpieza confirmada. Ver cierre final. El disparador periódico continúa fuera del alcance.
 
 ## Problema y comportamiento propuesto
 
@@ -61,4 +61,10 @@ El primer intento de detener cruzó el vencimiento de reserva: conflicto, GET si
 
 Antes de la segunda admisión, la revisión automática del navegador no pudo completarse por límite de uso; después se desconectó Chrome. No se cambió a otra vía de escritura para saltar el bloqueo. La delegación caducó; al reconectarse se realizó solo limpieza: deshabilitar2661901a-4a1d-42b2-9ffe-0f56e41d6daa, retirar delegado y restaurar límitesfc078a76-3391-40ca-bd4a-6ea15c1dffb7. Las seis reglas quedaron pausadas v3. Comprobación16:49:45Z: política10 deshabilitada sin delegado/vencimiento, límites300/1/1/1, cero reglas activas y ciclos running; visitas1. Ocurrencias5/programaciones12/solicitudes9/ejecuciones4 y sus hashes originales intactos.
 
-Evidencia: outputs/GEOFIELD_AUTOMATION_STAGE7LE_PILOT_PROGRESS.json y GEOFIELD_AUTOMATION_STAGE7LE_PILOT_CLEANUP.json. Recuperación web y avance único confirmados; segunda página y vuelta al inicio NO comprobadas con sesión real. Quedan dos ciclos nuevos del piloto, con nueva concesión temporal explícita si se retoma. Las reglas existentes sirven para observar también páginas sin candidatas; su horario de prueba de11:30 ya pasó. Sin cron ni Producción.
+Evidencia histórica de la interrupción: outputs/GEOFIELD_AUTOMATION_STAGE7LE_PILOT_PROGRESS.json y GEOFIELD_AUTOMATION_STAGE7LE_PILOT_CLEANUP.json. En ese momento faltaban segunda página y vuelta. Se completaron después con nueva confirmación temporal, como consta a continuación.
+
+## Piloto completado y limpieza final
+
+2026-12-03 — Piloto autenticado 7L-E completado y limpiado. Tras nueva confirmación temporal se reactivaron las mismas seis reglas, política11/12, vencimiento17:22Z. Segunda adquisición d7178fe1-b0c7-4514-8b7b-cc48d0399c42 visitó solo la sexta regla; GET recuperó el recibo tras cerrar/reabrir pestaña. Tercera adquisición57c65c13-7c18-4d2f-853f-36dbbeae2af1 volvió a las primeras cinco, respetando el intervalo300s. Journal revisiones1/2/3, reglas examinadas5→1→5, seis UUID únicos y continuidad entre generaciones8 y12. Candidatas5/0/0: las últimas páginas vacías se deben al horario pasado y también avanzan. Primer ciclo detenido por lease_expired; otros dos completados v2, un intento de reserva cada uno. Ninguna materialización, despacho ni informe.
+
+Limpieza con sesión real confirmada por lectura17:06:29Z: política14 deshabilitada, delegado/vencimientoNULL, límites300/1/1/1; seis reglas piloto pausadas v5, demás reglas sin cambios y cero running. Ciclos6 totales; ocurrencias5/programaciones12/solicitudes9/ejecuciones4 y sus hashes originales intactos. Cursor revision3 conservado para auditoría. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7LE_PILOT_COMPLETED.json. Queda cerrada la puerta de equidad y recuperación. Siguiente: diseñar por separado el disparador periódico con autenticación, límites y parada ante comandos inciertos; aún no está instalado. Producción sin cambios.
