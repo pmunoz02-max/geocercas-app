@@ -37,3 +37,13 @@ Secuencia preparada para el piloto, una vez confirmada una ventana aún vigente:
 6. Verificar que no aumentaron solicitudes ni ejecuciones y que los datos anteriores se conservan. Registrar por separado las comprobaciones realmente observadas y las que sigan pendientes; cerrar el piloto solo con evidencia positiva y limpieza verificadas.
 
 La siguiente puerta del plan sigue siendo la equidad entre páginas y la recuperación durable antes de proponer un disparador separado. Este piloto no autoriza instalarlo ni activar ejecución periódica.
+
+## Cierre del piloto autenticado 7L-D-C — 2026-12-03
+
+Piloto positivo completado con sesión owner real en Test Limite Org de Preview, dentro de la nueva ventana confirmada hasta 10:30 America/Guayaquil (15:30 UTC). Regla nueva b09c053a-b44b-43f8-983e-5e5e0e7b53dc para hoy 10:00, ventana60min. La regla anterior de08:45 se mantuvo pausada; no se reutilizó una fecha pasada.
+
+Configuración guardada v2 y habilitada v3 con límites300s/1ciclo-hora/1candidata/1materialización-día. Ciclo8d98a1d8-caed-4d21-9e38-c1464238d3e0 completado v2, reserva1, tres operaciones con un envío cada una: adquirir3c64af86-311e-46fb-bdf8-7b3a502f07f2, materializar33dcdef1-0f88-4d9e-b014-73d403a27dfb y completar2b8c0274-a8b5-4882-958d-2a2232a511b7. Una ocurrencia0056c4ab-d0fa-4eae-8e21-511bf56f889d y programacióne8c65872-dbd3-439c-9e08-b15686ede374. Cierre registrado14:15:17.194834Z antes de caducar la reserva14:15:17.893546Z. Se cerró y reabrió la pestaña; el comando y recibo completado persistieron y su recuperación por GET mantuvo un único envío.
+
+Corte de emergencia v4 observado en estado actual con permiso no vigente. Limpieza: corte limpiado v5 sin habilitar; delegado/vencimiento retirados v6; regla pausada v3; programación cancelada v2 y dispatched_job_id nulo. Verificación remota14:19:59Z: configuración/eventos/journal6/6/6 (versiones/eventos/journal), vínculos delegados1, ciclos3, ocurrencias5, programaciones12, solicitudes9 y ejecuciones4. Las huellas de solicitudes y conjuntos anteriores de programaciones/ocurrencias coinciden con la línea base. Sin despacho, informes, trabajador, cron ni cambios de Producción.
+
+Evidencia final: outputs/GEOFIELD_AUTOMATION_STAGE7LDC_PILOT_COMPLETED.json. El corte concurrente y el agotamiento de cuotas conservan evidencia PostgreSQL local previa; este piloto web no los vuelve a acreditar como escenarios concurrentes autenticados. El piloto positivo y su limpieza quedan cerrados; cualquier disparador periódico requiere resolver equidad entre páginas y una revisión/autorización posterior separada.
