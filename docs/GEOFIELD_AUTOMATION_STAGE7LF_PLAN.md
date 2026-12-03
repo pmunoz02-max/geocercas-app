@@ -124,5 +124,5 @@ Documentación oficial consultada el3 de diciembre de2026:
 - https://supabase.com/docs/guides/functions/schedule-functions — alternativa HTTP/Edge, descartada para este alcance SQL.
 - https://supabase.com/changelog.md — índice consultado; sin adoptar actualizaciones SDK/CLI por esta entrega.
 
-Siguiente acción: preparar 7L-F-A localmente con SQL cerrado, reversión y pruebas. Este documento no es SQL aplicable ni autorización para instalar o activar el job.
+7L-F-A preparada el3 de diciembre: cinco tablas privadas vacías, seis helpers invoker cerrados, activación/admisión/ejecución bloqueadas por la base, reversión que rechaza historial.126 controles SQL y4 de integración aprobados en PostgreSQL17.12 sin red. SQL NO aplicado; ver GEOFIELD_AUTOMATION_STAGE7LFA_REVIEW.md y outputs/GEOFIELD_AUTOMATION_STAGE7LFA_REVIEW.sql. Siguiente puerta: autorización del archivo exacto para Preview. No instala ni activa el job.
 
