@@ -1,6 +1,6 @@
 # 7L-F-C — Lectura, operación y recuperación
 
-2026-12-03, America/Guayaquil. SQL autorizado aplicado y API/interfaz publicadas exclusivamente en Preview mujwsfhkocsuuahlrssn. Verificación remota aprobada; piloto web autenticado pendiente por desconexión de Chrome. Sin instalación/activación de cron, nueva delegación ni ejecución remota.
+2026-12-03, America/Guayaquil. SQL autorizado aplicado y API/interfaz publicadas exclusivamente en Preview mujwsfhkocsuuahlrssn. Verificación remota y piloto web autenticado de lectura aprobados. Sin instalación/activación de cron, nueva delegación ni ejecución remota.
 
 ## Comportamiento preparado
 
@@ -67,4 +67,6 @@ El SQL exacto autorizado se aplicó como migración 20261203220225_automation_st
 
 Datos y configuración intactos: cinco tablas privadas vacías, cero ciclos running; solicitudes9/programaciones12/ocurrencias5/ejecuciones4. Política14 deshabilitada, sin delegado. Huella de funciones ajenas conservada ffaba88122887069c5acc8c34b0f1f77. Evidencia detallada: outputs/GEOFIELD_AUTOMATION_STAGE7LFC_APPLIED.json y LIVE_CONTRACT.json en el workspace.
 
-Pendiente: piloto HTTP/UI con sesión real. Chrome no está disponible en el inventario de Codex; no se sustituye este piloto por las lecturas SQL service-role ni por pruebas visuales sintéticas. No existen ticks reales y no se generaron para poblar historial. Recuperación positiva por tick sigue acreditada solo localmente. Tras reconectar Chrome, consultar estado e historial de Test Limite Org sin escrituras. Después: 7L-F-D, instalación inicialmente inactiva y verificación del programador; no activarlo en esta entrega.
+Piloto autenticado completado el3 de diciembre de2026 con Chrome y sesión propietaria en Test Limite Org (5500b0ab-fa37-4232-89ae-31d70ccc56a9). Estado consultado17:17:03 y corte de historial17:17:12, America/Guayaquil. Ejecutor instalado; programador no instalado/activo/válido; permiso global, admisión, delegación, presupuesto y controles de entrada deshabilitados. Historial: no hay ejecuciones registradas. Solo consultas, sin escrituras. Evidencia GEOFIELD_AUTOMATION_STAGE7LFC_WEB_PILOT.json. No se generaron ticks artificiales; recuperación positiva por tick sigue acreditada solo localmente.
+
+7L-F-C cerrada. Siguiente:7L-F-D, preparar instalación inicialmente inactiva y verificación del programador. La activación y ejecución real requieren su propia puerta; no se realizaron en esta entrega.
