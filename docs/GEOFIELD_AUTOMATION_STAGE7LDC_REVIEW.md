@@ -20,3 +20,20 @@ Corrección durante revisión: habilitar exige que cuenta, vencimiento y límite
 Runtimeee4ff4ea21e9d0b4b1bb0400b9457137cda1bd26 /Vercel success publicado. GET/POST sin credenciales401, PUT405, todos no-store/private. Sesión owner real en Test Limite Org: lectura actual autorizada y creación de configuración desactivada v1 confirmadas (operación13bec285-5e44-459a-86f6-4db204cd81bd). Regla de pruebae456b080-097a-4c7c-824e-62eeb9f861ea creada en pausa para03/12/2026 08:45 America/Guayaquil. Revisión ES/EN/FR y validación de formulario incompleto observadas en navegador; distribución visual inspeccionada.
 La delegación está preparada pero NO guardada ni habilitada: cuenta propietaria actual, vencimiento03/12/2026 04:30 UTC (02/12 23:30 Guayaquil), límites300s/1ciclo-hora/1candidata/1efecto-día. Se solicitó confirmación explícita al conceder la delegación conforme a la política del navegador. Pendiente respuesta; no ejecutar esta parte por silencio. No se inspeccionaron credenciales, cookies ni almacenamiento interno del navegador.
 Estado remoto observado: configuración/eventos/journal1/1/1, vínculos delegados0, ciclos2, ocurrencias4, programaciones11, solicitudes9 y ejecuciones4; hashes de los tres conjuntos de datos conservados. Sin ciclo delegado ni efecto web todavía. Al confirmar: habilitar el permiso acotado, activar la regla preparada, ejecutar candidata/corte/recuperación y limpiar con regla pausada, programación cancelada y delegación retirada. Si el vencimiento propuesto pasa antes de la respuesta, revisar el nuevo plazo con el usuario. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7LDC_PILOT.json. No marcar cerrado el piloto positivo.
+
+## Reanudación — 2026-12-03
+
+La confirmación de la ventana anterior no se ejecutó antes de su vencimiento (02/12 23:30 America/Guayaquil). No se amplía automáticamente. Nueva revisión preparada, sin enviar, operación `753a2732-d219-4af6-873a-76f9e915676c`: mismo delegado y límites, vencimiento propuesto 03/12 08:00 America/Guayaquil (`2026-12-03T13:00Z`). Pendiente confirmación de esa nueva duración. «Avanza en lo que puedas» permite continuar las verificaciones y documentación, no equivale a confirmar esa ampliación.
+
+Lectura remota del 03/12 a las 11:55:27 UTC: configuración v1 deshabilitada, corte inactivo, delegado y vencimiento nulos, cero ciclos delegados; eventos y operaciones de configuración 1/1. No se hizo ninguna escritura remota durante esta reanudación. La revisión no enviada no constituye una concesión.
+
+Secuencia preparada para el piloto, una vez confirmada una ventana aún vigente:
+
+1. Consultar configuración actual y comprobar cuenta, organización, versión y vencimiento. Reutilizar la regla preparada `e456b080-097a-4c7c-824e-62eeb9f861ea`; no crear otra. Si su fecha deja de ser futura, preparar otro alcance antes de activarla.
+2. Guardar delegado/límites y habilitar en operaciones separadas, cada una con revisión y recibo. Conservar los UUID; ante resultado incierto consultar el recibo antes de volver a enviar.
+3. Activar la regla y preparar un ciclo delegado de una candidata. Materializar y completar dentro de la reserva; no intercalar cambios de configuración durante la reserva de 60 segundos.
+4. Comprobar recuperación del recibo tras reabrir la pestaña. Activar el corte y verificar que el permiso deja de estar vigente. Distinguir esta comprobación web de las pruebas concurrentes PostgreSQL ya realizadas.
+5. Pausar la regla, cancelar exclusivamente la programación nueva sin despacharla, limpiar el corte manteniendo deshabilitado y retirar delegado/vencimiento. Consultar de nuevo el estado final y conservar los identificadores y recibos.
+6. Verificar que no aumentaron solicitudes ni ejecuciones y que los datos anteriores se conservan. Registrar por separado las comprobaciones realmente observadas y las que sigan pendientes; cerrar el piloto solo con evidencia positiva y limpieza verificadas.
+
+La siguiente puerta del plan sigue siendo la equidad entre páginas y la recuperación durable antes de proponer un disparador separado. Este piloto no autoriza instalarlo ni activar ejecución periódica.
