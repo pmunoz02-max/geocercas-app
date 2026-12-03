@@ -1,0 +1,44 @@
+# 7L-E — Equidad entre páginas delegadas
+
+2026-12-03, America/Guayaquil. Preparación exclusivamente para Supabase Preview `mujwsfhkocsuuahlrssn`. SQL no aplicado. El disparador periódico continúa fuera del alcance.
+
+## Problema y comportamiento propuesto
+
+El núcleo 7L-D-B adquiere siempre con cursor nulo. Con más reglas activas que el límite de una página, los ciclos vuelven a examinar las primeras reglas y pueden relegar indefinidamente las posteriores, aunque las primeras no tengan candidatas.
+
+7L-E conserva por organización el último UUID examinado y una revisión monotónica. Cada adquisición delegada nueva empieza después de ese UUID con un horizonte fresco. Al terminar la última página vuelve al inicio. Si todas las reglas superiores desaparecieron de la lista activa, hace una única consulta adicional al inicio. No recorre todas las páginas en una petición: cada consulta examina como máximo el límite vigente de 1–5 reglas; el retorno del ciclo sigue conteniendo una sola página.
+
+Las páginas vacías, fuentes desactualizadas y ocurrencias ya materializadas cuentan como visitas. Un grupo estable de N reglas se visita completamente en ceil(N/L) adquisiciones aceptadas desde el inicio de un recorrido, con límite L estable. No es una garantía de tiempo: cuotas, pausas, cambios de reglas, corte, caducidad y fallos pueden detener el recorrido. Tampoco garantiza materializar todas las ocurrencias: la ventana futura, el presupuesto y la revisión de cada efecto siguen siendo obligatorios. Una configuración de baja frecuencia puede ser insuficiente para atender todas las fechas antes de que pasen.
+
+El cursor pertenece a la organización; cambiar delegado o generación no lo reinicia. No conserva el horizonte vencido de un cursor del navegador. La selección y los recibos existentes mantienen su contrato estricto y su orden dentro de la página; no se afirma un orden global por fecha. La navegación manual y el coordinador manual conservan su comportamiento.
+
+## Atomicidad y seguridad
+
+Dos tablas cerradas: `operation_automation_page_positions` para la posición actual y `operation_automation_page_turns` para cada visita inmutable, vinculada al ciclo delegado y su generación. La visita registra revisión, cursor anterior/siguiente y reglas examinadas. RLS activada sin políticas ni acceso directo para anon/authenticated/service_role. Cuatro helpers privados SECURITY INVOKER con search_path vacío y EXECUTE revocado a los roles de API.
+
+Solo se sustituye el núcleo privado `write_cycle_core`. La lectura de posición ocurre bajo el bloqueo de política que ya mantiene el escritor delegado. La visita y posición se escriben después de insertar el recibo de adquisición, dentro de la misma transacción y del plazo de reserva. Fallar el plan, journal, validación de política o reserva revierte adquisición y cursor juntos. No se añaden RPC públicas ni se cambia la configuración de permisos.
+
+El replay devuelve el recibo previo antes de alcanzar el avance. GET, reclaim, materialización, completar y detener no mueven el cursor. Un ciclo running sigue bloqueando nuevas adquisiciones: el recorrido no salta una operación incierta para seguir trabajando. Los UUID de sus elementos y el plan permanecen congelados. Detener exige la operación explícita ya existente; el cursor no certifica que los elementos pendientes hayan sido materializados.
+
+Se conservan los rechazos por desbordamiento de resolución/candidatas: un error no descarta slots silenciosamente ni adelanta la página. El futuro disparador necesitará detener y presentar ese error para revisión; no debe convertirlo en un bucle de reintentos. La equidad no autoriza ignorar esos bloqueos.
+
+## Validación local
+
+- PostgreSQL17.12 real en contenedor sin red: **76 controles aprobados**, con dependencias sintéticas y envejecimiento explícito solo en fixtures locales. Nueve reglas, páginas de dos, vuelta completa sin repetición, página final parcial, páginas vacías e inelegibles, cambio de delegado/generación/límite, cola pausada, cero reglas y regla nueva.
+- Concurrencia real: dos sesiones con el mismo UUID recuperan el mismo recibo y una sola visita; dos UUID distintos no crean dos ciclos. Fallo de journal revierte todo el avance. Corte, permisos y generación inválida no mueven posición.
+- DML y lectura directa denegados en ambos objetos para los tres roles de API; historial congelado, retroceso de revisión rechazado, truncado conjunto bloqueado y reversión con historial rechazada. Reversión vacía restaura exactamente las funciones anteriores y admite reaplicación.
+- **14 selecciones PostgreSQL** aceptadas por el validador JavaScript actual sin modificar su contrato. **198 pruebas de regresión** aprobadas en seis suites. Una prueba existente dependía de la fecha real después de caducar su fixture: se fijó su reloj y se añadió rechazo explícito de delegación caducada. No hay cambios de código de producto web.
+
+Evidencia: `outputs/GEOFIELD_AUTOMATION_STAGE7LE_SQL_TESTS.json`, `GEOFIELD_AUTOMATION_STAGE7LE_CONTRACTS.json`, `GEOFIELD_AUTOMATION_STAGE7LE_REGRESSION.json` y `GEOFIELD_AUTOMATION_STAGE7LE_REVIEW.json`. Generador reproducible, SQL estático y reversión en `supabase/preview-releases/automation-stage7le/`.
+
+## Aplicación y reversión pendientes
+
+Archivo para revisar: `outputs/GEOFIELD_AUTOMATION_STAGE7LE_REVIEW.sql`; SHA256 en el JSON de revisión. Antes de aplicarlo: comprobar proyecto exacto y núcleo previo MD5 `2985649561bc3ffca5db8de480345413`; detenerse ante divergencia. Lectura remota de preparación: objetos nuevos ausentes, política v6 deshabilitada, ciclos3/ocurrencias5/programaciones12/solicitudes9/ejecuciones4. No se escribió en Preview.
+
+Después de autorización del archivo exacto: registrar migración y comprobar objetos, permisos, núcleo, datos anteriores y regresión remota revertida. No inicializar posiciones ni conceder delegación automáticamente. El piloto con sesión real requerirá un alcance temporal vigente y separado si necesita habilitar acceso.
+
+La reversión vacía restaura el núcleo anterior y elimina los objetos nuevos, sin CASCADE. Rechaza cualquier visita o posición existente; con historial se necesita una reparación posterior que conserve la auditoría, no borrarla para permitir rollback.
+
+Siguiente puerta: validar en Preview la rotación aplicada y la recuperación durable; diseñar después, por separado, el disparador con parada ante comandos inciertos y errores. No hay cron, trabajador, despacho, informes, credenciales, cambios Android/GPS, facturación ni Producción.
+
+Referencias de revisión: [bloqueos PostgreSQL](https://www.postgresql.org/docs/17/explicit-locking.html) y [RLS de Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security). La evidencia del cambio procede de las pruebas locales y lecturas indicadas.
