@@ -7,6 +7,7 @@
 export const config = { api: { bodyParser: { sizeLimit: "3mb" } } };
 
 const ROUTES = new Set([
+  "automation-policy",
   "automation-cycles",
   "automation-occurrence-candidates",
   "automation-recurrences",
@@ -38,6 +39,8 @@ const ROUTES = new Set([
 
 async function loadHandler(route) {
   switch (route) {
+    case "automation-policy":
+      return (await import("../../server/automation/policy-api.js")).default;
     case "automation-cycles":
       return (await import("../../server/automation/cycle-api.js")).default;
     case "automation-recurrences":
