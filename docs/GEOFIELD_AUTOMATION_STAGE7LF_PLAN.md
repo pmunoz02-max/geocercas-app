@@ -124,5 +124,5 @@ Documentación oficial consultada el3 de diciembre de2026:
 - https://supabase.com/docs/guides/functions/schedule-functions — alternativa HTTP/Edge, descartada para este alcance SQL.
 - https://supabase.com/changelog.md — índice consultado; sin adoptar actualizaciones SDK/CLI por esta entrega.
 
-7L-F-A preparada el3 de diciembre: cinco tablas privadas vacías, seis helpers invoker cerrados, activación/admisión/ejecución bloqueadas por la base, reversión que rechaza historial.126 controles SQL y4 de integración aprobados en PostgreSQL17.12 sin red. SQL NO aplicado; ver GEOFIELD_AUTOMATION_STAGE7LFA_REVIEW.md y outputs/GEOFIELD_AUTOMATION_STAGE7LFA_REVIEW.sql. Siguiente puerta: autorización del archivo exacto para Preview. No instala ni activa el job.
+7L-F-A autorizada/aplicada y verificada el3 de diciembre en Preview, migración20261203172513. Cinco tablas privadas vacías, seis helpers cerrados,75 denegaciones remotas y prueba de auditoría/activación revertidas;130 controles locales conservados. Configuración y hashes anteriores intactos. Sin ejecutor ni cron. Ver GEOFIELD_AUTOMATION_STAGE7LFA_REVIEW.md y outputs/GEOFIELD_AUTOMATION_STAGE7LFA_APPLIED.json. Siguiente7L-F-B: ejecutor transaccional sin instalar cron.
 

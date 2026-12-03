@@ -1,5 +1,7 @@
 # GeoField Operations: documento maestro
 
+2026-12-03 — 7L-F-A exacta autorizada/aplicada exclusivamente en Preview, migración20261203172513_automation_stage7lfa_preview.sql, SHA256b579548bf9e88b4f548abbd7b82923909219613ba8e58b06b6a9bca40abd4f23. Cinco tablas privadas vacías, seis helpers invoker cerrados y cero grants de API verificados;75 intentos remotos reales denegados y prueba de auditoría/activación bloqueada revertidos completamente. Política14 deshabilitada sin delegado y cero running; solicitudes9/programaciones12/ocurrencias5/ejecuciones4, hashes previos de datos y funciones intactos. Cinco INFO RLS sin políticas intencionales para tablas internas cerradas.130 controles locales conservados. Sin ejecutor, cron ni Producción. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7LFA_APPLIED.json. Siguiente7L-F-B: ejecutor transaccional y límites sin instalar cron.
+
 2026-12-03 — Siguiente puerta7L-F-A preparada: cinco tablas privadas vacías y seis helpers invoker para control, admisión, auditoría, ticks y cursor global; activación y ejecución prohibidas hasta el ejecutor.126 pruebas SQL locales y4 de integración PostgreSQL17.12 aprobadas. SQL NO aplicado, SHA256b579548bf9e88b4f548abbd7b82923909219613ba8e58b06b6a9bca40abd4f23. Preview conserva política14 deshabilitada, cero running y datos anteriores. Ver GEOFIELD_AUTOMATION_STAGE7LFA_REVIEW.md. Sin cron ni Producción.
 
 Fecha: 2026-11-27. Entorno autorizado: rama preview, Supabase mujwsfhkocsuuahlrssn.

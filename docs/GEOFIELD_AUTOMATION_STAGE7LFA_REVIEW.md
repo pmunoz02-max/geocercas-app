@@ -1,6 +1,6 @@
 # 7L-F-A — Base cerrada del disparador periódico
 
-2026-12-03, America/Guayaquil. Preparada exclusivamente para Supabase Preview mujwsfhkocsuuahlrssn. SQL NO aplicado. No hay ejecutor, cron, activación ni nueva delegación.
+2026-12-03, America/Guayaquil. SQL autorizado, aplicado y verificado exclusivamente en Supabase Preview mujwsfhkocsuuahlrssn. Ver cierre al final. No hay ejecutor, cron, activación ni nueva delegación.
 
 ## Entrega
 
@@ -38,3 +38,9 @@ outputs/GEOFIELD_AUTOMATION_STAGE7LFA_REVIEW.sql, SHA256 **b579548bf9e88b4f548ab
 Después de autorizar: registrar migración usando la CLI, aplicar solo en Preview, ejecutar remote-readonly-checks.sql y comprobar objetos cerrados/vacíos, huellas previas y datos conservados. No instalar job ni conceder permisos de ejecución. La reversión disponible solo admite base completamente vacía.
 
 Siguiente7L-F-B: ejecutor transaccional, presupuestos y recuperación/deduplicación, aún sin cron. Más adelante lectura/UI compatible, instalación inicialmente inactiva y piloto con autorización temporal separada.
+
+## Cierre de aplicación
+
+2026-12-03 — 7L-F-A exacta autorizada/aplicada exclusivamente en Preview, migración20261203172513_automation_stage7lfa_preview.sql, SHA256b579548bf9e88b4f548abbd7b82923909219613ba8e58b06b6a9bca40abd4f23. Cinco tablas privadas vacías, seis helpers invoker cerrados y cero grants de API verificados;75 intentos remotos reales denegados y prueba de auditoría/activación bloqueada revertidos completamente. Política14 deshabilitada sin delegado y cero running; solicitudes9/programaciones12/ocurrencias5/ejecuciones4, hashes previos de datos y funciones intactos. Cinco INFO RLS sin políticas intencionales para tablas internas cerradas.130 controles locales conservados. Sin ejecutor, cron ni Producción. Evidencia outputs/GEOFIELD_AUTOMATION_STAGE7LFA_APPLIED.json. Siguiente7L-F-B: ejecutor transaccional y límites sin instalar cron.
+
+Los cinco avisos INFO son esperados: no añadir políticas para silenciarlos. Referencia: https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy.
