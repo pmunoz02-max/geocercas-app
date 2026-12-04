@@ -1,0 +1,22 @@
+import {createClient} from '@supabase/supabase-js';
+import {identifyOperationsActor,operationsPreview} from './index.js';
+import {usageQuery,usageResponse} from '../../lib/operations-usage.js';
+import {uuid} from '../../lib/automation-primitives.js';
+export function createUsageHandler({makeDb,identify=identifyOperationsActor,preview=operationsPreview}){return async(req,res)=>{
+ res.setHeader('Cache-Control','no-store, private');res.setHeader('X-Content-Type-Options','nosniff');
+ if(!preview())return res.status(404).json({error:'not_available'});
+ if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).json({error:'method_not_allowed'});}
+ const token=typeof req.headers?.authorization==='string'?/^Bearer (\S+)$/i.exec(req.headers.authorization)?.[1]:null;
+ if(!token||token.length>8192)return res.status(401).json({error:'authentication_required'});
+ if(req.headers?.['x-tracker-runtime']!==undefined)return res.status(403).json({error:'forbidden'});
+ let q;try{if(req.body!==undefined&&req.body!==null&&req.body!=='')throw Error();q=usageQuery(req.query);}catch{return res.status(400).json({error:'invalid_request'});}
+ const signal=AbortSignal.timeout(20000);
+ try{
+  const db=makeDb(signal),actor=await identify(db,token,q.org,false);
+  if(!actor?.manager||!uuid(actor.userId)||req.headers?.['x-usage-user']!==undefined&&req.headers['x-usage-user']!==actor.userId)return res.status(403).json({error:'forbidden'});
+  const r=await db.rpc('read_operations_usage',{p_org:q.org,p_actor:actor.userId,p_days:q.days}).abortSignal(signal);
+  if(r.error)throw r.error;
+  return res.status(200).json(usageResponse(r.data,q,actor.userId));
+ }catch(e){return res.status(e.code==='42501'?403:503).json({error:e.code==='42501'?'forbidden':['42883','PGRST202','42P01'].includes(e.code)?'usage_not_ready':'read_failed'});}
+};}
+export default createUsageHandler({makeDb:signal=>createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false},global:{fetch:(url,options)=>fetch(url,{...options,signal})}})});

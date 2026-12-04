@@ -1,0 +1,26 @@
+{
+  "to": "2026-12-04T15:08:13.956309+00:00",
+  "days": 30,
+  "from": "2026-11-04T15:08:13.956309+00:00",
+  "kind": "operations_usage",
+  "counts": {
+    "forms_received": "2",
+    "orders_created": "1",
+    "progress_pending": "1",
+    "progress_approved": "1",
+    "progress_recorded": "3",
+    "progress_rejected": "1",
+    "incidents_received": "1",
+    "active_contributors": "2",
+    "photo_declared_bytes": "300",
+    "photo_references_received": "2"
+  },
+  "org_id": "10000000-0000-4000-8000-000000000001",
+  "user_id": "20000000-0000-4000-8000-000000000001",
+  "currency": null,
+  "queried_at": "2026-12-04T15:08:13.956309+00:00",
+  "cost_amount": null,
+  "cost_status": "not_measured",
+  "schema_version": 1,
+  "billing_changed": false
+}

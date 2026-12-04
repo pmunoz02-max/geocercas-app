@@ -1,0 +1,4 @@
+import React,{useState} from 'react';import {createRoot} from 'react-dom/client';
+import OperationsUsage from '../src/components/OperationsUsage';import fixture from '../src/test/fixtures/operations-usage.json';import '../src/index.css';
+function Review(){const [language,setLanguage]=useState('es');return <main className="mx-auto max-w-6xl p-3"><p className="rounded-xl bg-amber-100 p-3">SIMULACIÓN LOCAL — Datos sintéticos de PostgreSQL. No consulta Preview ni calcula precios.</p><label>Idioma <select value={language} onChange={e=>setLanguage(e.target.value)}>{['es','en','fr'].map(l=><option key={l}>{l}</option>)}</select></label><OperationsUsage key={language} orgId={fixture.org_id} userId={fixture.user_id} language={language} transport={async()=>fixture}/></main>;}
+createRoot(document.getElementById('root')).render(<Review/>);
