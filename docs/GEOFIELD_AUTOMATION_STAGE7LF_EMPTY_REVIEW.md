@@ -1,6 +1,12 @@
 # Piloto del coordinador — Página vacía y delegación temporal
 
-2026-12-03, America/Guayaquil. Preparación exclusiva para Preview mujwsfhkocsuuahlrssn. NO activado. La autorización del piloto de infraestructura anterior no incluye esta delegación ni el alta de controles/admisión.
+2026-12-03, America/Guayaquil. Piloto autorizado, ejecutado y cerrado exclusivamente en Preview mujwsfhkocsuuahlrssn. La preparación y sus controles se conservan debajo como referencia del alcance exacto aprobado.
+
+## Resultado remoto y cierre
+
+2026-12-03 — Piloto real de página vacía autorizado y completado exclusivamente en Test Limite Org de Preview mujwsfhkocsuuahlrssn. Ventana 21:55:29–21:58:29 America/Guayaquil; único ciclo aceptado a21:56:00, tick1c18b70d-bab6-49e9-8fff-2b92a036887d y ciclo2e34298b-8b6a-4027-bbd5-4f47cb979302 completed. Cero items, página examinada vacía y cero materializaciones. Cron principal run6443 succeeded en128.288ms; cierre auxiliar run6444 automático, sin parada manual. Jobs2/4 inactivos, control/admisión apagados, política18 sin delegado ni expiración y cero running. Conservados hashes de seis tablas de fuentes/efectos, funciones, recibos históricos, otras organizaciones y metadatos de jobs previos; cero avisos nuevos de seguridad. Sesión web propietaria verificó estado, historial y recuperación individual a21:59:36/41/51, con resultado Completada y cero programaciones. Evidencia workspace outputs/GEOFIELD_AUTOMATION_STAGE7LF_EMPTY_COMPLETED.json. No despachos, informes, cambios de reglas ni Production. Siguiente puerta: preparar piloto con candidata y presupuesto acotado; activación/materialización futuras no autorizadas por este piloto.
+
+El cierre conservó las auditorías: política14 inicial, configuración15, habilitación16, deshabilitación17 y retirada del delegado18. No se restauran versiones ni se borra historia. La recuperación web posterior al vencimiento leyó el mismo tick sin repetir el inicio ni ejecutar trabajo.
 
 ## Alcance propuesto
 
