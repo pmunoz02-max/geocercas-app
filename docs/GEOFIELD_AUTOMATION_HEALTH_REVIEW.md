@@ -1,6 +1,12 @@
 # Observabilidad — primera entrega: SQL de lectura
 
-4 de diciembre de 2026. Preparado localmente; no aplicado a Preview ni Production.
+4 de diciembre de 2026. Aplicado con autorización exacta únicamente en Preview `mujwsfhkocsuuahlrssn`. Production fuera de alcance.
+
+## Aplicación y comprobación remotas
+
+SQL autorizado SHA256 `bec93dab7e429d839ca9ae4d7e8af5157b16aa8b24390c9e377292ba1c636b59`, aplicado mediante migración `automation_trigger_observability_preview`. Dependencia existente cotejada antes de aplicar. Lectura a las 07:40:27 hora America/Guayaquil (12:40:27 UTC), dentro de transacción READ ONLY con rol service_role y contexto del owner vigente: siete ejecuciones, seis ticks inspeccionados, cero discrepancias y señales vacías. No es un piloto HTTP ni una sesión web de usuario.
+
+Verificados privilegios: anon/authenticated sin EXECUTE; service_role con EXECUTE del diagnóstico, sin acceso directo a ticks ni ejecución del trabajador. Actor inexistente rechazado. Programador instalado/válido/inactivo; control16 apagado, política31 apagada sin delegado, cero ciclos en ejecución. No se crearon ticks ni se activó cron. Advisors sin hallazgos referidos al endpoint nuevo; existen hallazgos generales del proyecto, por lo que no se certifica ausencia global de avisos de seguridad. Evidencia: `outputs/GEOFIELD_AUTOMATION_HEALTH_APPLIED.json`.
 
 ## Alcance
 
@@ -22,6 +28,6 @@ Reversión revisable: `supabase/verification/automation_health_rollback.sql`, el
 
 ## Puerta siguiente
 
-Aplicar el SQL exacto requiere autorización específica únicamente para Preview `mujwsfhkocsuuahlrssn`. Después: verificar privilegios y lectura remotos, API HTTP GET autenticada, contrato estricto, interfaz ES/EN/FR y piloto de lectura con sesión real. No desplegar un consumidor de una RPC aún ausente. Retención, activación sostenida, cancelación por timeout y despacho siguen separados.
+SQL y comprobaciones remotas completados. Pendientes: API HTTP GET autenticada, contrato estricto, interfaz ES/EN/FR y piloto de lectura con sesión real. Retención, activación sostenida, cancelación por timeout y despacho siguen separados.
 
 La separación entre cron de infraestructura y journal funcional sigue el modelo documentado de [Supabase Cron](https://supabase.com/docs/guides/cron). Se revisó el changelog actual; no se actualizan SDK, CLI ni extensiones en esta entrega.
