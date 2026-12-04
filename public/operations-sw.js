@@ -1,13 +1,21 @@
 // Preview-only static shell. Never caches API, credentials, evidence or signed URLs.
 const CACHE='geofield-operations-shell-v4';
 const PREVIEW=self.location.hostname==='preview.tugeocercas.com';
+// Reject SPA fallback HTML stored under a hashed static asset URL.
+function validAsset(path,response){
+ if(!response?.ok||response.redirected)return false;
+ const type=(response.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase();
+ if(path.endsWith('.js'))return ['application/javascript','text/javascript','application/ecmascript','text/ecmascript'].includes(type);
+ if(path.endsWith('.css'))return type==='text/css';
+ return type!=='text/html'&&type!=='';
+}
 const assetsFrom=html=>[...new Set([...html.matchAll(/(?:src|href)=["'](\/assets\/[^"']+)["']/g)].map(m=>m[1]))];
 async function warmAssets(cache,assets){
  // Publish the document only after its complete dependency set has been stored.
  // Consume each response before downloading the next static dependency.
- for(const path of assets){const response=await fetch(path,{cache:'reload',credentials:'omit'});if(!response.ok||response.redirected||response.url&&response.url!==new URL(path,self.location.origin).href)throw Error('shell_unavailable');await cache.put(path,response);}
+ for(const path of assets){const response=await fetch(path,{cache:'reload',credentials:'omit'});if(!validAsset(path,response)||response.url&&response.url!==new URL(path,self.location.origin).href)throw Error('shell_unavailable');await cache.put(path,response);}
 }
-async function storeDocument(cache,path){const response=await fetch(path,{cache:'reload'});if(!response.ok)throw Error('shell_unavailable');const assets=assetsFrom(await response.clone().text());if(!assets.length)throw Error('shell_unavailable');await cache.addAll(assets);await cache.put(path,response);}
+async function storeDocument(cache,path){const response=await fetch(path,{cache:'reload'});if(!response.ok)throw Error('shell_unavailable');const assets=assetsFrom(await response.clone().text());if(!assets.length)throw Error('shell_unavailable');await warmAssets(cache,assets);await cache.put(path,response);}
 const INCIDENT_DOC='/incident-responses-offline.html',INCIDENT_ASSETS='/incident-responses-offline-assets.json';
 function manifestAssets(v){if(v?.protocol!=='incident-assets-1'||!Array.isArray(v.assets)||!v.assets.length||v.assets.length>100||v.assets.some(p=>typeof p!=='string'||!/^\/assets\/[a-zA-Z0-9_.-]+\.(?:js|css|woff2?)$/.test(p)))throw Error('shell_unavailable');return [...new Set(v.assets)];}
 async function storeIncidentDocument(cache){
@@ -31,5 +39,5 @@ self.addEventListener('fetch',event=>{
  if(r.mode==='navigate'&&u.pathname===INCIDENT_DOC){event.respondWith((async()=>await(await caches.open(CACHE)).match(INCIDENT_DOC)||fetch(r).catch(()=>unavailable()))());return;}
  if(r.mode==='navigate'&&u.pathname==='/forms-offline.html'){event.respondWith(fetch(r).then(async response=>{if(response.ok){const cache=await caches.open(CACHE);await cache.put('/forms-offline.html',response.clone());}return response;}).catch(async()=>await(await caches.open(CACHE)).match('/forms-offline.html')||unavailable()));return;}
  if(r.mode==='navigate'&&['/operaciones','/tracker-gps'].includes(u.pathname)){event.respondWith(fetch(r).catch(()=>caches.match('/operaciones')));return;}
- if(u.pathname.startsWith('/assets/')&&['script','style','font'].includes(r.destination)){event.respondWith(caches.open(CACHE).then(async cache=>{const saved=await caches.match(r);if(saved)return saved;const fresh=await fetch(r);if(fresh.ok)await cache.put(r,fresh.clone());return fresh;}));}
+ if(u.pathname.startsWith('/assets/')&&['script','style','font'].includes(r.destination)){event.respondWith(caches.open(CACHE).then(async cache=>{const saved=await cache.match(r)||await caches.match(r);if(saved&&validAsset(u.pathname,saved))return saved;const fresh=await fetch(r,{cache:'reload'});if(!validAsset(u.pathname,fresh))return new Response('Static asset unavailable; reconnect and reload.',{status:503,headers:{'Content-Type':'text/plain','Cache-Control':'no-store'}});await cache.put(r,fresh.clone());return fresh;}));}
 });
