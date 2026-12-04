@@ -1,6 +1,10 @@
 # 7L-F — Corte de emergencia y cierre
 
-4 de diciembre de2026, America/Guayaquil. PREPARADO Y PROBADO LOCALMENTE; NO activado en Preview. La autorización del piloto de fallo/recuperación anterior no incluye estos nuevos SQL. Sin push ni Production.
+4 de diciembre de2026, America/Guayaquil. AUTORIZADO, EJECUTADO Y CERRADO en Preview. Sin push ni Production. La preparación original permanece como referencia del alcance aprobado.
+
+## Resultado remoto verificado
+
+2026-12-04 — Piloto real de corte/limpieza sin habilitar autorizado y completado exclusivamente en Test Limite Org de Preview. START00:48:57.168938 America/Guayaquil, pilotf20d1bb0-fbfc-4e49-988c-29cca976bea7. Primer tick96d345b7-bc1b-4b98-8d7e-5fafd514cd4e skipped/policy_disabled a00:49 con política29, corte activo y permiso apagado; principal pausado. CLEAR exacto supervisado confirmó política30 sin corte y permiso todavía apagado. Segundo tick939ea326-32f6-4050-ae37-40dc7297a44d skipped/policy_disabled a00:50 con política30. Cero ciclos aceptados y cero materializaciones. Cierre automático00:50:03, política31 sin corte/delegado/expiración y deshabilitada, control16/admisión14 apagados, jobs2/8 inactivos y cero running. Cinco operaciones auditadas; runs principales6478/6491 succeeded22.375/20.002ms. Hashes de nueve tablas de negocio/fuentes/efectos/artefactos y funciones intactos, sin nuevas admisiones ni visitas. Web owner verificó estado/historial00:51:06/12 y recuperó ambos resultados00:51:22/35. STOP manual no necesario. Evidencia workspace outputs/GEOFIELD_AUTOMATION_STAGE7LF_EMERGENCY_COMPLETED.json. No acredita interrupción de transacción en curso. Sin despacho, informes ni Production; sin activación permanente. Siguiente: consolidar el cierre y los pendientes operativos de7L-F.
 
 ## Alcance exacto
 
