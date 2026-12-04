@@ -1,5 +1,11 @@
 # 7L-F — Diseño del disparador periódico controlado
 
+## Última preparación
+
+2026-12-03 — Preparado piloto7L-F con una candidata, SIN activar Preview: regla nueva de una sola fecha, hasta3min de delegación a pruebatugeo@gmail.com, un ciclo y máximo una programación; cierre automático pausa regla, cancela programación y retira delegado.40 controles SQL locales con pg_cron real y contratos JS aprobados; contenedor detenido. Cuota vigente de un ciclo/hora conservada: según lectura22:18, inicio posterior a22:56:00.064628 America/Guayaquil. Política18/control3/admisión3 y cron remoto apagados intactos. Pendiente autorización específica de outputs/GEOFIELD_AUTOMATION_STAGE7LF_CANDIDATE_START_REVIEW.sql y STOP_REVIEW.sql. Ver GEOFIELD_AUTOMATION_STAGE7LF_CANDIDATE_REVIEW.md. Preparación local; sin push ni Production.
+
+## Diseño e historial conservados
+
 Fecha: 2026-12-03, America/Guayaquil. Estado: diseño para revisión e implementación posterior. Exclusivamente Preview mujwsfhkocsuuahlrssn. No se instala cron, no se concede delegación ni se modifica SQL remoto por este documento.
 
 ## Decisión y resultado esperado
