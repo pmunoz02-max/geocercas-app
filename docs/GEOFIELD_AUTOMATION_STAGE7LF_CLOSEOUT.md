@@ -50,7 +50,7 @@ Estos informes incluyen lectura web autenticada con owner existente, recuperaci�
 
 | Pendiente | Evidencia actual | Criterio para cerrarlo |
 |---|---|---|
-| Monitorización independiente | Diagnóstico web verificado y observador finito preparado localmente, sin despliegue o credencial real; ver GEOFIELD_AUTOMATION_OBSERVER_REVIEW.md | Piloto y despliegue con autenticación, persistencia, detección de caída del observador y canal autorizado; sin actuar sobre negocio automáticamente |
+| Monitorización independiente | Diagnóstico web y piloto finito real de tres GET completados; journal recuperable y supervisor separado probados localmente (GEOFIELD_AUTOMATION_OBSERVER_SUPERVISOR.md) | Despliegue en entorno independiente con persistencia y canal autorizado; no hay servicio continuo ni prueba de caída del host |
 | Cancelación por statement_timeout en Preview | Probe separado autorizado y cerrado el4 dic: cancelación a15,004s, marcador revertido y cierre automático; ver GEOFIELD_AUTOMATION_TIMEOUT_PROBE_REVIEW.md | Acredita cancelación de esa sentencia de infraestructura; no ejecutó run_tick ni todas sus rutas de timeout |
 | Corte concurrente durante SQL en curso | Corte confirmado antes de despertar y generación antigua rechazada; controles locales existentes | Si se requiere evidencia remota, preparar carrera acotada y autorización aparte; nunca prometer interrupción de efectos ya confirmados |
 | Retención y archivo | Historial conservado, sin política nueva de purga | Definir tipos, plazo, preservación de referencias, exportación/archivo, reversión y autorización exacta; probar envejecimiento y eliminación real con evidencia separada |
