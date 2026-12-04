@@ -1,6 +1,14 @@
 # Canal local de inicio manual — piloto finito
 
-4 de diciembre de 2026. Implementado y probado localmente. No hay despliegue de servidor ni cambio SQL. El piloto real requiere inicio manual del usuario, con la cuenta owner/admin esperada de Test Limite Org.
+4 de diciembre de 2026. Implementado y piloto real finito completado en la laptop, tras inicio manual del usuario con la cuenta owner/admin esperada de Test Limite Org. No hay despliegue de servicio ni cambio SQL.
+
+## Resultado real
+
+Tres GET autenticados a Preview confirmados el4 de diciembre a las09:46:08.959735,09:47:10.994687 y09:48:13.061897 America/Guayaquil. Todas las muestras: inactive, señales vacías, seis ticks inspeccionados, cero discrepancias, siete runs principales, historial no truncado y cero acciones ejecutadas. rehearsal=false; cuenta y organización coincidentes con la sesión esperada. Los intervalos son60s después de cada lectura, no minutos de calendario.
+
+Proceso Node finalizado correctamente, listener loopback cerrado y credencial liberada por dispose; no se ejecutaron nuevos comandos de negocio ni se activó el scheduler. No se afirma borrado forense de memoria ni revocación automática de la sesión de Supabase. Archivo y ancla SHA256 se conservan únicamente en outputs: GEOFIELD_OBSERVER_LOCAL_PILOT_20261204.json y .sha256, hash `f59a10a142143b486f5917f0a98327201ea5779030dec514f5f77ec5124168fb`.
+
+Este piloto acredita tres lecturas reales desde el proceso local. No se ha probado todavía cierre físico de la pestaña durante la ventana, caída del host, despliegue permanente, aviso externo, revocación remota durante la ejecución o recuperación de un informe parcial. No se anuncia vigilancia continua ni monitor operativo permanente. Production sin cambios.
 
 `scripts/automation-observer-local.mjs <config-publica.json> <informe-nuevo.json>` arranca `server/automation/observer-local.js`. Solo escucha en 127.0.0.1 con puerto aleatorio y ruta aleatoria de 192 bits. Host y Origin se cotejan exactamente; endpoint de sesión acepta JSON acotado con un único campo access_token, una sola vez. No hay CORS abierto, cookies, lectura de Chrome ni persistencia de sesión. No admite campos password/email en ese endpoint. Config solo contiene clave pública habilitada, usuario/org esperados; nunca service_role o clave secreta.
 
