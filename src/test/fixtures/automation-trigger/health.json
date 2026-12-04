@@ -1,0 +1,99 @@
+{
+  "kind": "automation_health",
+  "runs": [
+    {
+      "run_id": "6491",
+      "status": "succeeded",
+      "started_at": "2026-12-04T05:50:00.07652+00:00",
+      "finished_at": "2026-12-04T05:50:00.096522+00:00"
+    },
+    {
+      "run_id": "6478",
+      "status": "succeeded",
+      "started_at": "2026-12-04T05:49:00.044709+00:00",
+      "finished_at": "2026-12-04T05:49:00.067084+00:00"
+    },
+    {
+      "run_id": "6475",
+      "status": "succeeded",
+      "started_at": "2026-12-04T05:31:00.038165+00:00",
+      "finished_at": "2026-12-04T05:31:00.104459+00:00"
+    },
+    {
+      "run_id": "6460",
+      "status": "succeeded",
+      "started_at": "2026-12-04T05:30:00.041876+00:00",
+      "finished_at": "2026-12-04T05:30:02.087857+00:00"
+    },
+    {
+      "run_id": "6450",
+      "status": "succeeded",
+      "started_at": "2026-12-04T04:13:00.034206+00:00",
+      "finished_at": "2026-12-04T04:13:00.603832+00:00"
+    },
+    {
+      "run_id": "6443",
+      "status": "succeeded",
+      "started_at": "2026-12-04T02:56:00.026383+00:00",
+      "finished_at": "2026-12-04T02:56:00.154671+00:00"
+    },
+    {
+      "run_id": "6420",
+      "status": "succeeded",
+      "started_at": "2026-12-03T22:54:00.043808+00:00",
+      "finished_at": "2026-12-03T22:54:00.071192+00:00"
+    }
+  ],
+  "state": {
+    "blocked": false,
+    "admitted": false,
+    "last_tick": {
+      "id": "939ea326-32f6-4050-ae37-40dc7297a44d",
+      "org_id": "5500b0ab-fa37-4232-89ae-31d70ccc56a9",
+      "status": "skipped",
+      "slot_at": "2026-12-04T05:50:00+00:00",
+      "actor_id": "e0075bde-e518-4898-aabe-c34ecc3deb29",
+      "cycle_id": null,
+      "pilot_id": "f20d1bb0-fbfc-4e49-988c-29cca976bea7",
+      "started_at": "2026-12-04T05:50:00.079635+00:00",
+      "finished_at": "2026-12-04T05:50:00.088998+00:00",
+      "result_code": "policy_disabled",
+      "accepted_cycles": 0,
+      "control_version": "15",
+      "materializations": 0,
+      "settings_version": "30",
+      "organization_version": "13"
+    },
+    "emergency_stop": false,
+    "global_enabled": false,
+    "budget_available": false,
+    "delegation_valid": false,
+    "runner_installed": true,
+    "running_cycle_id": null,
+    "scheduler_active": false,
+    "global_configured": true,
+    "global_expires_at": "2026-12-04T05:51:57.168938+00:00",
+    "scheduler_verified": true,
+    "authorization_ready": false,
+    "scheduler_installed": true,
+    "admission_configured": true,
+    "admission_expires_at": "2026-12-04T05:51:57.168938+00:00",
+    "consecutive_failures": 0,
+    "delegation_expires_at": null,
+    "next_cycle_not_before": "2026-12-04T05:36:00.064448+00:00"
+  },
+  "org_id": "5500b0ab-fa37-4232-89ae-31d70ccc56a9",
+  "signals": [],
+  "user_id": "e0075bde-e518-4898-aabe-c34ecc3deb29",
+  "queried_at": "2026-12-04T12:40:27.699893+00:00",
+  "window_start": "2026-12-03T12:40:27.699893+00:00",
+  "runs_truncated": false,
+  "schema_version": 1,
+  "ticks_inspected": 6,
+  "dispatch_enabled": false,
+  "infrastructure_scope": "shared_scheduler",
+  "continuous_monitoring": false,
+  "receipt_discrepancies": 0,
+  "report_execution_enabled": false,
+  "tick_reconciliation_limit": 50
+}

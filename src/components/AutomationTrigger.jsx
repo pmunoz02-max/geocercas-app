@@ -3,13 +3,15 @@ import {automationTriggerClient} from '../lib/automationTriggerClient';
 import {triggerWords} from '../lib/automationTriggerWords';
 import {uuid,instant} from '../../lib/automation-primitives.js';
 import {localReportTime} from '../lib/reportTime';
+import {healthWords} from '../lib/automationHealthWords';
 const button='rounded-xl border border-emerald-700 px-4 py-2 text-emerald-900 disabled:opacity-50';
 export default function AutomationTrigger(props){return <Trigger key={JSON.stringify([props.orgId,props.userId])} {...props}/>;}
 function Trigger({orgId,userId,language='es',transport}){
  const w=triggerWords[language]||triggerWords.es,api=useMemo(()=>transport||automationTriggerClient(orgId,userId),[transport,orgId,userId]);
  const [status,setStatus]=useState(null),[page,setPage]=useState(null),[rows,setRows]=useState([]),[detail,setDetail]=useState(null),[lookup,setLookup]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(null),[denied,setDenied]=useState(false),[online,setOnline]=useState(navigator.onLine!==false);
+ const [health,setHealth]=useState(null),hw=healthWords[language]||healthWords.es;
  const active=useRef(false),lock=useRef(false),controller=useRef(null),seen=useRef(new Set());
- const clear=()=>{setStatus(null);setPage(null);setRows([]);setDetail(null);seen.current.clear();};
+ const clear=()=>{setHealth(null);setStatus(null);setPage(null);setRows([]);setDetail(null);seen.current.clear();};
  useEffect(()=>{active.current=true;const off=()=>{controller.current?.abort();setOnline(false);clear();setError('offline');},on=()=>setOnline(true);window.addEventListener('offline',off);window.addEventListener('online',on);return()=>{active.current=false;controller.current?.abort();window.removeEventListener('offline',off);window.removeEventListener('online',on);};},[]);
  const live=signal=>active.current&&!signal.aborted;
  async function perform(fn){if(lock.current||!online||denied)return;lock.current=true;setBusy(true);setError(null);const c=new AbortController();controller.current=c;
@@ -17,6 +19,7 @@ function Trigger({orgId,userId,language='es',transport}){
   finally{lock.current=false;if(active.current)setBusy(false);}
  }
  function loadStatus(){perform(async signal=>{setStatus(null);const v=await api.status(signal);if(live(signal))setStatus(v);});}
+ function loadHealth(){perform(async signal=>{setHealth(null);const v=await api.health(signal);if(live(signal)){setHealth(v);setStatus({queried_at:v.queried_at,state:v.state});}});}
  function history(more=false){perform(async signal=>{
   if(!more){setRows([]);setPage(null);setDetail(null);seen.current.clear();}
   const cursor=more?{before:page.next_before,cutoff:page.history_cutoff}:null,key=JSON.stringify(cursor),prior=more?rows:[];
@@ -33,7 +36,8 @@ function Trigger({orgId,userId,language='es',transport}){
  return <section aria-label={w.title} className="space-y-3 rounded-xl border border-emerald-200 p-4">
   <h3 className="font-semibold">{w.title}</h3><p>{w.intro}</p><p className="text-sm text-slate-600">{w.notice}</p>
   {busy&&<p role="status">{w.busy}</p>}{error&&<p role="alert" className="text-red-700">{w[error]||w.error}</p>}
-  {!denied&&<><div className="flex flex-wrap gap-2"><button className={button} disabled={disabled} onClick={loadStatus}>{w.load}</button><button className={button} disabled={disabled} onClick={()=>history()}>{w.history}</button></div>
+  {!denied&&<><div className="flex flex-wrap gap-2"><button className={button} disabled={disabled} onClick={loadHealth}>{hw.load}</button><button className={button} disabled={disabled} onClick={loadStatus}>{w.load}</button><button className={button} disabled={disabled} onClick={()=>history()}>{w.history}</button></div>
+  {health&&<article aria-label={hw.title} className="space-y-3 rounded-xl border p-3"><h4 className="font-semibold">{hw.title}</h4><p>{hw.notice}</p><p>{w.queried}: {time(health.queried_at)}</p><p>{hw.window}: {time(health.window_start)}</p>{health.signals.length===0?<p className="text-emerald-800">{hw.clear}</p>:<ul className="list-inside list-disc text-amber-900">{health.signals.map(k=><li key={k}>{hw.signals[k]}</li>)}</ul>}<p>{hw.scope}: {health.ticks_inspected} · {hw.receipts}: {health.receipt_discrepancies}</p><h5 className="font-semibold">{hw.runs}</h5>{health.runs_truncated&&<p>{hw.truncated}</p>}{health.runs.length===0&&<p>{hw.empty}</p>}<ol className="space-y-2">{health.runs.map(r=><li key={r.run_id} className="rounded-xl bg-slate-50 p-3"><p>{hw.statuses[r.status]} · {time(r.started_at)}</p>{r.finished_at&&<p>{w.recorded}: {time(r.finished_at)}</p>}</li>)}</ol></article>}
   {s&&<article className="space-y-3 rounded-xl border p-3"><p>{w.queried}: {time(status.queried_at)}</p>{!s.scheduler_installed&&<p className="rounded-xl bg-amber-50 p-3">{w.notInstalled}</p>}
    <dl className="grid gap-3 sm:grid-cols-2">{Object.keys(w.labels).map(k=><div key={k} className="min-w-0 rounded-xl bg-slate-50 p-3"><dt>{w.labels[k]}</dt><dd className="font-semibold">{s[k]?w.yes:w.no}</dd></div>)}</dl>
    <p className="text-sm">{w.preliminary}</p>{[['global_expires_at',w.globalExpiry],['admission_expires_at',w.admissionExpiry],['delegation_expires_at',w.delegationExpiry],['next_cycle_not_before',w.next]].map(([k,label])=>s[k]&&<p key={k}>{label}: {time(s[k])}</p>)}

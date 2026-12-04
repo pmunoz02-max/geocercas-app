@@ -16,8 +16,8 @@ export function createAutomationTriggerHandler({makeDb,identify=identifyOperatio
  try{
   const db=makeDb(c.signal),actor=await bounded(()=>identify(db,token,q.org,false),c.signal);
   if(!actor?.manager||!uuid(actor.userId)||req.headers?.['x-automation-user']!==undefined&&req.headers['x-automation-user']!==actor.userId)throw Object.assign(Error(),{code:'42501'});
-  const args={p_org:q.org,p_actor:actor.userId,p_mode:q.mode,p_tick:q.id||null,p_before:q.before||null,p_cutoff:q.cutoff||null,p_limit:q.limit||20};
-  const r=await bounded(()=>{const call=db.rpc('read_operation_automation_trigger',args);return typeof call.abortSignal==='function'?call.abortSignal(c.signal):call;},c.signal);
+  const args=q.mode==='health'?{p_org:q.org,p_actor:actor.userId}:{p_org:q.org,p_actor:actor.userId,p_mode:q.mode,p_tick:q.id||null,p_before:q.before||null,p_cutoff:q.cutoff||null,p_limit:q.limit||20};
+  const r=await bounded(()=>{const call=db.rpc(q.mode==='health'?'read_operation_automation_health':'read_operation_automation_trigger',args);return typeof call.abortSignal==='function'?call.abortSignal(c.signal):call;},c.signal);
   if(c.signal.aborted)throw timeout();if(r.error)throw r.error;if(Buffer.byteLength(JSON.stringify(r.data??null))>131072)throw Error('invalid_source');
   return res.status(200).json(triggerResponse(r.data,q,actor.userId));
  }catch(e){if(req.aborted||res.destroyed||res.writableEnded)return;const missing=['42883','42P01','PGRST202','PGRST205'].includes(e?.code);

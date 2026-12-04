@@ -9,5 +9,5 @@ export function automationTriggerClient(org,user,request=authFetch){
   try{return await Promise.race([(async()=>{const r=await request('/api/automation-trigger?'+new URLSearchParams(params),{method:'GET',cache:'no-store',signal:c.signal,headers:{'x-automation-user':user}});if(c.signal.aborted)throw Object.assign(Error('aborted'),{name:'AbortError'});const v=await r.json();if(!r.ok){const e=Error(v.error||'request_failed');e.status=r.status;throw e;}if(JSON.stringify(v).length>131072)throw Error('invalid_source');return triggerResponse(v,q,user);})(),new Promise((_,reject)=>{timer=setTimeout(()=>{reject(Error('read_timeout'));c.abort();},30000);}),new Promise((_,reject)=>{onAbort=()=>reject(Object.assign(Error('aborted'),{name:'AbortError'}));c.signal.addEventListener('abort',onAbort,{once:true});})]);}
   finally{clearTimeout(timer);signal?.removeEventListener('abort',stop);if(onAbort)c.signal.removeEventListener('abort',onAbort);}
  }
- return {status:signal=>call({mode:'status'},signal),history:(cursor=null,signal)=>call({mode:'history',...(cursor||{})},signal),detail:(id,signal)=>call({mode:'detail',id},signal)};
+ return {health:signal=>call({mode:'health'},signal),status:signal=>call({mode:'status'},signal),history:(cursor=null,signal)=>call({mode:'history',...(cursor||{})},signal),detail:(id,signal)=>call({mode:'detail',id},signal)};
 }
