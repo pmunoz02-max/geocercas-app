@@ -50,8 +50,8 @@ Estos informes incluyen lectura web autenticada con owner existente, recuperaci�
 
 | Pendiente | Evidencia actual | Criterio para cerrarlo |
 |---|---|---|
-| Monitorización independiente | Lecturas manuales y recuperación web verificadas; no observador continuo | Detectar ausencia de ticks elegibles, errores de infraestructura aun sin journal, organizaciones bloqueadas y discrepancias de efectos; sin actuar automáticamente |
-| Cancelación por statement_timeout en Preview | Comando15000ms/lock2000ms aceptado por runner; cancelación real probada solo localmente | Probe remoto acotado y específicamente autorizado, conciliando rollback y registro cron; no confundir lock_timeout2s del piloto con statement_timeout15s |
+| Monitorización independiente | Diagnóstico web verificado y observador finito preparado localmente, sin despliegue o credencial real; ver GEOFIELD_AUTOMATION_OBSERVER_REVIEW.md | Piloto y despliegue con autenticación, persistencia, detección de caída del observador y canal autorizado; sin actuar sobre negocio automáticamente |
+| Cancelación por statement_timeout en Preview | Probe separado autorizado y cerrado el4 dic: cancelación a15,004s, marcador revertido y cierre automático; ver GEOFIELD_AUTOMATION_TIMEOUT_PROBE_REVIEW.md | Acredita cancelación de esa sentencia de infraestructura; no ejecutó run_tick ni todas sus rutas de timeout |
 | Corte concurrente durante SQL en curso | Corte confirmado antes de despertar y generación antigua rechazada; controles locales existentes | Si se requiere evidencia remota, preparar carrera acotada y autorización aparte; nunca prometer interrupción de efectos ya confirmados |
 | Retención y archivo | Historial conservado, sin política nueva de purga | Definir tipos, plazo, preservación de referencias, exportación/archivo, reversión y autorización exacta; probar envejecimiento y eliminación real con evidencia separada |
 | Activación sostenida | Únicamente ventanas temporales de pilotos cerrados | Nuevo alcance, límites, delegado, ventana, monitor, cortes y procedimiento de apagado autorizados; no eliminar límites por conveniencia |

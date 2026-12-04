@@ -1,0 +1,22 @@
+// Node-only observer contract; no UI session, credentials or network required.
+// @vitest-environment node
+import {it,expect,vi,afterEach} from 'vitest';
+import {assessHealth,observeOnce,runObserver,observerOrigin} from '../../lib/automation-observer.js';
+import h from './fixtures/automation-trigger/health.json';
+const clone=()=>structuredClone(h),now=()=>Date.parse(h.queried_at),org=h.org_id,user=h.user_id;
+afterEach(()=>{vi.useRealTimers();vi.restoreAllMocks();});
+it('closed state does not invent stale tick failure',()=>expect(assessHealth(h,org,user,now())).toMatchObject({state:'inactive',signals:[],continuous_monitoring:false}));
+it.each([now()+60001,now()-30001])('rejects stale or future snapshot %s',n=>expect(()=>assessHealth(h,org,user,n)).toThrow('stale_or_clock_skew'));
+it('surfaces sanitized infrastructure failure even without new domain tick',()=>{const v=clone();v.signals=['infrastructure_failure_in_window'];expect(assessHealth(v,org,user,now())).toMatchObject({state:'review',signals:v.signals});});
+it('does not claim complete history when truncated',()=>{const v=clone();v.runs=Array.from({length:50},(_,i)=>({...v.runs[0],run_id:String(10000-i)}));v.runs_truncated=true;expect(assessHealth(v,org,user,now()).signals).toContain('infrastructure_history_truncated');});
+it('rejects cross organization successful response',()=>expect(()=>assessHealth(h,user,user,now())).toThrow());
+it('uses fixed Preview GET and refuses redirect with credential',async()=>{const f=vi.fn(async()=>new Response(JSON.stringify(h)));await observeOnce({org,user,token:'synthetic-test-only',fetchImpl:f,now});expect(f).toHaveBeenCalledExactlyOnceWith(expect.stringMatching(/^https:\/\/preview\.tugeocercas\.com\/api\/automation-trigger\?/),expect.objectContaining({method:'GET',redirect:'error',cache:'no-store'}));expect(f.mock.calls[0][1].body).toBeUndefined();expect(observerOrigin).toBe('https://preview.tugeocercas.com');});
+it.each(['', 'line\nbreak'])('invalid credential does not send %j',async token=>{const f=vi.fn();await expect(observeOnce({org,user,token,fetchImpl:f})).rejects.toThrow();expect(f).not.toHaveBeenCalled();});
+it('forbidden stops subsequent samples and omits server details',async()=>{const f=vi.fn(async()=>new Response('PRIVATE TOKEN DETAIL',{status:403}));const r=await runObserver({samples:3,read:()=>observeOnce({org,user,token:'test',fetchImpl:f}),now,sleep:vi.fn()});expect(r.records).toHaveLength(1);expect(r.records[0].error).toBe('observer_forbidden');expect(JSON.stringify(r)).not.toContain('PRIVATE');expect(r.complete).toBe(false);});
+it('timeout aborts without retry',async()=>{vi.useFakeTimers();const f=vi.fn(()=>new Promise(()=>{}));const p=observeOnce({org,user,token:'test',fetchImpl:f,timeoutMs:25});const check=expect(p).rejects.toThrow('observer_timeout');await vi.advanceTimersByTimeAsync(30);await check;expect(f).toHaveBeenCalledTimes(1);expect(f.mock.calls[0][1].signal.aborted).toBe(true);});
+it('caller abort stops even unresponsive transport',async()=>{const c=new AbortController();const p=observeOnce({org,user,token:'test',signal:c.signal,fetchImpl:()=>new Promise(()=>{})});const check=expect(p).rejects.toThrow('observer_aborted');c.abort();await check;});
+it('streaming size limit enforced without content length',async()=>{await expect(observeOnce({org,user,token:'test',fetchImpl:async()=>new Response('x'.repeat(131073))})).rejects.toThrow('observer_payload_limit');});
+it('three failed reads stop a bounded run without writing anything',async()=>{const read=vi.fn(async()=>{throw Error('SECRET raw error');}),sleep=vi.fn();const r=await runObserver({samples:12,read,sleep,now});expect(read).toHaveBeenCalledTimes(3);expect(sleep).toHaveBeenCalledTimes(2);expect(r.actions_executed).toBe(0);expect(JSON.stringify(r)).not.toContain('SECRET');});
+it('transient recovery resets failure count',async()=>{let i=0;const r=await runObserver({samples:4,sleep:vi.fn(),now,read:async()=>{if(i++===1)throw Error();return assessHealth(h,org,user,now());}});expect(r.complete).toBe(true);expect(r.records.map(r=>r.read_ok)).toEqual([true,false,true,true]);});
+it.each([0,13,1.5])('rejects unbounded sample setting %s',async samples=>{const read=vi.fn();await expect(runObserver({samples,read})).rejects.toThrow();expect(read).not.toHaveBeenCalled();});
+it('rejects polling interval shorter than one minute',async()=>{await expect(runObserver({samples:1,intervalMs:1000,read:vi.fn()})).rejects.toThrow();});
