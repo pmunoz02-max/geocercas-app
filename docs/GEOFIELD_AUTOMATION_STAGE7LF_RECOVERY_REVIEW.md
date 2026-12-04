@@ -1,6 +1,10 @@
 # 7L-F — Fallo transitorio y recuperación supervisada
 
-Preparado el3 de diciembre de2026, America/Guayaquil. NO ejecutado en Preview. El piloto anterior con candidata terminó cerrado; su autorización no cubre este escenario. Preparación local, sin push ni Production.
+Preparado el3 y autorizado, ejecutado y cerrado el4 de diciembre de2026, America/Guayaquil. Sin push ni Production. La preparación original se conserva como referencia.
+
+## Resultado remoto verificado
+
+2026-12-04 — Piloto real de fallo y recuperación autorizado/completado exclusivamente en Test Limite Org de Preview. START exacto a00:29:45.061604 America/Guayaquil tras dos rechazos horarios sin efectos y espera de reloj solo lectura previa al archivo intacto. Pilot85a08c33-5107-437f-bb48-3b2711ad30ba: tickf329930f-a5c0-4ee3-9648-d9013f0fe7d0 retry_later/transient_lock a00:30:00, cero ciclo/efectos y fallo contado; bloqueo liberado naturalmente a00:30:08, jobs principal/bloqueo pausados. RECOVER exacto tras verificar estado; tick84d43da0-edb3-4ca7-8388-6a6e76516ea3 completed a00:31:00, ciclodd9988e2-239b-41a1-8e40-a363d8476d8d vacío y contador de fallos restablecido. Un ciclo aceptado total, cero materializaciones. Cierre automático a00:31:01, control/admisión11 apagados, política26 sin delegado/expiración, jobs2/6/7 inactivos y cero running; STOP manual no necesario. Runs principales6460/6475 succeeded (2.045981s/66.294ms); fallo funcional conservado como retry_later. Hashes de seis tablas de fuentes/efectos/artefactos y todas las funciones comparadas intactos. Web owner verificó estado/historial00:32:41/47 y recuperó ambos ticks00:32:57/00:33:18. Evidencia workspace outputs/GEOFIELD_AUTOMATION_STAGE7LF_RECOVERY_COMPLETED.json. Sin despachos, informes ni Production. Siguiente: preparar piloto de corte de emergencia y cierre, aún no autorizado.
 
 ## Alcance propuesto
 
