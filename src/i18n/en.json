@@ -118,6 +118,7 @@
     "tabs": {
       "forms": "Forms",
       "shifts": "Shifts",
+      "shiftCaptures": "Check-ins",
       "gpsCoverage": "GPS coverage",
       "productivity": "Productivity",
       "operations": "Operations",

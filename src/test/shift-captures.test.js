@@ -1,0 +1,10 @@
+import {it,expect} from 'vitest';
+import {validateShiftCapture} from '../../lib/shift-captures.js';
+const fixture=()=>({org_id:'10000000-0000-4000-8000-000000000001',operation_id:'20000000-0000-4000-8000-000000000001',data:{shift_plan_id:'30000000-0000-4000-8000-000000000001',expected_plan_version:2,capture_kind:'check_in',declared_at:'2026-12-04T18:00:00.000Z',location_status:'unavailable',latitude:null,longitude:null,accuracy_m:null}});
+it.each(['check_in','check_out'])('accepts %s without requiring GPS',kind=>{const v=fixture();v.data.capture_kind=kind;expect(validateShiftCapture(v)).toEqual(v);});
+it('accepts reported coordinates including zero',()=>{const v=fixture();Object.assign(v.data,{location_status:'reported',latitude:0,longitude:0,accuracy_m:0});expect(validateShiftCapture(v)).toEqual(v);});
+it.each(['actor_id','personal_id','received_at','plan_version','approved_hours'])('rejects client authority %s',key=>{const v=fixture();v.data[key]='forged';expect(()=>validateShiftCapture(v)).toThrow();});
+it.each([['latitude',91],['longitude',181],['accuracy_m',-1],['latitude',NaN],['accuracy_m',Infinity],['latitude','0']])('rejects location %s=%s',(key,value)=>{const v=fixture();Object.assign(v.data,{location_status:'reported',latitude:0,longitude:0,accuracy_m:1,[key]:value});expect(()=>validateShiftCapture(v)).toThrow('invalid_capture_location');});
+it('rejects coordinates when unavailable',()=>{const v=fixture();v.data.latitude=0;expect(()=>validateShiftCapture(v)).toThrow();});
+it.each(['2026-12-04T13:00:00','2026-12-04T13:00:00-05:00','invalid','2026-02-30T00:00:00.000Z'])('rejects noncanonical device time %s',time=>{const v=fixture();v.data.declared_at=time;expect(()=>validateShiftCapture(v)).toThrow('invalid_capture_time');});
+it('does not relabel declared future time as validated work',()=>{const v=fixture();v.data.declared_at='2099-01-01T00:00:00.000Z';const r=validateShiftCapture(v);expect(r.data.declared_at).toBe(v.data.declared_at);expect(r).not.toHaveProperty('worked_hours');});

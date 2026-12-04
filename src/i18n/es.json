@@ -111,6 +111,7 @@
     "tabs": {
       "forms": "Formularios",
       "shifts": "Jornadas",
+      "shiftCaptures": "Fichajes",
       "gpsCoverage": "Cobertura GPS",
       "productivity": "Productividad",
       "operations": "Operaciones",

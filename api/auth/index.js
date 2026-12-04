@@ -7,6 +7,7 @@
 export const config = { api: { bodyParser: { sizeLimit: "3mb" } } };
 
 const ROUTES = new Set([
+  "shift-captures",
   "operations-usage",
   "automation-trigger",
   "automation-policy",
@@ -41,6 +42,8 @@ const ROUTES = new Set([
 
 async function loadHandler(route) {
   switch (route) {
+    case "shift-captures":
+      return (await import("../../server/shifts/captures.js")).default;
     case "operations-usage":
       return (await import("../../server/operations/usage-api.js")).default;
     case "automation-trigger":

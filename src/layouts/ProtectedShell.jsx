@@ -25,6 +25,7 @@ function resolveResourcesPath(value) {
 
 const operationsAvailable = typeof window !== "undefined" && (window.location.hostname === "preview.tugeocercas.com" || import.meta.env.DEV);
 const formsAvailable = operationsAvailable && formsStage2bReady && !window.AndroidBridge && !window.Android;
+const capturesAvailable = operationsAvailable && !window.AndroidBridge && !window.Android;
 const incidentsAvailable = typeof window !== "undefined" && ["preview.tugeocercas.com", "app.tugeocercas.com"].includes(window.location.hostname);
 
 function buildTabs({ role, isAppRoot, isAdmin, resourcesPath }) {
@@ -33,7 +34,7 @@ function buildTabs({ role, isAppRoot, isAdmin, resourcesPath }) {
   const isTrackerOnly = r === "tracker";
 
   if (isTrackerOnly) {
-    return [{ path: "/tracker-gps", labelKey: "app.tabs.tracker" }, ...(formsAvailable ? [{path:"/formularios",labelKey:"app.tabs.forms"}] : []), ...(operationsAvailable ? [{path:"/operaciones",labelKey:"app.tabs.operations"}] : []), ...(incidentsAvailable ? [{path:"/incidencias",labelKey:"app.tabs.incidents"}] : [])];
+    return [{ path: "/tracker-gps", labelKey: "app.tabs.tracker" }, ...(formsAvailable ? [{path:"/formularios",labelKey:"app.tabs.forms"}] : []), ...(operationsAvailable ? [{path:"/operaciones",labelKey:"app.tabs.operations"}] : []), ...(capturesAvailable ? [{path:"/fichajes",labelKey:"app.tabs.shiftCaptures"}] : []), ...(incidentsAvailable ? [{path:"/incidencias",labelKey:"app.tabs.incidents"}] : [])];
   }
 
   const tabs = [
@@ -47,6 +48,7 @@ function buildTabs({ role, isAppRoot, isAdmin, resourcesPath }) {
     { path: "/asignaciones", labelKey: "app.tabs.asignaciones" },
     ...(formsAvailable ? [{path:"/formularios",labelKey:"app.tabs.forms"}] : []), ...(operationsAvailable ? [{ path: "/operaciones", labelKey: "app.tabs.operations" }] : []),
     ...(operationsAvailable && !window.AndroidBridge && !window.Android && ["owner", "admin"].includes(r) ? [{path:"/jornadas",labelKey:"app.tabs.shifts"}] : []),
+    ...(capturesAvailable && ["owner", "admin"].includes(r) ? [{path:"/fichajes",labelKey:"app.tabs.shiftCaptures"}] : []),
     ...(operationsAvailable && !window.AndroidBridge && !window.Android && ["owner", "admin"].includes(r) ? [{path:"/productividad",labelKey:"app.tabs.productivity"}] : []),
     ...(formsAvailable && ["owner", "admin"].includes(r) ? [{path:"/cobertura-gps",labelKey:"app.tabs.gpsCoverage"}] : []),
     { path: "/visitas", labelKey: "app.tabs.visitas" },

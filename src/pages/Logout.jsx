@@ -1,5 +1,6 @@
 import {FORMS_DB,retainFormsOnLogout} from '../lib/formsOffline';
 import {OPERATIONS_DB,retainOperationsOnLogout} from '../lib/operationsOffline';
+import {CAPTURE_DB,retainShiftCapturesOnLogout} from '../lib/shiftCaptureQueue';
 import {clearLogoutStorage} from '../lib/formsLogout';
 import {INCIDENT_DB,retainPendingIncidentsOnLogout} from '../lib/incidentQueue';
 import {INCIDENT_RESPONSE_DB,retainIncidentResponsesOnLogout} from '../lib/incidentResponseClient';
@@ -51,6 +52,7 @@ export async function clearIndexedDb() {
         .filter(Boolean);
 
       await Promise.allSettled(names.map(async (name) => {
+        if(name===CAPTURE_DB){try{if(await retainShiftCapturesOnLogout())return;}catch{return;}}
         if(name===FORMS_DB){try{if(await retainFormsOnLogout())return;}catch{return;}}
         if(name===OPERATIONS_DB){try{if(await retainOperationsOnLogout())return;}catch{return;}}
         if(name===INCIDENT_RESPONSE_DB){try{if(await retainIncidentResponsesOnLogout())return;}catch{return;}}
