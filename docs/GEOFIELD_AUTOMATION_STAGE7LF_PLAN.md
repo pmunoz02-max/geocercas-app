@@ -1,5 +1,9 @@
 # 7L-F — Diseño del disparador periódico controlado
 
+## Estado vigente del cierre — 4 de diciembre de2026
+
+Pilotos controlados cerrados y conciliados; operación sostenida no habilitada. Siete ejecuciones principales, seis ticks, tres ciclos aceptados y una materialización de prueba cancelada. Política31/control16/admisión14 apagados, sin delegado ni running; siete jobs de pilotos inactivos. Once comprobaciones finales de solo lectura aprobadas. Ver GEOFIELD_AUTOMATION_STAGE7LF_CLOSEOUT.md para evidencia y pendientes; el diseño y las notas siguientes son históricos. Siguiente entrega propuesta: observabilidad operativa de solo lectura, descrita en GEOFIELD_AUTOMATION_PERIODIC_OPERATIONS_PLAN.md. Retención y cancelación real por statement_timeout en Preview aún no acreditadas; sin activación permanente ni Production.
+
 ## Última preparación
 
 2026-12-04 — Piloto real de corte/limpieza sin habilitar autorizado y completado exclusivamente en Test Limite Org de Preview. START00:48:57.168938 America/Guayaquil, pilotf20d1bb0-fbfc-4e49-988c-29cca976bea7. Primer tick96d345b7-bc1b-4b98-8d7e-5fafd514cd4e skipped/policy_disabled a00:49 con política29, corte activo y permiso apagado; principal pausado. CLEAR exacto supervisado confirmó política30 sin corte y permiso todavía apagado. Segundo tick939ea326-32f6-4050-ae37-40dc7297a44d skipped/policy_disabled a00:50 con política30. Cero ciclos aceptados y cero materializaciones. Cierre automático00:50:03, política31 sin corte/delegado/expiración y deshabilitada, control16/admisión14 apagados, jobs2/8 inactivos y cero running. Cinco operaciones auditadas; runs principales6478/6491 succeeded22.375/20.002ms. Hashes de nueve tablas de negocio/fuentes/efectos/artefactos y funciones intactos, sin nuevas admisiones ni visitas. Web owner verificó estado/historial00:51:06/12 y recuperó ambos resultados00:51:22/35. STOP manual no necesario. Evidencia workspace outputs/GEOFIELD_AUTOMATION_STAGE7LF_EMERGENCY_COMPLETED.json. No acredita interrupción de transacción en curso. Sin despacho, informes ni Production; sin activación permanente. Siguiente: consolidar el cierre y los pendientes operativos de7L-F.
@@ -112,7 +116,7 @@ Un job por minuto produce hasta1440 entradas diarias de infraestructura, además
 | 7L-F-A | Base privada, control apagado, allowlist vacía, journal/cursor global y reversión protegida; SQL y pruebas locales para revisión |
 | 7L-F-B | Ejecutor SQL atómico sin cron instalado: cuotas, concurrencia, fallos, rollback y deduplicación por slot |
 | 7L-F-C | Lectura/API/UI compatibles y controles de operación, auditoría y bloqueo |
-| 7L-F-D | Instalación de job inicialmente inactive, identidad real y timeout del scheduler comprobados |
+| 7L-F-D | Instalación inactive y metadatos verificados; identidad/límites aceptados en piloto real, cancelación remota por statement_timeout pendiente |
 | Piloto | Autorización específica de activación temporal y delegación; primero página vacía, luego una candidata, fallo y recuperación, corte y limpieza |
 
 2026-12-03 — 7L-F-C preparada localmente: RPC de estado/historial/detalle por organización, API GET autenticada y UI ES/EN/FR de recuperación. Dos helpers de política actualizan el flag real de instalación conservando recibos históricos.40 controles SQL y249 pruebas JS/React aprobados; build Node24 y seis vistas simuladas escritorio/móvil revisados. SQL NO aplicado y web NO publicada; ver GEOFIELD_AUTOMATION_STAGE7LFC_REVIEW.md y outputs/GEOFIELD_AUTOMATION_STAGE7LFC_REVIEW.sql. Siguiente puerta: autorización exacta del SQL de lectura antes de publicar y pilotar. Sin cron ni Producción.
