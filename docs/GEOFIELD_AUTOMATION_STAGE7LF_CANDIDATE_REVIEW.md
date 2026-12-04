@@ -1,6 +1,10 @@
 # 7L-F — Preparación del piloto con una candidata
 
-2026-12-03, America/Guayaquil. PREPARADO LOCALMENTE; NO ejecutado en Preview. Sin publicación externa. La autorización anterior cubrió exclusivamente el piloto de página vacía y su cierre.
+2026-12-03, America/Guayaquil. AUTORIZADO, EJECUTADO Y CERRADO en Preview. Sin publicación externa. La preparación original se conserva debajo.
+
+## Resultado remoto verificado
+
+2026-12-03 — Piloto real con candidata autorizado/completado exclusivamente en Test Limite Org de Preview. Inicio23:12:56.284564 America/Guayaquil, único tick3692567e-911d-401d-b03f-3f677eec63e4 completed a23:13:00 con accepted_cycles1/materializations1; cicloa3050711-d4a4-4767-bebc-e3b310c67437 y un elemento de regla7df2f5dd-f752-4e5d-b1ce-8776d9a195e5. Ocurrenciab2682e57-d025-4717-88a7-ecc83f150190 y programaciónde896460-2647-4414-9d13-44a49f6032ec creada y cancelada/version2 por cierre automático a23:13:02; regla pausada/version3. Runs6450/6451 succeeded, principal569.626ms. Política22 apagada sin delegado/expiración, control/admisión6 apagados, jobs2/5 inactivos, cero running; STOP manual no necesario. Hashes globales de solicitudes, ejecuciones, artefactos, funciones y reglas/programaciones anteriores intactos. Sesión web propietaria verificó estado, historial y recuperación del tick a23:14:30/35/48. Sin despacho, informes ni Production. Evidencia workspace outputs/GEOFIELD_AUTOMATION_STAGE7LF_CANDIDATE_COMPLETED.json. Siguiente puerta: preparar fallo y recuperación controlados; no activarlos bajo esta autorización.
 
 ## Alcance exacto propuesto
 
