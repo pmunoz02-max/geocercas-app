@@ -10,4 +10,8 @@ Botón «Consultar diagnóstico operativo» dentro de Ejecución periódica. Con
 
 Validación local: 93 pruebas satisfactorias en cuatro archivos (contrato/HTTP, cliente, panel existente y diagnóstico), compilación Vite correcta. Advertencias generales de tamaño de bundle y datos Browserslist antiguos; sin actualización de dependencias en esta entrega.
 
-Publicación y piloto web autenticado: pendientes al crear este registro. No confundir la comprobación SQL con lectura HTTP desde una sesión real. Programador permanece inactivo.
+Publicación autorizada y realizada en `pmunoz02-max/geocercas-app`, rama `preview`, avance de `f51207c` a `a730245` (12 commits pendientes). El despliegue en https://preview.tugeocercas.com/productividad?lang=es mostró el nuevo botón tras recargar.
+
+Piloto web real: Chrome, sesión existente `pruebatugeo@gmail.com`, owner de Test Limite Org `5500b0ab-fa37-4232-89ae-31d70ccc56a9`. Consulta manual satisfactoria el 4 de diciembre a las 07:49:30 America/Guayaquil (12:49:30 UTC): seis ticks, cero discrepancias, siete ejecuciones de infraestructura ordenadas desde la más reciente, sin señales de revisión. Resultado visible e inspección de pantalla satisfactorios; versiones EN y FR verificadas en el mismo resultado, español restaurado al terminar. No se extrajeron tokens ni se usó autenticación simulada para esta lectura.
+
+El piloto ejercitó lectura positiva con owner; rechazos, aislamiento y cambio de organización se cubrieron localmente, sin afirmar piloto remoto de cada caso negativo. No se activó el programador ni se generaron informes. No hay vigilancia continua. Production no se modificó.
