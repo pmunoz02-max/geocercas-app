@@ -4,6 +4,8 @@ import {readFile,open} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {observerPilotPlan,consumeObserverCredential} from '../../lib/automation-observer-credentials.js';
 import {runObserver} from '../../lib/automation-observer.js';
+import {createObserverJournal,recoverObserverJournal} from '../../lib/automation-observer-journal.js';
+import {basename} from 'node:path';
 
 export async function startLocalObserver({org,user,publishableKey,output,request,run=runObserver,now=Date.now,loginMs=600000}){
  const plan=observerPilotPlan({org,user});
@@ -12,6 +14,8 @@ export async function startLocalObserver({org,user,publishableKey,output,request
  else try{const p=JSON.parse(Buffer.from(publishableKey.split('.')[1],'base64url').toString());publicKey=p.role==='anon'&&p.ref==='mujwsfhkocsuuahlrssn';}catch{}
  if(!publicKey||process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0')throw Error('public_preview_config_required');
  const report=await open(output,'wx',0o600),nonce=randomBytes(24).toString('hex'),prefix='/'+nonce+'/';
+ const journalPath=output+'.journal.jsonl';let journal;
+ try{journal=await createObserverJournal(journalPath,{org,user,now});}catch(e){await report.close();throw e;}
  const assets=fileURLToPath(new URL('../../scripts/observer-login/',import.meta.url));
  let state={state:'awaiting_login',samples:0},credential=null,timer,deadline,origin,finishing=false;
  const controller=new AbortController();let resolveDone;
@@ -20,9 +24,9 @@ export async function startLocalObserver({org,user,publishableKey,output,request
   if(finishing)return;finishing=true;
   credential?.dispose();controller.abort();clearTimeout(timer);clearTimeout(deadline);
   let record;
-  try{record={...result,project:'mujwsfhkocsuuahlrssn',org_id:org,user_id:user,rehearsal:false};const payload=JSON.stringify(record,null,2)+'\n';await report.writeFile(payload);await report.sync();state={state:'closed',samples:record.samples_recorded||0};resolveDone({state:'closed',samples:state.samples,sha256:createHash('sha256').update(payload).digest('hex')});}
+  try{await journal.finish(result.complete===true&&journal.count===plan.samples,result.complete===true?'completed':result.error==='login_expired'?'expired':'aborted');await journal.close();const receipt=await recoverObserverJournal(journalPath);record={...result,project:'mujwsfhkocsuuahlrssn',org_id:org,user_id:user,rehearsal:false,journal:{file:basename(journalPath),sha256:receipt.journal_sha256,complete:receipt.complete}};const payload=JSON.stringify(record,null,2)+'\n';await report.writeFile(payload);await report.sync();state={state:'closed',samples:record.samples_recorded||0};resolveDone({state:'closed',samples:state.samples,sha256:createHash('sha256').update(payload).digest('hex'),journal_sha256:receipt.journal_sha256});}
   catch{resolveDone({state:'report_failed'});}
-  finally{await report.close();server.close();server.closeIdleConnections();}
+  finally{await journal.close();await report.close();server.close();server.closeIdleConnections();}
  }
  const server=createServer(async(req,res)=>{
   const headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff',
@@ -47,7 +51,7 @@ export async function startLocalObserver({org,user,publishableKey,output,request
    finally{body.access_token='';}
    clearTimeout(timer);deadline=setTimeout(()=>controller.abort(),plan.maximumMs);
    state={state:'running',samples:0};send(202,{accepted:true});
-   run({samples:plan.samples,intervalMs:plan.intervalMs,now,read:()=>credential.read(controller.signal),onSample:r=>{state={state:'running',samples:r.index+1,last_read_ok:r.read_ok};}})
+   run({samples:plan.samples,intervalMs:plan.intervalMs,now,read:()=>credential.read(controller.signal),onSample:async r=>{await journal.sample(r);state={state:'running',samples:r.index+1,last_read_ok:r.read_ok};}})
     .then(finish,()=>finish({protocol:'geofield-observer-run-1',complete:false,error:'observer_run_failed',actions_executed:0,continuous_monitoring:false}));
   }catch{if(!res.headersSent)send(400,{error:'invalid_request'});}
  });
