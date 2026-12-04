@@ -35,3 +35,8 @@ Rollback separado elimina solo esta RPC; conserva4E-A/B y recibos. Requiere auto
 Después de autorizar SQL exacto y commit de entrega: verificar RPC/grants, despliegue y sesión real. Solo Test Limite Org en Preview, una jornada de prueba identificada PILOTO4E-C para P M existente, sin nuevos usuarios/permisos. Capturas con ubicación unavailable (sin enviar posición precisa). Verificar entrada con conexión, salida guardada sin red, persistencia tras recarga con conexión, recuperación por mismo UUID, dos recibos y cero duplicados. Cancelar al finalizar únicamente el plan de prueba, conservando capturas/auditoría. Si la sesión tracker requiere intervención, pedir acceso en ese punto. Ningún dato de producción.
 
 Costos comerciales, atribución por cliente y conciliación se retoman con clientes reales y período representativo. Piloto físico4D permanece diferido. Sin automatización permanente ni cambios de facturación.
+
+
+## Estado remoto y corrección de transporte
+
+SQL4E-C autorizado/aplicado como20261204220851 y commitfa8de9c desplegado Ready en Preview. Una jornada PILOTO4E-C publicada para P M en Test Limite Org, sin capturas ni ubicación. La lectura inicial HTTP detectó GET400 por Content-Type JSON sin cuerpo; consultas sin credenciales válidas aislaron la causa, RPC propia funciona. Corrección: declarar Content-Type solo para POST, conservando validación estricta del servidor.67 pruebas focalizadas y build aprobados. Corrección de transporte preparada localmente; publicación adicional y piloto de capturas todavía pendientes. Evidencia privada outputs/GEOFIELD_SHIFTS_STAGE4EC_APPLIED.md.
