@@ -1,5 +1,7 @@
 # 4E-C: entrada/salida web y cola durable
 
+2026-12-10 — Piloto web tracker4E-C funcional aprobado en Test Limite Org de Preview: entrada online confirmada, salida offline persistida, mismo UUID tras reconexión/recarga y confirmación manual; dos recibos sin duplicados ni ubicación, pendientes0 y conexión restaurada. Corregida selección local de organización en /fichajes, commit9da1995 publicado/Ready,17 pruebas y build aprobados. Cierre del plan de prueba rechazado por revisión automática por falta de autorización explícita: sigue publicado/version2, dos recibos intactos y cero eventos de cancelación. Operación exacta preparada en outputs/GEOFIELD_SHIFTS_STAGE4EC_PILOT_CLOSE_REVIEW.sql. Evidencia privada outputs/GEOFIELD_SHIFTS_STAGE4EC_WEB_PILOT_RESULT.json. Web funcional verificada; cierre piloto pendiente, Android/reapertura offline y contraste físico4D siguen pendientes. Costos comerciales diferidos hasta clientes reales.
+
 Preparación local del 4 de diciembre de 2026. SQL 4E-A/4E-B ya aplicados en Preview mujwsfhkocsuuahlrssn. SQL de lectura 4E-C, publicación y piloto autenticado todavía pendientes de autorización/verificación. No declara Fase4 completa.
 
 ## Interfaz y alcance
