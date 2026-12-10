@@ -25,6 +25,11 @@ function incidentOfflineAssets(){return {name:'incident-offline-assets',apply:'b
  if(!entry)throw Error('incident_offline_entry_missing');const names=new Set();function visit(file){if(names.has(file))return;const item=bundle[file];if(!item||item.type!=='chunk')throw Error('incident_offline_chunk_missing');names.add(file);for(const css of item.viteMetadata?.importedCss||[])names.add(css);for(const imported of item.imports)visit(imported);}visit(entry.fileName);
  this.emitFile({type:'asset',fileName:'incident-responses-offline-assets.json',source:JSON.stringify({protocol:'incident-assets-1',assets:[...names].sort().map(n=>'/'+n)})});
  }};}
+function shiftCaptureOfflineAssets(){return {name:'shift-capture-offline-assets',apply:'build',generateBundle(_options,bundle){
+ const entry=Object.values(bundle).find(x=>x.type==='chunk'&&x.isEntry&&['/src/shift-captures-offline-entry.jsx','/shift-captures-offline.html'].some(p=>x.facadeModuleId?.replaceAll('\\','/').endsWith(p)));
+ if(!entry)throw Error('shift_capture_offline_entry_missing');const names=new Set();function visit(file){if(names.has(file))return;const item=bundle[file];if(!item||item.type!=='chunk')throw Error('shift_capture_offline_chunk_missing');names.add(file);for(const css of item.viteMetadata?.importedCss||[])names.add(css);for(const imported of item.imports)visit(imported);}visit(entry.fileName);
+ this.emitFile({type:'asset',fileName:'shift-captures-offline-assets.json',source:JSON.stringify({protocol:'shift-capture-assets-1',assets:[...names].sort().map(n=>'/'+n)})});
+ }};}
 export default defineConfig(() => {
   const DEBUG_BUILD = process.env.VITE_DEBUG_BUILD === "1";
   const isPreview = process.env.VERCEL_ENV === "preview";
@@ -36,7 +41,7 @@ export default defineConfig(() => {
     "local";
 
   return {
-    plugins: [react(), incidentOfflineAssets(), ...(isPreview ? [previewResources()] : [])],
+    plugins: [react(), incidentOfflineAssets(), shiftCaptureOfflineAssets(), ...(isPreview ? [previewResources()] : [])],
 
     resolve: {
       alias: {
@@ -64,7 +69,7 @@ export default defineConfig(() => {
 
     // --- Build config: preview vs producción ---
     build: {
-      rolldownOptions: { input: { main: path.resolve(__dirname,"index.html"), formsOffline: path.resolve(__dirname,"forms-offline.html"), incidentOffline:path.resolve(__dirname,"incident-responses-offline.html") } },
+      rolldownOptions: { input: { main: path.resolve(__dirname,"index.html"), formsOffline: path.resolve(__dirname,"forms-offline.html"), incidentOffline:path.resolve(__dirname,"incident-responses-offline.html"), shiftCapturesOffline:path.resolve(__dirname,"shift-captures-offline.html") } },
       sourcemap: isPreview,
       minify: isPreview ? false : "esbuild",
       target: "es2020",

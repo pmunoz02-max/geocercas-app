@@ -12,3 +12,9 @@ it('storage failure prevents sending and displays explicit failure',async()=>{co
 it('localization keys match',()=>{for(const l of ['en','fr'])expect(Object.keys(words[l])).toEqual(Object.keys(words.es));});
 
 it('ignores location delivered after the selected plan changes',async()=>{let complete;Object.defineProperty(navigator,'geolocation',{configurable:true,value:{getCurrentPosition:vi.fn(ok=>{complete=ok;})}});await open();fireEvent.click(screen.getByRole('button',{name:words.es.locate}));fireEvent.change(screen.getByLabelText(words.es.plan),{target:{value:''}});complete({coords:{latitude:1,longitude:2,accuracy:5}});fireEvent.change(screen.getByLabelText(words.es.plan),{target:{value:id}});expect(screen.getByText(words.es.noLocation)).toBeInTheDocument();});
+
+it('native offline screen reopens the same pending UUID and isolates a changed identity',async()=>{
+ const Native=(await import('../components/ShiftCapturesNative')).default;let identity={org,user};const send=vi.fn();window.AndroidBridge={formsIdentity:()=>JSON.stringify(identity),shiftCaptureRequest:send};
+ await cacheCapturePlans(scope,[plan],true);const view=render(<Native/>);await screen.findByRole('option',{name:/Synthetic pilot/});fireEvent.change(screen.getByLabelText(words.es.plan),{target:{value:id}});fireEvent.click(screen.getByRole('button',{name:words.es.check_out,exact:true}));await screen.findByText(words.es.pending+': 1');const operation=(await captureRecords(scope))[0].body.operation_id;view.unmount();
+ render(<Native/>);expect(await screen.findByText(operation)).toBeInTheDocument();expect(send).not.toHaveBeenCalled();identity={org,user:id};fireEvent.focus(window);await waitFor(()=>expect(screen.queryByText(operation)).not.toBeInTheDocument());expect((await captureRecords(scope))[0].body.operation_id).toBe(operation);
+});

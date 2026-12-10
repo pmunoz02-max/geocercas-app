@@ -24,11 +24,20 @@ async function storeIncidentDocument(cache){
  await warmAssets(cache,assets);await cache.put(INCIDENT_ASSETS,manifest);await cache.put(INCIDENT_DOC,doc);
 }
 async function incidentReady(cache){const [doc,manifest]=await Promise.all([cache.match(INCIDENT_DOC),cache.match(INCIDENT_ASSETS)]);if(!doc||!manifest)return false;try{const assets=manifestAssets(await manifest.json()),direct=assetsFrom(await doc.text());return direct.length>0&&direct.every(p=>assets.includes(p))&&(await Promise.all(assets.map(p=>cache.match(p)))).every(Boolean);}catch{return false;}}
-self.addEventListener('install',event=>{if(!PREVIEW)return;event.waitUntil((async()=>{const cache=await caches.open(CACHE);await storeDocument(cache,'/operaciones');await storeDocument(cache,'/forms-offline.html');await storeIncidentDocument(cache);})());});
+const SHIFT_DOC='/shift-captures-offline.html',SHIFT_ASSETS='/shift-captures-offline-assets.json';
+function shiftAssets(v){if(v?.protocol!=='shift-capture-assets-1'||!Array.isArray(v.assets)||!v.assets.length||v.assets.length>100||v.assets.some(p=>typeof p!=='string'||!/^\/assets\/[a-zA-Z0-9_.-]+\.(?:js|css|woff2?)$/.test(p)))throw Error('shell_unavailable');return [...new Set(v.assets)];}
+async function storeShiftDocument(cache){
+ const [doc,manifest]=await Promise.all([fetch(SHIFT_DOC,{cache:'reload'}),fetch(SHIFT_ASSETS,{cache:'reload'})]);if(!doc.ok||!manifest.ok)throw Error('shell_unavailable');
+ const assets=shiftAssets(await manifest.clone().json()),direct=assetsFrom(await doc.clone().text());if(!direct.length||direct.some(p=>!assets.includes(p)))throw Error('shell_unavailable');
+ await warmAssets(cache,assets);await cache.put(SHIFT_ASSETS,manifest);await cache.put(SHIFT_DOC,doc);
+}
+async function shiftReady(cache){try{const [doc,manifest]=await Promise.all([cache.match(SHIFT_DOC),cache.match(SHIFT_ASSETS)]);if(!doc||!manifest)return false;const assets=shiftAssets(await manifest.json()),direct=assetsFrom(await doc.text());return direct.length>0&&direct.every(p=>assets.includes(p))&&(await Promise.all(assets.map(async p=>validAsset(p,await cache.match(p))))).every(Boolean);}catch{return false;}}
+self.addEventListener('install',event=>{if(!PREVIEW)return;event.waitUntil((async()=>{const cache=await caches.open(CACHE);await storeDocument(cache,'/operaciones');await storeDocument(cache,'/forms-offline.html');await storeIncidentDocument(cache);await storeShiftDocument(cache);})());});
 // Keep old static caches while existing tabs may still reference their hashed assets.
 // Only an explicit preparation request skips waiting; activation never reloads a page.
 self.addEventListener('activate',event=>{if(PREVIEW)event.waitUntil(self.clients.claim());});
 self.addEventListener('message',event=>{if(!PREVIEW)return;
+ if(['GEOFIELD_CHECK_SHIFT_CAPTURE_SHELL','GEOFIELD_PREPARE_SHIFT_CAPTURE_SHELL'].includes(event.data?.type))event.waitUntil((async()=>{try{const cache=await caches.open(CACHE);if(event.data.type==='GEOFIELD_PREPARE_SHIFT_CAPTURE_SHELL')await storeShiftDocument(cache);event.ports?.[0]?.postMessage({protocol:'shift-capture-shell-1',cache:CACHE,ready:await shiftReady(cache)});}catch{event.ports?.[0]?.postMessage({protocol:'shift-capture-shell-1',cache:CACHE,ready:false});}})());
  if(event.data?.type==='GEOFIELD_ACTIVATE_FORMS_SHELL')event.waitUntil(self.skipWaiting());
  if(event.data?.type==='GEOFIELD_CHECK_FORMS_SHELL')event.waitUntil((async()=>{const cache=await caches.open(CACHE),doc=await cache.match('/forms-offline.html');let ready=false;if(doc){const assets=assetsFrom(await doc.clone().text());ready=assets.length>0&&(await Promise.all(assets.map(path=>cache.match(path)))).every(Boolean);}event.ports?.[0]?.postMessage({protocol:'forms-shell-1',cache:CACHE,ready});})());
  if(['GEOFIELD_CHECK_INCIDENT_SHELL','GEOFIELD_PREPARE_INCIDENT_SHELL'].includes(event.data?.type))event.waitUntil((async()=>{try{const cache=await caches.open(CACHE);if(event.data.type==='GEOFIELD_PREPARE_INCIDENT_SHELL')await storeIncidentDocument(cache);event.ports?.[0]?.postMessage({protocol:'incident-shell-1',cache:CACHE,ready:await incidentReady(cache)});}catch{event.ports?.[0]?.postMessage({protocol:'incident-shell-1',cache:CACHE,ready:false});}})());
@@ -36,6 +45,7 @@ self.addEventListener('message',event=>{if(!PREVIEW)return;
 function unavailable(){return new Response('<!doctype html><html lang="es"><meta name="viewport" content="width=device-width"><title>GeoField</title><h1>GeoField</h1><p>Conéctate y prepara la captura sin conexión. Los registros locales se conservan.</p><a href="/formularios">Formularios</a></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});}
 self.addEventListener('fetch',event=>{
  const r=event.request,u=new URL(r.url);if(!PREVIEW||r.method!=='GET'||u.origin!==self.location.origin||u.pathname.startsWith('/api/')||r.headers.has('authorization'))return;
+ if(r.mode==='navigate'&&u.pathname===SHIFT_DOC){event.respondWith((async()=>await(await caches.open(CACHE)).match(SHIFT_DOC)||fetch(r).catch(()=>unavailable()))());return;}
  if(r.mode==='navigate'&&u.pathname===INCIDENT_DOC){event.respondWith((async()=>await(await caches.open(CACHE)).match(INCIDENT_DOC)||fetch(r).catch(()=>unavailable()))());return;}
  if(r.mode==='navigate'&&u.pathname==='/forms-offline.html'){event.respondWith(fetch(r).then(async response=>{if(response.ok){const cache=await caches.open(CACHE);await cache.put('/forms-offline.html',response.clone());}return response;}).catch(async()=>await(await caches.open(CACHE)).match('/forms-offline.html')||unavailable()));return;}
  if(r.mode==='navigate'&&['/operaciones','/tracker-gps'].includes(u.pathname)){event.respondWith(fetch(r).catch(()=>caches.match('/operaciones')));return;}

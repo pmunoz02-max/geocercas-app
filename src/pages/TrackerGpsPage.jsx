@@ -1,3 +1,5 @@
+import ShiftCapturesNative from '../components/ShiftCapturesNative';
+import {shiftNativeCapable} from '../lib/shiftCaptureNative';
 import FormsPanel from '../components/FormsPanel';
 import { nativeIncidentRequest } from '../lib/incidentTransport';
 import {IncidentPanel} from './IncidentsPage';
@@ -159,7 +161,7 @@ function openNativeSetting(methodNames, fallbackMessage) {
 }
 
 export default function TrackerGpsPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [runtimeSession, setRuntimeSession] = useState(() => {
     const fromStorage = readRuntimeSessionFromStorage();
@@ -440,6 +442,7 @@ export default function TrackerGpsPage() {
           </span>
         </div>
 
+        {ready && window.location.hostname === "preview.tugeocercas.com" && shiftNativeCapable() && <details className="mt-4 text-left"><summary className="rounded-xl bg-emerald-700 p-3 text-white cursor-pointer">{t('app.tabs.shiftCaptures')}</summary><ShiftCapturesNative language={i18n.language?.slice(0,2)||'es'}/></details>}
         {ready && window.location.hostname === "preview.tugeocercas.com" && <OperationsPanel key={"operations:"+runtimeSession.orgId+":"+runtimeSession.trackerUserId} orgId={runtimeSession.orgId} runtime={runtimeSession} />}
         {ready && window.location.hostname === "preview.tugeocercas.com" && (window.AndroidBridge?.formsRequest || window.Android?.formsRequest) && <FormsPanel key={"forms:"+runtimeSession.orgId+":"+runtimeSession.trackerUserId} orgId={runtimeSession.orgId} userId={runtimeSession.trackerUserId} />}
         {ready && <VisitsPanel key={runtimeSession.orgId+runtimeSession.trackerUserId} orgId={runtimeSession.orgId} runtime={runtimeSession} />}

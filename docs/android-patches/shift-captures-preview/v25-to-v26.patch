@@ -1,0 +1,145 @@
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -61,8 +61,8 @@
+     applicationId "com.fenice.geofieldgps.preview"
+     minSdk 21
+     targetSdk 36
+-   versionCode 25
+-versionName "1.8-preview-incidents"
++   versionCode 26
++versionName "1.9-preview-shifts"
+ 
+     buildConfigField "String", "SUPABASE_ANON_KEY", "\"${supabaseAnonKeyEscaped}\""
+   }
+--- a/app/src/main/java/com/fenice/geofieldgps/WebViewActivity.java
++++ b/app/src/main/java/com/fenice/geofieldgps/WebViewActivity.java
+@@ -122,12 +122,16 @@
+         boolean enabled = getSharedPreferences("tracker_prefs", MODE_PRIVATE)
+                 .getBoolean(ForegroundLocationService.GPS_DIAGNOSTIC_MODE_KEY, false);
+         item.setTitle(enabled ? "GPS diagnóstico: ON" : "GPS diagnóstico: OFF");
+-        if (BuildConfig.APPLICATION_ID.endsWith(".preview")) { menu.add(0, 4832, 1, "Formularios sin conexión"); menu.add(0, 4833, 2, "Incidencias sin conexión"); }
++        if (BuildConfig.APPLICATION_ID.endsWith(".preview")) { menu.add(0, 4832, 1, "Formularios sin conexión"); menu.add(0, 4833, 2, "Incidencias sin conexión"); menu.add(0, 4834, 3, "Fichajes sin conexión"); }
+         return true;
+     }
+ 
+     @Override
+     public boolean onOptionsItemSelected(MenuItem item) {
++        if (item.getItemId() == 4834 && BuildConfig.APPLICATION_ID.endsWith(".preview")) {
++            loadUrlSafely("https://preview.tugeocercas.com/shift-captures-offline.html");
++            return true;
++        }
+         if (item.getItemId() == 4833 && BuildConfig.APPLICATION_ID.endsWith(".preview")) {
+             loadUrlSafely("https://preview.tugeocercas.com/incident-responses-offline.html");
+             return true;
+@@ -1537,6 +1541,64 @@
+             });
+         }
+ 
++        // Self captures only. Fixed Preview endpoint; native runtime never reaches JavaScript.
++        @JavascriptInterface
++        public void shiftCaptureRequest(String requestId, String requestJson) {
++            if (!BuildConfig.APPLICATION_ID.endsWith(".preview") || requestId == null || !requestId.matches("[a-zA-Z0-9-]{1,64}") || requestJson == null || requestJson.length() > 16384) return;
++            runOnUiThread(() -> {
++                if (webView == null || !ShiftCaptureBridgePolicy.trustedPage(webView.getUrl())) return;
++                final String sourcePage = webView.getUrl();
++                new Thread(() -> {
++                    int status = 503;
++                    String response = "{\"error\":\"retry_later\"}";
++                    java.net.HttpURLConnection connection = null;
++                    try {
++                        JSONObject request = new JSONObject(requestJson);
++                        SharedPreferences stored = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
++                        String org = stored.getString("org_id", ""), user = stored.getString("tracker_user_id", "");
++                        String target = ShiftCaptureBridgePolicy.target(request, org, user);
++                        RuntimeSessionRenewal.INSTANCE.renewIfNeeded(WebViewActivity.this, "https://preview.tugeocercas.com/api/send-position");
++                        if (!org.equals(stored.getString("org_id", "")) || !user.equals(stored.getString("tracker_user_id", ""))) throw new IllegalArgumentException("Identity changed");
++                        String token = stored.getString("access_token", "");
++                        if (token == null || token.isEmpty()) throw new IllegalArgumentException("Session unavailable");
++                        JSONObject body = request.optJSONObject("body");
++                        connection = (java.net.HttpURLConnection) new java.net.URL(target).openConnection();
++                        connection.setInstanceFollowRedirects(false);
++                        connection.setConnectTimeout(12000); connection.setReadTimeout(25000);
++                        connection.setRequestMethod(body == null ? "GET" : "POST");
++                        connection.setRequestProperty("Authorization", "Bearer " + token);
++                        connection.setRequestProperty("x-tracker-runtime", "1");
++                        connection.setRequestProperty("x-shifts-user", user);
++                        connection.setRequestProperty("Cache-Control", "no-store");
++                        if (body != null) {
++                            connection.setRequestProperty("Content-Type", "application/json");
++                            connection.setDoOutput(true);
++                            try (java.io.OutputStream output = connection.getOutputStream()) { output.write(body.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)); }
++                        }
++                        status = connection.getResponseCode();
++                        java.io.InputStream stream = status < 400 ? connection.getInputStream() : connection.getErrorStream();
++                        if (stream != null) try (java.io.InputStream input = stream; java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream()) {
++                            byte[] buffer = new byte[4096]; int n;
++                            while ((n=input.read(buffer))!=-1) { if(bytes.size()+n>512000)throw new java.io.IOException("Response limit");bytes.write(buffer,0,n); }
++                            response = new String(bytes.toByteArray(),java.nio.charset.StandardCharsets.UTF_8);
++                        }
++                    } catch (Exception ignored) { status=503;response="{\"error\":\"retry_later\"}"; }
++                    finally { if (connection != null) connection.disconnect(); }
++                    final int resultStatus=status;final String resultBody=response;
++                    runOnUiThread(() -> {
++                        if (webView == null || !ShiftCaptureBridgePolicy.trustedPage(webView.getUrl()) || !sourcePage.equals(webView.getUrl())) return;
++                        SharedPreferences current=getSharedPreferences(PREFS_NAME,Context.MODE_PRIVATE);
++                        try {
++                            JSONObject original=new JSONObject(requestJson);
++                            if(!original.optString("org_id").equals(current.getString("org_id",""))||!original.optString("user_id").equals(current.getString("tracker_user_id","")))return;
++                            JSONObject detail=new JSONObject().put("id",requestId).put("status",resultStatus).put("body",resultBody);
++                            webView.evaluateJavascript("window.dispatchEvent(new CustomEvent('geofield-shift-capture',{detail:"+detail.toString()+"}));",null);
++                        } catch(Exception ignored) { }
++                    });
++                },"ShiftCaptureRequest").start();
++            });
++        }
++
+         // The credential stays native. Only this fixed Preview endpoint is callable.
+         @JavascriptInterface
+         public void operationsRequest(String requestId, String requestJson) {
+--- /dev/null
++++ b/app/src/main/java/com/fenice/geofieldgps/ShiftCaptureBridgePolicy.java
+@@ -0,0 +1,28 @@
++package com.fenice.geofieldgps;
++import java.net.URI;
++import java.util.Arrays;
++import org.json.JSONObject;
++final class ShiftCaptureBridgePolicy {
++ static final String ENDPOINT="https://preview.tugeocercas.com/api/shift-captures";
++ static boolean uuid(String s){return s!=null&&s.matches("(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}");}
++ static boolean trustedPage(String value){try{URI u=URI.create(value);return "https".equals(u.getScheme())&&"preview.tugeocercas.com".equals(u.getHost())&&(u.getPort()==-1||u.getPort()==443)&&u.getUserInfo()==null&&Arrays.asList("/tracker-gps","/shift-captures-offline.html").contains(u.getPath());}catch(Exception e){return false;}}
++ static void keys(JSONObject o,String... allowed){java.util.Iterator<String> it=o.keys();while(it.hasNext())if(!Arrays.asList(allowed).contains(it.next()))throw new IllegalArgumentException("Invalid request");}
++ static String target(JSONObject request,String org,String user) throws Exception {
++  if(!uuid(org)||!uuid(user)||!org.equals(request.getString("org_id"))||!user.equals(request.getString("user_id")))throw new IllegalArgumentException("Identity changed");
++  keys(request,"org_id","user_id","query","body");
++  if(!request.isNull("body")&&!(request.get("body") instanceof JSONObject))throw new IllegalArgumentException("Invalid body");
++  JSONObject body=request.optJSONObject("body"),q=request.optJSONObject("query");if(q==null)throw new IllegalArgumentException("Invalid query");
++  if(body!=null){
++   if(q.length()!=0||body.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8).length>8192)throw new IllegalArgumentException("Invalid body");
++   keys(body,"org_id","operation_id","data");if(body.length()!=3||!org.equals(body.getString("org_id"))||!uuid(body.getString("operation_id")))throw new IllegalArgumentException("Invalid identity");
++   JSONObject d=body.getJSONObject("data");keys(d,"shift_plan_id","expected_plan_version","capture_kind","declared_at","location_status","latitude","longitude","accuracy_m");
++   if(d.length()!=8||!uuid(d.getString("shift_plan_id"))||!Arrays.asList("check_in","check_out").contains(d.getString("capture_kind")))throw new IllegalArgumentException("Invalid capture");
++   return ENDPOINT;
++  }
++  keys(q,"mode","cursor","operation_id","shift_plan_id");
++  if(q.has("mode")){
++   if(!"plans".equals(q.getString("mode"))||q.has("operation_id")||q.has("shift_plan_id")||q.has("cursor")&&!uuid(q.getString("cursor")))throw new IllegalArgumentException("Invalid plans query");
++  }else if(q.has("cursor")||q.has("operation_id")==q.has("shift_plan_id")||!uuid(q.getString(q.has("operation_id")?"operation_id":"shift_plan_id")))throw new IllegalArgumentException("Invalid read query");
++  String target=ENDPOINT+"?org_id="+java.net.URLEncoder.encode(org,"UTF-8");java.util.Iterator<String> it=q.keys();while(it.hasNext()){String k=it.next();if(!(q.get(k) instanceof String))throw new IllegalArgumentException("Invalid query value");target+="&"+k+"="+java.net.URLEncoder.encode(q.getString(k),"UTF-8");}return target;
++ }
++}
+--- /dev/null
++++ b/app/src/test/java/com/fenice/geofieldgps/ShiftCaptureBridgePolicyTest.java
+@@ -0,0 +1,13 @@
++package com.fenice.geofieldgps;
++import org.junit.Test;import org.junit.runner.RunWith;import org.robolectric.RobolectricTestRunner;import org.robolectric.annotation.Config;import org.json.JSONObject;import static org.junit.Assert.*;
++@RunWith(RobolectricTestRunner.class) @Config(manifest=Config.NONE,sdk=28)
++public class ShiftCaptureBridgePolicyTest {
++ private static final String ORG="10000000-0000-4000-8000-000000000001",USER="20000000-0000-4000-8000-000000000001";
++ private JSONObject request()throws Exception{return new JSONObject().put("org_id",ORG).put("user_id",USER).put("query",new JSONObject().put("mode","plans")).put("body",JSONObject.NULL);}
++ @Test public void onlyPreviewCapturePages(){for(String path:new String[]{"/tracker-gps","/shift-captures-offline.html?lang=es"})assertTrue(ShiftCaptureBridgePolicy.trustedPage("https://preview.tugeocercas.com"+path));for(String url:new String[]{"https://app.tugeocercas.com/tracker-gps","https://preview.tugeocercas.com/login","https://preview.tugeocercas.com:8443/tracker-gps","https://preview.tugeocercas.com.evil/tracker-gps","https://x@preview.tugeocercas.com/tracker-gps","file:///tracker-gps"})assertFalse(url,ShiftCaptureBridgePolicy.trustedPage(url));}
++ @Test public void fixedEndpointAndIdentity()throws Exception{assertEquals(ShiftCaptureBridgePolicy.ENDPOINT+"?org_id="+ORG+"&mode=plans",ShiftCaptureBridgePolicy.target(request(),ORG,USER));try{ShiftCaptureBridgePolicy.target(request(),ORG,ORG);fail();}catch(IllegalArgumentException expected){}}
++ @Test public void rejectsCredentialAndEndpointInjection()throws Exception{for(String key:new String[]{"url","resource","authorization","actor_id","runtime_hash"}){JSONObject r=request().put(key,"bad");try{ShiftCaptureBridgePolicy.target(r,ORG,USER);fail(key);}catch(IllegalArgumentException expected){}}}
++ @Test public void rejectsAmbiguousAndForeignQueries()throws Exception{for(JSONObject q:new JSONObject[]{new JSONObject().put("org_id",ORG),new JSONObject().put("mode","all"),new JSONObject().put("mode","plans").put("operation_id",USER),new JSONObject().put("operation_id",USER).put("shift_plan_id",ORG),new JSONObject().put("cursor",USER),new JSONObject().put("operation_id",7)}){try{ShiftCaptureBridgePolicy.target(request().put("query",q),ORG,USER);fail(q.toString());}catch(Exception expected){}}}
++ @Test public void acceptsStablePostWithoutReplacingUuid()throws Exception{JSONObject d=new JSONObject().put("shift_plan_id",ORG).put("expected_plan_version",2).put("capture_kind","check_in").put("declared_at","2026-12-10T14:00:00.000Z").put("location_status","unavailable").put("latitude",JSONObject.NULL).put("longitude",JSONObject.NULL).put("accuracy_m",JSONObject.NULL);JSONObject body=new JSONObject().put("org_id",ORG).put("operation_id",USER).put("data",d);String before=body.toString();assertEquals(ShiftCaptureBridgePolicy.ENDPOINT,ShiftCaptureBridgePolicy.target(request().put("query",new JSONObject()).put("body",body),ORG,USER));assertEquals(before,body.toString());}
++ @Test public void rejectsForeignBody()throws Exception{try{ShiftCaptureBridgePolicy.target(request().put("query",new JSONObject()).put("body",new JSONObject().put("org_id",USER).put("operation_id",USER).put("data",new JSONObject())),ORG,USER);fail();}catch(Exception expected){}}
++}

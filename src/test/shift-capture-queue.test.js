@@ -24,3 +24,15 @@ it('plan identity is checked before caching',async()=>{const fetcher=vi.fn(async
 it('logout removes preparation but keeps all durable records',async()=>{await cacheCapturePlans(scope,[assigned],true);await reserveCapture(scope,body());expect(await retainShiftCapturesOnLogout()).toBe(true);expect(await cachedCapturePlans(scope)).toBeNull();expect((await captureRecords(scope))[0]).toMatchObject({state:'pending',body:body()});});
 
 it('plan GET sends no JSON content type or body on Vercel',async()=>{const fetcher=vi.fn(async()=>({ok:true,json:async()=>({schema_version:1,kind:'own_shift_capture_plans',org_id:org,actor_id:user,enabled:true,items:[],has_more:false,next_cursor:null})}));expect(await shiftCapturesClient(org,user,fetcher).plans()).toEqual({items:[],enabled:true});const options=fetcher.mock.calls[0][1];expect(options.method).toBe('GET');expect(options.headers).not.toHaveProperty('Content-Type');expect(options).not.toHaveProperty('body');});
+
+it('native recovery uses the durable command and confirms without browser credentials',async()=>{
+ const row=(await reserveCapture(scope,body())).row, sent=[];
+ window.AndroidBridge={formsIdentity:()=>JSON.stringify({org,user}),shiftCaptureRequest:(id,json)=>{const req=JSON.parse(json);sent.push(req);queueMicrotask(()=>window.dispatchEvent(new CustomEvent('geofield-shift-capture',{detail:{id,status:req.body?200:404,body:JSON.stringify(req.body?receipt():{error:'not_found'})}})));}};
+ const fallback=vi.fn(),client=shiftCapturesClient(org,user,fallback);await client.sync(row);await client.sync(row);
+ expect(sent).toHaveLength(2);expect(sent[1].body).toEqual(body());expect(fallback).not.toHaveBeenCalled();expect((await captureRecords(scope))[0]).toMatchObject({state:'confirmed',body:body(),receipt:receipt()});
+});
+it('native identity change retains the original pending command',async()=>{
+ const row=(await reserveCapture(scope,body())).row;let identity={org,user};
+ window.AndroidBridge={formsIdentity:()=>JSON.stringify(identity),shiftCaptureRequest:(id)=>{identity={org,user:plan};queueMicrotask(()=>window.dispatchEvent(new CustomEvent('geofield-shift-capture',{detail:{id,status:200,body:JSON.stringify(receipt())}})));}};
+ await expect(shiftCapturesClient(org,user,vi.fn()).sync(row)).rejects.toThrow('identity_changed');expect((await captureRecords(scope))[0]).toMatchObject({state:'pending',body:body()});
+});
