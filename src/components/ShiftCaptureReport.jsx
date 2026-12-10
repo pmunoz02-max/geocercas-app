@@ -1,0 +1,14 @@
+import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {shiftCapturesClient} from '../lib/shiftCapturesClient';
+import {shiftCaptureReport,shiftCaptureReportCsv} from '../lib/shiftCaptureReport';
+import {shiftCaptureReportWords} from '../lib/shiftCaptureReportWords';
+import {localReportTime,localTimeZone} from '../lib/reportTime';
+export default function ShiftCaptureReport({plan,orgId,userId,language='es',transport}){
+ const w=shiftCaptureReportWords[language]||shiftCaptureReportWords.es,api=useMemo(()=>transport||shiftCapturesClient(orgId,userId),[transport,orgId,userId]);
+ const [report,setReport]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(false);const request=useRef(null),generation=useRef(0);
+ useEffect(()=>{generation.current++;request.current?.abort();setReport(null);setBusy(false);setError(false);return()=>{generation.current++;request.current?.abort();};},[plan,orgId,userId,api]);
+ if(!plan.published_context)return null;
+ async function load(){if(busy)return;const gen=++generation.current,c=new AbortController();request.current=c;setBusy(true);setError(false);setReport(null);try{const v=await api.history(plan.id,c.signal),result=shiftCaptureReport(plan,v,orgId,userId);if(generation.current===gen)setReport(result);}catch(e){if(generation.current===gen&&e.name!=='AbortError')setError(true);}finally{if(generation.current===gen)setBusy(false);}}
+ function download(){if(!report)return;const url=URL.createObjectURL(new Blob([shiftCaptureReportCsv(plan,report,language,localTimeZone())],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');a.href=url;a.download='shift-captures-'+plan.id+'.csv';try{document.body.appendChild(a);a.click();}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}}
+ return <section aria-label={w.title} className="space-y-3 rounded-xl border bg-white p-4"><h3 className="text-lg font-bold">{w.title}</h3><p className="text-sm text-slate-600">{w.scope}</p><button className="rounded-xl border p-3 disabled:opacity-50" disabled={busy||navigator.onLine===false} onClick={load}>{busy?w.loading:w.load}</button>{error&&<p role="alert" className="text-red-700">{w.error}</p>}{report&&<><div role="status"><h4 className="font-semibold">{w.notice}</h4>{report.notices.length?<ul className="list-disc pl-5">{report.notices.map(n=><li key={n}>{w[n]}</li>)}</ul>:<p>{w.none}</p>}</div>{!report.rows.length?<p>{w.empty}</p>:<><button className="rounded-xl bg-emerald-700 p-3 text-white" onClick={download}>{w.csv}</button>{report.rows.map(c=><article key={c.id} className="space-y-1 rounded-xl border p-3 text-sm"><strong>{w[c.capture_kind]}</strong><p>{w.declared}: {localReportTime(c.declared_at,language)}</p><p>{w.received}: {localReportTime(c.received_at,language)}</p><p>{w.version}: {c.plan_version} · {w.location}: {w[c.location_status]}</p><p className="break-all">{w.operation}: {c.operation_id}</p></article>)}</>}</>}</section>;
+}
