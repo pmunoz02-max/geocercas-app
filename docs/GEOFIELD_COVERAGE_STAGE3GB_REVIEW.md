@@ -8,7 +8,7 @@ La activación observa las asignaciones existentes y cada cambio posterior relev
 
 Cambiar nombre o estado activo de una actividad, o el vínculo personal.user_id, genera versiones para las asignaciones afectadas. No incorpora el nombre/contacto de la persona, tarifas o posiciones GPS. Se mantienen separados el usuario directo y el usuario observado de la persona: la ruta actual admite ambos. Cambios solo de descripción, nombre de persona o frecuencia de envío no generan versiones.
 
-La captura respeta los efectos actuales de las FK: borrar personal desvincula personal_id y produce la nueva observación correspondiente; borrar una geofence puede eliminar asignaciones y deja sus marcas de baja. La FK legacy de actividad usa SET NULL pero activity_id es NOT NULL: una baja referenciada sigue fallando de manera atómica. No se corrige esa contradicción heredada ni se cambian cuotas, triggers personales anteriores o permisos de origen.
+La captura respeta los efectos actuales de las FK: borrar personal puede desvincular personal_id y producir la nueva observación si las demás restricciones heredadas lo permiten; borrar una geofence puede eliminar asignaciones y deja sus marcas de baja. La FK legacy de actividad usa SET NULL pero activity_id es NOT NULL: una baja referenciada sigue fallando de manera atómica. No se corrige esa contradicción heredada ni se cambian cuotas, triggers personales anteriores o permisos de origen.
 
 ## Activación y desconocidos
 
