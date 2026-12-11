@@ -1,3 +1,6 @@
+import {validateAssignmentObservedContext} from '../../lib/assignment-observed-context';
+import AssignmentContextDetails from './AssignmentContextDetails';
+import {assignmentContextWords} from '../lib/assignmentContextWords';
 import React,{useEffect,useRef,useState} from 'react';
 import {validateAssignmentHistory} from '../../lib/assignment-history';
 import {localCoverageInput} from '../lib/coverageClient';
@@ -18,9 +21,9 @@ export default function AssignmentHistoryPanel({api,orgId,userId,language}){
   return cancel;
  },[open,api,orgId,userId,reload]);
  function change(fn,value){cancel();fn(value);setResult(null);setError(null);setBusy(false);}
- async function query(e){e.preventDefault();if(busy)return;setResult(null);setError(null);const date=new Date(at);if(!fence||!Number.isFinite(date.getTime())||localCoverageInput(date)!==at||date.getTime()>Date.now()){setError('invalid');return;}
+ async function query(e,compose=false){e.preventDefault();if(busy)return;setResult(null);setError(null);const date=new Date(at);if(!fence||!Number.isFinite(date.getTime())||localCoverageInput(date)!==at||date.getTime()>Date.now()){setError('invalid');return;}
   cancel();const gen=generation.current,abort=new AbortController();controller.current=abort;setBusy(true);const instant=date.toISOString();
-  try{const x=await api({mode:'assignment_history',assignment:fence,at:instant},abort.signal);validateAssignmentHistory(x,{org:orgId,assignment:fence,at:instant});if(gen===generation.current)setResult({value:x,api,identity});}
+  try{const x=await api({mode:compose?'assignment_context':'assignment_history',assignment:fence,at:instant},abort.signal);if(compose)validateAssignmentObservedContext(x,{org:orgId,assignment:fence,at:instant});else validateAssignmentHistory(x,{org:orgId,assignment:fence,at:instant});if(gen===generation.current)setResult({value:compose?x.assignment:x,context:compose?x:null,api,identity});}
   catch(e){if(gen===generation.current&&e.name!=='AbortError')setError(errorKey(e));}finally{if(gen===generation.current)setBusy(false);}
  }
  const setup=catalog?.api===api&&catalog.identity===identity&&catalog.value.org_id===orgId?catalog.value:null,value=result?.api===api&&result.identity===identity&&result.value.org_id===orgId?result.value:null,v=value?.version;
@@ -31,11 +34,13 @@ export default function AssignmentHistoryPanel({api,orgId,userId,language}){
    {setup?.catalog.length===0?<p role="status">{w.empty}</p>:<form onSubmit={query} noValidate className="space-y-3">
     <div className="grid gap-3 sm:grid-cols-2"><label>{w.fence}<select className={input} disabled={!setup} value={fence} onChange={e=>change(setFence,e.target.value)}><option value="">{w.choose}</option>{setup?.catalog.map(g=><option key={g.id} value={g.id}>{g.activity_name||w.unknownValue} · {g.id}{g.last_event==='deleted'?' · '+w.removed:''}</option>)}</select></label>
     <label>{w.at}<input className={input} type="datetime-local" disabled={!setup} value={at} onChange={e=>change(setAt,e.target.value)}/></label></div>
-    <button disabled={busy||!setup} className="rounded-xl bg-blue-800 px-4 py-3 text-white disabled:opacity-50">{busy?w.loading:w.query}</button>
+    <div className="flex flex-wrap gap-3"><button disabled={busy||!setup} className="rounded-xl bg-blue-800 px-4 py-3 text-white disabled:opacity-50">{busy?w.loading:w.query}</button>
+    <button type="button" disabled={busy||!setup} onClick={e=>query(e,true)} className="rounded-xl border border-blue-800 px-4 py-3 text-blue-900 disabled:opacity-50">{(assignmentContextWords[language]||assignmentContextWords.es).query}</button></div>
    </form>}
    {error&&<p role="alert" className="rounded-lg bg-red-50 p-3 text-red-700">{w[error]} {!setup&&<button type="button" className="underline" onClick={()=>setReload(n=>n+1)}>{w.retry}</button>}</p>}
+   {value&&result.context&&<AssignmentContextDetails context={result.context} language={language}/>}
    {value&&<div className="space-y-3">
-    <p role="status" className={value.state==='known'?'text-blue-900':'rounded-lg bg-amber-50 p-3'}>{value.state==='unknown'?(value.unknown_reason==='capture_stopped'?w.stopped:w.unknown):value.state==='deleted'?w.deleted:w.known}</p>
+    {!result.context&&<p role="status" className={value.state==='known'?'text-blue-900':'rounded-lg bg-amber-50 p-3'}>{value.state==='unknown'?(value.unknown_reason==='capture_stopped'?w.stopped:w.unknown):value.state==='deleted'?w.deleted:w.known}</p>}
     <p className="break-words text-sm">{w.assignmentId}: {value.assignment_id}</p>
     <p className="text-sm">{w.first}: {localReportTime(value.first_observed_at,language)}</p>
     {v&&<p className="text-sm">{v.data.activity_name||w.unknownValue} · {w.version} {v.number} · {w.observed}: {localReportTime(v.observed_at,language)}</p>}
