@@ -1,0 +1,13 @@
+import {authFetch} from './authFetch';
+import {validateShiftReview,shiftReviewResponse} from '../../lib/shift-reviews.js';
+import {reviewScope,reviewRecords,reserveReview,confirmReview} from './shiftReviewJournal';
+export function shiftReviewsClient(org,user,fetcher=authFetch){
+ const scope=reviewScope(org,user);
+ function guard(signal){if(signal?.aborted)throw new DOMException('Aborted','AbortError');if(window.AndroidBridge||window.Android)throw Error('web_manager_required');if(navigator.onLine===false)throw Error('offline');}
+ async function request(query,body,signal){guard(signal);const c=new AbortController(),abort=()=>c.abort();signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();let timer;
+ try{return await Promise.race([(async()=>{const r=await fetcher('/api/shift-reviews'+(body?'':'?'+new URLSearchParams({org_id:org,...query})),{method:body?'POST':'GET',cache:'no-store',headers:{'x-shifts-user':user,...(body?{'Content-Type':'application/json'}:{})},signal:c.signal,...(body?{body:JSON.stringify(body)}:{})});const v=await r.json();if(!r.ok)throw Object.assign(Error(v?.error||'request_failed'),{status:r.status});return v;})(),new Promise((_,reject)=>{timer=setTimeout(()=>{c.abort();reject(Error('uncertain_result'));},30000);})]);}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}}
+ async function sync(row,signal){guard(signal);if(row.scope!==scope||row.body.org_id!==org)throw Error('identity_changed');const current=(await reviewRecords(scope)).find(r=>r.body.operation_id===row.body.operation_id);if(!current||current.state!=='pending')return current;const body=validateShiftReview(current.body);let result;try{result=await request({operation_id:body.operation_id},null,signal);}catch(e){if(e.status!==404)throw e;result=await request(null,body,signal);}shiftReviewResponse(result,org,user,{shift:body.data.shift_plan_id,operation:body.operation_id,data:body.data});try{return await confirmReview(scope,body.operation_id,result);}catch{throw Error('confirmation_storage_failed');}}
+ return{state:async(shift,cursor,signal)=>shiftReviewResponse(await request({shift_plan_id:shift,...(cursor?{cursor}:{})},null,signal),org,user,{shift,cursor}),sync,
+  async write(shift,state,decision,reason,signal){guard(signal);const body=validateShiftReview({org_id:org,operation_id:crypto.randomUUID(),data:{shift_plan_id:shift,expected_revision:state.latest_review?.revision||0,expected_source_sha256:state.source_sha256,decision,reason}});const saved=await reserveReview(scope,body);if(saved.existing)throw Error('pending_command');return sync(saved.row,signal);}
+ };
+}
