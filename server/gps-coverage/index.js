@@ -3,8 +3,9 @@ import {identifyOperationsActor,operationsPreview} from '../operations/index.js'
 import {uuid} from '../api-lib/visits.js';
 import {collectGpsCoveragePages,analyzeGpsPresence} from '../../lib/gps-coverage.js';
 import {classifyGpsMovement} from '../../lib/gps-movement.js';
+import {validateGeofenceHistory} from '../../lib/geofence-history.js';
 const iso=s=>typeof s==='string'&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
-const keys=new Set(['route','org_id','mode','from','to','user','geofence','accuracy','gap','speed']);
+const keys=new Set(['route','org_id','mode','from','to','user','geofence','accuracy','gap','speed','at']);
 export async function identifyCoverageActor(db,token,org){
  const actor=await identifyOperationsActor(db,token,org,false);if(!actor?.manager)return null;
  const {data,error}=await db.from('memberships').select('role').eq('org_id',org).eq('user_id',actor.userId).is('revoked_at',null).maybeSingle();
@@ -30,8 +31,10 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
   if(req.method!=='GET')return res.status(405).json({error:'method_not_allowed'});
   if(req.headers?.['x-tracker-runtime']!==undefined)return res.status(403).json({error:'web_manager_required'});
   const q=req.query||{},org=q.org_id,mode=q.mode||'analyze';
-  if(!uuid(org)||!['setup','analyze'].includes(mode)||Object.keys(q).some(k=>!keys.has(k))||Object.values(q).some(v=>typeof v!=='string'))return res.status(400).json({error:'invalid_request'});
-  if(mode==='setup'&&Object.keys(q).some(k=>!['route','org_id','mode'].includes(k)))return res.status(400).json({error:'invalid_request'});
+  if(!uuid(org)||!['setup','analyze','history_setup','history'].includes(mode)||Object.keys(q).some(k=>!keys.has(k))||Object.values(q).some(v=>typeof v!=='string'))return res.status(400).json({error:'invalid_request'});
+  if(['setup','history_setup'].includes(mode)&&Object.keys(q).some(k=>!['route','org_id','mode'].includes(k)))return res.status(400).json({error:'invalid_request'});
+  if(mode!=='history'&&q.at!==undefined)return res.status(400).json({error:'invalid_request'});
+  if(mode==='history'&&(!uuid(q.geofence)||!iso(q.at)||Date.parse(q.at)>Date.now()||Object.keys(q).some(k=>!['route','org_id','mode','geofence','at'].includes(k))))return res.status(400).json({error:'invalid_request'});
   const quality={maxAccuracyM:Number(q.accuracy??50),maxGapSeconds:Number(q.gap??300),maxSpeedKmh:Number(q.speed??180)};
   if(mode==='analyze'&&(!iso(q.from)||!iso(q.to)||Date.parse(q.to)<=Date.parse(q.from)||Date.parse(q.to)-Date.parse(q.from)>86400000||['user','geofence'].some(k=>q[k]!==undefined&&!uuid(q[k]))||!Object.values(quality).every(n=>Number.isInteger(n)&&n>=1)||quality.maxAccuracyM>1000||quality.maxGapSeconds>3600||quality.maxSpeedKmh>500))return res.status(400).json({error:'invalid_request'});
   const token=/^Bearer (.+)$/i.exec(req.headers?.authorization||'')?.[1];if(!token)return res.status(401).json({error:'authentication_required'});
@@ -79,6 +82,12 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
     return reply({geofences,people:members.filter(m=>allowed.has(m.user_id)).map(m=>({id:m.user_id,label:names.get(m.user_id)||null})),latest_recorded_at:latest?.[0]?.recorded_at||null,server_time:new Date().toISOString()});
    }
    const lock=org+':'+actor.userId;if(active.has(lock)||active.size>=4)return res.status(429).json({error:'retry_later'});active.add(lock);heldKey=lock;
+   if(['history_setup','history'].includes(mode)){
+    const value=await run(db.rpc('read_geofence_history',{p_org:org,p_actor:actor.userId,p_geofence:mode==='history'?q.geofence:null,p_at:mode==='history'?q.at:null}));
+    validateGeofenceHistory(value,{org,geofence:mode==='history'?q.geofence:null,at:q.at});
+    if(!(await identify(db,token,org))?.manager)throw Error('forbidden');
+    return reply(value);
+   }
    const before=await fences(true),readPage=args=>run(db.rpc('read_gps_coverage_page',args));
    const request={org,actor:actor.userId,from:q.from,to:q.to,user:q.user||null,geofence:q.geofence||null,limit:500};
    const dataset=await collectGpsCoveragePages(readPage,request,current),after=await fences(true);

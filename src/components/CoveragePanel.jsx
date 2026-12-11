@@ -4,6 +4,7 @@ import {coverageWords} from '../lib/coverageWords';
 import {coverageClient,coveragePeriod,coverageQuery,coverageErrorKey} from '../lib/coverageClient';
 import {localTimeZone,localReportTime} from '../lib/reportTime';
 import CoverageMap from './CoverageMap';
+import CoverageHistoryPanel from './CoverageHistoryPanel';
 import MovementPanel from './MovementPanel';
 import {observationGrid} from '../lib/coverageGrid';
 import {coverageGridWords} from '../lib/coverageGridWords';
@@ -44,6 +45,7 @@ export default function CoveragePanel({orgId,userId,transport}){
    <p className="text-sm text-slate-600">{w.qualityHelp}</p>
    <button className={button} disabled={busy||!setup}>{busy?w.loading:w.apply}</button>
   </form>
+  <CoverageHistoryPanel api={api} orgId={orgId} language={language}/>
   {error&&<p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-700">{w[error]||w.error} {!setup&&<button type="button" className="underline" onClick={()=>setReload(n=>n+1)}>{w.retry}</button>}</p>}
   {result&&<div className="space-y-4">
    <p className="text-sm text-slate-600">{w.selectedPeriod}: {localReportTime(s.window_from,language)} — {localReportTime(s.window_to,language)}<br/>{w.receipt}: {localReportTime(s.snapshot_at,language)}</p>
