@@ -6,6 +6,7 @@ import {localTimeZone,localReportTime} from '../lib/reportTime';
 import CoverageMap from './CoverageMap';
 import {coverageSummaryCsv,coverageExportWords,downloadCoverageSummary} from '../lib/coverageExport';
 import CoverageHistoryPanel from './CoverageHistoryPanel';
+import AssignmentHistoryPanel from './AssignmentHistoryPanel';
 import MovementPanel from './MovementPanel';
 import {observationGrid} from '../lib/coverageGrid';
 import {coverageGridWords} from '../lib/coverageGridWords';
@@ -53,6 +54,7 @@ export default function CoveragePanel({orgId,userId,transport}){
    <button className={button} disabled={busy||!setup}>{busy?w.loading:w.apply}</button>
   </form>
   <CoverageHistoryPanel api={api} orgId={orgId} language={language}/>
+  <AssignmentHistoryPanel api={api} orgId={orgId} userId={userId} language={language}/>
   {error&&<p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-700">{w[error]||w.error} {!setup&&<button type="button" className="underline" onClick={()=>setReload(n=>n+1)}>{w.retry}</button>}</p>}
   {result&&<div className="space-y-4">
    <div className="space-y-2"><button type="button" className={button} disabled={!grid||!resultQuery} onClick={exportSummary}>{ew.button}</button><p className="text-sm text-slate-600">{ew.help}</p>{exportError&&<p role="alert" className="text-red-700">{ew.error}</p>}</div>

@@ -4,10 +4,11 @@ import {identifyOperationsActor,operationsPreview} from '../operations/index.js'
 import {uuid} from '../api-lib/visits.js';
 import {collectGpsCoveragePages,analyzeGpsPresence} from '../../lib/gps-coverage.js';
 import {classifyGpsMovement} from '../../lib/gps-movement.js';
+import {validateAssignmentHistory} from '../../lib/assignment-history.js';
 import {validateGeofenceHistory} from '../../lib/geofence-history.js';
 import {coverageActivities,selectCoverageActivity} from '../../lib/coverage-activity.js';
 const iso=s=>typeof s==='string'&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
-const keys=new Set(['route','org_id','mode','from','to','user','geofence','activity','accuracy','gap','speed','at']);
+const keys=new Set(['route','org_id','mode','from','to','user','geofence','activity','accuracy','gap','speed','at','assignment']);
 export async function identifyCoverageActor(db,token,org){
  const actor=await identifyOperationsActor(db,token,org,false);if(!actor?.manager)return null;
  const {data,error}=await db.from('memberships').select('role').eq('org_id',org).eq('user_id',actor.userId).is('revoked_at',null).maybeSingle();
@@ -33,9 +34,11 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
   if(req.method!=='GET')return res.status(405).json({error:'method_not_allowed'});
   if(req.headers?.['x-tracker-runtime']!==undefined)return res.status(403).json({error:'web_manager_required'});
   const q=req.query||{},org=q.org_id,mode=q.mode||'analyze';
-  if(!uuid(org)||!['setup','analyze','history_setup','history'].includes(mode)||Object.keys(q).some(k=>!keys.has(k))||Object.values(q).some(v=>typeof v!=='string'))return res.status(400).json({error:'invalid_request'});
-  if(['setup','history_setup'].includes(mode)&&Object.keys(q).some(k=>!['route','org_id','mode'].includes(k)))return res.status(400).json({error:'invalid_request'});
-  if(mode!=='history'&&q.at!==undefined)return res.status(400).json({error:'invalid_request'});
+  if(!uuid(org)||!['setup','analyze','history_setup','history','assignment_history_setup','assignment_history'].includes(mode)||Object.keys(q).some(k=>!keys.has(k))||Object.values(q).some(v=>typeof v!=='string'))return res.status(400).json({error:'invalid_request'});
+  if(['setup','history_setup','assignment_history_setup'].includes(mode)&&Object.keys(q).some(k=>!['route','org_id','mode'].includes(k)))return res.status(400).json({error:'invalid_request'});
+  if(!['history','assignment_history'].includes(mode)&&q.at!==undefined)return res.status(400).json({error:'invalid_request'});
+  if(q.assignment!==undefined&&(mode!=='assignment_history'||!uuid(q.assignment)))return res.status(400).json({error:'invalid_request'});
+  if(mode==='assignment_history'&&(!uuid(q.assignment)||!iso(q.at)||Date.parse(q.at)>Date.now()||Object.keys(q).some(k=>!['route','org_id','mode','assignment','at'].includes(k))))return res.status(400).json({error:'invalid_request'});
   if(q.activity!==undefined&&(mode!=='analyze'||!uuid(q.activity)))return res.status(400).json({error:'invalid_request'});
   if(mode==='history'&&(!uuid(q.geofence)||!iso(q.at)||Date.parse(q.at)>Date.now()||Object.keys(q).some(k=>!['route','org_id','mode','geofence','at'].includes(k))))return res.status(400).json({error:'invalid_request'});
   const quality={maxAccuracyM:Number(q.accuracy??50),maxGapSeconds:Number(q.gap??300),maxSpeedKmh:Number(q.speed??180)};
@@ -85,6 +88,12 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
     return reply({geofences,activities,people:members.filter(m=>allowed.has(m.user_id)).map(m=>({id:m.user_id,label:names.get(m.user_id)||null})),latest_recorded_at:latest?.[0]?.recorded_at||null,server_time:new Date().toISOString()});
    }
    const lock=org+':'+actor.userId;if(active.has(lock)||active.size>=4)return res.status(429).json({error:'retry_later'});active.add(lock);heldKey=lock;
+   if(['assignment_history_setup','assignment_history'].includes(mode)){
+    const value=await run(db.rpc('read_assignment_history',{p_org:org,p_actor:actor.userId,p_assignment:mode==='assignment_history'?q.assignment:null,p_at:mode==='assignment_history'?q.at:null}));
+    validateAssignmentHistory(value,{org,assignment:mode==='assignment_history'?q.assignment:null,at:q.at});
+    if(!(await identify(db,token,org))?.manager)throw Error('forbidden');
+    return reply(value);
+   }
    if(['history_setup','history'].includes(mode)){
     const value=await run(db.rpc('read_geofence_history',{p_org:org,p_actor:actor.userId,p_geofence:mode==='history'?q.geofence:null,p_at:mode==='history'?q.at:null}));
     validateGeofenceHistory(value,{org,geofence:mode==='history'?q.geofence:null,at:q.at});

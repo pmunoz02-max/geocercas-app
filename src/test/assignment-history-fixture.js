@@ -1,0 +1,5 @@
+import {assignmentHistoryFields} from '../../lib/assignment-history';
+export const org='11111111-1111-4111-8111-111111111111',actor='22222222-2222-4222-8222-222222222222',assignment='33333333-3333-4333-8333-333333333333',at='2026-11-28T01:00:00.000Z',first='2026-11-28T00:00:00.000Z';
+const base=()=>({schema_version:1,kind:'assignment_observation_history',org_id:org,snapshot_at:new Date().toISOString(),activation:{activated_at:first,stopped_at:null}});
+export const catalog=()=>({...base(),catalog:[{id:assignment,activity_name:'Actividad original',last_event:'deleted',latest_version:2,first_observed_at:first,last_observed_at:at}]});
+export const detail=(requested=at)=>({...base(),assignment_id:assignment,requested_at:requested,state:'known',unknown_reason:null,first_observed_at:first,version:{id:actor,number:1,event_kind:'observed',observed_at:first,next_observed_at:null,content_sha256:'a'.repeat(64),data:{...Object.fromEntries(assignmentHistoryFields.map(k=>[k,null])),activity_id:actor,activity_name:'Actividad original',activity_active:false,is_deleted:false}}});
