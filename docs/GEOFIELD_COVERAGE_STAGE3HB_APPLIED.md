@@ -1,7 +1,9 @@
-# 3H-B aplicada y publicada; sesión web pendiente
+# 3H-B aplicada, publicada y piloto autenticado completado
 
 11 de diciembre de 2026. Autorización exacta del usuario ejecutada solo en Supabase Preview mujwsfhkocsuuahlrssn. Migración 20261211213929, SHA256 edd60f32653ff5ff249421bc965e5f325d95c48d46bb7f7f701a309d1143947a. Commit aced7bb publicado en preview; despliegue dpl_Gc3xQeQDV29ftZC2z3EgEkemekyF READY y alias preview.tugeocercas.com verificados.
 
 Verificación nativa de lectura en Test Limite Org: asignación Caminar compuesta como complete con MultiPolygon histórico B, las tres instantáneas coinciden; fecha anterior produce assignment_unknown sin candidatas; puente directo con origen nulo observado como known. Denegación por claim no servicio, tracker y UUID inexistente; anon/authenticated sin EXECUTE en ambos lectores. Transacción revertida, sin filas de prueba ni ubicación enviada. Permanecen 47 versiones de asignación,15 geometrías,15 referencias. Contador GPS vivo independiente. Evidencias privadas GEOFIELD_COVERAGE_STAGE3HB_NATIVE.json y GEOFIELD_COVERAGE_STAGE3HB_ADVISORS.json en outputs.
 
 API remota sin sesión:401 authentication_required. No se declara piloto HTTP con usuario real completado: Chrome no figura como navegador conectado en el inventario CUA de esta conversación. Solo aparecen IAB y MCP Apps; Chrome sí tiene ventana nativa abierta. No se extrajeron cookies ni tokens ni se suplantó una sesión. Pendiente reconectar Chrome o iniciar una sesión administrativa por el flujo normal para verificar HTTP autenticado de solo lectura. La interfaz compuesta sigue prevista para3H-C. Sin APK/Producción ni modificaciones de fuentes GPS.
+
+Cierre posterior de la sesión web: piloto autenticado completado mediante la ventana nativa de Chrome y el cliente publicado existente. Cinco GET verificados, todos no-store; detalles en GEOFIELD_COVERAGE_STAGE3HB_PILOT_COMPLETED.md. El bloqueo de conexión de la extensión no impidió este cierre.
