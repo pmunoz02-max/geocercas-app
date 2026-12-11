@@ -8,25 +8,26 @@ import CoverageHistoryPanel from './CoverageHistoryPanel';
 import MovementPanel from './MovementPanel';
 import {observationGrid} from '../lib/coverageGrid';
 import {coverageGridWords} from '../lib/coverageGridWords';
+import {validateCoverageActivityResult} from '../../lib/coverage-activity';
 const input='w-full min-w-0 rounded-xl border border-slate-300 bg-white p-3 text-slate-900';
 const button='rounded-xl bg-emerald-700 px-4 py-3 text-white disabled:opacity-50';
 export default function CoveragePanel({orgId,userId,transport}){
  const {i18n}=useTranslation(),language=i18n.language?.slice(0,2)||'es',w=coverageWords[language]||coverageWords.es;
  const api=useMemo(()=>transport||coverageClient(orgId,userId),[transport,orgId,userId]);
- const [setup,setSetup]=useState(null),[filters,setFilters]=useState({...coveragePeriod(),user:'',geofence:'',accuracy:50,gap:300,speed:180}),[result,setResult]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState(null),[links,setLinks]=useState(false),[reload,setReload]=useState(0);
+ const [setup,setSetup]=useState(null),[filters,setFilters]=useState({...coveragePeriod(),user:'',geofence:'',activity:'',accuracy:50,gap:300,speed:180}),[result,setResult]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState(null),[links,setLinks]=useState(false),[reload,setReload]=useState(0);
  const [gridMode,setGridMode]=useState('points'),[gridSize,setGridSize]=useState(100);
  const gw=coverageGridWords[language]||coverageGridWords.es;
  const grid=useMemo(()=>{if(!result)return null;try{return observationGrid(result,gridSize);}catch{return null;}},[result,gridSize]);
  const alive=useRef(true),generation=useRef(0),controller=useRef(null);
  useEffect(()=>{alive.current=true;const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setSetup(null);setResult(null);setError(null);setBusy(true);
-  api({mode:'setup'},abort.signal).then(value=>{if(!alive.current||gen!==generation.current)return;if(!Array.isArray(value.geofences)||!Array.isArray(value.people))throw Error('coverage_incomplete');setSetup(value);setFilters({...coveragePeriod(value.latest_recorded_at),user:'',geofence:'',accuracy:50,gap:300,speed:180});}).catch(e=>{if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(coverageErrorKey(e));}).finally(()=>{if(alive.current&&gen===generation.current)setBusy(false);});
+  api({mode:'setup'},abort.signal).then(value=>{if(!alive.current||gen!==generation.current)return;if(!Array.isArray(value.geofences)||!Array.isArray(value.people)||(value.activities!==undefined&&!Array.isArray(value.activities)))throw Error('coverage_incomplete');setSetup(value);setFilters({...coveragePeriod(value.latest_recorded_at),user:'',geofence:'',activity:'',accuracy:50,gap:300,speed:180});}).catch(e=>{if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(coverageErrorKey(e));}).finally(()=>{if(alive.current&&gen===generation.current)setBusy(false);});
   return()=>{alive.current=false;generation.current++;controller.current?.abort();};
  },[api,orgId,userId,reload]);
  const people=useMemo(()=>new Map((setup?.people||[]).map((p,i)=>[p.id,p.label||w.unknownName+' '+(i+1)])),[setup,w.unknownName]);
  function change(values){generation.current++;controller.current?.abort();setFilters(old=>({...old,...values}));setResult(null);setError(null);setBusy(false);}
  async function query(e){e.preventDefault();if(busy||!setup)return;setResult(null);setError(null);let params;try{params=coverageQuery(filters);}catch{setError('invalid');return;}
   const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setBusy(true);setLinks(false);
-  try{const value=await api(params,abort.signal);if(!alive.current||gen!==generation.current)return;if(value.complete!==true||value.org_id!==orgId||value.summary?.kind!=='observed_gps_presence'||!Array.isArray(value.points)||!Array.isArray(value.segments))throw Error('coverage_incomplete');if(value.movement&&(value.movement.context_hash!==value.summary.context_hash||Date.parse(value.movement.window_from)!==Date.parse(value.summary.window_from)||Date.parse(value.movement.window_to)!==Date.parse(value.summary.window_to)||JSON.stringify(value.movement.quality_options)!==JSON.stringify(value.summary.quality_options)))throw Error('coverage_incomplete');setResult(value);}
+  try{const value=await api(params,abort.signal);if(!alive.current||gen!==generation.current)return;if(value.complete!==true||value.org_id!==orgId||value.summary?.kind!=='observed_gps_presence'||!Array.isArray(value.points)||!Array.isArray(value.segments))throw Error('coverage_incomplete');if(value.movement&&(value.movement.context_hash!==value.summary.context_hash||Date.parse(value.movement.window_from)!==Date.parse(value.summary.window_from)||Date.parse(value.movement.window_to)!==Date.parse(value.summary.window_to)||JSON.stringify(value.movement.quality_options)!==JSON.stringify(value.summary.quality_options)))throw Error('coverage_incomplete');validateCoverageActivityResult(value,params.activity||null);setResult(value);}
   catch(e){if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(coverageErrorKey(e));}
   finally{if(alive.current&&gen===generation.current)setBusy(false);}
  }
@@ -40,7 +41,9 @@ export default function CoveragePanel({orgId,userId,transport}){
     {['from','to'].map(k=><label key={k} className="min-w-0 text-sm font-medium">{w[k]}<input className={input} type="datetime-local" disabled={!setup} value={filters[k]} onInput={e=>change({[k]:e.target.value})} onChange={e=>change({[k]:e.target.value})}/></label>)}
     <label className="text-sm font-medium">{w.person}<select className={input} disabled={!setup} value={filters.user} onChange={e=>change({user:e.target.value})}><option value="">{w.all}</option>{[...people].map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
     <label className="text-sm font-medium">{w.fence}<select className={input} disabled={!setup} value={filters.geofence} onChange={e=>change({geofence:e.target.value})}><option value="">{w.all}</option>{setup?.geofences.map(g=><option key={g.id} value={g.id}>{g.name||w.fence}</option>)}</select></label>
+    <label className="text-sm font-medium">{w.activity}<select className={input} disabled={!setup} value={filters.activity||''} onChange={e=>change({activity:e.target.value})}><option value="">{w.all}</option>{(setup?.activities||[]).map(a=><option key={a.id} value={a.id}>{a.label||w.unknownActivity}{a.active===false?' · '+w.inactiveActivity:''}</option>)}</select></label>
    </div>
+   <p className="text-sm text-slate-600">{w.activityHelp}</p>
    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{[['accuracy',1,1000],['gap',1,3600],['speed',1,500]].map(([key,min,max])=><label key={key} className="text-sm font-medium">{w[key]}<input className={input} type="number" min={min} max={max} step="1" disabled={!setup} value={filters[key]} onChange={e=>change({[key]:e.target.value})}/></label>)}</div>
    <p className="text-sm text-slate-600">{w.qualityHelp}</p>
    <button className={button} disabled={busy||!setup}>{busy?w.loading:w.apply}</button>
@@ -51,6 +54,7 @@ export default function CoveragePanel({orgId,userId,transport}){
    <p className="text-sm text-slate-600">{w.selectedPeriod}: {localReportTime(s.window_from,language)} — {localReportTime(s.window_to,language)}<br/>{w.receipt}: {localReportTime(s.snapshot_at,language)}</p>
    <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">{[['points',s.received],['accepted',s.accepted],['rejected',s.rejected],['gaps',s.breaks.signal_gap],['jumps',s.breaks.speed_jump],['distance',s.estimated_point_distance_m]].map(([key,n])=><div key={key} className="rounded-xl border bg-slate-50 p-3"><p className="text-sm text-slate-600">{w[key]}</p><strong className="text-xl">{format(n)}</strong></div>)}</div>
    <p className="text-sm text-slate-600">{w.scope}</p>
+   {result.activity_filter&&<div className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm"><p><strong>{w.activitySelected}: {result.activity_filter.label||w.unknownActivity}</strong></p><p>{w.activitySourcePoints}: {result.activity_filter.base_received} · {w.activityOther}: {result.activity_filter.other_activity} · {w.activityUnknown}: {result.activity_filter.unknown_activity}</p>{result.activity_filter.excluded_without_receipt_unscoped>0&&<p>{w.activityUnknownReceipt}: {result.activity_filter.excluded_without_receipt_unscoped}</p>}</div>}
    {!!s.unknown_mock_state&&<p className="rounded-xl bg-amber-50 p-3 text-sm">{w.unknownMock}: {s.unknown_mock_state}</p>}
    {!!s.excluded_without_receipt&&<p className="rounded-xl bg-amber-50 p-3 text-sm">{w.unknownReceipt}: {s.excluded_without_receipt}</p>}
    {s.accepted===0&&<p role="status" className="rounded-xl border p-3">{w.empty}</p>}

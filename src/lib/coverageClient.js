@@ -12,6 +12,6 @@ export function coveragePeriod(latest=null){const now=Math.floor(Date.now()/6000
 export function coverageQuery(filters){
  const a=new Date(filters.from),b=new Date(filters.to),quality=[Number(filters.accuracy),Number(filters.gap),Number(filters.speed)];
  if(!Number.isFinite(a.getTime())||!Number.isFinite(b.getTime())||localCoverageInput(a)!==filters.from||localCoverageInput(b)!==filters.to||b.getTime()>Date.now()||b<=a||b-a>86400000||quality.some(n=>!Number.isInteger(n)||n<1)||quality[0]>1000||quality[1]>3600||quality[2]>500)throw Error('invalid_request');
- return {mode:'analyze',from:a.toISOString(),to:b.toISOString(),...(filters.user?{user:filters.user}:{}),...(filters.geofence?{geofence:filters.geofence}:{}),accuracy:String(quality[0]),gap:String(quality[1]),speed:String(quality[2])};
+ return {mode:'analyze',from:a.toISOString(),to:b.toISOString(),...(filters.user?{user:filters.user}:{}),...(filters.geofence?{geofence:filters.geofence}:{}),...(filters.activity?{activity:filters.activity}:{}),accuracy:String(quality[0]),gap:String(quality[1]),speed:String(quality[2])};
 }
 export function coverageErrorKey(error){const c=error?.message;return c==='forbidden'||c==='web_manager_required'?'forbidden':c==='invalid_request'?'invalid':c==='coverage_timeout'?'timeout':c==='coverage_context_changed'?'changed':c==='coverage_window_too_large'?'limit':c==='coverage_incomplete'?'incomplete':c==='coverage_not_ready'?'notReady':c==='retry_later'?'timeout':'error';}

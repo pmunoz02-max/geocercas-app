@@ -1,11 +1,13 @@
 import {createClient} from '@supabase/supabase-js';
+import {createHash} from 'node:crypto';
 import {identifyOperationsActor,operationsPreview} from '../operations/index.js';
 import {uuid} from '../api-lib/visits.js';
 import {collectGpsCoveragePages,analyzeGpsPresence} from '../../lib/gps-coverage.js';
 import {classifyGpsMovement} from '../../lib/gps-movement.js';
 import {validateGeofenceHistory} from '../../lib/geofence-history.js';
+import {coverageActivities,selectCoverageActivity} from '../../lib/coverage-activity.js';
 const iso=s=>typeof s==='string'&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
-const keys=new Set(['route','org_id','mode','from','to','user','geofence','accuracy','gap','speed','at']);
+const keys=new Set(['route','org_id','mode','from','to','user','geofence','activity','accuracy','gap','speed','at']);
 export async function identifyCoverageActor(db,token,org){
  const actor=await identifyOperationsActor(db,token,org,false);if(!actor?.manager)return null;
  const {data,error}=await db.from('memberships').select('role').eq('org_id',org).eq('user_id',actor.userId).is('revoked_at',null).maybeSingle();
@@ -34,6 +36,7 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
   if(!uuid(org)||!['setup','analyze','history_setup','history'].includes(mode)||Object.keys(q).some(k=>!keys.has(k))||Object.values(q).some(v=>typeof v!=='string'))return res.status(400).json({error:'invalid_request'});
   if(['setup','history_setup'].includes(mode)&&Object.keys(q).some(k=>!['route','org_id','mode'].includes(k)))return res.status(400).json({error:'invalid_request'});
   if(mode!=='history'&&q.at!==undefined)return res.status(400).json({error:'invalid_request'});
+  if(q.activity!==undefined&&(mode!=='analyze'||!uuid(q.activity)))return res.status(400).json({error:'invalid_request'});
   if(mode==='history'&&(!uuid(q.geofence)||!iso(q.at)||Date.parse(q.at)>Date.now()||Object.keys(q).some(k=>!['route','org_id','mode','geofence','at'].includes(k))))return res.status(400).json({error:'invalid_request'});
   const quality={maxAccuracyM:Number(q.accuracy??50),maxGapSeconds:Number(q.gap??300),maxSpeedKmh:Number(q.speed??180)};
   if(mode==='analyze'&&(!iso(q.from)||!iso(q.to)||Date.parse(q.to)<=Date.parse(q.from)||Date.parse(q.to)-Date.parse(q.from)>86400000||['user','geofence'].some(k=>q[k]!==undefined&&!uuid(q[k]))||!Object.values(quality).every(n=>Number.isInteger(n)&&n>=1)||quality.maxAccuracyM>1000||quality.maxGapSeconds>3600||quality.maxSpeedKmh>500))return res.status(400).json({error:'invalid_request'});
@@ -75,11 +78,11 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
    };
    const reply=value=>{if(Buffer.byteLength(JSON.stringify(value),'utf8')>3500000)throw Error('coverage_response_too_large');return res.status(200).json(value);};
    if(mode==='setup'){
-    const geofences=await fences(),members=await list('org_members','user_id,is_active','user_id',true),personal=await list('personal','id,user_id,nombre,apellido'),memberships=await list('memberships','user_id,revoked_at','user_id');
+    const geofences=await fences(),members=await list('org_members','user_id,is_active','user_id',true),personal=await list('personal','id,user_id,nombre,apellido'),memberships=await list('memberships','user_id,revoked_at','user_id'),activities=coverageActivities(await list('activities','id,name,active'));
     const allowed=new Set(memberships.filter(m=>!m.revoked_at).map(m=>m.user_id)),names=new Map(personal.filter(p=>p.user_id).map(p=>[p.user_id,[p.nombre,p.apellido].filter(Boolean).join(' ').trim()]));
     const latest=await run(db.from('tracker_positions').select('recorded_at').eq('org_id',org).lte('recorded_at',new Date().toISOString()).order('recorded_at',{ascending:false}).limit(1));
     if(!(await identify(db,token,org))?.manager)throw Error('forbidden');
-    return reply({geofences,people:members.filter(m=>allowed.has(m.user_id)).map(m=>({id:m.user_id,label:names.get(m.user_id)||null})),latest_recorded_at:latest?.[0]?.recorded_at||null,server_time:new Date().toISOString()});
+    return reply({geofences,activities,people:members.filter(m=>allowed.has(m.user_id)).map(m=>({id:m.user_id,label:names.get(m.user_id)||null})),latest_recorded_at:latest?.[0]?.recorded_at||null,server_time:new Date().toISOString()});
    }
    const lock=org+':'+actor.userId;if(active.has(lock)||active.size>=4)return res.status(429).json({error:'retry_later'});active.add(lock);heldKey=lock;
    if(['history_setup','history'].includes(mode)){
@@ -88,15 +91,24 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
     if(!(await identify(db,token,org))?.manager)throw Error('forbidden');
     return reply(value);
    }
+   const activityContext=async()=>({activities:coverageActivities(await list('activities','id,name,active')),assignments:await list('asignaciones','id,activity_id')});
+   const activityBefore=q.activity?await activityContext():null;
+   const selectedActivity=activityBefore?.activities.find(a=>a.id===q.activity?.toLowerCase());
+   if(q.activity&&!selectedActivity)return res.status(404).json({error:'not_found'});
    const before=await fences(true),readPage=args=>run(db.rpc('read_gps_coverage_page',args));
    const request={org,actor:actor.userId,from:q.from,to:q.to,user:q.user||null,geofence:q.geofence||null,limit:500};
    const dataset=await collectGpsCoveragePages(readPage,request,current),after=await fences(true);
    if(JSON.stringify(before)!==JSON.stringify(after))throw Error('coverage_context_changed');
    const checkpoint=await readPage({p_org:org,p_actor:actor.userId,p_from:q.from,p_to:q.to,p_user:q.user||null,p_geofence:q.geofence||null,p_limit:1,p_snapshot:dataset.snapshot_at,p_context:dataset.context_hash,p_after_at:null,p_after_id:null});
    if(checkpoint?.context_hash!==dataset.context_hash||checkpoint.snapshot_at!==dataset.snapshot_at)throw Error('coverage_context_changed');
+   const activityAfter=q.activity?await activityContext():null;
+   if(q.activity&&JSON.stringify(activityBefore)!==JSON.stringify(activityAfter))throw Error('coverage_context_changed');
    if(!(await identify(db,token,org))?.manager)throw Error('forbidden');
-   const {points,segments,...summary}=analyzeGpsPresence(dataset,quality);
-   return reply({complete:true,org_id:org,page_count:dataset.page_count,summary,movement:classifyGpsMovement(dataset,quality),geofences:before.filter(f=>!q.geofence||f.id===q.geofence),points:points.map(p=>({id:p.id,lat:p.lat,lng:p.lng,user_id:p.user_id,geofence_id:p.geofence_id,assignment_id:p.assignment_id,recorded_at:p.recorded_at,accuracy:p.accuracy})),segments:segments.map(s=>s.points.map(p=>p.id))});
+   const selection=q.activity?selectCoverageActivity(dataset,activityBefore.assignments,selectedActivity):null;
+   const analysisDataset=selection?{...selection.dataset,context_hash:createHash('md5').update(dataset.context_hash+'|'+selectedActivity.id+'|'+JSON.stringify(activityBefore)).digest('hex')}:dataset;
+   const {points,segments,...summary}=analyzeGpsPresence(analysisDataset,quality);
+   if(selection)summary.excluded_without_receipt=null; // Global omitted rows cannot be attributed to this activity.
+   return reply({complete:true,org_id:org,page_count:dataset.page_count,summary,...(selection?{activity_filter:selection.context}:{}),movement:classifyGpsMovement(analysisDataset,quality),geofences:before.filter(f=>!q.geofence||f.id===q.geofence),points:points.map(p=>({id:p.id,lat:p.lat,lng:p.lng,user_id:p.user_id,geofence_id:p.geofence_id,assignment_id:p.assignment_id,recorded_at:p.recorded_at,accuracy:p.accuracy})),segments:segments.map(s=>s.points.map(p=>p.id))});
   }catch(error){const [status,code]=errorResponse(error,controller.signal.aborted);return res.status(status).json({error:code});}
   finally{clearTimeout(timer);if(heldKey)active.delete(heldKey);req.removeListener?.('aborted',close);res.removeListener?.('close',close);}
  };
