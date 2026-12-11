@@ -4,6 +4,7 @@ import {coverageWords} from '../lib/coverageWords';
 import {coverageClient,coveragePeriod,coverageQuery,coverageErrorKey} from '../lib/coverageClient';
 import {localTimeZone,localReportTime} from '../lib/reportTime';
 import CoverageMap from './CoverageMap';
+import {coverageSummaryCsv,coverageExportWords,downloadCoverageSummary} from '../lib/coverageExport';
 import CoverageHistoryPanel from './CoverageHistoryPanel';
 import MovementPanel from './MovementPanel';
 import {observationGrid} from '../lib/coverageGrid';
@@ -15,22 +16,25 @@ export default function CoveragePanel({orgId,userId,transport}){
  const {i18n}=useTranslation(),language=i18n.language?.slice(0,2)||'es',w=coverageWords[language]||coverageWords.es;
  const api=useMemo(()=>transport||coverageClient(orgId,userId),[transport,orgId,userId]);
  const [setup,setSetup]=useState(null),[filters,setFilters]=useState({...coveragePeriod(),user:'',geofence:'',activity:'',accuracy:50,gap:300,speed:180}),[result,setResult]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState(null),[links,setLinks]=useState(false),[reload,setReload]=useState(0);
+ const [exportError,setExportError]=useState(false),[resultQuery,setResultQuery]=useState(null);
+ const ew=coverageExportWords[language]||coverageExportWords.es;
  const [gridMode,setGridMode]=useState('points'),[gridSize,setGridSize]=useState(100);
  const gw=coverageGridWords[language]||coverageGridWords.es;
  const grid=useMemo(()=>{if(!result)return null;try{return observationGrid(result,gridSize);}catch{return null;}},[result,gridSize]);
  const alive=useRef(true),generation=useRef(0),controller=useRef(null);
- useEffect(()=>{alive.current=true;const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setSetup(null);setResult(null);setError(null);setBusy(true);
+ useEffect(()=>{alive.current=true;const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setSetup(null);setResult(null);setResultQuery(null);setExportError(false);setError(null);setBusy(true);
   api({mode:'setup'},abort.signal).then(value=>{if(!alive.current||gen!==generation.current)return;if(!Array.isArray(value.geofences)||!Array.isArray(value.people)||(value.activities!==undefined&&!Array.isArray(value.activities)))throw Error('coverage_incomplete');setSetup(value);setFilters({...coveragePeriod(value.latest_recorded_at),user:'',geofence:'',activity:'',accuracy:50,gap:300,speed:180});}).catch(e=>{if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(coverageErrorKey(e));}).finally(()=>{if(alive.current&&gen===generation.current)setBusy(false);});
   return()=>{alive.current=false;generation.current++;controller.current?.abort();};
  },[api,orgId,userId,reload]);
  const people=useMemo(()=>new Map((setup?.people||[]).map((p,i)=>[p.id,p.label||w.unknownName+' '+(i+1)])),[setup,w.unknownName]);
- function change(values){generation.current++;controller.current?.abort();setFilters(old=>({...old,...values}));setResult(null);setError(null);setBusy(false);}
- async function query(e){e.preventDefault();if(busy||!setup)return;setResult(null);setError(null);let params;try{params=coverageQuery(filters);}catch{setError('invalid');return;}
+ function change(values){generation.current++;controller.current?.abort();setFilters(old=>({...old,...values}));setResult(null);setResultQuery(null);setExportError(false);setError(null);setBusy(false);}
+ async function query(e){e.preventDefault();if(busy||!setup)return;setResult(null);setResultQuery(null);setExportError(false);setError(null);let params;try{params=coverageQuery(filters);}catch{setError('invalid');return;}
   const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setBusy(true);setLinks(false);
-  try{const value=await api(params,abort.signal);if(!alive.current||gen!==generation.current)return;if(value.complete!==true||value.org_id!==orgId||value.summary?.kind!=='observed_gps_presence'||!Array.isArray(value.points)||!Array.isArray(value.segments))throw Error('coverage_incomplete');if(value.movement&&(value.movement.context_hash!==value.summary.context_hash||Date.parse(value.movement.window_from)!==Date.parse(value.summary.window_from)||Date.parse(value.movement.window_to)!==Date.parse(value.summary.window_to)||JSON.stringify(value.movement.quality_options)!==JSON.stringify(value.summary.quality_options)))throw Error('coverage_incomplete');validateCoverageActivityResult(value,params.activity||null);setResult(value);}
+  try{const value=await api(params,abort.signal);if(!alive.current||gen!==generation.current)return;if(value.complete!==true||value.org_id!==orgId||value.summary?.kind!=='observed_gps_presence'||!Array.isArray(value.points)||!Array.isArray(value.segments))throw Error('coverage_incomplete');if(value.movement&&(value.movement.context_hash!==value.summary.context_hash||Date.parse(value.movement.window_from)!==Date.parse(value.summary.window_from)||Date.parse(value.movement.window_to)!==Date.parse(value.summary.window_to)||JSON.stringify(value.movement.quality_options)!==JSON.stringify(value.summary.quality_options)))throw Error('coverage_incomplete');validateCoverageActivityResult(value,params.activity||null);setResult(value);setResultQuery({...params});}
   catch(e){if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(coverageErrorKey(e));}
   finally{if(alive.current&&gen===generation.current)setBusy(false);}
  }
+ function exportSummary(){try{setExportError(false);downloadCoverageSummary(coverageSummaryCsv(result,{orgId,query:resultQuery,language,grid}));}catch{setExportError(true);}}
  const s=result?.summary,format=n=>new Intl.NumberFormat(language,{maximumFractionDigits:1}).format(n);
  return <section className="mx-auto my-6 max-w-6xl space-y-5 rounded-2xl border border-emerald-100 bg-white p-4 sm:p-6">
   <div><h1 className="text-2xl font-bold text-slate-900">{w.title}</h1><p className="mt-1 text-slate-600">{w.intro}</p></div>
@@ -51,6 +55,7 @@ export default function CoveragePanel({orgId,userId,transport}){
   <CoverageHistoryPanel api={api} orgId={orgId} language={language}/>
   {error&&<p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-700">{w[error]||w.error} {!setup&&<button type="button" className="underline" onClick={()=>setReload(n=>n+1)}>{w.retry}</button>}</p>}
   {result&&<div className="space-y-4">
+   <div className="space-y-2"><button type="button" className={button} disabled={!grid||!resultQuery} onClick={exportSummary}>{ew.button}</button><p className="text-sm text-slate-600">{ew.help}</p>{exportError&&<p role="alert" className="text-red-700">{ew.error}</p>}</div>
    <p className="text-sm text-slate-600">{w.selectedPeriod}: {localReportTime(s.window_from,language)} — {localReportTime(s.window_to,language)}<br/>{w.receipt}: {localReportTime(s.snapshot_at,language)}</p>
    <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">{[['points',s.received],['accepted',s.accepted],['rejected',s.rejected],['gaps',s.breaks.signal_gap],['jumps',s.breaks.speed_jump],['distance',s.estimated_point_distance_m]].map(([key,n])=><div key={key} className="rounded-xl border bg-slate-50 p-3"><p className="text-sm text-slate-600">{w[key]}</p><strong className="text-xl">{format(n)}</strong></div>)}</div>
    <p className="text-sm text-slate-600">{w.scope}</p>
