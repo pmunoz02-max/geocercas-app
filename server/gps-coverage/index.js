@@ -1,3 +1,5 @@
+import {validateAssignmentObservedContext} from '../../lib/assignment-observed-context.js';
+import {validateGeofenceReferenceHistory} from '../../lib/geofence-reference-history.js';
 import {createClient} from '@supabase/supabase-js';
 import {createHash} from 'node:crypto';
 import {identifyOperationsActor,operationsPreview} from '../operations/index.js';
@@ -20,6 +22,7 @@ function errorResponse(error,aborted){
  if(['coverage_context_changed'].includes(message)||error?.code==='PT409')return [409,'coverage_context_changed'];
  if(['coverage_window_too_large','coverage_response_too_large','coverage_setup_too_large'].includes(message))return [413,'coverage_window_too_large'];
  if(['coverage_incomplete','invalid_coverage_page','invalid_coverage_cursor','invalid_coverage_dataset'].includes(message))return [503,'coverage_incomplete'];
+ if(message==='history_not_ready')return [503,'coverage_not_ready'];
  if(['42P01','42883','PGRST202','PGRST205'].includes(error?.code))return [503,'coverage_not_ready'];
  if(error?.code==='42501'||message==='forbidden')return [403,'forbidden'];
  if(error?.code==='P0002')return [404,'not_found'];
@@ -34,13 +37,13 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
   if(req.method!=='GET')return res.status(405).json({error:'method_not_allowed'});
   if(req.headers?.['x-tracker-runtime']!==undefined)return res.status(403).json({error:'web_manager_required'});
   const q=req.query||{},org=q.org_id,mode=q.mode||'analyze';
-  if(!uuid(org)||!['setup','analyze','history_setup','history','assignment_history_setup','assignment_history'].includes(mode)||Object.keys(q).some(k=>!keys.has(k))||Object.values(q).some(v=>typeof v!=='string'))return res.status(400).json({error:'invalid_request'});
+  if(!uuid(org)||!['setup','analyze','history_setup','history','assignment_history_setup','assignment_history','assignment_context','reference_history'].includes(mode)||Object.keys(q).some(k=>!keys.has(k))||Object.values(q).some(v=>typeof v!=='string'))return res.status(400).json({error:'invalid_request'});
   if(['setup','history_setup','assignment_history_setup'].includes(mode)&&Object.keys(q).some(k=>!['route','org_id','mode'].includes(k)))return res.status(400).json({error:'invalid_request'});
-  if(!['history','assignment_history'].includes(mode)&&q.at!==undefined)return res.status(400).json({error:'invalid_request'});
-  if(q.assignment!==undefined&&(mode!=='assignment_history'||!uuid(q.assignment)))return res.status(400).json({error:'invalid_request'});
-  if(mode==='assignment_history'&&(!uuid(q.assignment)||!iso(q.at)||Date.parse(q.at)>Date.now()||Object.keys(q).some(k=>!['route','org_id','mode','assignment','at'].includes(k))))return res.status(400).json({error:'invalid_request'});
+  if(!['history','assignment_history','assignment_context','reference_history'].includes(mode)&&q.at!==undefined)return res.status(400).json({error:'invalid_request'});
+  if(q.assignment!==undefined&&(!['assignment_history','assignment_context'].includes(mode)||!uuid(q.assignment)))return res.status(400).json({error:'invalid_request'});
+  if(['assignment_history','assignment_context'].includes(mode)&&(!uuid(q.assignment)||!iso(q.at)||Date.parse(q.at)>Date.now()||Object.keys(q).some(k=>!['route','org_id','mode','assignment','at'].includes(k))))return res.status(400).json({error:'invalid_request'});
   if(q.activity!==undefined&&(mode!=='analyze'||!uuid(q.activity)))return res.status(400).json({error:'invalid_request'});
-  if(mode==='history'&&(!uuid(q.geofence)||!iso(q.at)||Date.parse(q.at)>Date.now()||Object.keys(q).some(k=>!['route','org_id','mode','geofence','at'].includes(k))))return res.status(400).json({error:'invalid_request'});
+  if(['history','reference_history'].includes(mode)&&(!uuid(q.geofence)||!iso(q.at)||Date.parse(q.at)>Date.now()||Object.keys(q).some(k=>!['route','org_id','mode','geofence','at'].includes(k))))return res.status(400).json({error:'invalid_request'});
   const quality={maxAccuracyM:Number(q.accuracy??50),maxGapSeconds:Number(q.gap??300),maxSpeedKmh:Number(q.speed??180)};
   if(mode==='analyze'&&(!iso(q.from)||!iso(q.to)||Date.parse(q.to)<=Date.parse(q.from)||Date.parse(q.to)-Date.parse(q.from)>86400000||['user','geofence'].some(k=>q[k]!==undefined&&!uuid(q[k]))||!Object.values(quality).every(n=>Number.isInteger(n)&&n>=1)||quality.maxAccuracyM>1000||quality.maxGapSeconds>3600||quality.maxSpeedKmh>500))return res.status(400).json({error:'invalid_request'});
   const token=/^Bearer (.+)$/i.exec(req.headers?.authorization||'')?.[1];if(!token)return res.status(401).json({error:'authentication_required'});
@@ -88,6 +91,14 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
     return reply({geofences,activities,people:members.filter(m=>allowed.has(m.user_id)).map(m=>({id:m.user_id,label:names.get(m.user_id)||null})),latest_recorded_at:latest?.[0]?.recorded_at||null,server_time:new Date().toISOString()});
    }
    const lock=org+':'+actor.userId;if(active.has(lock)||active.size>=4)return res.status(429).json({error:'retry_later'});active.add(lock);heldKey=lock;
+   if(mode==='assignment_context'||mode==='reference_history'){
+    const context=mode==='assignment_context';
+    const value=await run(db.rpc(context?'read_assignment_observed_context':'read_geofence_reference_history',{p_org:org,p_actor:actor.userId,...(context?{p_assignment:q.assignment}:{p_geofence:q.geofence}),p_at:q.at}));
+    if(context)validateAssignmentObservedContext(value,{org,assignment:q.assignment,at:q.at});
+    else validateGeofenceReferenceHistory(value,{org,geofence:q.geofence,at:q.at});
+    const confirmed=await identify(db,token,org);if(!confirmed?.manager||confirmed.userId!==actor.userId)throw Error('forbidden');
+    return reply(value);
+   }
    if(['assignment_history_setup','assignment_history'].includes(mode)){
     const value=await run(db.rpc('read_assignment_history',{p_org:org,p_actor:actor.userId,p_assignment:mode==='assignment_history'?q.assignment:null,p_at:mode==='assignment_history'?q.at:null}));
     validateAssignmentHistory(value,{org,assignment:mode==='assignment_history'?q.assignment:null,at:q.at});
