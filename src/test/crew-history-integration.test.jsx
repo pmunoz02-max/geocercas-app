@@ -1,0 +1,10 @@
+import React from 'react';
+import {it,expect,vi,afterEach} from 'vitest';
+import {render,screen,fireEvent,waitFor,cleanup} from '@testing-library/react';
+vi.mock('react-i18next',()=>({useTranslation:()=>({i18n:{language:'es'}})}));
+vi.mock('../components/CoverageMap',()=>({default:()=>null}));
+import CoveragePanel from '../components/CoveragePanel';
+import {org,id,at,context} from './crew-observed-context-fixture';
+import {localCoverageInput} from '../lib/coverageClient';
+afterEach(cleanup);
+it('consults crew context without querying a map and keeps its result independent of map filters',async()=>{const api=vi.fn(async q=>{if(q.mode==='setup')return {people:[{id,label:'Persona piloto'}],geofences:[],activities:[],latest_recorded_at:at};const c=context();c.requested_at=q.at;return c;});render(<CoveragePanel orgId={org} userId={id} transport={api}/>);await waitFor(()=>expect(screen.getByRole('button',{name:'Consultar mapa',exact:true})).toBeEnabled());fireEvent.click(screen.getByRole('button',{name:'Consultar historia por cuadrilla'}));fireEvent.change(screen.getByLabelText('Persona de la consulta por cuadrilla'),{target:{value:id}});fireEvent.change(screen.getByLabelText('Fecha y hora local de la consulta'),{target:{value:localCoverageInput(at)}});fireEvent.click(screen.getByRole('button',{name:'Consultar contexto guardado'}));expect(await screen.findByRole('region',{name:'Resultado histórico por cuadrilla'})).toBeInTheDocument();fireEvent.change(screen.getByLabelText('Precisión máxima (m)',{exact:true}),{target:{value:'1'}});expect(screen.getByRole('region',{name:'Resultado histórico por cuadrilla'})).toBeInTheDocument();expect(api.mock.calls.map(c=>c[0].mode)).toEqual(['setup','crew_context']);});

@@ -1,3 +1,4 @@
+import CrewHistoryPanel from './CrewHistoryPanel';
 import GpsObservationInspection from './GpsObservationInspection';
 import GpsAttributionPeriodPanel from './GpsAttributionPeriodPanel';
 import {gpsInspectionWords} from '../lib/gpsInspectionWords';
@@ -58,6 +59,7 @@ export default function CoveragePanel({orgId,userId,transport}){
    <p className="text-sm text-slate-600">{w.qualityHelp}</p>
    <button className={button} disabled={busy||!setup}>{busy?w.loading:w.apply}</button>
   </form>
+  <CrewHistoryPanel api={api} orgId={orgId} userId={userId} people={setup?.people||[]} language={language}/>
   <CoverageHistoryPanel api={api} orgId={orgId} language={language}/>
   <AssignmentHistoryPanel api={api} orgId={orgId} userId={userId} language={language}/>
   {setup&&<GpsAttributionPeriodPanel api={api} orgId={orgId} userId={userId} people={setup.people} latestAt={setup.latest_recorded_at} language={language}/>}
