@@ -1,0 +1,12 @@
+import {it,expect} from 'vitest';
+import {attributionPeriodQuery} from '../lib/gpsAttributionPeriodClient';
+import {localCoverageInput} from '../lib/coverageClient';
+import {validateGpsAttributionHttpPage} from '../../lib/gps-attribution-page';
+import {org,id,from,to,request,page} from './gps-attribution-page-fixture';
+const filters={from:localCoverageInput(from),to:localCoverageInput(to),person:id,manualUser:'',accuracy:'50',limit:'2'};
+it('converts local inputs to canonical UTC without sending map-only filters',()=>{expect(attributionPeriodQuery({...filters,activity:org,geofence:org,speed:'10',gap:'10'},org)).toEqual({mode:'attribution_page',from,to,user:id,accuracy:'50',limit:'2'});});
+it('trims the optional historical user ID and ignores it for selected people',()=>{expect(attributionPeriodQuery({...filters,person:'manual',manualUser:' '+id+' '},org).user).toBe(id);expect(attributionPeriodQuery({...filters,manualUser:org},org).user).toBe(id);});
+it.each([{person:''},{person:'manual',manualUser:'bad'},{from:filters.to},{to:filters.from},{to:localCoverageInput('2099-01-01T12:00:00Z')},{from:localCoverageInput('2026-12-10T18:00:00Z')},{accuracy:'0'},{accuracy:'1001'},{limit:'11'},{from:'bad'}])('rejects invalid local filters %j',change=>expect(()=>attributionPeriodQuery({...filters,...change},org)).toThrow());
+it('validates an HTTP page before displaying its continuation token',()=>{const p={...page(),next_cursor:'a.'+'a'.repeat(43)};expect(validateGpsAttributionHttpPage(p,request)).toBe(p);});
+it.each([undefined,null,'bad','a.'+'a'.repeat(43)+'=','a'.repeat(5000)])('rejects a missing or malformed continuation %s',token=>{const p={...page(),next_cursor:token};if(token===undefined)delete p.next_cursor;expect(()=>validateGpsAttributionHttpPage(p,request)).toThrow('coverage_incomplete');});
+it('requires a null cursor on terminal pages',()=>{const p={...page(),has_more:false,next:null,next_cursor:'a.'+'a'.repeat(43)};expect(()=>validateGpsAttributionHttpPage(p,request)).toThrow();p.next_cursor=null;expect(validateGpsAttributionHttpPage(p,request)).toBe(p);});

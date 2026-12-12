@@ -1,4 +1,5 @@
 import GpsObservationInspection from './GpsObservationInspection';
+import GpsAttributionPeriodPanel from './GpsAttributionPeriodPanel';
 import {gpsInspectionWords} from '../lib/gpsInspectionWords';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -59,6 +60,7 @@ export default function CoveragePanel({orgId,userId,transport}){
   </form>
   <CoverageHistoryPanel api={api} orgId={orgId} language={language}/>
   <AssignmentHistoryPanel api={api} orgId={orgId} userId={userId} language={language}/>
+  {setup&&<GpsAttributionPeriodPanel api={api} orgId={orgId} userId={userId} people={setup.people} latestAt={setup.latest_recorded_at} language={language}/>}
   {error&&<p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-700">{w[error]||w.error} {!setup&&<button type="button" className="underline" onClick={()=>setReload(n=>n+1)}>{w.retry}</button>}</p>}
   {result&&<div className="space-y-4">
    <div className="space-y-2"><button type="button" className={button} disabled={!grid||!resultQuery} onClick={exportSummary}>{ew.button}</button><p className="text-sm text-slate-600">{ew.help}</p>{exportError&&<p role="alert" className="text-red-700">{ew.error}</p>}</div>
