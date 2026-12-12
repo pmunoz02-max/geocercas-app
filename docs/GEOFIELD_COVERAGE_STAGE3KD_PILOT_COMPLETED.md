@@ -1,0 +1,9 @@
+# 3K-D completada en Preview
+
+12 de diciembre de2026, America/Guayaquil. Commit exacto45be5dc4628273da05356f1907af042c93e39aa6 autorizado y publicado desde checkout de entrega a origin/preview. GitHub Vercel success enlaza despliegue dpl_8Co8SfSoQgZVNrqCdrUP2xEZkRfq, confirmado READY target preview y alias preview.tugeocercas.com. Sin promoción a Producción.
+
+Piloto HTTP Chrome con sesión owner existente pruebatugeo@gmail.com y organización Test Limite Org5500b0ab-fa37-4232-89ae-31d70ccc56a9. Token permanece dentro del navegador; no se imprime ni exporta. GET exclusivamente, sin enviar ubicación nueva ni modificar datos. Catálogo200/dos pertenencias; detalle200/known al microsegundo de primera observación; usuario200/resolved/una cuadrilla; composición GPS200/unknown por observación anterior a activación; precisión1m200/excluded con crews nulo. Huella distinta409, UUID de usuario inválido400, pertenencia inexistente404 y anónimo401. Nueve respuestas no-store, private. Primera llamada CDP de lote agotó plazo del controlador; repetición de lecturas obtuvo resultados completos. Sin operaciones de escritura.
+
+Consulta de preservación después: dos versiones y huella93f794e783ea94c05504c9bc0759f99c; cuadrillas afc709e358777b0598baee0169c4a845; pertenencias8b93c1db523dd2462abd0c1ca7b87a49;32.418 GPS y captura activa. Coinciden con comprobación3K-C. No muestra GPS positiva posterior a captura: sigue pendiente sin fabricar backfill.
+
+Evidencia resumida local outputs/GEOFIELD_COVERAGE_STAGE3KD_PILOT.json; pruebas previas352/8 archivos conservadas. Preview queda abierto. Sin SQL nuevo, escrituras de negocio, APK o Producción. Siguiente3K-E: interfaz de consulta y composición histórica por cuadrilla, con estados desconocidos explícitos y contexto independiente de atribución de trabajo.
