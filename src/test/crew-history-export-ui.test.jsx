@@ -1,0 +1,12 @@
+import React from 'react';
+import {it,expect,vi,afterEach} from 'vitest';
+import {render,screen,fireEvent,waitFor,cleanup} from '@testing-library/react';
+vi.mock('../lib/crewHistoryExport',async original=>({...await original(),downloadCrewHistory:vi.fn()}));
+import {downloadCrewHistory} from '../lib/crewHistoryExport';
+import CrewHistoryPanel from '../components/CrewHistoryPanel';
+import {localCoverageInput} from '../lib/coverageClient';
+import {org,id,at,context} from './crew-observed-context-fixture';
+afterEach(()=>{cleanup();vi.clearAllMocks();});
+async function ready(){const api=vi.fn(async q=>({...context(),requested_at:q.at}));const view=render(<CrewHistoryPanel api={api} orgId={org} userId={id} people={[{id,label:'Pilot'}]}/>);fireEvent.click(screen.getByRole('button',{name:'Consultar historia por cuadrilla'}));expect(screen.queryByRole('button',{name:'Descargar contexto histórico CSV'})).not.toBeInTheDocument();fireEvent.change(screen.getByLabelText('Persona de la consulta por cuadrilla'),{target:{value:id}});fireEvent.change(screen.getByLabelText('Fecha y hora local de la consulta'),{target:{value:localCoverageInput(at)}});fireEvent.click(screen.getByRole('button',{name:'Consultar contexto guardado'}));await screen.findByRole('status');return {api,view};}
+it('downloads only the validated shown result with no additional API call',async()=>{const {api}=await ready();fireEvent.click(screen.getByRole('button',{name:'Descargar contexto histórico CSV'}));expect(api).toHaveBeenCalledTimes(1);expect(downloadCrewHistory).toHaveBeenCalledTimes(1);expect(downloadCrewHistory.mock.calls[0][0]).toContain('"result.state","resolved"');fireEvent.change(screen.getByLabelText('Fecha y hora local de la consulta'),{target:{value:localCoverageInput('2026-12-10T19:00:00Z')}});expect(screen.queryByRole('button',{name:'Descargar contexto histórico CSV'})).not.toBeInTheDocument();});
+it('shows red export error while preserving context and allowing retry',async()=>{const {api}=await ready();downloadCrewHistory.mockImplementationOnce(()=>{throw Error('blocked');});fireEvent.click(screen.getByRole('button',{name:'Descargar contexto histórico CSV'}));expect(screen.getByRole('alert')).toHaveClass('text-red-700');expect(screen.getByRole('status')).toHaveTextContent('Coincidencia única');fireEvent.click(screen.getByRole('button',{name:'Descargar contexto histórico CSV'}));await waitFor(()=>expect(screen.queryByRole('alert')).not.toBeInTheDocument());expect(api).toHaveBeenCalledTimes(1);});

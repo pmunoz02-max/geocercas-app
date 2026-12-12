@@ -1,3 +1,4 @@
+import {crewHistoryCsv,downloadCrewHistory,crewExportWords} from '../lib/crewHistoryExport';
 import React,{useEffect,useRef,useState} from 'react';
 import {crewHistoryQuery,validateCrewMembershipHistory,validateUserObservedCrews,validateGpsCrewContext} from '../../lib/crew-observed-context';
 import {crewPanelQuery} from '../lib/crewHistoryClient';
@@ -7,6 +8,8 @@ import {localReportTime,localTimeZone} from '../lib/reportTime';
 const input='w-full min-w-0 rounded-xl border border-slate-300 bg-white p-3 text-slate-900';
 const button='rounded-xl bg-emerald-700 px-4 py-3 text-white disabled:opacity-50';
 export default function CrewHistoryPanel({api,orgId,userId,people=[],language='es'}){
+ const ew=crewExportWords[language]||crewExportWords.es;
+ const [exportError,setExportError]=useState(false);
  const w=crewHistoryWords[language]||crewHistoryWords.es,initial=()=>({mode:'crew_context',at:localCoverageInput(Date.now()),person:'',manualUser:'',membership:'',position:'',accuracy:'50'});
  const [open,setOpen]=useState(false),[filters,setFilters]=useState(initial),[catalog,setCatalog]=useState(null),[result,setResult]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(null);
  const generation=useRef(0),controller=useRef(null),inFlight=useRef(false),identity=orgId+'|'+userId,form=JSON.stringify(filters);
@@ -14,7 +17,7 @@ export default function CrewHistoryPanel({api,orgId,userId,people=[],language='e
  useEffect(()=>{cancel();setOpen(false);setFilters(initial());setCatalog(null);setResult(null);setError(null);setBusy(false);return cancel;},[api,identity]);
  const usable=v=>v?.api===api&&v.identity===identity;
  const list=usable(catalog)?catalog.value:null,shown=usable(result)&&result.form===form?result:null;
- function reset(){cancel();setResult(null);setError(null);setBusy(false);}
+ function reset(){setExportError(false);cancel();setResult(null);setError(null);setBusy(false);}
  function change(patch){reset();setFilters(f=>({...f,...patch}));}
  function toggle(){reset();setOpen(v=>!v);}
  async function read(e,load=false){
@@ -29,6 +32,7 @@ export default function CrewHistoryPanel({api,orgId,userId,people=[],language='e
   }catch(e){if(gen!==generation.current||e.name==='AbortError')return;setError(e.status===404?'notFound':coverageErrorKey(e));}
   finally{if(gen===generation.current){inFlight.current=false;setBusy(false);}}
  }
+ function exportResult(){try{setExportError(false);downloadCrewHistory(crewHistoryCsv(shown.value,{orgId,query:shown.params,language}));}catch{setExportError(true);}}
  const v=shown?.value,context=v?.kind==='user_observed_crews'?v:v?.crews,detail=v?.kind==='crew_membership_observation_history'?v:null,gps=v?.gps;
  const rows=context?.memberships||[],groups=new Map();for(const m of rows){if(!groups.has(m.crew_id))groups.set(m.crew_id,[]);groups.get(m.crew_id).push(m);}
  const time=t=>t?localReportTime(t,language):w.unknownValue;
@@ -49,7 +53,7 @@ export default function CrewHistoryPanel({api,orgId,userId,people=[],language='e
     </div><button className={button} disabled={busy}>{busy?w.loading:shown?w.refresh:w.query}</button>
    </form>
    {error&&<p role="alert" className="rounded-lg bg-red-50 p-3 text-red-700">{w[error]||w.error}</p>}
-   {v&&<section aria-label={w.summary} className="min-w-0 space-y-3 rounded-xl border bg-slate-50 p-3"><h3 className="text-lg font-semibold">{w.summary}</h3><p role="status" className="font-semibold">{w[v.state]}</p>{(v.reason||v.unknown_reason)&&<p>{w[v.reason||v.unknown_reason]||w.unknown}</p>}
+   {v&&<section aria-label={w.summary} className="min-w-0 space-y-3 rounded-xl border bg-slate-50 p-3"><h3 className="text-lg font-semibold">{w.summary}</h3><p className="text-sm text-slate-600">{ew.help}</p><button type="button" className={button} onClick={exportResult}>{ew.button}</button>{exportError&&<p role="alert" className="text-red-700">{ew.error}</p>}<p role="status" className="font-semibold">{w[v.state]}</p>{(v.reason||v.unknown_reason)&&<p>{w[v.reason||v.unknown_reason]||w.unknown}</p>}
     <dl className="grid gap-2 text-sm sm:grid-cols-2"><div><dt>{w.snapshot}</dt><dd>{time(v.snapshot_at)}</dd></div><div><dt>{w.requested}</dt><dd>{time(v.requested_at||gps?.position.recorded_at)}</dd></div>{(context||detail)&&<><div><dt>{w.activation}</dt><dd>{time((context||detail).activation.activated_at)}</dd></div>{(context||detail).activation.stopped_at&&<div><dt>{w.stopped}</dt><dd>{time((context||detail).activation.stopped_at)}</dd></div>}</>}</dl>
     {context&&<><h4 className="font-semibold">{w.crew}: {w[context.state]}</h4>{gps&&context.reason&&<p>{w[context.reason]||w.unknown}</p>}<dl className="grid gap-2 text-sm sm:grid-cols-3">{[['scanned','scanned_memberships'],['unknownCount','unknown_memberships'],['conflicts','conflicting_crews']].map(([label,k])=><div key={k}><dt>{w[label]}</dt><dd>{context[k]}</dd></div>)}</dl><p>{w.memberships}: {rows.length}</p>{!rows.length&&<p>{context.state==='unknown'?w.unknown:w.empty}</p>}{[...groups].map(([crew,members])=><article key={crew} className="min-w-0 space-y-2 rounded-lg border p-3"><h4 className="font-semibold">{w.crew}: {[...new Set(members.map(m=>m.crew_name||w.unnamed))].join(' / ')}</h4><p className="break-all text-sm">{crew}</p><ul className="space-y-2">{members.map(membership)}</ul></article>)}</>}
     {detail&&<p className="text-sm">{w.observed}: {time(detail.first_observed_at)}</p>}
