@@ -1,0 +1,15 @@
+# 6G: CSV de comparaciones de productividad
+
+Preparado el12 de diciembre de2026, America/Guayaquil. Botón y ayuda ES/EN/FR en el resultado válido de comparación6F; ninguna nueva consulta, SQL o modificación de fuentes.
+
+Exporta las cinco cantidades comparadas (declarado/aprobado/pendiente/rechazado/parte no aprobada), valores A/B/diferencia exacta por unidad+dimensión, presencia de fila por período, porcentaje y razónzero_baseline. Porcentaje de aprobado únicamente en su registro, nulo literalnull si basecero; otros registros no lo repiten. Cantidades negativas permanecen decimales textuales exactos. No asigna una meta ni crea filas cero cuando ambos períodos están vacíos.
+
+CSV rectangular con18 columnas técnicas estables y tres tipos de registro:context para metadatos/períodosUTC+local/identidad/alcance/conteos/notas;source_order para UUID y versión común por orden una sola vez;quantity para cada métrica de cada fila. Etiquetas de métrica y notas localizadas; identificadores de columna/tipo/métrica permanecen estables. Sin coordenadas, nombres de personas ni fotografías. La aprobación sigue siendo el estado conocido al consultar la fuente común, no histórico al cierre de períodos. Conserva límites de interpretación6F.
+
+Revalida comparación/identidad/consulta y deltas antes de emitir. Formato UTF8/BOM, comillas dobles escapadas, CRLF, decimales con punto. Neutraliza símbolos/nombres con prefijos de fórmula y conserva negativos numéricos estrictamente validados sin transformarlos en fórmulas. Versiones fuente16+ dígitos llevan apóstrofo inicial para conservar texto en hojas de cálculo; se indica importar cantidades/versiones como texto. Entrada máxima4MB, salida8MB, hasta60.000 registros y celdas32.767 caracteres. Ante exceso/control prohibido falla íntegramente, sin truncar.
+
+Descarga local geofield-productivity-comparison.csv. Solo disponible con resultado mostrado vigente. Cambio de filtros/identidad/cierre/nueva consulta retira acción/resultados. Error de exportación rojo conserva tabla, permite reintento sin red. No cambia permisos, crea trabajos de automatización ni conserva copia de resultados en caché.
+
+Validación85 pruebas/5 archivos (25 nuevas CSV/UI) aprobadas. Idiomas, cantidades/deltas negativos, basecero/null, ausencia de registros, importes/versión, fórmulas/unicode/comillas/controles, identidad/consulta/zona, inmutabilidad, descarga sin API adicional, errores/reintento y regresiones6F/exportación previa. Build Preview2736 módulos aprobado; diff check correcto. Sin visual nueva de pantalla completa por ser un botón/ayuda en panel ya revisado; descarga real autenticada pendiente. Evidencias outputs/GEOFIELD_PRODUCTIVITY_STAGE6G_TESTS.json y GEOFIELD_PRODUCTIVITY_STAGE6G_BUILD.txt.
+
+Sin SQL/API nueva, publicación, ubicación, APK o Producción. Pendiente autorización de commit para publicar en preview y verificar descarga real solo lectura en Test Limite Org, usando órdenes/avances existentes sin enviar ubicación. No incluye XLSX/PDF específico de comparaciones; exportaciones de informe simple siguen intactas.
