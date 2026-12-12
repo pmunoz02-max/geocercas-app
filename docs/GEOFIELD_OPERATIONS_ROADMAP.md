@@ -711,3 +711,6 @@ Limpieza con sesión real confirmada por lectura17:06:29Z: política14 deshabili
 
 
 2026-12-12 — 3K-C preparada: tres lectores cerrados de pertenencia observada, composición independiente GPS/cuadrilla, desconocidos/ambigüedad/contradicción sin ganador arbitrario.25 controles nativos (stub GPS) y16 de cadena real WASM (fixture espacial rectangular), fuentes sintéticas; no prueba nativa PostGIS completa. SQL SHA256 3d8516632ee968f05e496d31df37643a8a145cc987c9accbac7dd9b1ac1d3207. No aplicado/push/API/UI/APK/Producción. Pendiente autorización exacta y verificación Preview; después API autenticada. Ver GEOFIELD_COVERAGE_STAGE3KC_REVIEW.md.
+
+
+2026-12-12 — SQL3K-C exacto autorizado/aplicado Preview, migración20261212053235. Tres lectores de servicio verificados; catálogo2 y detalles known, pertenencia actual resolved, composición GPS anterior unknown explícito. Tres rechazos42501, ACL/configuración verificadas. Dos versiones/huellas de cuadrillas y pertenencias/32.418 GPS/captura activa conservados; asesores iguales. Sin escrituras de negocio/push/API/UI/APK/Producción. Siguiente3K-D API HTTP autenticada. Ver GEOFIELD_COVERAGE_STAGE3KC_APPLIED.md.
