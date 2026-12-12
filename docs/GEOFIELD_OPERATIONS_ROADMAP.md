@@ -714,3 +714,6 @@ Limpieza con sesión real confirmada por lectura17:06:29Z: política14 deshabili
 
 
 2026-12-12 — SQL3K-C exacto autorizado/aplicado Preview, migración20261212053235. Tres lectores de servicio verificados; catálogo2 y detalles known, pertenencia actual resolved, composición GPS anterior unknown explícito. Tres rechazos42501, ACL/configuración verificadas. Dos versiones/huellas de cuadrillas y pertenencias/32.418 GPS/captura activa conservados; asesores iguales. Sin escrituras de negocio/push/API/UI/APK/Producción. Siguiente3K-D API HTTP autenticada. Ver GEOFIELD_COVERAGE_STAGE3KC_APPLIED.md.
+
+
+2026-12-12 — 3K-D preparada: cuatro modos GET coverage para catálogo/detalle de pertenencias, contexto de usuario y composición GPS/cuadrilla. Contratos estrictos, microsegundos/bigint, reautorización mismo actor, límites/cancelación/deadline y huella opcional409.352 pruebas/8 archivos (99 nuevas) y5 contratos reales guardados aprobados. Sin SQL nuevo/push/UI/APK/Producción. Pendiente publicación autorizada y piloto HTTP administrativo solo lectura Test Limite Org. Ver GEOFIELD_COVERAGE_STAGE3KD_REVIEW.md.

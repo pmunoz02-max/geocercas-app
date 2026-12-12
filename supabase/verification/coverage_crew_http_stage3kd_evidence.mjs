@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import {validateCrewMembershipHistory,validateUserObservedCrews,validateGpsCrewContext} from '../../lib/crew-observed-context.js';
+const saved=JSON.parse(await fs.readFile(process.argv[2],'utf8'));
+const raw=JSON.parse(saved.read.content[0].text).result;
+const match=raw.match(/<untrusted-data-[^>]+>\n([\s\S]*?)\n<\/untrusted-data-/);
+if(!match)throw Error('missing_saved_evidence');
+const e=JSON.parse(match[1])[0].evidence,org=e.catalog.org_id;
+validateCrewMembershipHistory(e.catalog,{org,mode:'crew_history_setup'});
+for(const d of e.details)validateCrewMembershipHistory(d,{org,mode:'crew_history',membership:d.membership_id,at:d.requested_at});
+validateUserObservedCrews(e.current_crews,{org,user:e.current_crews.user_id,at:e.current_crews.requested_at});
+validateGpsCrewContext(e.composition,{org,position:e.composition.gps.position.id,maxAccuracy:e.composition.max_accuracy_m});
+console.log(JSON.stringify({source:'Saved read-only Preview 3K-C evidence',contracts_validated:3+e.details.length,positive_spatial_sample:false,states:{membership:e.current_crews.state,composition:e.composition.state}},null,2));
