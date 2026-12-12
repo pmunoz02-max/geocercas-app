@@ -1,0 +1,57 @@
+from pathlib import Path
+import sys,json,uuid,re
+helper=Path(__file__).with_name('coverage_crew_membership_capture_stage3kb_native.py')
+exec(compile(helper.read_text(encoding='utf-8').split('try:\n assert Path')[0],str(helper),'exec'))
+sql=(repo/'supabase/migrations/20261212052332_coverage_crew_observed_context_stage3kc_preview.sql').read_text()
+rollback=(repo/'supabase/verification/coverage_crew_observed_context_stage3kc_rollback.sql').read_text()
+try:
+ assert Path(good('SHOW data_directory','postgres')).resolve()==(root/'data').resolve()
+ assert good("SELECT host(inet_server_addr())='127.0.0.1' AND inet_server_port()=55579",'postgres')=='t'
+ db,o=make_db();good(capture,db)
+ # Explicit spatial-reader stub: tests composition control flow, NOT PostGIS.
+ good("CREATE FUNCTION public.read_gps_observed_attribution(uuid,uuid,uuid,integer) RETURNS jsonb LANGUAGE sql STABLE AS $$ SELECT jsonb_build_object('state','resolved','position',jsonb_build_object('user_id',$3,'recorded_at',statement_timestamp())) $$",db)
+ before=fingerprints(db);good(sql,db)
+ service=claims(o['owner'],'service_role')
+ def context(user=None,at='statement_timestamp()'):
+  return json.loads(good(service+f"SELECT read_user_observed_crews('{o['org']}','{o['owner']}','{user or o['tracker']}',{at})",db))
+ def detail(at):
+  return json.loads(good(service+f"SELECT read_crew_membership_history('{o['org']}','{o['owner']}','{o['member']}',{at})",db))
+ check('installation leaves sources unchanged',before==fingerprints(db))
+ c=context();check('baseline resolves only open membership',c['state']=='resolved' and c['crew_ids']==[o['crew']] and len(c['memberships'])==1)
+ check('bigint source version serialized as decimal text',c['memberships'][0]['crew_source_version']=='1')
+ check('before activation unknown',context(at="'2026-01-01Z'")['reason']=='before_capture_activation')
+ check('detail before observation unknown',detail("'2026-01-01Z'")['version'] is None)
+ first=latest(db,o['member'])['observed_at'];check('exact observation boundary included',detail("'"+first+"'")['state']=='known')
+ old=detail("'"+first+"'")
+ good(f"UPDATE work_crews SET name='Renamed',version=version+1 WHERE id='{o['crew']}'",db)
+ check('old name retained at original instant',detail("'"+first+"'")['version']['data']['crew_name']==old['version']['data']['crew_name'])
+ check('new name read at current instant',context()['memberships'][0]['crew_name']=='Renamed')
+ duplicate=str(uuid.uuid4());second_person=str(uuid.uuid4());good(f"INSERT INTO personal VALUES('{second_person}','{o['org']}','{o['tracker']}','Second identity');",db);good(member_insert(o,duplicate).replace(o['person'],second_person),db)
+ check('same crew memberships retained without ambiguity',context()['state']=='resolved' and len(context()['memberships'])==2)
+ other=str(uuid.uuid4());good(member_insert(o,other,o['closedcrew']),db)
+ check('distinct crews ambiguous',context()['state']=='ambiguous' and len(context()['crew_ids'])==2)
+ good(f"DELETE FROM work_crew_memberships WHERE id='{other}'",db)
+ check('deleted membership excluded',context()['state']=='resolved')
+ good(f"DELETE FROM work_crew_memberships WHERE id='{duplicate}';UPDATE personal SET user_id='{o['user2']}' WHERE id='{o['person']}'",db)
+ check('user rebinding does not substitute current user',context()['state']=='unmatched' and context(o['user2'])['state']=='resolved')
+ good(f"UPDATE personal SET user_id=null WHERE id='{o['person']}'",db)
+ check('unknown user cannot resolve',context()['state']=='unknown')
+ good(f"UPDATE personal SET user_id='{o['tracker']}' WHERE id='{o['person']}';UPDATE work_crews SET active=false WHERE id='{o['crew']}'",db)
+ check('inactive crew unmatched',context()['state']=='unmatched')
+ good(f"UPDATE work_crews SET active=true WHERE id='{o['crew']}'",db)
+ check('composed stub preserves independent contexts',json.loads(good(service+f"SELECT read_gps_observed_crew_context('{o['org']}','{o['owner']}','{o['tracker']}')",db))['state']=='resolved')
+ for role in ['anon','authenticated']:
+  bad(role+' cannot execute',f"SET ROLE {role};"+service+f"SELECT read_user_observed_crews('{o['org']}','{o['owner']}','{o['tracker']}',now())",db,'42501')
+ bad('missing service claim',f"SELECT read_user_observed_crews('{o['org']}','{o['owner']}','{o['tracker']}',now())",db,'42501')
+ bad('tracker actor refused',service+f"SELECT read_user_observed_crews('{o['org']}','{o['tracker']}','{o['tracker']}',now())",db,'42501')
+ bad('cross organization refused',service+f"SELECT read_user_observed_crews('{o['other']}','{o['owner']}','{o['tracker']}',now())",db,'42501')
+ bad('future instant refused',service+f"SELECT read_user_observed_crews('{o['org']}','{o['owner']}','{o['tracker']}',now()+interval '1 day')",db,'22023')
+ stable=fingerprints(db);good(service+f"BEGIN READ ONLY;SELECT read_user_observed_crews('{o['org']}','{o['owner']}','{o['tracker']}',statement_timestamp());COMMIT",db)
+ check('read only transaction preserves sources',stable==fingerprints(db))
+ good(stop,db);check('capture stop returns unknown',context()['reason']=='capture_stopped')
+ versions=count(db);good(rollback,db);check('rollback keeps captured versions',count(db)==versions);good(sql,db);check('reapply keeps stop boundary',context()['reason']=='capture_stopped')
+ print(json.dumps({'engine':'native Windows PostgreSQL 17','spatial_scope':'explicit GPS stub; not PostGIS proof','checks':checks},indent=2))
+finally:
+ for name in databases:
+  assert re.fullmatch(r'coverage3kb_native_[a-f0-9]{10}',name)
+  good('DROP DATABASE '+name+' WITH (FORCE)','postgres')
