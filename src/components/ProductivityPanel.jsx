@@ -1,3 +1,4 @@
+import ProductivityComparison from './ProductivityComparison';
 import ProductivityPresets from './ProductivityPresets';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -38,6 +39,7 @@ function Panel({orgId,userId,transport}){
    {period&&<div className="grid gap-3 sm:grid-cols-2">{[['from',from,setFrom],['to',to,setTo]].map(([k,v,set])=><label className="min-w-0" key={k}>{w[k]}<input type="datetime-local" step="1" className={input} value={v} onInput={e=>change(()=>set(e.target.value))} onChange={e=>change(()=>set(e.target.value))}/></label>)}</div>}
    <button className={button} disabled={busy||!setup}>{busy?w.loading:w.apply}</button>
   </form>
+  <ProductivityComparison api={api} orgId={orgId} userId={userId} selected={selected} group={group} setup={setup} language={language}/>
   {error&&<p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-700">{typeof w[error]==='string'?w[error]:w.error}</p>}
   <p className="text-sm text-slate-600">{w.limits}</p>
   {result&&<div className="space-y-4" aria-live="polite"><p>{w.scope}: <strong>{result.order_count}</strong><br/>{w.generated}: {localReportTime(result.generated_at,language)}</p>{result.period.from&&<p>{w.from}: {localReportTime(result.period.from,language)}<br/>{w.to}: {localReportTime(result.period.to,language)}</p>}
