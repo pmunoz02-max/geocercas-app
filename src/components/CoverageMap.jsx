@@ -8,7 +8,7 @@ export function coverageGeometry(geometry,anchor=0){
  const coordinates=value=>typeof value[0]==='number'?[value[0]-anchor>180?value[0]-360:value[0]-anchor< -180?value[0]+360:value[0],...value.slice(1)]:value.map(coordinates);
  return {...geometry,coordinates:coordinates(geometry.coordinates)};
 }
-export default function CoverageMap({result,people,w,language,links=false,grid=null,gridMode='points',gw={}}){
+export default function CoverageMap({result,people,w,language,links=false,grid=null,gridMode='points',gw={},onInspect=null}){
  const points=result.points,byId=useMemo(()=>new Map(points.map(p=>[p.id,p])),[points]),anchor=points[0]?.lng??0;
  const geofences=useMemo(()=>result.geofences.map(g=>({...g,geometry:coverageGeometry(g.geojson,anchor)})).filter(g=>g.geometry),[result.geofences,anchor]);
  const location=p=>[p.lat,p.lng-anchor>180?p.lng-360:p.lng-anchor< -180?p.lng+360:p.lng];
@@ -20,7 +20,7 @@ export default function CoverageMap({result,people,w,language,links=false,grid=n
    {geofences.map(g=><GeoJSON key={g.id} data={g.geometry} style={{color:'#2563eb',weight:2,fillOpacity:0.02}}><Tooltip>{g.name} · {w.legendFence}</Tooltip></GeoJSON>)}
    {gridMode!=='points'&&grid?.cells.map(cell=><GeoJSON key={grid.size+':'+cell.id+':'+gridMode} data={coverageGeometry(cell.geometry,anchor)} style={{color:'#7c3aed',weight:gridMode==='grid'?1:0,fillColor:'#7c3aed',fillOpacity:gridMode==='grid'?0.15+0.45*cell.count/Math.max(1,grid.max_count):0.3}}><Tooltip>{gw.legend}<br/>{gw.perCell}: {cell.count}</Tooltip></GeoJSON>)}
    {links&&result.segments.map((ids,index)=><Polyline key={index} positions={ids.map(id=>byId.get(id)).filter(Boolean).map(location)} pathOptions={{color:'#64748b',weight:2,dashArray:'5 7',opacity:0.7}}><Tooltip>{w.linksHelp}</Tooltip></Polyline>)}
-   {points.map(p=><CircleMarker key={p.id} center={location(p)} radius={4} pathOptions={{color:'#047857',weight:1,fillColor:'#10b981',fillOpacity:0.8}}><Tooltip>{people.get(p.user_id)||w.unknownName}<br/>{localReportTime(p.recorded_at,language)}<br/>{w.pointAccuracy}: {p.accuracy} m</Tooltip></CircleMarker>)}
+   {points.map(p=><CircleMarker key={p.id} center={location(p)} radius={4} eventHandlers={onInspect?{click:()=>onInspect(p.id)}:undefined} pathOptions={{color:'#047857',weight:1,fillColor:'#10b981',fillOpacity:0.8}}><Tooltip>{people.get(p.user_id)||w.unknownName}<br/>{localReportTime(p.recorded_at,language)}<br/>{w.pointAccuracy}: {p.accuracy} m{onInspect&&<><br/>{w.inspectHint}</>}</Tooltip></CircleMarker>)}
   </MapContainer>
  </div>;
 }

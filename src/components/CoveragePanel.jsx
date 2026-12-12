@@ -1,3 +1,5 @@
+import GpsObservationInspection from './GpsObservationInspection';
+import {gpsInspectionWords} from '../lib/gpsInspectionWords';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {coverageWords} from '../lib/coverageWords';
@@ -17,19 +19,21 @@ export default function CoveragePanel({orgId,userId,transport}){
  const {i18n}=useTranslation(),language=i18n.language?.slice(0,2)||'es',w=coverageWords[language]||coverageWords.es;
  const api=useMemo(()=>transport||coverageClient(orgId,userId),[transport,orgId,userId]);
  const [setup,setSetup]=useState(null),[filters,setFilters]=useState({...coveragePeriod(),user:'',geofence:'',activity:'',accuracy:50,gap:300,speed:180}),[result,setResult]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState(null),[links,setLinks]=useState(false),[reload,setReload]=useState(0);
+ const [inspectionPick,setInspectionPick]=useState(null);
+ const iw=gpsInspectionWords[language]||gpsInspectionWords.es;
  const [exportError,setExportError]=useState(false),[resultQuery,setResultQuery]=useState(null);
  const ew=coverageExportWords[language]||coverageExportWords.es;
  const [gridMode,setGridMode]=useState('points'),[gridSize,setGridSize]=useState(100);
  const gw=coverageGridWords[language]||coverageGridWords.es;
  const grid=useMemo(()=>{if(!result)return null;try{return observationGrid(result,gridSize);}catch{return null;}},[result,gridSize]);
  const alive=useRef(true),generation=useRef(0),controller=useRef(null);
- useEffect(()=>{alive.current=true;const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setSetup(null);setResult(null);setResultQuery(null);setExportError(false);setError(null);setBusy(true);
+ useEffect(()=>{alive.current=true;const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setInspectionPick(null);setSetup(null);setResult(null);setResultQuery(null);setExportError(false);setError(null);setBusy(true);
   api({mode:'setup'},abort.signal).then(value=>{if(!alive.current||gen!==generation.current)return;if(!Array.isArray(value.geofences)||!Array.isArray(value.people)||(value.activities!==undefined&&!Array.isArray(value.activities)))throw Error('coverage_incomplete');setSetup(value);setFilters({...coveragePeriod(value.latest_recorded_at),user:'',geofence:'',activity:'',accuracy:50,gap:300,speed:180});}).catch(e=>{if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(coverageErrorKey(e));}).finally(()=>{if(alive.current&&gen===generation.current)setBusy(false);});
   return()=>{alive.current=false;generation.current++;controller.current?.abort();};
  },[api,orgId,userId,reload]);
  const people=useMemo(()=>new Map((setup?.people||[]).map((p,i)=>[p.id,p.label||w.unknownName+' '+(i+1)])),[setup,w.unknownName]);
- function change(values){generation.current++;controller.current?.abort();setFilters(old=>({...old,...values}));setResult(null);setResultQuery(null);setExportError(false);setError(null);setBusy(false);}
- async function query(e){e.preventDefault();if(busy||!setup)return;setResult(null);setResultQuery(null);setExportError(false);setError(null);let params;try{params=coverageQuery(filters);}catch{setError('invalid');return;}
+ function change(values){generation.current++;controller.current?.abort();setFilters(old=>({...old,...values}));setInspectionPick(null);setResult(null);setResultQuery(null);setExportError(false);setError(null);setBusy(false);}
+ async function query(e){e.preventDefault();if(busy||!setup)return;setInspectionPick(null);setResult(null);setResultQuery(null);setExportError(false);setError(null);let params;try{params=coverageQuery(filters);}catch{setError('invalid');return;}
   const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setBusy(true);setLinks(false);
   try{const value=await api(params,abort.signal);if(!alive.current||gen!==generation.current)return;if(value.complete!==true||value.org_id!==orgId||value.summary?.kind!=='observed_gps_presence'||!Array.isArray(value.points)||!Array.isArray(value.segments))throw Error('coverage_incomplete');if(value.movement&&(value.movement.context_hash!==value.summary.context_hash||Date.parse(value.movement.window_from)!==Date.parse(value.summary.window_from)||Date.parse(value.movement.window_to)!==Date.parse(value.summary.window_to)||JSON.stringify(value.movement.quality_options)!==JSON.stringify(value.summary.quality_options)))throw Error('coverage_incomplete');validateCoverageActivityResult(value,params.activity||null);setResult(value);setResultQuery({...params});}
   catch(e){if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(coverageErrorKey(e));}
@@ -75,7 +79,8 @@ export default function CoveragePanel({orgId,userId,transport}){
     {grid?<p className="text-sm">{gw.cells}: <strong>{format(grid.cell_count)}</strong> · {gw.observations}: <strong>{format(grid.observation_count)}</strong></p>:<p role="alert" className="text-red-700">{gw.error}</p>}
     <p className="text-sm text-slate-600">{gw.help}</p><p className="text-sm text-slate-600">{gw.projection}</p><p className="rounded-lg bg-amber-50 p-2 text-sm">{gw.warning}</p>
    </div>
-   <CoverageMap grid={grid} gridMode={gridMode} gw={gw} key={s.context_hash+JSON.stringify(s.quality_options)} result={result} people={people} w={w} language={language} links={links}/>
+   <CoverageMap grid={grid} gridMode={gridMode} gw={gw} key={s.context_hash+JSON.stringify(s.quality_options)} result={result} people={people} w={{...w,inspectHint:iw.mapHint}} language={language} links={links} onInspect={id=>setInspectionPick({id})}/>
+   <GpsObservationInspection key={orgId+'|'+userId+'|'+s.context_hash+JSON.stringify(resultQuery)} api={api} orgId={orgId} userId={userId} points={result.points} maxAccuracy={s.quality_options.maxAccuracyM} pick={inspectionPick} language={language}/>
    <div className="flex flex-wrap gap-4 text-sm"><span className="text-emerald-800">● {w.legendPoints}</span><span className="text-blue-700">□ {w.legendFence}</span>{gridMode!=='points'&&<span className="text-violet-700">■ {gw.legend}</span>}</div>
    <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={links} onChange={e=>setLinks(e.target.checked)}/><span>{w.links}<br/><span className="text-slate-600">{w.linksHelp}</span></span></label>
    {(Object.keys(s.excluded).length>0||s.breaks.ambiguous_time>0)&&<details className="rounded-xl border p-3"><summary className="cursor-pointer font-medium">{w.details}</summary>{Object.entries(s.excluded).map(([reason,n])=><p key={reason} className="mt-2 text-sm">{w.reasons[reason]||w.error}: {n}</p>)}{!!s.breaks.ambiguous_time&&<p className="mt-2 text-sm">{w.ambiguous}: {s.breaks.ambiguous_time}</p>}</details>}
