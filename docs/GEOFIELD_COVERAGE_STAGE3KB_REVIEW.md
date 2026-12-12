@@ -1,0 +1,41 @@
+# 3K-B: captura transaccional de pertenencias y parada conservadora
+
+Preparada el12 de diciembre de2026, America/Guayaquil (trabajo iniciado el11). Objetivo exclusivo Supabase Preview mujwsfhkocsuuahlrssn. SQL de instalación no aplicado ni publicado. SHA256 instalación: 10650283fe430f22b9e6b1d8e97ee328edf84c86c16ae4e2bf94b59b4a81018a. SHA256 parada separada: 6ba917a42698f9ef21edfb70bf6d97e1e763c36b086920f8b116efb91f12f3e5.
+
+## Efecto de aplicar la instalación
+
+A diferencia de la fundación cerrada3K-A, este SQL SÍ instala y activa captura observada de work_crew_memberships, datos relacionados de work_crews y vínculo personal.user_id. Bloquea las tres fuentes y tabla de versiones durante la instalación atómica, exige historial vacío/activación ausente, comprueba el bloqueo conocido del guard existente3G-B y limita baseline a10.000 pertenencias. Crea activación privada con hora de servidor y número inicial, conserva una observación por pertenencia existente (incluidas cerradas), y añade seis triggers. Si baseline/referencias/permisos fallan, todo se revierte.
+
+No reconstruye el pasado: joined_at anterior al baseline permanece declarado, mientras observed_at se genera ahora. No cambia las fuentes ni work_participant_crews, no renombra el nombre fijado al publicar una orden, no cambia GPS/geometrías/asignaciones ni atribuye trabajo. No añade lector/API/UI o catálogo histórico independiente de cuadrillas vacías. Esa cuadrilla se observará en el contexto de una pertenencia cuando exista.
+
+## Captura, permisos y límites
+
+Snapshots guardan campos de pertenencia, nombre/estado/versión de cuadrilla y usuario vinculado a personal en la misma transacción. Altas/cambios/cierres/bajas/reaparición del mismo ID mantienen la cadena3K-A. Cambios en cuadrilla o personal propagan versiones a pertenencias abiertas y cerradas, ordenadas por org/ID, con límite2.000 afectadas por fila de dependencia: superar el límite rechaza toda la operación, sin truncar ni conservar versiones parciales. Un número alto de pertenencias cerradas también cuenta para este límite. Cambios irrelevantes o contenido idéntico no duplican versiones.
+
+Antes de actualizar/eliminar una pertenencia o versionar una dependencia se comprueba correspondencia de los campos de pertenencia con su versión previa. Referencias de cuadrilla/persona deben existir en la misma organización. ID/org de pertenencia no se editan: se requiere baja/alta. En personas/cuadrillas sin pertenencias no se imponen restricciones nuevas de identidad; con referencias rigen las FK existentes y la captura coherente. Una organización inactiva/suspendida no admite nuevas versiones. Valores de usuario desconocido permanecen nulos; varias cuadrillas no se colapsan.
+
+Funciones privadas, search_path vacío y permisos revocados para PUBLIC/anon/authenticated/service_role. Solo tres funciones de trigger SECURITY DEFINER realizan captura protegida; helpers invoker. Actor de sesión authenticated se deriva de auth.uid() y la fundación comprueba ambas membresías administrativas vigentes. Escritura de servicio/observación interna conserva actor nulo; no se inventa el actor de aplicación: la auditoría de Operations sigue separada. No sustituye la autorización de las fuentes/RPC existentes ni amplía sus permisos. Tabla de activación con RLS/cero políticas.
+
+Guardas BEFORE STATEMENT exigen READ COMMITTED, rechazan TRUNCATE y toman primero el bloqueo global existente assignment-history-source-3gb y luego crew-history-source-3kb. Mantener ese orden evita inversión con el historial de asignaciones que también observa personal; no se altera su función ni sus triggers. Esto añade serialización/contención entre dichas fuentes, no un permiso nuevo ni garantía de ausencia de deadlock en transacciones arbitrarias de la aplicación. Espera de advisory locks acotada a2s; instalación/parada usan lock_timeout2s y statement_timeout15s. La captura comparte la transacción de origen: error o rollback no deja versión huérfana. El límite SQL no garantiza rendimiento bajo toda carga futura.
+
+## Parada
+
+Archivo separado GEOFIELD_COVERAGE_STAGE3KB_STOP_REVIEW.sql, no ejecutado ni autorizado por preparar esta entrega. Espera mediante bloqueos de las mismas fuentes, marca stopped_at y retira solo los seis triggers de3K-B; conserva activación, helpers privados y todas las versiones. Los hooks anteriores3G-B permanecen intactos. Después las fuentes pueden seguir cambiando sin nuevas versiones de cuadrilla: el lector futuro deberá devolver continuidad desconocida después de stopped_at. No hay reinicio implícito ni rebaseline; reinstalar se rechaza. La parada falla/revierte completa ante bloqueo o error; no finge haberse detenido si no obtiene los bloqueos.
+
+## Pruebas nativas antes de activar
+
+69 controles aprobados en PostgreSQL17.12 nativo Windows con datos sintéticos, integrando los SQL reales3G-A/3G-B y3K-A/3K-B. No WASM para esta evidencia. Dos bases temporales se crearon con nombres restringidos y fueron eliminadas. Harness comprueba data_directory de la instancia privada y escucha127.0.0.1:55579 antes de modificarla; autenticación SCRAM con contraseña aleatoria local nunca exportada. Docker no arranca, por lo que se usaron binarios portátiles oficiales EDB, SHA256 verificado contra su archivo oficial. Paquete privado en outputs/coverage3kb-native-pg17; no servicio del sistema ni PATH cambiado. Instancia detenida tras las pruebas.
+
+Carreras reales con sesiones psql concurrentes y espera observada en pg_stat_activity: renombrado/cierre de pertenencia; cambio de usuario/alta con captura anterior3G-B coexistiendo; escrituras idénticas sin duplicado; espera advisory que vence sin efectos; parada esperando a escritor activo; escritor encolado detrás de parada. Verificados datos nuevos visibles tras esperar, cadena contigua/horas crecientes, preservación de fuente e historia al rechazar operación, baseline que falla atómicamente, cierre/baja/reaparición, nulos, READ COMMITTED, fanout real de2.001 filas, RLS/privilegios privados, nombre fijado en orden y captura anterior funcionando después de detener3K-B.
+
+No se afirma equivalencia con todos los triggers/RLS/cargas de Preview, ni concurrencia bajo cada secuencia arbitraria. La concurrencia nativa exigida antes de activación sí está verificada dentro de estos escenarios. El primer arranque con captura de stdout agotó la espera aunque el servidor estaba listo; se comprobó directamente con psql. La ejecución final usó logs a archivo y parada garantizada. La prueba inicialmente esperaba22023 para una clave referenciada; se corrigió para admitir el rechazo previo23503 de la FK. Ninguno de esos intentos tocó Preview.
+
+Evidencia privada: GEOFIELD_COVERAGE_STAGE3KB_NATIVE.json y GEOFIELD_COVERAGE_STAGE3KB_RESULT.json en outputs. Reproducción desde checkout con la instancia local indicada activa: python supabase/verification/coverage_crew_membership_capture_stage3kb_native.py ../../outputs/coverage3kb-native-pg17. El script no arranca servicios ni usa credenciales de Preview; elimina únicamente sus bases temporales con patrón controlado. No build web nuevo ni dependencias de la app.
+
+## Preflight y aprobación
+
+Preview sigue con0 versiones de pertenencia y activación ausente;2 cuadrillas/2 pertenencias/1 vínculo de orden compatibles, referencias válidas y organizaciones de origen activas. Huellas de las tres fuentes iguales a3K-A.47/15/15 versiones anteriores conservadas; guard3G-B contiene la clave esperada. Sin escritura remota, captura, push, APK, ubicación nueva ni Producción.
+
+El documento maestro exige autorizar el SQL exacto antes de migrar. Aplicar GEOFIELD_COVERAGE_STAGE3KB_REVIEW.sql instalará y activará el baseline observado/captura únicamente en Preview. La parada separada requiere autorización propia si se necesita. Después verificar nativamente baseline/grants/fuentes/triggers; lector y composición histórica por equipo serán la siguiente entrega. No calcular historia anterior con cuadrilla actual ni prometer trabajo/horas/hectáreas.
+
+Fuentes de distribución revisadas: https://www.enterprisedb.com/download-postgresql-binaries y https://get.enterprisedb.com/postgresql/postgresql-17.12-4-windows-x64-binaries.zip.sha256. Cambios Supabase revisados: https://supabase.com/changelog.md.
