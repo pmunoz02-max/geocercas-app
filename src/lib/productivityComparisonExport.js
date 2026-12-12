@@ -9,7 +9,7 @@ export const comparisonExportWords={
 };
 const columns=['record_type','field','value','order_id','source_version','dimension_id','unit_id','unit_symbol','decimal_places','metric','metric_label','a_present','b_present','a','b','delta','approved_change_percent','percentage_reason'];
 const fail=()=>{throw Error('comparison_export_incomplete');};
-export function productivityComparisonCsv(result,{orgId,userId,query,language='es',timeZone=localTimeZone()}){try{
+export function comparisonExportRecords(result,{orgId,userId,query,language='es',timeZone=localTimeZone()}){try{
  const q=productivityComparisonQuery({...query,org_id:orgId});validateProductivityComparison(result,q,userId);
  if(new TextEncoder().encode(JSON.stringify(result)).length>4000000)fail();
  const w=comparisonExportWords[language]||comparisonExportWords.es,pw=productivityWords[language]||productivityWords.es,cw=productivityComparisonWords[language]||productivityComparisonWords.es;
@@ -18,7 +18,10 @@ export function productivityComparisonCsv(result,{orgId,userId,query,language='e
  for(const [k,t] of [['generated_at',result.generated_at],['a_from',result.a.period.from],['a_to',result.a.period.to],['b_from',result.b.period.from],['b_to',result.b.period.to]]){context(k+'.utc',t);context(k+'.local',localReportTime(t,language,timeZone));}
  for(const s of result.a.source_versions)records.push({record_type:'source_order',order_id:s.order_id,source_version:s.version});
  for(const row of result.rows)for(const metric of comparisonMetrics)records.push({record_type:'quantity',dimension_id:row.dimension_id??'null',unit_id:row.unit_id,unit_symbol:row.unit_symbol,decimal_places:row.decimal_places,metric,metric_label:pw[metric],a_present:row.a_present,b_present:row.b_present,...row.metrics[metric],approved_change_percent:metric==='approved'?(row.approved_change_percent??'null'):'',percentage_reason:metric==='approved'?(row.percentage_reason??'null'):''});
- if(records.length>60000)fail();const enc=new TextEncoder();let bytes=3;const lines=[];
+ if(records.length>60000)fail();for(const r of records)for(const v of Object.values(r)){const s=String(v);if(s.length>32767||/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/u.test(s)||/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(s))fail();}return records;
+}catch{fail();}}
+export function productivityComparisonCsv(result,options){try{
+ const records=comparisonExportRecords(result,options);const enc=new TextEncoder();let bytes=3;const lines=[];
  const cell=(v,key)=>{let s=String(v??'');if(s.length>32767||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/u.test(s))fail();const number=['a','b','delta','approved_change_percent'].includes(key)&&/^-?\d+(?:\.\d{1,6})?$/.test(s);if(!number&&/^[\s]*[=+\-@]|^[\t\r\n]/u.test(s)||key==='source_version'&&/^[0-9]{16,}$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
  for(const row of [Object.fromEntries(columns.map(k=>[k,k])),...records]){const line=columns.map(k=>cell(row[k],k)).join(',');bytes+=enc.encode(line).length+2;if(bytes>8000000)fail();lines.push(line);}
  return '\uFEFF'+lines.join('\r\n');

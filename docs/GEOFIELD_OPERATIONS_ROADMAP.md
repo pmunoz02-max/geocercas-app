@@ -750,3 +750,5 @@ Limpieza con sesión real confirmada por lectura17:06:29Z: política14 deshabili
 
 
 2026-12-12 — 6G completada Preview:58a734e publicado/READY; pilotoUI owner Test Limite Org descargó comparación realCSV5330bytes/38registros/18columnas, diez cantidades y dos fuentes.13 controles aprobados, deltas−2/−1 y−100%, períodosUTC/local/unidades/versiones conservados.6órdenes/5avances y huellas intactos; sin ubicación/SQL/escrituras/APK/Producción. Ver GEOFIELD_PRODUCTIVITY_STAGE6G_PILOT_COMPLETED.md.
+
+2026-12-12 — 6H preparada: Excel de comparación con tres hojas de texto exacto y vista imprimible/PDF ES/EN/FR, sin nueva consulta. 75 pruebas/6 archivos, build Preview y lectura independiente XLSX aprobados; tres páginas PDF sintéticas revisadas. Pendiente autorización de publicación y piloto de descarga/apertura en Test Limite Org sin ubicación. Ver GEOFIELD_PRODUCTIVITY_STAGE6H_REVIEW.md.
