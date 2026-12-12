@@ -1,0 +1,9 @@
+# 3I-A aplicada y verificada en Preview
+
+11 de diciembre de2026. SQL exacto autorizado GEOFIELD_COVERAGE_STAGE3IA_REVIEW.sql, SHA256ba6d9baeb42de6fea8e4b14a2e44e563009d8bafdf4c3e287f28a61c45daab96. Aplicado únicamente en mujwsfhkocsuuahlrssn como migración20261211220955.
+
+Lector STABLE/SECURITY DEFINER, search_path vacío, UTC y10s verificados. Ejecución real service_role correcta; anon/authenticated denegados, claim no servicio, tracker, organización ajena, UUID inexistente, precisión0 y UUID nulo rechazados. Umbral1m excluye observación existente sin escanear historia. Las tres posiciones existentes más recientes de Test Limite Org devuelven unknown/incomplete_history, cuatro asignaciones desconocidas y cero coincidencias. Las tres respuestas nativas pasan el validador compartido real.
+
+Limitación importante: Test Limite Org tiene cero posiciones con fecha declarada posterior al inicio de captura histórica de asignaciones. Sus últimas posiciones son del2 de diciembre, antes de la base del11 de diciembre. No se afirma una resolución positiva con datos reales ni integración espacial completa del lector nativo por estos casos;47 controles locales sintéticos y5 primitivas PostGIS siguen siendo evidencia distinta. No se creó historia retroactiva, posiciones ni asignaciones de prueba para forzar una coincidencia.
+
+Huellas de asignaciones, geofences, sus tres historiales y función de ruta previa idénticas antes/después;47/15/15 versiones. Avisos de seguridad y entidades sin cambios, excluyendo únicamente timestamps observed_at de la recogida de asesores. Sin mutaciones de negocio, ubicación nueva, publicación HTTP/interfaz, APK ni Producción. Evidencia privada outputs/GEOFIELD_COVERAGE_STAGE3IA_APPLIED.json. Siguiente3I-B API HTTP autenticada de diagnóstico por observación; no SQL nuevo previsto.
