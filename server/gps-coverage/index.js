@@ -1,3 +1,5 @@
+import {gpsAttributionPageQuery,validateGpsAttributionPage} from '../../lib/gps-attribution-page.js';
+import {decodeGpsAttributionCursor,encodeGpsAttributionCursor} from './attribution-cursor.js';
 import {validateGpsObservedAttribution} from '../../lib/gps-observed-attribution.js';
 import {validateAssignmentObservedContext} from '../../lib/assignment-observed-context.js';
 import {validateGeofenceReferenceHistory} from '../../lib/geofence-reference-history.js';
@@ -11,7 +13,7 @@ import {validateAssignmentHistory} from '../../lib/assignment-history.js';
 import {validateGeofenceHistory} from '../../lib/geofence-history.js';
 import {coverageActivities,selectCoverageActivity} from '../../lib/coverage-activity.js';
 const iso=s=>typeof s==='string'&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
-const keys=new Set(['route','org_id','mode','from','to','user','geofence','activity','accuracy','gap','speed','at','assignment','position','position_hash']);
+const keys=new Set(['route','org_id','mode','from','to','user','geofence','activity','accuracy','gap','speed','at','assignment','position','position_hash','limit','cursor']);
 export async function identifyCoverageActor(db,token,org){
  const actor=await identifyOperationsActor(db,token,org,false);if(!actor?.manager)return null;
  const {data,error}=await db.from('memberships').select('role').eq('org_id',org).eq('user_id',actor.userId).is('revoked_at',null).maybeSingle();
@@ -20,6 +22,7 @@ export async function identifyCoverageActor(db,token,org){
 function errorResponse(error,aborted){
  if(aborted||error?.message==='coverage_cancelled')return [504,'coverage_timeout'];
  const message=error?.message;
+ if(['invalid_attribution_query','invalid_attribution_cursor'].includes(message))return [400,'invalid_request'];
  if(['coverage_context_changed'].includes(message)||error?.code==='PT409')return [409,'coverage_context_changed'];
  if(['coverage_window_too_large','coverage_response_too_large','coverage_setup_too_large'].includes(message))return [413,'coverage_window_too_large'];
  if(['coverage_incomplete','invalid_coverage_page','invalid_coverage_cursor','invalid_coverage_dataset'].includes(message))return [503,'coverage_incomplete'];
@@ -30,7 +33,7 @@ function errorResponse(error,aborted){
  if(String(error?.code||'').startsWith('22')||message==='invalid_request'||message==='invalid_quality_options')return [422,'invalid_request'];
  return [503,'coverage_unavailable'];
 }
-export function createCoverageHandler({makeDb,identify=identifyCoverageActor,preview=operationsPreview,timeoutMs=25000}){
+export function createCoverageHandler({makeDb,identify=identifyCoverageActor,preview=operationsPreview,timeoutMs=25000,cursorSecret=()=>process.env.SUPABASE_SERVICE_ROLE_KEY}){
  const active=new Set();
  return async(req,res)=>{
   res.setHeader('Cache-Control','no-store, private');
@@ -38,7 +41,10 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
   if(req.method!=='GET')return res.status(405).json({error:'method_not_allowed'});
   if(req.headers?.['x-tracker-runtime']!==undefined)return res.status(403).json({error:'web_manager_required'});
   const q=req.query||{},org=q.org_id,mode=q.mode||'analyze';
-  if(!uuid(org)||!['setup','analyze','history_setup','history','assignment_history_setup','assignment_history','assignment_context','reference_history','position_attribution'].includes(mode)||Object.keys(q).some(k=>!keys.has(k))||Object.values(q).some(v=>typeof v!=='string'))return res.status(400).json({error:'invalid_request'});
+  if(!uuid(org)||!['setup','analyze','history_setup','history','assignment_history_setup','assignment_history','assignment_context','reference_history','position_attribution','attribution_page'].includes(mode)||Object.keys(q).some(k=>!keys.has(k))||Object.values(q).some(v=>typeof v!=='string'))return res.status(400).json({error:'invalid_request'});
+  let attributionQuery=null;
+  if(mode==='attribution_page'){try{attributionQuery=gpsAttributionPageQuery(q);}catch{return res.status(400).json({error:'invalid_request'});}}
+  if(mode!=='attribution_page'&&(q.limit!==undefined||q.cursor!==undefined))return res.status(400).json({error:'invalid_request'});
   if(q.position!==undefined&&(mode!=='position_attribution'||!uuid(q.position)))return res.status(400).json({error:'invalid_request'});
   if(q.position_hash!==undefined&&(mode!=='position_attribution'||!/^[a-f0-9]{64}$/.test(q.position_hash)))return res.status(400).json({error:'invalid_request'});
   if(mode==='position_attribution'&&(!uuid(q.position)||(q.accuracy!==undefined&&(!/^[1-9][0-9]{0,3}$/.test(q.accuracy)||Number(q.accuracy)>1000))||Object.keys(q).some(k=>!['route','org_id','mode','position','position_hash','accuracy'].includes(k))))return res.status(400).json({error:'invalid_request'});
@@ -53,12 +59,20 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
   const token=/^Bearer (.+)$/i.exec(req.headers?.authorization||'')?.[1];if(!token)return res.status(401).json({error:'authentication_required'});
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs),close=()=>controller.abort();let heldKey=null;
   req.on?.('aborted',close);res.on?.('close',close);
+  const bounded=work=>{
+   if(mode!=='attribution_page')return work();
+   return new Promise((resolve,reject)=>{
+    if(controller.signal.aborted)return reject(Error('coverage_cancelled'));
+    const abort=()=>reject(Error('coverage_cancelled'));controller.signal.addEventListener('abort',abort,{once:true});
+    Promise.resolve().then(()=>{if(controller.signal.aborted)throw Error('coverage_cancelled');return work();}).then(resolve,reject).finally(()=>controller.signal.removeEventListener('abort',abort));
+   });
+  };
   try{
-   const db=makeDb(controller.signal),actor=await identify(db,token,org);
+   const db=makeDb(controller.signal),actor=await bounded(()=>identify(db,token,org));
    if(controller.signal.aborted)throw Error('coverage_cancelled');
    if(!actor?.manager||(req.headers?.['x-coverage-user']&&req.headers['x-coverage-user']!==actor.userId))return res.status(403).json({error:'forbidden'});
    const current=()=>!controller.signal.aborted;
-   const run=async(query,metadata=false)=>{if(!current())throw Error('coverage_cancelled');const r=await(typeof query.abortSignal==='function'?query.abortSignal(controller.signal):query);if(!current())throw Error('coverage_cancelled');if(r.error)throw r.error;return metadata?r:r.data;};
+   const run=async(query,metadata=false)=>{if(!current())throw Error('coverage_cancelled');const r=await bounded(()=>typeof query.abortSignal==='function'?query.abortSignal(controller.signal):query);if(!current())throw Error('coverage_cancelled');if(r.error)throw r.error;return metadata?r:r.data;};
    const list=async(table,columns,order='id',onlyActive=false)=>{
     const items=[];let total=null;
     for(let page=0;page<20;page++){
@@ -94,7 +108,17 @@ export function createCoverageHandler({makeDb,identify=identifyCoverageActor,pre
     if(!(await identify(db,token,org))?.manager)throw Error('forbidden');
     return reply({geofences,activities,people:members.filter(m=>allowed.has(m.user_id)).map(m=>({id:m.user_id,label:names.get(m.user_id)||null})),latest_recorded_at:latest?.[0]?.recorded_at||null,server_time:new Date().toISOString()});
    }
-   const lock=org+':'+actor.userId;if(active.has(lock)||active.size>=4)return res.status(429).json({error:'retry_later'});active.add(lock);heldKey=lock;
+   const lock=(attributionQuery?.org??org)+':'+actor.userId;if(active.has(lock)||active.size>=4)return res.status(429).json({error:'retry_later'});active.add(lock);heldKey=lock;
+   if(mode==='attribution_page'){
+    const request=attributionQuery,secret=cursorSecret();
+    if(typeof secret!=='string'||secret.length<32)throw Error('coverage_unavailable');
+    const cursor=request.cursor?decodeGpsAttributionCursor(request.cursor,request,actor.userId,secret):null;
+    const value=await run(db.rpc('read_gps_attribution_page',{p_org:request.org,p_actor:actor.userId,p_user:request.user,p_from:request.from,p_to:request.to,p_max_accuracy:request.maxAccuracy,p_limit:request.limit,p_cutoff:cursor?.cutoff??null,p_before_at:cursor?.before_at??null,p_before_id:cursor?.before_id??null}));
+    validateGpsAttributionPage(value,request,cursor);
+    const confirmed=await bounded(()=>identify(db,token,org));
+    if(!current())throw Error('coverage_cancelled');if(!confirmed?.manager||confirmed.userId!==actor.userId)throw Error('forbidden');
+    return reply({...value,next_cursor:encodeGpsAttributionCursor(value,request,actor.userId,secret,cursor)});
+   }
    if(mode==='position_attribution'){
     const position=q.position.toLowerCase(),scope=org.toLowerCase(),maxAccuracy=Number(q.accuracy??50);
     const value=await run(db.rpc('read_gps_observed_attribution',{p_org:scope,p_actor:actor.userId,p_position:position,p_max_accuracy:maxAccuracy}));
