@@ -1,3 +1,4 @@
+import {PRODUCTIVITY_PRESET_DB} from '../lib/productivityPresets';
 import {REVIEW_DB,retainShiftReviewsOnLogout} from '../lib/shiftReviewJournal';
 import {FORMS_DB,retainFormsOnLogout} from '../lib/formsOffline';
 import {OPERATIONS_DB,retainOperationsOnLogout} from '../lib/operationsOffline';
@@ -53,6 +54,7 @@ export async function clearIndexedDb() {
         .filter(Boolean);
 
       await Promise.allSettled(names.map(async (name) => {
+        if(name===PRODUCTIVITY_PRESET_DB)return; // Local query preferences only, isolated by account/org; no credentials/results.
         if(name===REVIEW_DB){try{if(await retainShiftReviewsOnLogout())return;}catch{return;}}
         if(name===CAPTURE_DB){try{if(await retainShiftCapturesOnLogout())return;}catch{return;}}
         if(name===FORMS_DB){try{if(await retainFormsOnLogout())return;}catch{return;}}

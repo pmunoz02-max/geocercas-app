@@ -1,3 +1,4 @@
+import ProductivityPresets from './ProductivityPresets';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {productivityClient,productivityFilters,exactQuantity,validateProductivity} from '../lib/productivityClient';
@@ -28,6 +29,7 @@ function Panel({orgId,userId,transport}){
  return <section className="mx-auto my-6 min-w-0 max-w-7xl space-y-5 rounded-2xl border border-emerald-100 bg-white p-4 text-slate-900 sm:p-6">
   <header><h1 className="text-2xl font-bold">{w.title}</h1><p className="text-slate-600">{w.intro}</p></header>
   <button type="button" className="rounded-xl border px-4 py-2" disabled={busy} onClick={()=>setReload(n=>n+1)}>{w.refresh}</button>
+  <ProductivityPresets orgId={orgId} userId={userId} orders={setup?.orders} language={language} getQuery={()=>productivityFilters({selected,group,period,from,to})} onInvalidate={()=>change(()=>{})} onApply={value=>change(()=>{setSelected(value.selected);setGroup(value.group);setPeriod(value.period);setFrom(value.from);setTo(value.to);})}/>
   <form onSubmit={query} noValidate className="space-y-4">
    <fieldset disabled={!setup} className="min-w-0 rounded-xl border p-3"><legend className="font-semibold">{w.orders}</legend><p className="mb-2 text-sm">{w.choose} {w.selection}: {selected.length} / 50</p><div className="max-h-64 space-y-2 overflow-y-auto">{setup?.orders.map(o=><label className="flex items-start gap-3 rounded-lg border p-3" key={o.id}><input className="mt-1" type="checkbox" checked={selected.includes(o.id)} disabled={!selected.includes(o.id)&&selected.length>=50} onChange={e=>change(()=>setSelected(old=>e.target.checked?[...old,o.id]:old.filter(id=>id!==o.id)))}/><span className="min-w-0 break-words">{o.title}<span className="block break-all text-xs text-slate-500">{o.id}</span></span></label>)}</div>{setup?.orders.length===0&&<p>{w.noOrders}</p>}<button type="button" className="mt-2 underline" onClick={()=>change(()=>setSelected([]))}>{w.clear}</button></fieldset>
    <label className="block max-w-md">{w.group}<select className={input} disabled={!setup} value={group} onChange={e=>change(()=>setGroup(e.target.value))}>{['order','person','crew','activity','geofence'].map(g=><option key={g} value={g}>{w[g]}</option>)}</select></label>
