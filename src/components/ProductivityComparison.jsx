@@ -8,19 +8,20 @@ import {productivityWords} from '../lib/productivityWords';
 import {productivityLabel} from '../lib/productivityExport';
 import {localTimeZone,localReportTime} from '../lib/reportTime';
 const input='w-full min-w-0 rounded-xl border border-slate-300 bg-white p-3';
-export default function ProductivityComparison({api,orgId,userId,selected,group,setup,language='es'}){
+export default function ProductivityComparison({api,orgId,userId,selected,group,setup,language='es',initialDates=null,invalidation=0}){
  const fw=comparisonFileWords[language]||comparisonFileWords.es;
  const ew=comparisonExportWords[language]||comparisonExportWords.es;
  const [exportError,setExportError]=useState(false);
  const w=productivityComparisonWords[language]||productivityComparisonWords.es,pw=productivityWords[language]||productivityWords.es;
- const [open,setOpen]=useState(false),[dates,setDates]=useState({a_from:'',a_to:'',b_from:'',b_to:''}),[metric,setMetric]=useState('approved'),[result,setResult]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(null);
+ const [open,setOpen]=useState(!!initialDates),[dates,setDates]=useState(initialDates||{a_from:'',a_to:'',b_from:'',b_to:''}),[metric,setMetric]=useState('approved'),[result,setResult]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(null);
  const generation=useRef(0),controller=useRef(null),running=useRef(false),identity=orgId+'|'+userId,stamp=JSON.stringify([identity,selected,group,dates]);
  function cancel(){generation.current++;controller.current?.abort();running.current=false;}
- useEffect(()=>{cancel();setOpen(false);setResult(null);setError(null);setBusy(false);return cancel;},[api,identity]);
+ useEffect(()=>{cancel();setOpen(!!initialDates);setResult(null);setError(null);setBusy(false);return cancel;},[api,identity]);
  useEffect(()=>{cancel();setResult(null);setError(null);setBusy(false);},[stamp]);
  useEffect(()=>{const offline=()=>{cancel();setResult(null);setBusy(false);setError('offline');};window.addEventListener('offline',offline);return()=>window.removeEventListener('offline',offline);},[]);
  const shown=result?.api===api&&result.stamp===stamp?result.value:null;
  function clear(){setExportError(false);cancel();setResult(null);setError(null);setBusy(false);}
+ useEffect(()=>{clear();},[invalidation]);
  async function read(e){e.preventDefault();if(running.current)return;let params,q;try{
   const a=productivityFilters({selected,group,period:true,from:dates.a_from,to:dates.a_to}),b=productivityFilters({selected,group,period:true,from:dates.b_from,to:dates.b_to});
   params={mode:'compare',order_ids:a.order_ids,group_by:a.group_by,a_from:a.from,a_to:a.to,b_from:b.from,b_to:b.to};q=productivityComparisonQuery({...params,org_id:orgId});

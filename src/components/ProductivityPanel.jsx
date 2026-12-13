@@ -1,4 +1,5 @@
 import ProductivityComparison from './ProductivityComparison';
+import ProductivitySharedTemplates from './ProductivitySharedTemplates';
 import ProductivityPresets from './ProductivityPresets';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -15,6 +16,8 @@ function Panel({orgId,userId,transport}){
  const api=useMemo(()=>transport||productivityClient(orgId,userId),[transport,orgId,userId]);
  const [setup,setSetup]=useState(null),[selected,setSelected]=useState([]),[group,setGroup]=useState('order'),[period,setPeriod]=useState(false),[from,setFrom]=useState(''),[to,setTo]=useState(''),[result,setResult]=useState(null),[error,setError]=useState(null),[busy,setBusy]=useState(true),[reload,setReload]=useState(0);
  const alive=useRef(false),generation=useRef(0),controller=useRef(null);
+ const [sharedLoad,setSharedLoad]=useState(null);
+ const [templateInvalidation,setTemplateInvalidation]=useState(0);
  useEffect(()=>{alive.current=true;const gen=++generation.current,abort=new AbortController();controller.current?.abort();controller.current=abort;setSetup(null);setSelected([]);setResult(null);setError(null);setBusy(true);
   api.setup(abort.signal).then(v=>{if(!alive.current||gen!==generation.current)return;if(!Array.isArray(v.orders)||!Array.isArray(v.people)||!Array.isArray(v.activities)||v.orders.some(o=>o.org_id!==orgId))throw Error('incomplete_list');setSetup(v);}).catch(e=>{if(alive.current&&gen===generation.current&&e.name!=='AbortError')setError(e.message);}).finally(()=>{if(alive.current&&gen===generation.current)setBusy(false);});
   const offline=()=>{generation.current++;controller.current?.abort();setResult(null);setBusy(false);setError('offline');};window.addEventListener('offline',offline);
@@ -30,7 +33,8 @@ function Panel({orgId,userId,transport}){
  return <section className="mx-auto my-6 min-w-0 max-w-7xl space-y-5 rounded-2xl border border-emerald-100 bg-white p-4 text-slate-900 sm:p-6">
   <header><h1 className="text-2xl font-bold">{w.title}</h1><p className="text-slate-600">{w.intro}</p></header>
   <button type="button" className="rounded-xl border px-4 py-2" disabled={busy} onClick={()=>setReload(n=>n+1)}>{w.refresh}</button>
-  <ProductivityPresets orgId={orgId} userId={userId} orders={setup?.orders} language={language} getQuery={()=>productivityFilters({selected,group,period,from,to})} onInvalidate={()=>change(()=>{})} onApply={value=>change(()=>{setSelected(value.selected);setGroup(value.group);setPeriod(value.period);setFrom(value.from);setTo(value.to);})}/>
+  <ProductivityPresets orgId={orgId} userId={userId} orders={setup?.orders} language={language} getQuery={()=>productivityFilters({selected,group,period,from,to})} onInvalidate={()=>change(()=>setTemplateInvalidation(n=>n+1))} onApply={value=>change(()=>{setSelected(value.selected);setGroup(value.group);setPeriod(value.period);setFrom(value.from);setTo(value.to);setSharedLoad(null);})}/>
+  <ProductivitySharedTemplates orgId={orgId} userId={userId} orders={setup?.orders} language={language} getQuery={()=>productivityFilters({selected,group,period,from,to})} filterStamp={JSON.stringify([selected,group,period,from,to])} onInvalidate={()=>change(()=>setTemplateInvalidation(n=>n+1))} onApply={value=>change(()=>{setSelected(value.selected);setGroup(value.group);setPeriod(value.period);setFrom(value.from);setTo(value.to);setSharedLoad({...value,nonce:crypto.randomUUID()});})}/>
   <form onSubmit={query} noValidate className="space-y-4">
    <fieldset disabled={!setup} className="min-w-0 rounded-xl border p-3"><legend className="font-semibold">{w.orders}</legend><p className="mb-2 text-sm">{w.choose} {w.selection}: {selected.length} / 50</p><div className="max-h-64 space-y-2 overflow-y-auto">{setup?.orders.map(o=><label className="flex items-start gap-3 rounded-lg border p-3" key={o.id}><input className="mt-1" type="checkbox" checked={selected.includes(o.id)} disabled={!selected.includes(o.id)&&selected.length>=50} onChange={e=>change(()=>setSelected(old=>e.target.checked?[...old,o.id]:old.filter(id=>id!==o.id)))}/><span className="min-w-0 break-words">{o.title}<span className="block break-all text-xs text-slate-500">{o.id}</span></span></label>)}</div>{setup?.orders.length===0&&<p>{w.noOrders}</p>}<button type="button" className="mt-2 underline" onClick={()=>change(()=>setSelected([]))}>{w.clear}</button></fieldset>
    <label className="block max-w-md">{w.group}<select className={input} disabled={!setup} value={group} onChange={e=>change(()=>setGroup(e.target.value))}>{['order','person','crew','activity','geofence'].map(g=><option key={g} value={g}>{w[g]}</option>)}</select></label>
@@ -39,7 +43,7 @@ function Panel({orgId,userId,transport}){
    {period&&<div className="grid gap-3 sm:grid-cols-2">{[['from',from,setFrom],['to',to,setTo]].map(([k,v,set])=><label className="min-w-0" key={k}>{w[k]}<input type="datetime-local" step="1" className={input} value={v} onInput={e=>change(()=>set(e.target.value))} onChange={e=>change(()=>set(e.target.value))}/></label>)}</div>}
    <button className={button} disabled={busy||!setup}>{busy?w.loading:w.apply}</button>
   </form>
-  <ProductivityComparison api={api} orgId={orgId} userId={userId} selected={selected} group={group} setup={setup} language={language}/>
+  <ProductivityComparison key={sharedLoad?.nonce||'default'} invalidation={templateInvalidation} initialDates={sharedLoad?.kind==='comparison'?sharedLoad.dates:null} api={api} orgId={orgId} userId={userId} selected={selected} group={group} setup={setup} language={language}/>
   {error&&<p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-700">{typeof w[error]==='string'?w[error]:w.error}</p>}
   <p className="text-sm text-slate-600">{w.limits}</p>
   {result&&<div className="space-y-4" aria-live="polite"><p>{w.scope}: <strong>{result.order_count}</strong><br/>{w.generated}: {localReportTime(result.generated_at,language)}</p>{result.period.from&&<p>{w.from}: {localReportTime(result.period.from,language)}<br/>{w.to}: {localReportTime(result.period.to,language)}</p>}
