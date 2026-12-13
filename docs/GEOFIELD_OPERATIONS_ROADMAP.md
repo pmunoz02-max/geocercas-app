@@ -810,3 +810,8 @@ Next functional gap after 7N-C: existing assigned files can be downloaded from i
 ## 2026-12-13 — 7N-D completed in Preview
 
 e38f707 published/Vercel success. Authenticated Test Limite Org owner downloaded the already-assigned CSV from inbox; physical 2041-byte file and exact SHA-256 independently verified. Assignment, declared acknowledgement, job, execution and artifact counts/fingerprints unchanged. No new business records, report generation or location. See GEOFIELD_AUTOMATION_STAGE7ND_PILOT_COMPLETED.md.
+
+
+## 2026-12-13 — 7O-A prepared: review external CSV before import
+
+After verified internal report distribution 7N-C/D, advance the master-plan integration gap with a bounded local CSV preflight in Productivity. Static template, UTF-8/quotes/delimiters, exact decimal quantities, offset-bearing declared dates, duplicate IDs and red errors per record; 256 KiB/500 records, no truncation. No API, database writes or uploads. Format validity explicitly does not verify order/unit references. 49 tests, build and synthetic local Chrome review passed. Publication and local-file authenticated Preview pilot pending. Actual idempotent audited import and provider-specific adapters remain pending. See GEOFIELD_INTEGRATIONS_STAGE7OA_REVIEW.md. Deferred physical/cost/permanent-activation/global-UX tasks unchanged.
