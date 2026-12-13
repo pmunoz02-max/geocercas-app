@@ -1,3 +1,4 @@
+import AutomationTemplateOrigin from './AutomationTemplateOrigin';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {automationHistoryClient} from '../lib/automationHistoryClient';
 import {automationHistoryWords} from '../lib/automationHistoryWords';
@@ -36,6 +37,7 @@ function History({orgId,userId,language='es',transport}){
   {selected&&<article className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4" aria-label={w.details}>
    <h3 className="font-semibold">{selected.item.format.toUpperCase()} · {w[execution?.state||'unstarted']}</h3><p className="break-all text-sm">{w.id}: {selected.item.id}</p><button className={button} disabled={busy} onClick={()=>detail(selected.item)}>{w.update}</button>
    {execution&&<><p>{w.attempts}: {execution.attempts} / {execution.max_attempts}</p>{execution.lease_until&&<p>{w.lease}: {time(execution.lease_until)}</p>}{execution.next_attempt_at&&<p>{w.retryAt}: {time(execution.next_attempt_at)}</p>}</>}
+   <AutomationTemplateOrigin orgId={orgId} userId={userId} jobId={selected.item.id} language={language}/>
    <AutomationRun orgId={orgId} userId={userId} jobId={selected.item.id} format={selected.item.format} language={language} execution={execution} onCompleted={()=>detail(selected.item)} onDenied={()=>{setSelected(null);setDownloaded(null);setItems([]);setLoaded(false);setPage({});cursors.current.clear();setError('forbidden');}}/>
    <AutomationCancel orgId={orgId} userId={userId} jobId={selected.item.id} format={selected.item.format} language={language} execution={execution} onCompleted={()=>detail(selected.item)} onDenied={()=>{setSelected(null);setDownloaded(null);setItems([]);setLoaded(false);setPage({});cursors.current.clear();setError('forbidden');}}/>
    {selected.manifest&&<><p>{selected.manifest.byte_size} {w.bytes} · {time(selected.manifest.verified_at)}</p><p className="break-all text-xs">SHA-256: {selected.manifest.sha256}</p><button className={button} disabled={busy} onClick={download}>{w.download} {selected.item.format.toUpperCase()}</button></>}

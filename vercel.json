@@ -2,6 +2,7 @@
   "version": 2,
   "functions": { "api/auth/index.js": { "maxDuration": 60 } },
   "routes": [
+    { "src": "/api/automation-template-origins", "dest": "/api/auth?route=automation-template-origins" },
     { "src": "/api/automation-templates", "dest": "/api/auth?route=automation-templates" },
     { "src": "/api/productivity-templates", "dest": "/api/auth?route=productivity-templates" },
     { "src": "/api/shift-reviews", "dest": "/api/auth?route=shift-reviews" },

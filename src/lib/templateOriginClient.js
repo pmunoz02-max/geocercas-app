@@ -1,0 +1,7 @@
+import {authFetch} from './authFetch';
+import {templateOriginQuery,templateOriginResponse} from '../../lib/automation-template-origin';
+export function templateOriginClient(org,user,request=authFetch,deadlineMs=30000){return async(job,signal)=>{
+ if(window.AndroidBridge||window.Android)throw Error('forbidden');if(navigator.onLine===false)throw Error('offline');
+ const q=templateOriginQuery({org_id:org,job_id:job}),c=new AbortController(),stop=()=>c.abort();if(signal?.aborted)throw Object.assign(Error('aborted'),{name:'AbortError'});signal?.addEventListener('abort',stop,{once:true});let timer,onAbort;
+ try{return await Promise.race([(async()=>{const r=await request('/api/automation-template-origins?'+new URLSearchParams({org_id:q.org,job_id:q.job}),{method:'GET',cache:'no-store',signal:c.signal,headers:{'x-automation-user':user}});const raw=await r.text();if(raw.length>600000)throw Error('invalid_response');const v=JSON.parse(raw);if(!r.ok)throw Error(v.error||'read_failed');if(c.signal.aborted)throw Object.assign(Error('aborted'),{name:'AbortError'});return templateOriginResponse(v,org,user,job);})(),new Promise((_,reject)=>{timer=setTimeout(()=>{reject(Error('read_timeout'));c.abort();},deadlineMs);}),new Promise((_,reject)=>{onAbort=()=>reject(Object.assign(Error('aborted'),{name:'AbortError'}));c.signal.addEventListener('abort',onAbort,{once:true});})]);}finally{clearTimeout(timer);signal?.removeEventListener('abort',stop);c.signal.removeEventListener('abort',onAbort);}
+};}
