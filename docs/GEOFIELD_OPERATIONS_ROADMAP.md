@@ -825,3 +825,8 @@ After verified internal report distribution 7N-C/D, advance the master-plan inte
 ## 2026-12-13 — 7O-B prepared: current order/unit/access validation
 
 Service-only reader, authenticated HTTP and explicit CSV UI action prepared. Current owner/admin + enabled module; same-org order/unit joins, open-order state, active/matching unit and exact decimal precision; complete ordered batch <=500, no business writes. Notes/dates/external IDs/raw file remain local. Current result is not an import authorization/reservation. 24 native SQL / 83 JS checks and local simulated visual review pass. Exact SQL, commit publication and read-only Preview pilot pending. Actual idempotent import remains pending. See GEOFIELD_INTEGRATIONS_STAGE7OB_REVIEW.md.
+
+
+## 2026-12-13 — 7O-B applied and authenticated pilot completed
+
+Preview migration 20261213213909, commit 77e210e published/Vercel success. Current owner/Test Limite Org validated 3 format-valid rows: 1 reference-valid, 1 unit-precision error, 1 closed-order error; query timestamp shown and Clear discarded result. Service-only reader verified. Orders6/units1/progress5 and fingerprints unchanged. No business writes/import/location. See GEOFIELD_INTEGRATIONS_STAGE7OB_APPLIED.md. Actual idempotent audited import remains pending.
