@@ -795,3 +795,8 @@ Limpieza con sesión real confirmada por lectura17:06:29Z: política14 deshabili
 ## 2026-12-13 — 7N-C prepared locally
 
 Internal report inbox, authenticated HTTP and reviewed assignment/declared-acknowledgement UI implemented. Current participant-only reads, 25-row pages, eligible manager recipients, durable command recovery and logout preservation. See GEOFIELD_AUTOMATION_STAGE7NC_REVIEW.md. New read SQL, Preview publication and authenticated self-assignment pilot remain pending authorization. No new reports, external sending or location. An acknowledgement does not prove reading/download.
+
+
+## 2026-12-13 — 7N-C applied and positive pilot completed
+
+Preview migration 20261213205621 and published afd56b3 verified. Self-assignment of an existing CSV and declared acknowledgement confirmed through authenticated Chrome. Inbox/sent detail, reload and recovery of both original receipts passed. Exactly one assignment/ack preserved; jobs, executions and artifacts unchanged. See GEOFIELD_AUTOMATION_STAGE7NC_APPLIED.md. No external sending or new reports.
