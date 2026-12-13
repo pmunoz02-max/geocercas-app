@@ -770,3 +770,5 @@ Limpieza con sesión real confirmada por lectura17:06:29Z: política14 deshabili
 2026-12-13 — 7M-A preparada: base cerrada de procedencia plantilla/solicitud y contrato de resumen CSV/XLSX. Sin API activa, cron ni publicación. Pendiente autorización SQL Preview; después 7M-B escritor atómico y recuperación con concurrencia nativa, y 7M-C interfaz/piloto manual. Ver GEOFIELD_AUTOMATION_STAGE7MA_REVIEW.md.
 
 2026-12-13 — 7M-A aplicada en Preview como 20261213152000: base vacía y cerrada, RLS y helpers verificados; huellas de 9 trabajos/6 órdenes/3 revisiones intactas. Sin publicación ni ejecución. Siguiente 7M-B API atómica e idempotente. Ver GEOFIELD_AUTOMATION_STAGE7MA_APPLIED.md.
+
+2026-12-13 — 7M-B preparada: dos RPC de servicio para solicitud+procedencia atómicas, replay exacto y recuperación propia con autorización vigente; contrato JS cruzado. 65 controles PostgreSQL nativo con concurrencia, 165 pruebas JS/4 archivos, seis validaciones SQL/JS y build aprobados. Sin SQL remoto ni publicación. Pendiente autorización exacta del SQL; siguiente 7M-C HTTP/interfaz y piloto manual. Ver GEOFIELD_AUTOMATION_STAGE7MB_REVIEW.md.
