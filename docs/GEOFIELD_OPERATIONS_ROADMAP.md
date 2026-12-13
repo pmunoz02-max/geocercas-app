@@ -805,3 +805,8 @@ Preview migration 20261213205621 and published afd56b3 verified. Self-assignment
 ## 2026-12-13 — 7N-D prepared: direct verified inbox download
 
 Next functional gap after 7N-C: existing assigned files can be downloaded from inbox detail with fresh participant checks before/after bytes, exact manifest matching and existing physical SHA-256 verification. Explicit user action; no implicit acknowledgement or report execution. 116 tests and simulated Chrome narrow review pass. No SQL needed. Preview publication and real read/download-only pilot with the existing self-assignment pending. See GEOFIELD_AUTOMATION_STAGE7ND_REVIEW.md.
+
+
+## 2026-12-13 — 7N-D completed in Preview
+
+e38f707 published/Vercel success. Authenticated Test Limite Org owner downloaded the already-assigned CSV from inbox; physical 2041-byte file and exact SHA-256 independently verified. Assignment, declared acknowledgement, job, execution and artifact counts/fingerprints unchanged. No new business records, report generation or location. See GEOFIELD_AUTOMATION_STAGE7ND_PILOT_COMPLETED.md.
