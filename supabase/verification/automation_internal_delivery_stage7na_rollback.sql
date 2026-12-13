@@ -1,0 +1,10 @@
+BEGIN;
+SET LOCAL lock_timeout='2s';SET LOCAL statement_timeout='15s';
+DO $$BEGIN IF EXISTS(SELECT 1 FROM public.operation_report_deliveries) OR EXISTS(SELECT 1 FROM public.operation_report_delivery_acknowledgements) THEN RAISE EXCEPTION 'report_delivery_history_not_empty';END IF;END$$;
+DROP TABLE public.operation_report_delivery_acknowledgements;
+DROP TABLE public.operation_report_deliveries;
+DROP FUNCTION operation_report_delivery_private.prepare_delivery();
+DROP FUNCTION operation_report_delivery_private.prepare_acknowledgement();
+DROP FUNCTION operation_report_delivery_private.immutable_record();
+DROP SCHEMA operation_report_delivery_private;
+COMMIT;
