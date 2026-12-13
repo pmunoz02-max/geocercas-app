@@ -1,4 +1,5 @@
-import React from 'react';import {it,expect,vi,afterEach} from 'vitest';import {render,screen,fireEvent,waitFor,cleanup,act} from '@testing-library/react';
+import {IDBFactory} from 'fake-indexeddb';
+import React from 'react';import {it,expect,vi,afterEach,beforeEach} from 'vitest';import {render,screen,fireEvent,waitFor,cleanup,act} from '@testing-library/react';
 import Shared from '../components/ProductivitySharedTemplates';import {productivityTemplateWords} from '../lib/productivityTemplateWords';
 const org='10000000-0000-4000-8000-000000000001',user='20000000-0000-4000-8000-000000000001',order='30000000-0000-4000-8000-000000000001',id='40000000-0000-4000-8000-000000000001',revision='60000000-0000-4000-8000-000000000001';
 const definition=()=>({schema_version:1,kind:'summary',query:{order_ids:[order],group_by:'crew',period:null},output:{format:'xlsx',language:'es',time_zone:'America/Guayaquil'}});
@@ -7,7 +8,8 @@ function setup(extra={}){let pending=null;const storage={pending:vi.fn(async()=>
 async function open(){fireEvent.click(screen.getByRole('button',{name:'Plantillas compartidas de productividad'}));await waitFor(()=>expect(screen.getByRole('button',{name:'Consultar plantillas compartidas'})).toBeEnabled());}
 async function detail(){fireEvent.click(screen.getByRole('button',{name:'Consultar plantillas compartidas'}));await screen.findByRole('option',{name:/Shared pilot/});fireEvent.change(screen.getByLabelText('Plantilla compartida'),{target:{value:id}});fireEvent.click(screen.getByRole('button',{name:'Ver plantilla e historial'}));await screen.findByRole('button',{name:'Cargar filtros compartidos'});}
 function fields(){fireEvent.change(screen.getByLabelText('Nombre compartido'),{target:{value:'PILOTO 6I-C'}});fireEvent.change(screen.getByLabelText('Motivo del cambio'),{target:{value:'Synthetic test'}});}
-afterEach(cleanup);
+beforeEach(()=>vi.stubGlobal('indexedDB',new IDBFactory()));
+afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 it('does not query network or write automatically on opening',async()=>{const s=setup();await open();expect(s.api.list).not.toHaveBeenCalled();expect(s.api.write).not.toHaveBeenCalled();});
 it('reviews then persists before sending exactly once',async()=>{const s=setup();await open();fields();fireEvent.click(screen.getByRole('button',{name:'Revisar guardado',exact:true}));expect(s.api.write).not.toHaveBeenCalled();fireEvent.click(screen.getByRole('button',{name:'Confirmar operación revisada',exact:true}));await screen.findByRole('status');expect(s.storage.reserve).toHaveBeenCalledTimes(1);expect(s.api.write).toHaveBeenCalledTimes(1);expect(s.storage.reserve.mock.invocationCallOrder[0]).toBeLessThan(s.api.write.mock.invocationCallOrder[0]);expect(s.storage.confirm).toHaveBeenCalledTimes(1);});
 it('load rechecks current version and applies filters without report',async()=>{const s=setup();await open();await detail();fireEvent.click(screen.getByRole('button',{name:'Cargar filtros compartidos'}));await screen.findByRole('status');expect(s.api.detail).toHaveBeenCalledTimes(2);expect(s.onApply).toHaveBeenCalledWith(expect.objectContaining({selected:[order],group:'crew'}));expect(s.api.write).not.toHaveBeenCalled();});

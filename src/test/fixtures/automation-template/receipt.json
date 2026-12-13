@@ -1,0 +1,261 @@
+{
+  "org": "cf38b6fb-43e3-41bb-b881-568aba797161",
+  "actor": "4177a82c-afed-428c-b6e7-45e355e33041",
+  "operation": "4018ce15-02bb-441c-b039-2648695831d3",
+  "plan": {
+    "schema_version": 1,
+    "kind": "shared_template_export_plan",
+    "org_id": "cf38b6fb-43e3-41bb-b881-568aba797161",
+    "actor_id": "4177a82c-afed-428c-b6e7-45e355e33041",
+    "template": {
+      "id": "4926ae90-9edf-4d08-bc05-74e486c2fad5",
+      "version_id": "98ac5032-132a-4984-81ec-32fe73813d1d",
+      "version": "1",
+      "definition_sha256": "b59640ed69d08a8acb4184a31d1b273cd1dfc349656733d6efaf82c6fddf23fb"
+    },
+    "request": {
+      "schema_version": 1,
+      "format": "xlsx",
+      "group_by": "crew",
+      "language": "es",
+      "time_zone": "America/Guayaquil",
+      "from": null,
+      "to": null,
+      "orders": [
+        {
+          "id": "feedceb2-9373-49ac-85e2-2b240d4d21a0",
+          "version": "9007199254740993"
+        }
+      ]
+    }
+  },
+  "receipt": {
+    "kind": "template_automation_receipt",
+    "org_id": "cf38b6fb-43e3-41bb-b881-568aba797161",
+    "origin": {
+      "id": "5ee78c4d-8d9b-4428-aa81-f52c923e10ce",
+      "job_id": "7c15fa84-c1ff-44b4-b421-dcf5b1e3bdb1",
+      "org_id": "cf38b6fb-43e3-41bb-b881-568aba797161",
+      "actor_id": "4177a82c-afed-428c-b6e7-45e355e33041",
+      "linked_at": "2026-12-13T15:30:11.914451Z",
+      "template_id": "4926ae90-9edf-4d08-bc05-74e486c2fad5",
+      "operation_id": "4018ce15-02bb-441c-b039-2648695831d3",
+      "binding_sha256": "dec08858b9f7309f1d5f83ecb5e6006923b08047de2b63547734c816d2b769e9",
+      "request_sha256": "af5bb61e4bf3ad83d7529e659a41a9c81e3f610be8932e91b5b2eb2474c5c19c",
+      "template_version": "1",
+      "definition_sha256": "b59640ed69d08a8acb4184a31d1b273cd1dfc349656733d6efaf82c6fddf23fb",
+      "template_version_id": "98ac5032-132a-4984-81ec-32fe73813d1d"
+    },
+    "actor_id": "4177a82c-afed-428c-b6e7-45e355e33041",
+    "schema_version": 1,
+    "request_receipt": {
+      "job": {
+        "id": "7c15fa84-c1ff-44b4-b421-dcf5b1e3bdb1",
+        "kind": "productivity_export",
+        "org_id": "cf38b6fb-43e3-41bb-b881-568aba797161",
+        "status": "requested",
+        "request": {
+          "to": null,
+          "from": null,
+          "format": "xlsx",
+          "orders": [
+            {
+              "id": "feedceb2-9373-49ac-85e2-2b240d4d21a0",
+              "version": "9007199254740993"
+            }
+          ],
+          "group_by": "crew",
+          "language": "es",
+          "time_zone": "America/Guayaquil",
+          "schema_version": 1
+        },
+        "operation_id": "4018ce15-02bb-441c-b039-2648695831d3",
+        "requested_at": "2026-12-13T15:30:11.885191Z",
+        "requested_by": "4177a82c-afed-428c-b6e7-45e355e33041",
+        "request_sha256": "af5bb61e4bf3ad83d7529e659a41a9c81e3f610be8932e91b5b2eb2474c5c19c"
+      },
+      "kind": "automation_request",
+      "events": [
+        {
+          "id": "95268e8c-03f1-4a1d-ba2c-987ca0786ad1",
+          "type": "requested",
+          "version": 1,
+          "actor_id": "4177a82c-afed-428c-b6e7-45e355e33041",
+          "recorded_at": "2026-12-13T15:30:11.885191Z",
+          "request_sha256": "af5bb61e4bf3ad83d7529e659a41a9c81e3f610be8932e91b5b2eb2474c5c19c"
+        }
+      ],
+      "orders": [
+        {
+          "work_order_id": "feedceb2-9373-49ac-85e2-2b240d4d21a0",
+          "expected_version": "9007199254740993"
+        }
+      ],
+      "org_id": "cf38b6fb-43e3-41bb-b881-568aba797161",
+      "user_id": "4177a82c-afed-428c-b6e7-45e355e33041",
+      "schema_version": 1,
+      "execution_enabled": false
+    },
+    "template_version": {
+      "id": "98ac5032-132a-4984-81ec-32fe73813d1d",
+      "name": "Native 4926ae90-9edf-4d08-bc05-74e486c2fad5",
+      "org_id": "cf38b6fb-43e3-41bb-b881-568aba797161",
+      "reason": "Synthetic 7M-B",
+      "status": "active",
+      "version": "1",
+      "actor_id": "4177a82c-afed-428c-b6e7-45e355e33041",
+      "definition": {
+        "kind": "summary",
+        "query": {
+          "period": null,
+          "group_by": "crew",
+          "order_ids": [
+            "feedceb2-9373-49ac-85e2-2b240d4d21a0"
+          ]
+        },
+        "output": {
+          "format": "xlsx",
+          "language": "es",
+          "time_zone": "America/Guayaquil"
+        },
+        "schema_version": 1
+      },
+      "received_at": "2026-12-13T15:30:08.583472Z",
+      "template_id": "4926ae90-9edf-4d08-bc05-74e486c2fad5",
+      "operation_id": "75bfdaba-7cd9-4b61-baa5-fa9b4e241442",
+      "definition_sha256": "b59640ed69d08a8acb4184a31d1b273cd1dfc349656733d6efaf82c6fddf23fb",
+      "previous_version_id": null
+    },
+    "execution_enabled": false
+  },
+  "micro_operation": "25362d02-7813-4682-b3e7-63909f6832c0",
+  "micro_plan": {
+    "schema_version": 1,
+    "kind": "shared_template_export_plan",
+    "org_id": "cf38b6fb-43e3-41bb-b881-568aba797161",
+    "actor_id": "4177a82c-afed-428c-b6e7-45e355e33041",
+    "template": {
+      "id": "a3f56837-9bc7-433b-9533-d514a4615fb9",
+      "version_id": "af38c56a-4a7d-47be-acd6-c7cf12fb5a53",
+      "version": "1",
+      "definition_sha256": "dc5ba0ab00b549cbbaa376ecc6e4be2b34860903833a7ba7f94731bb7e997f6b"
+    },
+    "request": {
+      "schema_version": 1,
+      "format": "xlsx",
+      "group_by": "crew",
+      "language": "es",
+      "time_zone": "America/Guayaquil",
+      "from": "2026-11-28T00:00:00.000001Z",
+      "to": "2026-11-29T00:00:00.999999Z",
+      "orders": [
+        {
+          "id": "feedceb2-9373-49ac-85e2-2b240d4d21a0",
+          "version": "9007199254740993"
+        }
+      ]
+    }
+  },
+  "micro_receipt": {
+    "kind": "template_automation_receipt",
+    "org_id": "cf38b6fb-43e3-41bb-b881-568aba797161",
+    "origin": {
+      "id": "4c4e1f35-0c67-41c2-94bc-5928a18716b9",
+      "job_id": "c89e3be3-22c2-49bc-984d-5db71cbc54f8",
+      "org_id": "cf38b6fb-43e3-41bb-b881-568aba797161",
+      "actor_id": "4177a82c-afed-428c-b6e7-45e355e33041",
+      "linked_at": "2026-12-13T15:31:14.694558Z",
+      "template_id": "a3f56837-9bc7-433b-9533-d514a4615fb9",
+      "operation_id": "25362d02-7813-4682-b3e7-63909f6832c0",
+      "binding_sha256": "56cfa7f2d008e8ffc6f58128ca0e59fed3faa7274c4d1405c282bd439988450d",
+      "request_sha256": "77813dcd897e14840c5944beaa3adb6b97cfec19fe9ab4b51a42aab9cb2e4b66",
+      "template_version": "1",
+      "definition_sha256": "dc5ba0ab00b549cbbaa376ecc6e4be2b34860903833a7ba7f94731bb7e997f6b",
+      "template_version_id": "af38c56a-4a7d-47be-acd6-c7cf12fb5a53"
+    },
+    "actor_id": "4177a82c-afed-428c-b6e7-45e355e33041",
+    "schema_version": 1,
+    "request_receipt": {
+      "job": {
+        "id": "c89e3be3-22c2-49bc-984d-5db71cbc54f8",
+        "kind": "productivity_export",
+        "org_id": "cf38b6fb-43e3-41bb-b881-568aba797161",
+        "status": "requested",
+        "request": {
+          "to": "2026-11-29T00:00:00.999999Z",
+          "from": "2026-11-28T00:00:00.000001Z",
+          "format": "xlsx",
+          "orders": [
+            {
+              "id": "feedceb2-9373-49ac-85e2-2b240d4d21a0",
+              "version": "9007199254740993"
+            }
+          ],
+          "group_by": "crew",
+          "language": "es",
+          "time_zone": "America/Guayaquil",
+          "schema_version": 1
+        },
+        "operation_id": "25362d02-7813-4682-b3e7-63909f6832c0",
+        "requested_at": "2026-12-13T15:31:14.680335Z",
+        "requested_by": "4177a82c-afed-428c-b6e7-45e355e33041",
+        "request_sha256": "77813dcd897e14840c5944beaa3adb6b97cfec19fe9ab4b51a42aab9cb2e4b66"
+      },
+      "kind": "automation_request",
+      "events": [
+        {
+          "id": "4ced76b4-a4b2-4a9a-a9a8-5da8d757d5f9",
+          "type": "requested",
+          "version": 1,
+          "actor_id": "4177a82c-afed-428c-b6e7-45e355e33041",
+          "recorded_at": "2026-12-13T15:31:14.680335Z",
+          "request_sha256": "77813dcd897e14840c5944beaa3adb6b97cfec19fe9ab4b51a42aab9cb2e4b66"
+        }
+      ],
+      "orders": [
+        {
+          "work_order_id": "feedceb2-9373-49ac-85e2-2b240d4d21a0",
+          "expected_version": "9007199254740993"
+        }
+      ],
+      "org_id": "cf38b6fb-43e3-41bb-b881-568aba797161",
+      "user_id": "4177a82c-afed-428c-b6e7-45e355e33041",
+      "schema_version": 1,
+      "execution_enabled": false
+    },
+    "template_version": {
+      "id": "af38c56a-4a7d-47be-acd6-c7cf12fb5a53",
+      "name": "Native a3f56837-9bc7-433b-9533-d514a4615fb9",
+      "org_id": "cf38b6fb-43e3-41bb-b881-568aba797161",
+      "reason": "Synthetic 7M-B",
+      "status": "active",
+      "version": "1",
+      "actor_id": "4177a82c-afed-428c-b6e7-45e355e33041",
+      "definition": {
+        "kind": "summary",
+        "query": {
+          "period": {
+            "to": "2026-11-29T00:00:00.999999Z",
+            "from": "2026-11-28T00:00:00.000001Z"
+          },
+          "group_by": "crew",
+          "order_ids": [
+            "feedceb2-9373-49ac-85e2-2b240d4d21a0"
+          ]
+        },
+        "output": {
+          "format": "xlsx",
+          "language": "es",
+          "time_zone": "America/Guayaquil"
+        },
+        "schema_version": 1
+      },
+      "received_at": "2026-12-13T15:31:12.089826Z",
+      "template_id": "a3f56837-9bc7-433b-9533-d514a4615fb9",
+      "operation_id": "c676bc04-0515-4e22-aba2-4f4e913f5a5a",
+      "definition_sha256": "dc5ba0ab00b549cbbaa376ecc6e4be2b34860903833a7ba7f94731bb7e997f6b",
+      "previous_version_id": null
+    },
+    "execution_enabled": false
+  }
+}
