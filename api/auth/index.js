@@ -7,6 +7,7 @@
 export const config = { api: { bodyParser: { sizeLimit: "3mb" } } };
 
 const ROUTES = new Set([
+  "csv-reference-validation",
   "report-deliveries",
   "automation-template-origins",
   "automation-templates",
@@ -47,6 +48,8 @@ const ROUTES = new Set([
 
 async function loadHandler(route) {
   switch (route) {
+    case "csv-reference-validation":
+      return (await import("../../server/operations/import-reference-api.js")).default;
     case "automation-template-origins":
       return (await import("../../server/automation/template-origin-api.js")).default;
     case "report-deliveries":

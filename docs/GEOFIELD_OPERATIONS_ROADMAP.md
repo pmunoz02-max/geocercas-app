@@ -820,3 +820,8 @@ After verified internal report distribution 7N-C/D, advance the master-plan inte
 ## 2026-12-13 — 7O-A completed in Preview
 
 067acf6 published/Vercel success. Authenticated Test Limite Org pilot verified exact physical header template, three synthetic records (1 format-valid/2 invalid), decimal strings, timestamp normalization, duplicate/quantity/date errors and clearing. Orders6/units1/progress5 and fingerprints unchanged. No upload/API/import by this component. Scope is local format preflight; references, compatibility, idempotent writes and provider adapters remain pending. See GEOFIELD_INTEGRATIONS_STAGE7OA_PILOT_COMPLETED.md.
+
+
+## 2026-12-13 — 7O-B prepared: current order/unit/access validation
+
+Service-only reader, authenticated HTTP and explicit CSV UI action prepared. Current owner/admin + enabled module; same-org order/unit joins, open-order state, active/matching unit and exact decimal precision; complete ordered batch <=500, no business writes. Notes/dates/external IDs/raw file remain local. Current result is not an import authorization/reservation. 24 native SQL / 83 JS checks and local simulated visual review pass. Exact SQL, commit publication and read-only Preview pilot pending. Actual idempotent import remains pending. See GEOFIELD_INTEGRATIONS_STAGE7OB_REVIEW.md.

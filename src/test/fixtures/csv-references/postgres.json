@@ -1,0 +1,44 @@
+{
+  "body": {
+    "org_id": "a0cb43b9-eddc-4b47-8151-28381a420a63",
+    "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "rows": [
+      {
+        "record": 1,
+        "order_id": "ca9a3746-d460-4d2c-85df-80e3f630e632",
+        "unit_id": "8a0f7da2-3c37-4c22-a8ac-61fb17b9e63a",
+        "quantity": "1"
+      }
+    ]
+  },
+  "actor": "c2132a1e-7796-47b6-8003-5596e244fc1e",
+  "result": {
+    "kind": "operation_csv_reference_validation",
+    "rows": [
+      {
+        "unit": {
+          "active": true,
+          "decimal_places": 2
+        },
+        "order": {
+          "status": "in_progress",
+          "unit_id": "8a0f7da2-3c37-4c22-a8ac-61fb17b9e63a",
+          "version": "1"
+        },
+        "errors": [],
+        "record": 1,
+        "unit_id": "8a0f7da2-3c37-4c22-a8ac-61fb17b9e63a",
+        "order_id": "ca9a3746-d460-4d2c-85df-80e3f630e632",
+        "quantity": "1"
+      }
+    ],
+    "valid": 1,
+    "org_id": "a0cb43b9-eddc-4b47-8151-28381a420a63",
+    "invalid": 0,
+    "user_id": "c2132a1e-7796-47b6-8003-5596e244fc1e",
+    "imported": false,
+    "checked_at": "2026-12-13T21:32:06.279822Z",
+    "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "schema_version": 1
+  }
+}
