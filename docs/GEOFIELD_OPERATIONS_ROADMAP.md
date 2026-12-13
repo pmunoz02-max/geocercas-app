@@ -800,3 +800,8 @@ Internal report inbox, authenticated HTTP and reviewed assignment/declared-ackno
 ## 2026-12-13 — 7N-C applied and positive pilot completed
 
 Preview migration 20261213205621 and published afd56b3 verified. Self-assignment of an existing CSV and declared acknowledgement confirmed through authenticated Chrome. Inbox/sent detail, reload and recovery of both original receipts passed. Exactly one assignment/ack preserved; jobs, executions and artifacts unchanged. See GEOFIELD_AUTOMATION_STAGE7NC_APPLIED.md. No external sending or new reports.
+
+
+## 2026-12-13 — 7N-D prepared: direct verified inbox download
+
+Next functional gap after 7N-C: existing assigned files can be downloaded from inbox detail with fresh participant checks before/after bytes, exact manifest matching and existing physical SHA-256 verification. Explicit user action; no implicit acknowledgement or report execution. 116 tests and simulated Chrome narrow review pass. No SQL needed. Preview publication and real read/download-only pilot with the existing self-assignment pending. See GEOFIELD_AUTOMATION_STAGE7ND_REVIEW.md.
