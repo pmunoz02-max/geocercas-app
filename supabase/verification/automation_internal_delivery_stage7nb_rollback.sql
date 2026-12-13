@@ -1,0 +1,11 @@
+BEGIN;
+SET LOCAL lock_timeout='2s';SET LOCAL statement_timeout='15s';
+DROP FUNCTION public.assign_internal_report_delivery(uuid,uuid,uuid,jsonb);
+DROP FUNCTION public.acknowledge_internal_report_delivery(uuid,uuid,uuid,jsonb);
+DROP FUNCTION public.recover_internal_report_delivery(uuid,uuid,text,uuid);
+DROP FUNCTION operation_report_delivery_private.delivery_receipt(public.operation_report_deliveries);
+DROP FUNCTION operation_report_delivery_private.acknowledgement_receipt(public.operation_report_delivery_acknowledgements);
+DROP FUNCTION operation_report_delivery_private.delivery_json(public.operation_report_deliveries);
+DROP FUNCTION operation_report_delivery_private.acknowledgement_json(public.operation_report_delivery_acknowledgements);
+NOTIFY pgrst,'reload schema';
+COMMIT;
