@@ -1,0 +1,11 @@
+BEGIN;
+SET LOCAL lock_timeout='2s';
+SET LOCAL statement_timeout='15s';
+DO $$ BEGIN IF EXISTS(SELECT 1 FROM public.operation_report_template_versions) THEN RAISE EXCEPTION 'template_history_not_empty';END IF;END $$;
+DROP TABLE public.operation_report_template_versions;
+DROP FUNCTION operation_report_templates_private.prepare_version();
+DROP FUNCTION operation_report_templates_private.immutable_version();
+DROP FUNCTION operation_report_templates_private.definition_valid(jsonb);
+DROP FUNCTION operation_report_templates_private.period_valid(jsonb);
+DROP SCHEMA operation_report_templates_private;
+COMMIT;
