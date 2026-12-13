@@ -815,3 +815,8 @@ e38f707 published/Vercel success. Authenticated Test Limite Org owner downloaded
 ## 2026-12-13 — 7O-A prepared: review external CSV before import
 
 After verified internal report distribution 7N-C/D, advance the master-plan integration gap with a bounded local CSV preflight in Productivity. Static template, UTF-8/quotes/delimiters, exact decimal quantities, offset-bearing declared dates, duplicate IDs and red errors per record; 256 KiB/500 records, no truncation. No API, database writes or uploads. Format validity explicitly does not verify order/unit references. 49 tests, build and synthetic local Chrome review passed. Publication and local-file authenticated Preview pilot pending. Actual idempotent audited import and provider-specific adapters remain pending. See GEOFIELD_INTEGRATIONS_STAGE7OA_REVIEW.md. Deferred physical/cost/permanent-activation/global-UX tasks unchanged.
+
+
+## 2026-12-13 — 7O-A completed in Preview
+
+067acf6 published/Vercel success. Authenticated Test Limite Org pilot verified exact physical header template, three synthetic records (1 format-valid/2 invalid), decimal strings, timestamp normalization, duplicate/quantity/date errors and clearing. Orders6/units1/progress5 and fingerprints unchanged. No upload/API/import by this component. Scope is local format preflight; references, compatibility, idempotent writes and provider adapters remain pending. See GEOFIELD_INTEGRATIONS_STAGE7OA_PILOT_COMPLETED.md.
