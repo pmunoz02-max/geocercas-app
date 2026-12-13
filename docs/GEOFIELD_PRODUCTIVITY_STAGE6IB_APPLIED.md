@@ -1,0 +1,13 @@
+# 6I-B aplicada y publicada en Preview
+
+12 de diciembre de 2026, America/Guayaquil. Autorización expresa del SQL GEOFIELD_PRODUCTIVITY_STAGE6IB_REVIEW.sql y publicación del commit c0e1e53 en preview. Proyecto confirmado pruebatugeo / mujwsfhkocsuuahlrssn, ACTIVE_HEALTHY, PostgreSQL 17.6. SHA256 exacto 9CA43DF8DB44341AD0B77AE5D5102F7DBF2C8EA32586B569472FC6AF6B9C5127, aplicado como productivity_shared_templates_api_stage6ib_preview, versión remota 20261213003152. El nombre local previsto 20261213001059 no es el identificador asignado por el servicio remoto.
+
+Inspección previa: base 6I-A vacía, 13 columnas compatibles, RPC ausentes. Verificación posterior: dos RPC SECURITY DEFINER de search_path vacío, timezone UTC, lock_timeout 2 s y statement_timeout 15 s; EXECUTE exclusivamente service_role. Helpers y tabla siguen cerrados a anon/authenticated/service_role, RLS habilitada, cero versiones. Asesor de seguridad consultado: sin menciones de nuevos problemas en las RPC/helpers; no se afirma un proyecto global libre de avisos existentes.
+
+Lectura positiva SQL con SET LOCAL ROLE service_role y claim de servicio, actor administrativo real de Test Limite Org: catálogo vacío, schema_version 1, cursores nulos y has_more false. Transacción revertida. Cinco denegaciones reales en bloque comprobado/revertido: lectura y escritura para anon/authenticated y lectura sin claim de servicio. No se insertaron plantillas ni se simuló una sesión web mediante esa prueba.
+
+Publicación desde checkout de entrega exclusivamente a origin/preview: dc5077c→c0e1e53. GitHub Vercel success, referencia de despliegue C5FJAqepJuLtqcCUGqWyyePRZsiM. GET real sin credenciales a preview.tugeocercas.com/api/productivity-templates devolvió 401 authentication_required y Cache-Control no-store, private; demuestra ruta desplegada y barrera anónima, no un piloto HTTP administrativo positivo.
+
+Fuentes conservadas: seis órdenes/hash 93922c8f1f163bce621043652e507949 y cinco avances/hash 9c75938eb945a82a6537748c476143b9, iguales a la lectura previa. Evidencias privadas outputs/GEOFIELD_PRODUCTIVITY_STAGE6IB_APPLIED.json y GEOFIELD_PRODUCTIVITY_STAGE6IB_HTTP_CHECK.json. Validación local previa: 177 pruebas JavaScript/5 archivos, 36 controles PostgreSQL nativos con carreras, seis respuestas SQL contra contrato JS y build aprobados.
+
+6I-B SQL/API instalados y publicados. Siguiente 6I-C: interfaz de plantillas compartidas y piloto positivo con sesión web real; crear/editar/retirar una plantilla de prueba requiere concretar ese piloto. Sin ubicación, cambios de órdenes/avances, informes generados, cron, Android, facturación ni Producción.
