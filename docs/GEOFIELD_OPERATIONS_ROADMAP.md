@@ -790,3 +790,8 @@ Limpieza con sesión real confirmada por lectura17:06:29Z: política14 deshabili
 2026-12-13 — 7N-B preparada: tres RPC de servicio para asignación interna, acuse declarado y recuperación propia, con replay inmutable, digest revisado y conflictos entre tipos/UUIDs. 64 controles PostgreSQL nativos (fuentes sintéticas), 121 pruebas JS/3 archivos y seis verificaciones SQL/JS aprobados. Sin SQL remoto, HTTP/UI, publicación o envíos reales. Pendiente autorización exacta; siguiente7N-C lectura/bandeja/API HTTP y piloto acotado. Ver GEOFIELD_AUTOMATION_STAGE7NB_REVIEW.md.
 
 2026-12-13 — 7N-B aplicada exclusivamente Preview como 20261213203308: tres RPC solo service_role, helpers/tablas cerrados y recuperación negativa/denegación anon verificadas. Asignaciones/acuses0, diez solicitudes/tres artefactos y huellas de ejecuciones intactos. Sin publicación ni envíos. Siguiente7N-C bandeja/API HTTP/UI/cola y piloto acotado. Ver GEOFIELD_AUTOMATION_STAGE7NB_APPLIED.md.
+
+
+## 2026-12-13 — 7N-C prepared locally
+
+Internal report inbox, authenticated HTTP and reviewed assignment/declared-acknowledgement UI implemented. Current participant-only reads, 25-row pages, eligible manager recipients, durable command recovery and logout preservation. See GEOFIELD_AUTOMATION_STAGE7NC_REVIEW.md. New read SQL, Preview publication and authenticated self-assignment pilot remain pending authorization. No new reports, external sending or location. An acknowledgement does not prove reading/download.

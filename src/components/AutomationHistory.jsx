@@ -7,7 +7,7 @@ import AutomationCancel from './AutomationCancel';
 import {localReportTime,localTimeZone} from '../lib/reportTime';
 const button='rounded-xl border border-emerald-600 px-4 py-2 text-emerald-900 disabled:opacity-50';
 export default function AutomationHistory(props){return <History key={props.orgId+':'+props.userId} {...props}/>;}
-function History({orgId,userId,language='es',transport}){
+function History({orgId,userId,language='es',transport,onDeliveryArtifact}){
  const api=useMemo(()=>transport||automationHistoryClient(orgId,userId),[transport,orgId,userId]),w=automationHistoryWords[language]||automationHistoryWords.es;
  const [items,setItems]=useState([]),[loaded,setLoaded]=useState(false),[page,setPage]=useState({}),[busy,setBusy]=useState(false),[error,setError]=useState(null),[selected,setSelected]=useState(null),[downloaded,setDownloaded]=useState(null);
  const active=useRef(false),pending=useRef(false),controller=useRef(null),cursors=useRef(new Set());
@@ -40,7 +40,7 @@ function History({orgId,userId,language='es',transport}){
    <AutomationTemplateOrigin orgId={orgId} userId={userId} jobId={selected.item.id} language={language}/>
    <AutomationRun orgId={orgId} userId={userId} jobId={selected.item.id} format={selected.item.format} language={language} execution={execution} onCompleted={()=>detail(selected.item)} onDenied={()=>{setSelected(null);setDownloaded(null);setItems([]);setLoaded(false);setPage({});cursors.current.clear();setError('forbidden');}}/>
    <AutomationCancel orgId={orgId} userId={userId} jobId={selected.item.id} format={selected.item.format} language={language} execution={execution} onCompleted={()=>detail(selected.item)} onDenied={()=>{setSelected(null);setDownloaded(null);setItems([]);setLoaded(false);setPage({});cursors.current.clear();setError('forbidden');}}/>
-   {selected.manifest&&<><p>{selected.manifest.byte_size} {w.bytes} · {time(selected.manifest.verified_at)}</p><p className="break-all text-xs">SHA-256: {selected.manifest.sha256}</p><button className={button} disabled={busy} onClick={download}>{w.download} {selected.item.format.toUpperCase()}</button></>}
+   {selected.manifest&&<>{onDeliveryArtifact&&<button className={button} disabled={busy} onClick={()=>onDeliveryArtifact({job_id:selected.item.id,manifest:selected.manifest})}>{language==='fr'?'Attribuer en interne':language==='en'?'Assign internally':'Asignar internamente'}</button>}<p>{selected.manifest.byte_size} {w.bytes} · {time(selected.manifest.verified_at)}</p><p className="break-all text-xs">SHA-256: {selected.manifest.sha256}</p><button className={button} disabled={busy} onClick={download}>{w.download} {selected.item.format.toUpperCase()}</button></>}
    {downloaded?.id===selected.item.id&&<p className="break-all text-emerald-800" role="status">{w.verified}: {downloaded.sha256}</p>}
    {selected.value.latest_events.length>0&&<details><summary>{w.actions}</summary><ol className="mt-2 space-y-1">{selected.value.latest_events.map(e=><li key={e.operation_id}>{w[e.action]} · {time(e.recorded_at)}</li>)}</ol>{selected.value.history_truncated&&<p>{w.truncated}</p>}</details>}
   </article>}

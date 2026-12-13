@@ -1,3 +1,4 @@
+import {DELIVERY_COMMAND_DB,retainDeliveryCommandsOnLogout} from '../lib/internalDeliveryClient';
 import {TEMPLATE_REQUEST_DB,retainTemplateRequestsOnLogout} from '../lib/templateAutomationClient';
 import {PRODUCTIVITY_PRESET_DB} from '../lib/productivityPresets';
 import {TEMPLATE_COMMAND_DB,retainTemplateCommandsOnLogout} from '../lib/productivityTemplates';
@@ -57,6 +58,7 @@ export async function clearIndexedDb() {
 
       await Promise.allSettled(names.map(async (name) => {
         if(name===PRODUCTIVITY_PRESET_DB)return; // Local query preferences only, isolated by account/org; no credentials/results.
+        if(name===DELIVERY_COMMAND_DB){try{if(await retainDeliveryCommandsOnLogout())return;}catch{return;}}
         if(name===TEMPLATE_REQUEST_DB){try{if(await retainTemplateRequestsOnLogout())return;}catch{return;}}
         if(name===TEMPLATE_COMMAND_DB){try{if(await retainTemplateCommandsOnLogout())return;}catch{return;}}
         if(name===REVIEW_DB){try{if(await retainShiftReviewsOnLogout())return;}catch{return;}}
