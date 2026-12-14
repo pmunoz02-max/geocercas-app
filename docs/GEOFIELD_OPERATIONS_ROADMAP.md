@@ -860,3 +860,8 @@ GET-only fresh-access reconciliation of reviewed local CSV versus existing immut
 ## 2026-12-13 — 7O-E completed in Preview
 
 65b74e2 published/Vercel success. Existing Test Limite Org batch reconciled with original file: hash/data match, one matching row. Note-only local copy: one changed row, exact note values and different hash shown; stale result cleared on file switch. Import/source fingerprints identical before/after, one batch/one declaration retained. No SQL/write/location. See GEOFIELD_INTEGRATIONS_STAGE7OE_APPLIED.md.
+
+
+## 2026-12-13 — 2D prepared: consolidated multiversion forms CSV
+
+Next original functional gap: Phase2 paginated response export beyond a single response. Explicit administrative web export per order, existing authenticated GETs, original definitions/versions and0/false/hidden/missing states, UTC/local dates; full collection checked before/after, bounded200responses/8MB/120s, no partial download. No SQL/write/Android changes. 59 tests and Preview build passed. Publication and download of eight existing Test Limite Org responses pending authorization. See GEOFIELD_FORMS_STAGE2D_REVIEW.md.
