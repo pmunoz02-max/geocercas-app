@@ -919,3 +919,8 @@ Web manager consolidated query in Incidencias: filters, complete double enumerat
 ## 2026-12-14 — 5K-C closed
 
 Authorized correction d27ff05 published/Vercel success. Authenticated UI verified Sin responsable in unassigned action row and No calculable only for cancelled-only percentage with denominator0. Full2row query restored. Functional pilot and label follow-up complete; no SQL or business writes. See GEOFIELD_INCIDENTS_STAGE5KC_PILOT.md.
+
+
+## 2026-12-14 — 5K-D consolidated query CSV prepared
+
+Exports the entire compared filtered collection, not just display page, preserving summary/filter/identity/server UTC+local references and action versions. Revalidates scope/rows/counts before creating file, handles zero matches without fictitious actions and protects spreadsheet formula markers. No SQL/API/network read added.78directed tests passed; builds and synthetic-file independent checks recorded in5K-D review. Delivery publication and actual authenticated download pending exact-commit approval. See GEOFIELD_INCIDENTS_STAGE5KD_REVIEW.md.
