@@ -1,6 +1,6 @@
 # 5K-B — Authenticated consolidated action report API
 
-2026-12-14, America/Guayaquil. Local implementation; publication and authenticated remote pilot pending explicit authorization. Uses the already installed 5K-A reader; no new SQL.
+2026-12-14, America/Guayaquil. Published 8c25518 to Preview and completed authenticated read-only pilot; see GEOFIELD_INCIDENTS_STAGE5KB_PILOT.md. Uses the already installed 5K-A reader; no new SQL.
 
 `GET /api/incident-action-report?org_id=<uuid>&filters=<JSON>&cursor=<JSON>` routes through the existing auth serverless function. Preview only, GET only, no-store/private. Requires a verified Supabase user with administrative membership; actor identity is never accepted from query/body. Tracker runtime denied. Membership and user identity are checked again before returning results. The RPC independently enforces its existing manager authorization.
 
@@ -14,4 +14,4 @@ Limits: each page is a fresh server statement, not an immutable multi-page snaps
 
 Local validation: 143 passing targeted contract/HTTP tests plus existing incident-actions API regression (54 new report tests and 89 existing action tests), and Preview Vite compilation. Includes a synthetic 212-row three-page traversal, access revocation, filter/account cursor binding, changed-summary restart, corrupt-response rejection and microsecond deadline boundaries. These are local synthetic API tests, not a remote authenticated pilot or a new database test. Existing 5K-A native and remote verification remain recorded separately.
 
-Next: publish the reviewed delivery commit only after authorization, then read-only authenticated verification in Test Limite Org using existing records. No new records, SQL, reports, photos, GPS, Android or Production changes.
+Publication and read-only authenticated verification completed in Test Limite Org using existing records. Next: 5K-C supervisory interface. No new records, SQL, reports, photos, GPS, Android or Production changes.
