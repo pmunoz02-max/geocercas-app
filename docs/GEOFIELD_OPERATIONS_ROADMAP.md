@@ -845,3 +845,8 @@ Authorized migration 20261214014702 applied; 5916df7 published/Vercel success. T
 ## 2026-12-13 — 7O-D prepared: confirmed import receipt CSV
 
 Complete one-batch CSV with exact declared quantities, UTC/local dates, source and request hashes, immutable IDs/actor/source versions; fresh authenticated detail read before download. No SQL/write or automatic operational progress. Parent preflight wording clarified ES/EN/FR. 43 targeted tests and Preview build passed. Publication and read-only real download of existing Test Limite Org batch pending authorization. See GEOFIELD_INTEGRATIONS_STAGE7OD_REVIEW.md.
+
+
+## 2026-12-13 — 7O-D completed in Preview
+
+bb12aaf published/Vercel success. Current owner/Test Limite Org recovered existing one-row import receipt and downloaded physical 1112-byte UTF-8 CSV, 23 columns. Source/request hashes, exact quantity, IDs and UTC/local times verified. Database remains one batch/one declaration and unchanged source counts. No SQL/write/location. See GEOFIELD_INTEGRATIONS_STAGE7OD_APPLIED.md.
