@@ -890,3 +890,8 @@ Original5H follow-up indicator gap: explicit complete per-incident action summar
 ## 2026-12-14 — 5J completed in Preview
 
 0905af6 published/Vercel success. Existing Test Limite Org incident f1721842…: two actions, one completed on time/one cancelled, completion100% over denominator1; summary and physical14metric-row/11column CSV verified. Local/client reference explicit, no incident closure/SLA claim. Action count/fingerprint unchanged. No SQL/write/GPS. See GEOFIELD_INCIDENTS_STAGE5J_APPLIED.md.
+
+
+## 2026-12-14 — 5K-A prepared: organization action report reader
+
+Additive service-only manager RPC consolidates actions across incidents with state/responsible/unassigned/due filters, server reference, complete global summary and100-item keyset pages from one CTE snapshot.10kqualifying cap rejects10001.40nativePG controls passed; rollback preserves all data. No remote SQL/write/HTTP/UI/publication. Exact Preview SQL approval pending, then5K-B/C. See GEOFIELD_INCIDENTS_STAGE5KA_REVIEW.md.
