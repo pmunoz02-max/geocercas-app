@@ -835,3 +835,8 @@ Preview migration 20261213213909, commit 77e210e published/Vercel success. Curre
 ## 2026-12-13 — 7O-C prepared: audited external CSV import
 
 Atomic external declarations, stable source namespace, transactional revalidation, idempotent receipt/recovery, durable local commands and batch history prepared. No automatic operational progress/productivity attribution. 62 native SQL and 162 JS/HTTP/UI checks passed; simulated local browser review passed. Exact SQL/publication and one-row authenticated Preview pilot pending. See GEOFIELD_INTEGRATIONS_STAGE7OC_REVIEW.md.
+
+
+## 2026-12-13 — 7O-C completed in Preview
+
+Authorized migration 20261214014702 applied; 5916df7 published/Vercel success. Test Limite Org one-row external declaration saved and original receipt recovered after reload, with batch history/detail verified. Exactly one batch/one declaration, immutable audit retained; orders6/units1/progress5 and fingerprints unchanged. No location or operational progress. See GEOFIELD_INTEGRATIONS_STAGE7OC_APPLIED.md. Parent preflight wording follow-up recorded.
