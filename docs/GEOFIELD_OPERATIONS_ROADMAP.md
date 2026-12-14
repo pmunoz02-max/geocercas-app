@@ -840,3 +840,8 @@ Atomic external declarations, stable source namespace, transactional revalidatio
 ## 2026-12-13 — 7O-C completed in Preview
 
 Authorized migration 20261214014702 applied; 5916df7 published/Vercel success. Test Limite Org one-row external declaration saved and original receipt recovered after reload, with batch history/detail verified. Exactly one batch/one declaration, immutable audit retained; orders6/units1/progress5 and fingerprints unchanged. No location or operational progress. See GEOFIELD_INTEGRATIONS_STAGE7OC_APPLIED.md. Parent preflight wording follow-up recorded.
+
+
+## 2026-12-13 — 7O-D prepared: confirmed import receipt CSV
+
+Complete one-batch CSV with exact declared quantities, UTC/local dates, source and request hashes, immutable IDs/actor/source versions; fresh authenticated detail read before download. No SQL/write or automatic operational progress. Parent preflight wording clarified ES/EN/FR. 43 targeted tests and Preview build passed. Publication and read-only real download of existing Test Limite Org batch pending authorization. See GEOFIELD_INTEGRATIONS_STAGE7OD_REVIEW.md.

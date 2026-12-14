@@ -1,0 +1,9 @@
+import {it,expect} from 'vitest';
+import {externalCsvImportCsv} from '../lib/externalCsvImportExport';
+import f from './fixtures/external-import/postgres.json';
+const copy=()=>structuredClone(f.receipt);
+it('exports the complete confirmed audit context and exact quantity',()=>{const csv=externalCsvImportCsv(f.receipt,f.org,'es','America/Guayaquil');expect(csv.startsWith('\uFEFF')).toBe(true);for(const v of [f.receipt.batch.id,f.operation,f.user,f.plan.source_sha256,f.receipt.batch.request_sha256,f.receipt.rows[0].id,f.receipt.rows[0].quantity,f.receipt.rows[0].captured_at,'external_declarations','America/Guayaquil'])expect(csv).toContain(v);expect(csv).toContain('received_at_local');expect(csv).toContain('captured_at_declared_local');});
+it('rejects a foreign organization or malformed partial receipt',()=>{expect(()=>externalCsvImportCsv(f.receipt,'11111111-1111-4111-8111-111111111111')).toThrow();const v=copy();v.rows=[];expect(()=>externalCsvImportCsv(v,f.org)).toThrow();});
+it('preserves precision and quotes notes, Unicode and multiline content',()=>{const v=copy();v.rows[0].quantity='999999999999.123456';v.rows[0].note='Inspección, "sector"\nsegunda línea';const csv=externalCsvImportCsv(v,f.org,'fr','America/Guayaquil');expect(csv).toContain('"999999999999.123456"');expect(csv).toContain('"Inspección, ""sector""\nsegunda línea"');});
+it.each(['=SUM(A1)','  =1+1','\n+cmd','@example','-3'])('neutralizes spreadsheet formulas in notes: %s',note=>{const v=copy();v.rows[0].note=note;expect(externalCsvImportCsv(v,f.org)).toContain('"\''+note+'"');});
+it('exports every row of the maximum batch without rounding or truncation',()=>{const v=copy();v.batch.row_count=500;v.rows=Array.from({length:500},(_,i)=>({...v.rows[0],id:`12345678-1234-4123-8123-${String(i+1).padStart(12,'0')}`,record:i+1,external_id:`EX-${i+1}`}));const csv=externalCsvImportCsv(v,f.org);expect(csv.split('\r\n')).toHaveLength(501);expect(csv).toContain('EX-500');});
