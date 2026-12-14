@@ -870,3 +870,8 @@ Next original functional gap: Phase2 paginated response export beyond a single r
 ## 2026-12-13 — 2D completed in Preview
 
 357cc74 published/Vercel success. Existing Test Limite Org order exported:8responses/3versions,42question rows/23columns,31044-byte physical CSV. All42field values/labels/version identities/hashes/times matched existing database;0/false and newest-first local/UTC times verified. Response count/fingerprint unchanged. No SQL/write/new location/Android changes. See GEOFIELD_FORMS_STAGE2D_APPLIED.md.
+
+
+## 2026-12-13 — 2E prepared: form response version/reception query
+
+Administrative query and CSV filters by exact original version and inclusive/exclusive local reception interval; strict UTC conversion, DST gaps/overlaps rejected. Scans<=1000summary references, reads<=200selected answers, double-enumeration integrity, no partial results. Separate query and fresh download with changed-selection conflict; CSVv2 includes filter context. 72 tests and Preview build passed. No SQL/write/Android changes. Publication and read-only existing-data pilot pending. See GEOFIELD_FORMS_STAGE2E_REVIEW.md.
