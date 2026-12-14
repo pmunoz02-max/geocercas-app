@@ -29,6 +29,7 @@ const ROUTES = new Set([
   "productivity",
   "incident-form-photos",
   "incident-form-responses",
+  "incident-action-report",
   "incident-actions",
   "incident-forms",
   "incident-triage",
@@ -89,6 +90,8 @@ async function loadHandler(route) {
       return (await import("../../server/automation/index.js")).default;
     case "productivity":
       return (await import("../../server/productivity/index.js")).default;
+    case "incident-action-report":
+      return (await import("../../server/incident-actions/report.js")).default;
     case "incident-actions":
       return (await import("../../server/incident-actions/index.js")).default;
     case "incident-forms":

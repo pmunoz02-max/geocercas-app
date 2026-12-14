@@ -18,6 +18,7 @@
     { "src": "/api/incident-form-photos", "dest": "/api/auth?route=incident-form-photos" },
     { "src": "/api/incident-form-responses", "dest": "/api/auth?route=incident-form-responses" },
     { "src": "/api/incident-forms", "dest": "/api/auth?route=incident-forms" },
+    { "src": "/api/incident-action-report", "dest": "/api/auth?route=incident-action-report" },
     { "src": "/api/incident-actions", "dest": "/api/auth?route=incident-actions" },
     { "src": "/api/incident-triage", "dest": "/api/auth?route=incident-triage" },
     { "src": "/api/incident-catalog", "dest": "/api/auth?route=incident-catalog" },
