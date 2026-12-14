@@ -13,7 +13,7 @@ function Report({org,user,request,language='es',disabled=false,openingDisabled=f
  function invalidate(){task.current?.abort();task.current=null;setBusy(false);setValue(null);setPage(0);setError('');}
  useEffect(()=>{alive.current=true;const off=()=>{setOffline(true);invalidate();},on=()=>setOffline(false);window.addEventListener('offline',off);window.addEventListener('online',on);return()=>{alive.current=false;task.current?.abort();window.removeEventListener('offline',off);window.removeEventListener('online',on);};},[]);
  useEffect(()=>{invalidate();},[request,disabled]);
- const person=r=>r.responsible_snapshot?[r.responsible_snapshot.nombre,r.responsible_snapshot.apellido].filter(Boolean).join(' ')||r.responsible_id:w.none;
+ const person=r=>r.responsible_snapshot?[r.responsible_snapshot.nombre,r.responsible_snapshot.apellido].filter(Boolean).join(' ')||r.responsible_id:w.unassignedName;
  function change(k,v){invalidate();setFilters(old=>({...old,[k]:v,...(k==='unassigned_only'&&v?{responsible_id:null}:{})}));}
  async function load(e){e.preventDefault();if(task.current||disabled||offline)return;let f;try{f=actionReportFilters(filters);}catch{setError(w.invalid);return;}
   const c=new AbortController();task.current=c;setBusy(true);setValue(null);setError('');setPage(0);

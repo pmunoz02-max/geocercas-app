@@ -909,3 +909,8 @@ Exact authorized SQL applied as20261214141837; service-only grants/config verifi
 ## 2026-12-14 — 5K-C prepared locally
 
 Web manager consolidated query in Incidencias: filters, complete double enumeration with projected-row comparison, global summary, local server references and25-row display pages ordered by latest update. Fails closed on changes, invalid/incomplete pages, revoked access, cancellation or timeouts. ES/EN/FR. Uses5K-B; no SQL or new CSV.102targeted tests and both Preview builds passed. Publication and read-only authenticated pilot pending delivery-commit approval. See GEOFIELD_INCIDENTS_STAGE5KC_REVIEW.md.
+
+
+## 2026-12-14 — 5K-C published and authenticated functional pilot passed
+
+25104c5 deployed to Preview. Existing Test Limite Org owner session verified complete2action summary, completed/cancelled/unassigned/deadline/incident/responsible filters, local server times, latest-update order, empty state, clearing filters and opening existing incident without discarding report. Source fingerprints unchanged. Minor person-placeholder label correction prepared locally (Sin responsable instead of No calculable), publication pending exact corrective-commit authorization. See GEOFIELD_INCIDENTS_STAGE5KC_PILOT.md.

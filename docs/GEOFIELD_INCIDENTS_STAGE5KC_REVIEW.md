@@ -1,6 +1,6 @@
 # 5K-C — Consolidated corrective action query interface
 
-2026-12-14 America/Guayaquil. Prepared locally on the already published 5K-B API. No new SQL or database mutation. Publication and authenticated browser pilot remain pending authorization of the delivery commit.
+2026-12-14 America/Guayaquil. Prepared locally on the already published 5K-B API. No new SQL or database mutation. 25104c5 was published with authorization and the authenticated functional pilot passed. A minor unassigned-label correction is prepared locally and awaits publication approval; see GEOFIELD_INCIDENTS_STAGE5KC_PILOT.md.
 
 In Incidencias, web owner/admin users in Preview see Consulta consolidada de acciones above Historial, without selecting an individual incident. It remains available for historical reads when the incident module is disabled. The control is absent for tracker/native runtime and Production. No auto-query on mount. Existing individual corrective action editing and 5J indicators remain unchanged.
 
