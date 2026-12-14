@@ -1,0 +1,5 @@
+export const org='10000000-0000-4000-8000-000000000001',user='20000000-0000-4000-8000-000000000001',incident='30000000-0000-4000-8000-000000000001';
+export const id=n=>`40000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
+export const cut='2026-12-13T12:00:00.000001Z';
+export function row(n=1,extra={}){return {id:id(n),org_id:org,incident_id:incident,title:'AcciÃ³n '+n,description:'',status:'pending',responsible_id:null,responsible_snapshot:null,due_at:null,due_timezone:null,resolution_note:'',finished_at:null,version:1,created_by:user,updated_by:user,created_at:'2026-12-10T12:00:00Z',updated_at:'2026-12-13T12:00:00Z',...extra};}
+export function requestFor(rows){return async(url,options={})=>{if(options.method)throw Error('unexpected_write');const q=new URL(url,'https://test.invalid').searchParams,after=q.get('after'),all=rows.filter(r=>!after||r.id>after).sort((a,b)=>a.id.localeCompare(b.id));const items=all.slice(0,100);return {ok:true,status:200,json:async()=>({schema_version:1,kind:'incident_corrective_actions',org_id:org,user_id:user,incident_id:incident,items,has_more:all.length>100,next_id:all.length>100?items.at(-1).id:null})};};}
