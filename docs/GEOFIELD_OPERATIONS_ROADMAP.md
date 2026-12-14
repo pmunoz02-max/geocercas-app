@@ -914,3 +914,8 @@ Web manager consolidated query in Incidencias: filters, complete double enumerat
 ## 2026-12-14 — 5K-C published and authenticated functional pilot passed
 
 25104c5 deployed to Preview. Existing Test Limite Org owner session verified complete2action summary, completed/cancelled/unassigned/deadline/incident/responsible filters, local server times, latest-update order, empty state, clearing filters and opening existing incident without discarding report. Source fingerprints unchanged. Minor person-placeholder label correction prepared locally (Sin responsable instead of No calculable), publication pending exact corrective-commit authorization. See GEOFIELD_INCIDENTS_STAGE5KC_PILOT.md.
+
+
+## 2026-12-14 — 5K-C closed
+
+Authorized correction d27ff05 published/Vercel success. Authenticated UI verified Sin responsable in unassigned action row and No calculable only for cancelled-only percentage with denominator0. Full2row query restored. Functional pilot and label follow-up complete; no SQL or business writes. See GEOFIELD_INCIDENTS_STAGE5KC_PILOT.md.
