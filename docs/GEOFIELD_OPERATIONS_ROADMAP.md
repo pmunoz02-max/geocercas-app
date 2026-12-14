@@ -850,3 +850,8 @@ Complete one-batch CSV with exact declared quantities, UTC/local dates, source a
 ## 2026-12-13 — 7O-D completed in Preview
 
 bb12aaf published/Vercel success. Current owner/Test Limite Org recovered existing one-row import receipt and downloaded physical 1112-byte UTF-8 CSV, 23 columns. Source/request hashes, exact quantity, IDs and UTC/local times verified. Database remains one batch/one declaration and unchanged source counts. No SQL/write/location. See GEOFIELD_INTEGRATIONS_STAGE7OD_APPLIED.md.
+
+
+## 2026-12-13 — 7O-E prepared: source/batch reconciliation
+
+GET-only fresh-access reconciliation of reviewed local CSV versus existing immutable import receipt. Separate declared source hash and exact normalized row/order comparison; complete missing/extra/changed counts and field values, no conversion or operational quantities. ES/EN/FR, stale result invalidation. 58 targeted tests and Preview build passed. No SQL/write/publication. Existing one-row Test Limite Org positive and note-difference pilot proposed. See GEOFIELD_INTEGRATIONS_STAGE7OE_REVIEW.md.
