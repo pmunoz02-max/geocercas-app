@@ -895,3 +895,8 @@ Original5H follow-up indicator gap: explicit complete per-incident action summar
 ## 2026-12-14 — 5K-A prepared: organization action report reader
 
 Additive service-only manager RPC consolidates actions across incidents with state/responsible/unassigned/due filters, server reference, complete global summary and100-item keyset pages from one CTE snapshot.10kqualifying cap rejects10001.40nativePG controls passed; rollback preserves all data. No remote SQL/write/HTTP/UI/publication. Exact Preview SQL approval pending, then5K-B/C. See GEOFIELD_INCIDENTS_STAGE5KA_REVIEW.md.
+
+
+## 2026-12-14 — 5K-A applied in Preview
+
+Exact authorized SQL applied as20261214141837; service-only grants/config verified. Current owner/Test Limite Org SQL read2actions with correct completed/cancelled/deadline/assignment summaries and filters; server reference verified. Global incidents4/actions2/events6/operations6 and fingerprints unchanged. No API/UI/publication or business writes/location. Next5K-B HTTP contract. See GEOFIELD_INCIDENTS_STAGE5KA_APPLIED.md.
