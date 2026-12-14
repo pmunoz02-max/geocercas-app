@@ -1,0 +1,9 @@
+# 2D — Preview published and consolidated CSV verified
+
+2026-12-13 America/Guayaquil. Authorized delivery357cc7492dbaff4b544ac30dc2b7ed6134ace5b0 pushed only to preview; Vercel success. Existing owner pruebatugeo@gmail.com, Test Limite Org5500b0ab-fa37-4232-89ae-31d70ccc56a9, order0824d7b4-258b-46c1-8c40-4bfd7b6e4939 selected in Forms. Explicit consolidated export completed through existing authenticated GET collection; UI CSV completo descargado. No new SQL.
+
+Physical downloaded CSV31044bytes, UTF-8 BOM,23columns,8distinct responses,42question rows. SHA25626fab18bdb8271075bac99a7b11a5c51484f05247d689e2d05f177a2d3824f76. Version1:1response/3rows; version2:1/3; version3:6/36. Newest reception first; explicit false/0 preserved; America/Guayaquil local times plus UTC. All42field labels/types/values, historical form/version IDs, author/assignment IDs, hashes and capture/reception timestamps compared with native read-only database records and matched. Photo UUID manifests only, no photo download or signed links. Existing declared location objects may occur in report; no new GPS capture or location submission.
+
+Before/after response fingerprint70a525ea999cfed439b2142b7bd6571e and counts8 unchanged. No answer creation/update, operational quantities, report worker execution, Production, cron or Android changes. Existing confirmation and offline queues untouched. Private outputs contain CSV, expected source collection and verification JSON; none committed. No live revocation/concurrency injection; local59tests cover those contract/collection cases. This pilot covers the existing8responses across3versions; large pagination remains locally tested.
+
+2D consolidated per-order export completed. Server response count can change in future; CSV is the confirmed bounded collection checked between enumerations, not a global transactional snapshot. More than200responses/8MB/120s is rejected without partial file.

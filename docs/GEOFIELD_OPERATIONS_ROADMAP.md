@@ -865,3 +865,8 @@ GET-only fresh-access reconciliation of reviewed local CSV versus existing immut
 ## 2026-12-13 — 2D prepared: consolidated multiversion forms CSV
 
 Next original functional gap: Phase2 paginated response export beyond a single response. Explicit administrative web export per order, existing authenticated GETs, original definitions/versions and0/false/hidden/missing states, UTC/local dates; full collection checked before/after, bounded200responses/8MB/120s, no partial download. No SQL/write/Android changes. 59 tests and Preview build passed. Publication and download of eight existing Test Limite Org responses pending authorization. See GEOFIELD_FORMS_STAGE2D_REVIEW.md.
+
+
+## 2026-12-13 — 2D completed in Preview
+
+357cc74 published/Vercel success. Existing Test Limite Org order exported:8responses/3versions,42question rows/23columns,31044-byte physical CSV. All42field values/labels/version identities/hashes/times matched existing database;0/false and newest-first local/UTC times verified. Response count/fingerprint unchanged. No SQL/write/new location/Android changes. See GEOFIELD_FORMS_STAGE2D_APPLIED.md.
