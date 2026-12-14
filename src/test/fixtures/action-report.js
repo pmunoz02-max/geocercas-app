@@ -1,0 +1,11 @@
+export const org='10000000-0000-4000-8000-000000000001',user='20000000-0000-4000-8000-000000000001',incident='30000000-0000-4000-8000-000000000001',person='50000000-0000-4000-8000-000000000001',stamp='2026-12-14T12:00:00.000001Z';
+export const id=n=>`40000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
+export const row=(n=1,extra={})=>({id:id(n),incident_id:incident,incident_title:'Inspección de prueba',incident_status:'detected',incident_version:'1',action_title:'Acción '+n,status:'pending',responsible_id:null,responsible_snapshot:null,version:'1',due_at:null,due_timezone:null,finished_at:null,created_at:stamp,updated_at:stamp,...extra});
+export const filters={incident_id:null,responsible_id:null,status:null,unassigned_only:false,due_scope:'all'};
+export const summary=(total=1,assigned=0)=>({total,pending:total,in_progress:0,completed:0,cancelled:0,open:total,open_overdue:0,open_not_overdue:0,open_without_due:total,completed_on_time:0,completed_late:0,completed_without_due:0,without_responsible:total-assigned,completion_denominator:total,completion_percent:total?0:null});
+export const reply=(data,status=200)=>({ok:status<400,status,json:async()=>data});
+export function requestFor(rows){return async url=>{const q=new URL(url,'https://test.invalid').searchParams,f=JSON.parse(q.get('filters')),after=q.has('cursor')?JSON.parse(q.get('cursor')).after:null;
+ const all=rows.filter(r=>(!f.incident_id||r.incident_id===f.incident_id)&&(!f.status||r.status===f.status)&&(!f.responsible_id||r.responsible_id===f.responsible_id)&&(!f.unassigned_only||r.responsible_id===null)&&(f.due_scope==='all'||f.due_scope==='open_without_due'));
+ const eligible=all.filter(r=>!after||r.id>after),items=eligible.slice(0,100),more=eligible.length>100,hash='a'.repeat(64);
+ return reply({schema_version:1,kind:'incident_action_report',org_id:org,user_id:user,manager:true,as_of:stamp,time_basis:'server_statement_time',filters:f,summary:summary(all.length,all.filter(r=>r.responsible_id!==null).length),items,has_more:more,next_id:more?items.at(-1).id:null,context_hash:hash,next_cursor:more?JSON.stringify({schema_version:1,org_id:org,user_id:user,after:items.at(-1).id,context_hash:hash}):null});
+};}

@@ -900,3 +900,12 @@ Additive service-only manager RPC consolidates actions across incidents with sta
 ## 2026-12-14 — 5K-A applied in Preview
 
 Exact authorized SQL applied as20261214141837; service-only grants/config verified. Current owner/Test Limite Org SQL read2actions with correct completed/cancelled/deadline/assignment summaries and filters; server reference verified. Global incidents4/actions2/events6/operations6 and fingerprints unchanged. No API/UI/publication or business writes/location. Next5K-B HTTP contract. See GEOFIELD_INCIDENTS_STAGE5KA_APPLIED.md.
+
+
+## 2026-12-14 — 5K-B completed in Preview
+
+8c25518 published; authenticated Test Limite Org pilot passed11 HTTP checks with existing two actions, state/unassigned/deadline/incident filters and access/input rejections. Source fingerprints unchanged. No new SQL or writes. See GEOFIELD_INCIDENTS_STAGE5KB_PILOT.md.
+
+## 2026-12-14 — 5K-C prepared locally
+
+Web manager consolidated query in Incidencias: filters, complete double enumeration with projected-row comparison, global summary, local server references and25-row display pages ordered by latest update. Fails closed on changes, invalid/incomplete pages, revoked access, cancellation or timeouts. ES/EN/FR. Uses5K-B; no SQL or new CSV.102targeted tests and both Preview builds passed. Publication and read-only authenticated pilot pending delivery-commit approval. See GEOFIELD_INCIDENTS_STAGE5KC_REVIEW.md.
