@@ -2,6 +2,7 @@
   "version": 2,
   "functions": { "api/auth/index.js": { "maxDuration": 60 } },
   "routes": [
+    { "src": "/api/csv-imports", "dest": "/api/auth?route=csv-imports" },
     { "src": "/api/csv-reference-validation", "dest": "/api/auth?route=csv-reference-validation" },
     { "src": "/api/report-deliveries", "dest": "/api/auth?route=report-deliveries" },
     { "src": "/api/automation-template-origins", "dest": "/api/auth?route=automation-template-origins" },

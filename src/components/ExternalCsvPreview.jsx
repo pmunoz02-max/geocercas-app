@@ -1,3 +1,4 @@
+import ExternalCsvImport from './ExternalCsvImport';
 import {importReferenceClient} from '../lib/importReferenceClient';
 import {importReferenceRequest,importReferenceResult} from '../../lib/operations-import-references';
 import {localReportTime} from '../lib/reportTime';
@@ -32,6 +33,7 @@ function Preview({orgId,userId,language='es',transport}){
  <p>{w.refsIntro}</p><button className={button} disabled={busy||value.invalid!==0} onClick={validateReferences}>{w.validateRefs}</button>
  {references&&<article className="space-y-2 rounded-xl border border-emerald-300 p-4"><h3>{w.refsSummary}</h3><p>{localReportTime(references.checked_at,language)} · {w.refsValid}: {references.valid} · {w.refsInvalid}: {references.invalid}</p><p>{w.refsLimit}</p>{references.rows.filter(r=>r.errors.length).map(r=><div key={r.record}><strong>{w.record} {r.record}</strong><ul className="list-disc pl-6 text-red-700">{r.errors.map(code=><li key={code}>{w[code]}</li>)}</ul></div>)}</article>}
  <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead style={{background:'#ecfdf5',color:'#0f172a'}}><tr>{[w.record,'external_id','order_id','unit_id',w.quantity,w.date,w.note].map(x=><th className="p-2" key={x}>{x}</th>)}</tr></thead><tbody>{value.rows.map(row=><React.Fragment key={row.record}><tr>{[row.record,row.value.external_id,row.value.order_id,row.value.unit_id,row.value.quantity,row.value.captured_at,row.value.note].map((x,i)=><td className="max-w-xs break-words p-2 align-top" key={i}>{x}</td>)}</tr>{row.errors.length>0&&<tr><td colSpan={7}><ul className="list-disc pl-6 text-red-700">{row.errors.map((e,i)=><li key={i}>{e.field}: {message(e)}</li>)}</ul></td></tr>}</React.Fragment>)}</tbody></table></div></>}
+ <ExternalCsvImport orgId={orgId} userId={userId} language={language} preview={value} references={references}/>
  </div>}
  </section>;
 }
