@@ -875,3 +875,8 @@ Next original functional gap: Phase2 paginated response export beyond a single r
 ## 2026-12-13 — 2E prepared: form response version/reception query
 
 Administrative query and CSV filters by exact original version and inclusive/exclusive local reception interval; strict UTC conversion, DST gaps/overlaps rejected. Scans<=1000summary references, reads<=200selected answers, double-enumeration integrity, no partial results. Separate query and fresh download with changed-selection conflict; CSVv2 includes filter context. 72 tests and Preview build passed. No SQL/write/Android changes. Publication and read-only existing-data pilot pending. See GEOFIELD_FORMS_STAGE2E_REVIEW.md.
+
+
+## 2026-12-13 — 2E completed in Preview
+
+d63c59e published/Vercel success. Test Limite Org version2 and reception09:00–09:03 local query1/8; physical CSV3question rows/27columns verified with original answers and UTC filters14:00–14:03. Empty interval0/8 and stale clearing verified; defaults restored8/8. Response count/fingerprint unchanged. No SQL/write/new location. See GEOFIELD_FORMS_STAGE2E_APPLIED.md.
