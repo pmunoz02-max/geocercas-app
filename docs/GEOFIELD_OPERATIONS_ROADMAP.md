@@ -924,3 +924,13 @@ Authorized correction d27ff05 published/Vercel success. Authenticated UI verifie
 ## 2026-12-14 — 5K-D consolidated query CSV prepared
 
 Exports the entire compared filtered collection, not just display page, preserving summary/filter/identity/server UTC+local references and action versions. Revalidates scope/rows/counts before creating file, handles zero matches without fictitious actions and protects spreadsheet formula markers. No SQL/API/network read added.78directed tests passed; builds and synthetic-file independent checks recorded in5K-D review. Delivery publication and actual authenticated download pending exact-commit approval. See GEOFIELD_INCIDENTS_STAGE5KD_REVIEW.md.
+
+
+## 2026-12-18 — 5K-D complete, checks streamlined
+
+Authorized f1d1fc6 published/Vercel success. One real Test Limite Org download verified:2926bytes/2actions/52columns, scope/filter/summary/version/local+UTC fields correct. No repeated broad test or second download. User requests necessary checks only, grouped corrections and functional master-plan progress. Browser-native flow used after reconnecting/opening Preview; no business writes or new location. See GEOFIELD_INCIDENTS_STAGE5KD_APPLIED.md.
+
+
+## 2026-12-18 — 7P consolidated external declarations prepared
+
+Retakes the Phase7 external-data reporting gap after receipt import/reconciliation: read-only Productividad query by source/order/server receipt period, exact quantities grouped without mixing units or historical order versions, local capture/receipt times and full selected-row CSV. Reuses existing authenticated7O GET readers; no SQL/API/writers added.11new grouped tests plus8existing client regressions passed; one delivery build/file equivalence required, avoiding broad repeated checks. Delivery publication pending approval. Phase7 remains partial and deferred costs/physical pilots remain deferred. See GEOFIELD_INTEGRATIONS_STAGE7P_REVIEW.md.

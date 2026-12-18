@@ -1,6 +1,6 @@
 # 5K-D — Consolidated action query CSV
 
-2026-12-14 America/Guayaquil. Prepared locally after the completed authenticated 5K-C pilot. This is the export follow-up to the consolidated query, using its already collected and compared result. No new SQL, API, permissions or network request on download. Publication and physical browser download remain pending delivery-commit authorization.
+2026-12-14 America/Guayaquil. Prepared locally after the completed authenticated 5K-C pilot. This is the export follow-up to the consolidated query, using its already collected and compared result. No new SQL, API, permissions or network request on download. Authorized f1d1fc6 publication and one physical authenticated download completed on 2026-12-18; see GEOFIELD_INCIDENTS_STAGE5KD_APPLIED.md.
 
 Incidencias / Consulta consolidada de acciones adds Descargar consulta CSV only after a successful complete query. It exports every matching action, not the current 25-row display page. Filters, scope change, cancellation or offline state invalidate the result and remove export. Parent background reads do not discard the query. Export exceptions show a red error. ES/EN/FR controls and person/status labels are consistent with the query.
 
