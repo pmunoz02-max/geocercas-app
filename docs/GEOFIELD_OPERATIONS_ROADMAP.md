@@ -2,6 +2,8 @@
 
 ## Estado vigente y siguiente bloque
 
+Piloto de un informe autorizado, aún sin ejecutar: preparada vía autenticada en el servidor y botón de Productividad, sin exportar credenciales. Ventana máxima preparada de dos minutos, un trabajo, 2 MiB y cierre independiente de desconexiones. No requiere SQL nuevo ni periodicidad. Publicación correctiva pendiente; ver [revisión del piloto desde servidor](GEOFIELD_AUTOMATION_UNATTENDED_SERVER_PILOT_REVIEW.md). La configuración permanece apagada.
+
 2026-12-18 — Automatización desatendida instalada exclusivamente en Preview como 20261218145650 y 17f3ab4 publicado/Vercel success. Cero políticas habilitadas, reservas, consumo o cron activos; solicitudes10/ejecuciones4/artefactos3/programaciones13 conservados. Lectura administrativa SQL y rechazo HTTP anónimo verificados, sin generación ni activación. [Cierre de instalación apagada](GEOFIELD_AUTOMATION_UNATTENDED_APPLIED.md). El lanzador periódico y el observador persistente no están instalados.
 
 Motor de automatización desatendida preparado localmente: despacho y reserva atómicos, trabajador 7D reutilizado, cupos diarios de trabajos/bytes reservados, recuperación con cercas y corte por versión/delegación. SQL aditivo, API administrativa y lanzador de servidor agrupados. Instalación/publicación pendientes; ninguna periodicidad ni organización activada. Ver [revisión de implementación](GEOFIELD_AUTOMATION_UNATTENDED_REVIEW.md). El despliegue periódico independiente y observador persistente siguen siendo preparación operativa pendiente.
