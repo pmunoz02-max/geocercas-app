@@ -22,7 +22,7 @@ Estado documental después de publicar 898b59b en Preview. Este resumen concilia
 
 | Bloque | Qué falta | Tratamiento |
 |---|---|---|
-| Automatización desatendida | Unir programación, despacho y ejecución bajo autorización durable y límites; el disparador actual solo materializa programaciones | Siguiente diseño funcional, agrupado en GEOFIELD_AUTOMATION_UNATTENDED_DESIGN.md. No sustituirlo por otro panel/CSV |
+| Automatización desatendida | Motor local implementado para unir despacho y trabajador, con autorización durable/cupos/recuperación; instalación SQL y publicación aún pendientes | GEOFIELD_AUTOMATION_UNATTENDED_REVIEW.md. El disparador existente solo materializa; el lanzador nuevo aún no está instalado periódicamente |
 | Operación continua | Observador independiente persistente, recuperación del host, procedimiento de activación/apagado y conservación/archivo | Preparación para operación sostenida; no activar durante desarrollo por inferencia |
 | Evidencia de campo | Muestra GPS posterior a activación del historial y contraste de clasificación con desplazamiento vehicular | Diferido por decisión del usuario; conservar soporte de flotas y no presentar movimiento como trabajo validado |
 | Economía comercial | Atribución, conciliación de facturas y costos por cliente | Diferido hasta clientes reales y un período representativo |

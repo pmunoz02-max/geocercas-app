@@ -2,6 +2,8 @@
 
 ## Estado vigente y siguiente bloque
 
+Motor de automatización desatendida preparado localmente: despacho y reserva atómicos, trabajador 7D reutilizado, cupos diarios de trabajos/bytes reservados, recuperación con cercas y corte por versión/delegación. SQL aditivo, API administrativa y lanzador de servidor agrupados. Instalación/publicación pendientes; ninguna periodicidad ni organización activada. Ver [revisión de implementación](GEOFIELD_AUTOMATION_UNATTENDED_REVIEW.md). El despliegue periódico independiente y observador persistente siguen siendo preparación operativa pendiente.
+
 Tras la publicación autorizada de 898b59b, consultar [alcance restante](GEOFIELD_MASTER_PLAN_REMAINING.md). Este resumen sustituye los pendientes históricos ya resueltos, sin eliminar la trazabilidad. 7P está publicado y su despliegue es satisfactorio; la comprobación visual autenticada no se completó por interrupción de Chrome. No se declara cerrado ese piloto.
 
 Siguiente bloque funcional: [automatización desatendida](GEOFIELD_AUTOMATION_UNATTENDED_DESIGN.md), conectando programación, despacho y trabajador con límites y recuperación. Diseño preparado, todavía no implementado ni activado. Las pruebas físicas, costos con clientes reales y revisión integral conservan las decisiones de aplazamiento registradas. Comprobaciones dirigidas y entregas agrupadas, según instrucción del usuario.
