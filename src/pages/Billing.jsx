@@ -1,3 +1,5 @@
+import PlansProposal from "../components/PlansProposal";
+import {proposalEnabled} from "../config/planProposal";
 // src/pages/Billing.jsx
 import React, { useEffect, useMemo, useState } from "react";
 import useOrgEntitlements from "@/hooks/useOrgEntitlements.js";
@@ -210,7 +212,7 @@ function localizedCopy(language, es, en, fr) {
   return es;
 }
 
-export default function Billing() {
+function CurrentBilling() {
     // Get cancellationScheduled from entitlements
     const { cancellationScheduled } = useOrgEntitlements();
   const { t, i18n } = useTranslation();
@@ -935,4 +937,10 @@ export default function Billing() {
       </div>
     </div>
   );
+}
+
+export default function Billing(){
+ const {i18n}=useTranslation();
+ if(proposalEnabled(import.meta.env.DEV,typeof window!=="undefined"?window.location.search:""))return <PlansProposal language={String(i18n.resolvedLanguage||i18n.language||"es").slice(0,2)} view="billing"/>;
+ return <CurrentBilling/>;
 }
