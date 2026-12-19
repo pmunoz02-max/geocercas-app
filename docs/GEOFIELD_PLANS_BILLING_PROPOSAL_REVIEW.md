@@ -1,29 +1,38 @@
-# Propuesta local: Gratis, Equipo y Operaciones
+# Propuesta local: Gratis, Equipo, Operaciones y Enterprise 100
 
-## Decisión comercial propuesta
+USD por organización y mes. Precios propuestos: 0 / 29 / 99 / 169. Paddle y todas las suscripciones existentes permanecen intactos. Publicación de presentación autorizada únicamente en Preview; sin activación de operación permanente. No se modifica el catálogo de cobro ni se aplican estos cupos desde la interfaz.
 
-USD por organización y mes; administración de la plataforma incluida. Precios acordados para preparar esta propuesta:0/19/49. No son tarifas activas en Paddle. No se modifican precios vigentes29/99/169, suscripciones, facturas, webhooks, códigos de plan, permisos o cobros. Sin publicación.
+| Capacidad | Gratis | Equipo | Operaciones | Enterprise 100 |
+|---|---:|---:|---:|---:|
+| USD/mes | 0 | 29 | 99 | 169 |
+| Geocercas | 1 | 25 | 250 | 250 |
+| Trackers | 2 | 10 | 50 | 100 |
+| Registros confirmados/mes | 100 | 5.000 | 25.000 | 50.000 |
+| Puntos GPS/mes | 5.000 | 300.000 | 1.500.000 | 3.000.000 |
+| Archivos acumulados GB | 0,025 | 2 | 10 | 20 |
+| Descarga de adjuntos GB/mes | 0,1 | 5 | 25 | 50 |
+| Informes automáticos/mes | 0 | 10 | 50 | 100 |
+| Ventana de GPS detallado, días | 30 | 90 | 180 | 365 |
 
-| Capacidad | Gratis | Equipo | Operaciones |
-|---|---:|---:|---:|
-| USD/mes por organización | 0 | 19 | 49 |
-| Trackers | 2 | 10 | 30 |
-| Gestores, propietario incluido | 1 | 3 | 10 |
-| Geocercas | 1 | 25 | 100 |
-| Formularios activos | 1 | 5 | 25 |
-| Registros nuevos confirmados/mes | 300 | 5.000 | 25.000 |
-| Observaciones GPS/mes | 50.000 | 300.000 | 1.000.000 |
-| Fotos/archivos acumulados, GB | 0,1 | 2 | 10 |
-| Descargas/transferencia por mes, GB | 0,5 | 10 | 50 |
-| Trabajos de generación de archivos/mes | 0 | 30 | 150 |
+## Reglas propuestas
 
-Los cupos son compartidos por organización, no por tracker. GB decimal. Un gestor que no hace seguimiento no consume plaza tracker. Una persona/vehículo seguido consume plaza incluso si está temporalmente offline; no se promete compatibilidad comercial con hardware GPS dedicado aún no validado.
+Cupos compartidos por organización; mes calendario UTC para contadores mensuales. Archivos, trackers y geocercas no se reinician. Registros: respuestas, incidencias, acciones, visitas, avances y fichajes nuevos confirmados una vez por entidad. GPS, adjuntos, lecturas y edición administrativa no cuentan. Filas importadas: conservar el tratamiento actual, sin nueva regla implícita.
 
-Gratis permite conocer GPS, visitas/incidencias, un formulario y CSV manual. Equipo agrega órdenes/metas/aprobación, jornadas/fichajes, cuadrillas, formularios versionados y Productividad diaria/reportes estándar. Operaciones agrega comparaciones, plantillas compartidas, importación CSV, bandeja interna y configuración asistida. Es asignación comercial propuesta, no cambio de acceso por plan ya aplicado. Historial y registros existentes no se eliminan ni reducen automáticamente.
+Avisos al 80/95/100%. Al agotar plazas: impedir nuevas altas y permitir consulta/exportación/desactivación. Registros: no confirmar nuevas capturas, conservando los pendientes locales para reintento idempotente tras renovación o ampliación. GPS: pausar carga y avisar; cola propuesta de hasta 7 días o 50 MiB por dispositivo, pausando captura cuando se llene, sin descarte silencioso. Requiere implementación.
 
-Registros: nuevas respuestas, visitas, incidencias, avances, fichajes y filas importadas confirmadas; reintentos idempotentes no duplican uso, auditoría/fotos no suman un segundo registro. El período propuesto es el de facturación, con mes UTC para Gratis. Deben definirse contadores atómicos y atribución de datos offline capturados antes del cierre de período antes de activar límites. Avisos al80/100%, sin sobrecargos automáticos ni borrado. Tratamiento seguro de pendientes guardados pendiente de implementación; no bloquear sincronización retroactivamente al cambiar condiciones.
+Archivos: impedir subidas al llenarse; transferencia: pausar descarga de adjuntos al agotarse. Consulta y exportación sin adjuntos continúan. Informes: no iniciar más al alcanzar el cupo; la exportación manual de datos existentes continúa. Hasta 5 fotos JPG/PNG de 2 MiB por incidencia. Sin sobrecargos automáticos.
 
-Los archivos generados se cuentan por trabajo terminado, no por cada descarga del mismo artefacto; las descargas consumen transferencia. No equivale a reportes agronómicos personalizados. La retención real no se modifica; una eventual política de archivo requiere acuerdo separado.
+Retención GPS propuesta: aviso y exportación 30 días antes del vencimiento. No eliminar auditoría, fichajes o recibos. Sin borrado activo. Descenso de plan: 30 días para ajustar entidades y archivos; consulta y exportación conservadas. Ampliaciones requieren aceptación explícita mediante Paddle. Ningún cliente existente migra automáticamente.
+
+## Protección del plan Gratis
+
+Una organización activa por identidad y negocio verificados; guías y autoservicio, sin SLA o soporte individual prometido. Máximo inicial de 200 organizaciones gratuitas activas y presupuesto incremental de USD 100/mes. Detener nuevas activaciones al alcanzar cualquiera; lista de espera. No interrumpir clientes de pago ni borrar registros de cuentas existentes.
+
+Inactividad: aviso tras 60 días; suspender captura 30 días después conservando consulta/exportación; reactivar sujeto a plazas. Flotas 24/7 y GPS de alta frecuencia requieren capacidad acordada. Las hipótesis financieras no garantizan rentabilidad.
+
+## Revisión local
+
+Abrir plans-es.html y billing-es.html. También hay versiones EN y FR. Navegación entre archivos sin conexión; sin scripts ni conexiones externas. En el servidor de desarrollo: /pricing?proposal=1 y /billing?proposal=1. En preview.tugeocercas.com, /pricing y /billing muestran la presentación por defecto. /billing?current=1 conserva la pantalla de gestión vigente. Producción mantiene las páginas anteriores. Los límites y tarifas propuestos no se aplican al catálogo ni a las API de cobro.
 
 ## Referencia Agrotracks aportada por el usuario
 
@@ -52,3 +61,7 @@ HTML autónomos revisables en outputs/GEOFIELD_PLANS_PROPOSAL/plans-es.html y bi
 Seis pruebas dirigidas aprobadas: gate local explícito, precios/cupos acordados, ausencia de identificadores de cobro, controles deshabilitados y simulación ES/EN/FR. Compilación aprobada2791módulos; avisos conocidos. Revisión visual de Planes/Facturación escritorio y Facturación FR móvil sin desbordamiento horizontal observado.
 
 Antes de vender: aprobar catálogo comercial completo; medir costos de un piloto representativo; implementar cupos y períodos seguros; diseñar convivencia/migración voluntaria con los códigos existentes; configurar y probar precios Paddle nuevos solo con autorización. Nada de eso se presume hecho por la maqueta. Operación permanente apagada y sin publicación.
+
+## Verificación de publicación
+
+Pruebas dirigidas de planes, límites de entorno y ausencia de compras nuevas; compilación completa antes de publicar. Solo presentación, datos comerciales propuestos y sus pruebas. No SQL, secretos, identificadores Paddle, cuotas activas, servidor ni programadores.

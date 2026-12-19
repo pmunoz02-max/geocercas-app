@@ -369,6 +369,6 @@ function CurrentPublicPricing() {
 
 export default function PublicPricing(){
  const {i18n}=useTranslation();
- if(proposalEnabled(import.meta.env.DEV,typeof window!=="undefined"?window.location.search:""))return <PlansProposal language={String(i18n.resolvedLanguage||i18n.language||"es").slice(0,2)} view="plans"/>;
+ if(proposalEnabled(import.meta.env.DEV,typeof window!=="undefined"?window.location.search:"",typeof window!=="undefined"?window.location.hostname:""))return <PlansProposal language={String(i18n.resolvedLanguage||i18n.language||"es").slice(0,2)} view="plans"/>;
  return <CurrentPublicPricing/>;
 }
