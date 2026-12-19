@@ -1,3 +1,4 @@
+import NavigationHelp from "../../components/NavigationHelp";
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -71,6 +72,7 @@ export default function ReportsGuidePage() {
         </div>
       </section>
 
+      <NavigationHelp analysisOnly />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-1">
           <div className="sticky top-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-lg shadow-slate-900/5">

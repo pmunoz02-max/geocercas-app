@@ -602,6 +602,7 @@
     "dimensionActividad": "Activity",
     "dimensionFecha": "Date",
     "dimensionGeocerca": "Geofence",
+    "dimensionMoneda": "Currency",
     "dimensionPersona": "Person",
     "filtersActivity": "Activity",
     "filtersAll": "All",
@@ -2936,6 +2937,8 @@
       "resetFilters": "Clear filters"
     },
     "alerts": {
+      "scopeTitle": "How to interpret this comparison",
+      "scopeBody": "Indicators divide hours and costs by the area of the included geofences. This area is not worked area or GPS coverage. Check the hours source in each row: planned hours are not hours worked, and GPS observations do not certify work. Differences from the average are comparisons, not guaranteed savings. For approved quantities and targets by unit, use Productivity. Vehicle tracking does not certify area-based work either.",
       "plannedOnlyTitle": "Planned data.",
       "plannedOnlyBody": "The current view has no tracking hours linked to assignments. Benchmarking uses planned hours and labels the source as PLANNED."
     },
@@ -3004,7 +3007,7 @@
       "observedHours": "Observed hours",
       "plannedHours": "Planned hours",
       "costBase": "Base cost",
-      "costFinal": "Audited final cost",
+      "costFinal": "Final cost from source",
       "hoursM2": "Hours/m²",
       "costM2": "$/m²",
       "diffAverage": "Difference vs average",
@@ -3063,7 +3066,7 @@
   },
   "moduleHub": {
     "badge": "Your workspace",
-    "title": "What would you like to do today?",
+    "title": "Choose a module",
     "subtitle": "All your modules in one place. Choose a card to get started.",
     "navigation": "Module navigation",
     "groups": {
@@ -3076,20 +3079,25 @@
       "personal": "Manage the people on your team.",
       "actividades": "Define tasks and their rates.",
       "asignaciones": "Assign people, activities and geofences.",
-      "operations": "Work orders, execution and field progress.",
+      "operations": "Manage work orders with targets, progress and approval.",
       "visitas": "Document visits with notes and photos.",
       "incidents": "Record and follow up on incidents.",
       "incidentMap": "View the map, apply filters, and follow the status of each incident.",
       "tracker": "View positions and connection status.",
       "invitarTracker": "Invite your team to share their location.",
-      "planificacion": "Plan work and compare actual execution.",
+      "planificacion": "Compare hours and costs with the plan.",
       "benchmarking": "Compare performance indicators.",
-      "reportes": "Filter, group and export results.",
+      "reportes": "View and export attendance and costs.",
       "panelCostos": "View and analyze operating costs.",
       "pricing": "Compare plans and capabilities.",
       "billing": "Manage your subscription and billing.",
       "resources": "Find guides and help materials.",
-      "admins": "Manage administrative access."
+      "admins": "Manage administrative access.",
+      "forms": "Configure questions and view responses with their original version.",
+      "shifts": "Organize shifts and review declarations and exceptions.",
+      "shiftCaptures": "Record and view declared clock-ins and clock-outs.",
+      "productivity": "Compare approved quantities with targets, by unit.",
+      "gpsCoverage": "View GPS observations and their distribution; this does not certify area worked."
     }
   },
   "publicPricing": {

@@ -796,7 +796,7 @@ export default function Benchmarking() {
         bt("table.observedHours", "Horas observadas"),
         bt("table.plannedHours", "Horas planificadas"),
         bt("table.costBase", "Costo base"),
-        bt("table.costFinal", "Costo final auditado"),
+        bt("table.costFinal", "Costo final de la fuente"),
         bt("table.hoursM2", "Horas/m²"),
         bt("table.costM2", "$/m²"),
         bt("table.hoursHa", "Horas/ha"),
@@ -881,6 +881,10 @@ export default function Benchmarking() {
           </div>
         </div>
 
+        <div className="relative mt-5 rounded-2xl border border-white/20 bg-white/10 p-4 text-sm leading-6 text-emerald-50">
+          <h2 className="font-semibold">{bt("alerts.scopeTitle", "Cómo interpretar esta comparación")}</h2>
+          <p className="mt-2">{bt("alerts.scopeBody", "El área de geocerca no acredita superficie trabajada. Revisa la fuente de horas. Para cantidades aprobadas y metas por unidad, usa Productividad.")}</p>
+        </div>
         {!hasTrackingEvidence ? (
           <div className="relative mt-5 rounded-2xl border border-amber-200/80 bg-amber-50/95 p-4 text-sm text-amber-900 shadow-sm">
             <strong>{bt("alerts.plannedOnlyTitle", "Datos planificados.")}</strong>{" "}
@@ -1032,7 +1036,7 @@ export default function Benchmarking() {
                 <th className="px-4 py-3 text-right">{bt("table.area", "Área")}</th>
                 <th className="px-4 py-3 text-right">{bt("table.observedHours", "Horas observadas")}</th>
                 <th className="px-4 py-3 text-right">{bt("table.costBase", "Costo base")}</th>
-                <th className="px-4 py-3 text-right">{bt("table.costFinal", "Costo final auditado")}</th>
+                <th className="px-4 py-3 text-right">{bt("table.costFinal", "Costo final de la fuente")}</th>
                 <th className="px-4 py-3 text-right">{bt("table.hoursM2", "Horas/m²")}</th>
                 <th className="px-4 py-3 text-right">{bt("table.costM2", "$/m²")}</th>
                 <th className="px-4 py-3 text-right">{bt("table.hoursHa", "Horas/ha")}</th>

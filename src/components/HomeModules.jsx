@@ -1,52 +1,16 @@
-import { Link, useOutletContext } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { MapPinned, Users, ListChecks, CalendarCheck, Camera, TriangleAlert, CalendarDays, ChartNoAxesCombined, FileChartColumn, Wallet, Radio, UserPlus, Tags, CreditCard, BookOpen, Shield, ArrowUpRight } from "lucide-react";
-
-const modules = {
-  geocerca: [MapPinned, "field"], personal: [Users, "field"],
-  actividades: [ListChecks, "field"], asignaciones: [CalendarCheck, "field"],
-  operations: [ListChecks, "field"], visitas: [Camera, "field"], incidents: [TriangleAlert, "field"],
-  tracker: [Radio, "field"], invitarTracker: [UserPlus, "field"],
-  planificacion: [CalendarDays, "analysis"], benchmarking: [ChartNoAxesCombined, "analysis"],
-  incidentMap: [MapPinned, "analysis"],
-  reportes: [FileChartColumn, "analysis"], panelCostos: [Wallet, "analysis"],
-  pricing: [Tags, "account"], billing: [CreditCard, "account"],
-  resources: [BookOpen, "account"], admins: [Shield, "account"],
-};
-
-export default function HomeModules() {
-  const { navigationTabs = [] } = useOutletContext() || {};
-  const { t, i18n } = useTranslation();
-  const lang = String(i18n.resolvedLanguage || i18n.language || "es").slice(0, 2);
-  const tabs = navigationTabs.filter(tab => tab.path !== "/inicio");
-  return (
-    <nav aria-label={t("moduleHub.navigation")} className="space-y-7">
-      {["field", "analysis", "account"].map(group => {
-        const items = tabs.filter(tab => (modules[tab.labelKey.split(".").at(-1)]?.[1] || "account") === group);
-        if (!items.length) return null;
-        return (
-          <section key={group} aria-labelledby={"modules-" + group}>
-            <h2 id={"modules-" + group} className="mb-3 text-lg font-bold text-slate-900">{t("moduleHub.groups." + group)}</h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              {items.map(tab => {
-                const key = tab.labelKey.split(".").at(-1);
-                const Icon = modules[key]?.[0] || BookOpen;
-                return (
-                  <Link key={tab.path} to={tab.path + "?lang=" + lang}
-                    className="group flex min-w-0 items-start gap-3 rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-700 group-hover:text-white"><Icon size={23} aria-hidden="true" /></span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-bold text-slate-950">{t(tab.labelKey)}</span>
-                      <span className="mt-1 block text-sm leading-5 text-slate-600">{t("moduleHub.descriptions." + key)}</span>
-                    </span>
-                    <ArrowUpRight size={16} aria-hidden="true" className="mt-1 shrink-0 text-emerald-600" />
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })}
-    </nav>
-  );
+import React,{useState} from 'react';
+import {Link,useOutletContext} from 'react-router-dom';
+import {useTranslation} from 'react-i18next';
+import {MapPinned,Users,ListChecks,CalendarCheck,Camera,TriangleAlert,CalendarDays,ChartNoAxesCombined,FileChartColumn,Wallet,Radio,UserPlus,Tags,CreditCard,BookOpen,Shield,ArrowUpRight,Search} from 'lucide-react';
+import {groupNavigation,navigationWords} from '../lib/navigationGroups';
+const icons={geocerca:MapPinned,personal:Users,actividades:ListChecks,asignaciones:CalendarCheck,operations:ListChecks,forms:FileChartColumn,shifts:CalendarDays,shiftCaptures:CalendarCheck,productivity:ChartNoAxesCombined,gpsCoverage:MapPinned,visitas:Camera,incidents:TriangleAlert,tracker:Radio,invitarTracker:UserPlus,planificacion:CalendarDays,benchmarking:ChartNoAxesCombined,incidentMap:MapPinned,reportes:FileChartColumn,panelCostos:Wallet,pricing:Tags,billing:CreditCard,resources:BookOpen,admins:Shield};
+export default function HomeModules(){
+ const {navigationTabs=[]}=useOutletContext()||{},{t,i18n}=useTranslation(),[query,setQuery]=useState('');
+ const lang=String(i18n.resolvedLanguage||i18n.language||'es').slice(0,2),w=navigationWords[lang]||navigationWords.es,tabs=navigationTabs.filter(tab=>tab.path!=='/inicio'),groups=groupNavigation(tabs),keyOf=tab=>String(tab.labelKey||'').split('.').at(-1);
+ const results=tabs.filter(tab=>String(t(tab.labelKey)).toLocaleLowerCase(lang).includes(query.trim().toLocaleLowerCase(lang))),frequent=['operations','shifts','incidents','tracker','productivity','reportes'].map(key=>tabs.find(tab=>keyOf(tab)===key)).filter(Boolean);
+ const card=tab=>{const key=keyOf(tab),Icon=icons[key]||BookOpen;return <Link key={tab.path} to={tab.path+'?lang='+lang} className="group relative flex min-w-0 items-start gap-3 rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm transition hover:border-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 xl:flex-col"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><Icon size={23} aria-hidden="true"/></span><span className="min-w-0 flex-1 xl:w-full"><span className="block break-words font-bold text-slate-950">{t(tab.labelKey)}</span><span className="mt-1 block text-sm leading-5 text-slate-600">{t('moduleHub.descriptions.'+key,{defaultValue:t(tab.labelKey)})}</span></span><ArrowUpRight size={16} aria-hidden="true" className="mt-1 shrink-0 text-emerald-600 xl:absolute xl:right-5 xl:top-5"/></Link>;};
+ const grid=items=><div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">{items.map(card)}</div>;
+ return <nav aria-label={t('moduleHub.navigation')} className="space-y-6"><label className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-white px-4 py-3 text-slate-600"><Search size={19} aria-hidden="true"/><span className="sr-only">{w.search}</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={w.search} className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"/></label>
+  {query.trim()?<section><h2 className="mb-3 text-lg font-bold text-slate-900">{w.results}</h2>{results.length?grid(results):<p role="status" className="text-slate-700">{w.empty}</p>}</section>:<>{frequent.length>0&&<section><h2 className="mb-3 text-lg font-bold text-slate-900">{w.frequent}</h2>{grid(frequent)}</section>}{groups.map(group=><details key={group.id} className="rounded-2xl border border-emerald-100 bg-white p-4 text-slate-900"><summary className="cursor-pointer rounded-lg p-2 text-lg font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700">{w[group.id]} <span className="ml-2 text-sm font-normal text-slate-500">({group.items.length})</span></summary><div className="mt-3">{grid(group.items)}</div></details>)}</>}
+ </nav>;
 }

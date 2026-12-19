@@ -1,3 +1,4 @@
+import RelatedModules from "../components/RelatedModules";
 import {formsStage2bReady} from '../lib/formsStage';
 // src/layouts/ProtectedShell.jsx
 import { Outlet, useLocation } from "react-router-dom";
@@ -130,6 +131,7 @@ export default function ProtectedShell() {
       <TopTabs tabs={tabs} />
 
       <main className="max-w-7xl mx-auto px-4 py-6">
+        <RelatedModules tabs={tabs} tracker={effectiveRole === "tracker"} />
         <Outlet context={{ navigationTabs: tabs }} />
       </main>
     </div>

@@ -1,0 +1,25 @@
+import React,{useId,useState} from 'react';
+import {BarChart3,Files,FileInput,Activity,Settings2} from 'lucide-react';
+const icons={daily:BarChart3,reports:Files,imports:FileInput,usage:Activity,advanced:Settings2};
+export const workspaceWords={
+ es:{compact:{daily:'Consulta diaria',reports:'Informes',imports:'Importaciones',usage:'Uso',advanced:'Automatización'},navigation:'Secciones de Productividad',daily:'Consulta diaria',dailyDesc:'Consulta avances aprobados, metas y comparaciones por unidad.',reports:'Informes y bandeja',reportsDesc:'Consulta archivos existentes, descárgalos y gestiona sus asignaciones internas.',imports:'Importaciones',importsDesc:'Revisa archivos CSV y consulta las declaraciones externas importadas.',usage:'Uso',usageDesc:'Consulta la actividad registrada. No representa consumo facturado por cliente.',advanced:'Automatización avanzada',advancedDesc:'Programaciones, despacho y recurrencias. Abrir esta sección no ejecuta trabajo ni activa la operación permanente.',kept:'Al cambiar de sección se conservan los filtros y resultados abiertos durante esta sesión y organización.'},
+ en:{compact:{daily:'Daily query',reports:'Reports',imports:'Imports',usage:'Usage',advanced:'Automation'},navigation:'Productivity sections',daily:'Daily query',dailyDesc:'View approved progress, targets and comparisons by unit.',reports:'Reports and inbox',reportsDesc:'View existing files, download them and manage internal assignments.',imports:'Imports',importsDesc:'Review CSV files and view imported external declarations.',usage:'Usage',usageDesc:'View recorded activity. This does not represent billed consumption per customer.',advanced:'Advanced automation',advancedDesc:'Schedules, dispatch and recurrences. Opening this section does not run work or enable permanent operation.',kept:'Switching sections preserves open filters and results within this session and organization.'},
+ fr:{compact:{daily:'Consultation',reports:'Rapports',imports:'Importations',usage:'Utilisation',advanced:'Automatisation'},navigation:'Sections de productivité',daily:'Consultation quotidienne',dailyDesc:'Consultez les avancements approuvés, les objectifs et les comparaisons par unité.',reports:'Rapports et boîte de réception',reportsDesc:'Consultez les fichiers existants, téléchargez-les et gérez leurs attributions internes.',imports:'Importations',importsDesc:'Examinez les fichiers CSV et consultez les déclarations externes importées.',usage:'Utilisation',usageDesc:'Consultez l’activité enregistrée. Elle ne représente pas la consommation facturée par client.',advanced:'Automatisation avancée',advancedDesc:'Programmations, envoi et récurrences. Ouvrir cette section n’exécute aucun travail et n’active pas le fonctionnement permanent.',kept:'Changer de section conserve les filtres et résultats ouverts pour cette session et cette organisation.'}
+};
+// Mount on first visit, then hide rather than unmount: do not discard commands,
+// in-flight operations or confirmed results merely because a user changes view.
+export default function ProductivityWorkspace({language='es',content}){
+ const w=workspaceWords[language]||workspaceWords.es,id=useId(),[selected,setSelected]=useState('daily'),[visited,setVisited]=useState(()=>new Set(['daily']));
+ const choose=key=>{setSelected(key);setVisited(previous=>new Set([...previous,key]));};
+ return <div className="space-y-5 text-slate-900">
+  <label className="block rounded-xl border border-emerald-100 bg-white p-3 text-sm font-semibold md:hidden">{w.navigation}<select className="mt-2 block min-h-[44px] w-full rounded-lg border border-emerald-200 bg-white p-2 text-slate-900" value={selected} onChange={e=>choose(e.target.value)}>{Object.keys(icons).map(key=><option key={key} value={key}>{w.compact[key]}</option>)}</select></label>
+  <nav aria-label={w.navigation} className="hidden grid-cols-2 gap-2 rounded-2xl border border-emerald-100 bg-white p-3 md:grid lg:grid-cols-5">
+   {Object.keys(icons).map(key=>{const Icon=icons[key];return <button key={key} type="button" aria-pressed={selected===key} aria-controls={id+'-'+key} onClick={()=>choose(key)} className={'flex min-h-[48px] min-w-0 items-center gap-2 rounded-xl px-3 py-3 text-left text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 '+(selected===key?'bg-emerald-700 text-white':'text-slate-700 hover:bg-emerald-50')}><Icon size={19} aria-hidden="true" className="shrink-0"/><span className="min-w-0 break-words">{w[key]}</span></button>;})}
+  </nav>
+  <p className="text-xs leading-5 text-slate-600">{w.kept}</p>
+  {Object.keys(icons).map(key=><section key={key} id={id+'-'+key} hidden={selected!==key} aria-label={w[key]}>
+   <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3"><h2 className="font-semibold">{w[key]}</h2><p className="mt-1 text-sm leading-6 text-slate-600">{w[key+'Desc']}</p></div>
+   {visited.has(key)?content[key]:null}
+  </section>)}
+ </div>;
+}

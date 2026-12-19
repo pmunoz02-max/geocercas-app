@@ -657,12 +657,10 @@ const CostosDashboardPage = () => {
       </section>
       <div className="flex flex-col md:flex-row justify-between items-center gap-3">
         <div>
-          <h1 className="text-2xl font-bold">{t("dashboardCostos.title")}</h1>
-          <p className="text-sm text-gray-600">{t("dashboardCostos.subtitle")}</p>
           <p className="text-xs text-gray-500 mt-1">
             {t("dashboardCostos.currentOrganization")}:{" "}
-            <span className="font-medium">
-              {currentOrg?.name || "—"}
+            <span className="break-all font-medium">
+              {String(currentOrg?.name || "").trim() || currentOrg.id}
             </span>
           </p>
         </div>

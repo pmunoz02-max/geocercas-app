@@ -79,6 +79,7 @@
       "roleTracker": "Tracker"
     },
     "tabs": {
+      "personal": "Personnel",
       "forms": "Formulaires",
       "shifts": "Journées",
       "shiftCaptures": "Pointages",
@@ -564,6 +565,7 @@
     "dimensionActividad": "Activité",
     "dimensionFecha": "Date",
     "dimensionGeocerca": "Géozone",
+    "dimensionMoneda": "Devise",
     "dimensionPersona": "Personne",
     "filtersActivity": "Actividad",
     "filtersAll": "Tous",
@@ -2916,6 +2918,8 @@
       "resetFilters": "Effacer les filtres"
     },
     "alerts": {
+      "scopeTitle": "Comment interpréter cette comparaison",
+      "scopeBody": "Les indicateurs divisent heures et coûts par la surface des géofences incluses. Cette surface ne représente ni la surface travaillée ni la couverture GPS. Vérifiez la source des heures de chaque ligne : les heures planifiées ne sont pas des heures réalisées et les observations GPS ne certifient pas le travail. Les écarts à la moyenne sont des comparaisons, pas des économies garanties. Pour les quantités approuvées et objectifs par unité, utilisez Productivité. Le suivi des véhicules ne certifie pas non plus un travail par surface.",
       "plannedOnlyTitle": "Données planifiées.",
       "plannedOnlyBody": "La vue actuelle ne contient pas d’heures de tracking liées aux affectations. Benchmarking utilise les heures planifiées et indique la source PLANIFIÉE."
     },
@@ -2984,7 +2988,7 @@
       "observedHours": "Heures observées",
       "plannedHours": "Heures planifiées",
       "costBase": "Coût de base",
-      "costFinal": "Coût final audité",
+      "costFinal": "Coût final de la source",
       "hoursM2": "Heures/m²",
       "costM2": "$/m²",
       "diffAverage": "Écart vs moyenne",
@@ -3043,7 +3047,7 @@
   },
   "moduleHub": {
     "badge": "Votre espace de travail",
-    "title": "Que souhaitez-vous faire aujourd’hui ?",
+    "title": "Choisissez un module",
     "subtitle": "Tous vos modules au même endroit. Choisissez une carte pour commencer.",
     "navigation": "Accès aux modules",
     "groups": {
@@ -3056,20 +3060,25 @@
       "personal": "Gérez les membres de votre équipe.",
       "actividades": "Définissez les tâches et leurs tarifs.",
       "asignaciones": "Affectez des personnes, activités et géofences.",
-      "operations": "Ordres, exécution et avancement terrain.",
+      "operations": "Gérez les ordres de travail avec objectifs, avancement et approbation.",
       "visitas": "Documentez les visites avec des notes et photos.",
       "incidents": "Enregistrez et suivez les incidents.",
       "incidentMap": "Consultez la carte, appliquez des filtres et suivez le statut de chaque incident.",
       "tracker": "Consultez les positions et l’état de connexion.",
       "invitarTracker": "Invitez votre équipe à partager sa position.",
-      "planificacion": "Planifiez le travail et comparez sa réalisation.",
+      "planificacion": "Comparez les heures et les coûts au plan.",
       "benchmarking": "Comparez les indicateurs de performance.",
-      "reportes": "Filtrez, regroupez et exportez les résultats.",
+      "reportes": "Consultez et exportez la présence et les coûts.",
       "panelCostos": "Consultez et analysez les coûts opérationnels.",
       "pricing": "Comparez les offres et leurs fonctionnalités.",
       "billing": "Gérez votre abonnement et la facturation.",
       "resources": "Retrouvez les guides et ressources d’aide.",
-      "admins": "Gérez les accès administratifs."
+      "admins": "Gérez les accès administratifs.",
+      "forms": "Configurez les questions et consultez les réponses avec leur version d’origine.",
+      "shifts": "Organisez les journées et examinez les déclarations et exceptions.",
+      "shiftCaptures": "Enregistrez et consultez les entrées et sorties déclarées.",
+      "productivity": "Comparez les quantités approuvées aux objectifs, par unité.",
+      "gpsCoverage": "Consultez les observations GPS et leur répartition ; elles ne certifient pas la surface travaillée."
     }
   },
   "publicPricing": {

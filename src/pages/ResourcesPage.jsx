@@ -1,3 +1,4 @@
+import NavigationHelp from "../components/NavigationHelp";
 import IncidentsHelp from "../components/IncidentsHelp";
 import VisitsInfoCard from "../components/VisitsInfoCard";
 import React, { useMemo } from "react";
@@ -13,8 +14,8 @@ const LOCAL_COPY = {
       "Descarga materiales listos para usar y acelera onboarding, capacitación y operación diaria.",
     downloadLabel: "Descargar",
     viewPdf: "Ver PDF",
-    pdfDetails: "Español · 4 páginas · Septiembre 2026",
-    pdfScope: "Este PDF cubre instalación y seguimiento GPS. Para fotos, uso sin conexión y Android de Incidencias, consulta la guía web de esta página.",
+    pdfDetails: "Español · 6 páginas · Navegación local en revisión",
+    pdfScope: "Este PDF cubre instalación, seguimiento GPS, los seis grupos de navegación y Productividad. Para los pasos detallados de Incidencias, consulta la guía web de esta página.",
     openGuide: "Abrir guía",
     openMap: "Abrir mapa",
     backHome: "Volver al inicio",
@@ -42,8 +43,8 @@ const LOCAL_COPY = {
       "Download ready-to-use materials to speed up onboarding, training, and daily operations.",
     downloadLabel: "Download",
     viewPdf: "View PDF",
-    pdfDetails: "English · 4 pages · September 2026",
-    pdfScope: "This PDF covers setup and GPS tracking. For incident photos, offline use and Android access, read the web guide on this page.",
+    pdfDetails: "English · 6 pages · Local navigation under review",
+    pdfScope: "This PDF covers setup, GPS tracking, the six navigation groups and Productivity. For detailed incident steps, read the web guide on this page.",
     openGuide: "Open guide",
     openMap: "Open map",
     backHome: "Back to home",
@@ -71,8 +72,8 @@ const LOCAL_COPY = {
       "Téléchargez des supports prêts à l'emploi pour accélérer l'onboarding, la formation et l'opération.",
     downloadLabel: "Télécharger",
     viewPdf: "Voir le PDF",
-    pdfDetails: "Français · 4 pages · Septembre 2026",
-    pdfScope: "Ce PDF décrit l’installation et le suivi GPS. Pour les photos, l’usage hors connexion et l’accès Android aux incidents, consultez le guide web de cette page.",
+    pdfDetails: "Français · 6 pages · Navigation locale en révision",
+    pdfScope: "Ce PDF décrit l’installation, le suivi GPS, les six groupes de navigation et Productivité. Pour les étapes détaillées des incidents, consultez le guide web de cette page.",
     openGuide: "Ouvrir le guide",
     openMap: "Ouvrir la carte",
     backHome: "Retour à l'accueil",
@@ -159,6 +160,7 @@ export default function ResourcesPage() {
             {t("resources.subtitle", { defaultValue: copy.subtitle })}
           </p>
 
+          <NavigationHelp />
           <div className="mt-7 grid gap-4 sm:grid-cols-2">
             <VisitsInfoCard detailed />
             <IncidentsHelp />

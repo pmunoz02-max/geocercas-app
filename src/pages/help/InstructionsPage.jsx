@@ -1,3 +1,4 @@
+import NavigationHelp from "../../components/NavigationHelp";
 import IncidentsHelp from "../../components/IncidentsHelp";
 import React, { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -76,6 +77,7 @@ export default function InstructionsPage() {
         </div>
       </section>
 
+      <NavigationHelp />
       <IncidentsHelp detailed />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="lg:col-span-1">

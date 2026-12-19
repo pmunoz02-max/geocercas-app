@@ -1,5 +1,6 @@
 """Build the three public quick manuals. Requires reportlab. Usage: python script.py OUTPUT_DIR."""
 from pathlib import Path
+from quick_manual_navigation import NAVIGATION
 import sys
 from xml.sax.saxutils import escape
 from reportlab.pdfgen import canvas
@@ -98,6 +99,10 @@ COPY = {
  }
 }
 
+for language, supplement in NAVIGATION.items():
+    COPY[language]['pages'].extend(supplement)
+    COPY[language]['edition'] = {'es':'Guía operativa - Navegación local en revisión', 'en':'Operations guide - Local navigation under review', 'fr':'Guide opérationnel - Navigation locale en révision'}[language]
+
 W,H = 595.28,841.89
 DARK, GREEN, TEXT = '#064e3b','#059669','#334155'
 def paragraph(c,text,x,y,width,size=11,color=TEXT,bold=False):
@@ -133,7 +138,7 @@ def build(output):
             paragraph(c,note,54,141,W-108,10,DARK)
             c.setStrokeColor(HexColor('#d1d5db')); c.line(40,69,W-40,69)
             c.setFont('Helvetica',8); c.setFillColor(HexColor(TEXT)); c.drawString(40,52,copy['edition'])
-            c.drawRightString(W-40,52,f"{copy['page']} {number} / 4")
+            c.drawRightString(W-40,52,f"{copy['page']} {number} / {len(copy['pages'])}")
             for x,label,url in [(40,copy['resources'],'https://app.tugeocercas.com/recursos'),(160,copy['support'],'https://app.tugeocercas.com/help/support')]:
                 c.setFillColor(HexColor(GREEN)); c.drawString(x,35,label)
                 c.linkURL(url,(x,31,x+100,45),relative=0)

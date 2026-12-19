@@ -26,3 +26,5 @@ tracking ni base de datos. Producción requiere Promote explícito desde Preview
 Control editorial: doce páginas renderizadas e inspeccionadas; sin solapamientos.
 
 Validación: build Vite OK; tarjeta revisada en ES/EN/FR; tres archivos con HTTP 200, application/pdf y firma %PDF-, cuatro páginas por idioma.
+
+Actualización local: seis páginas por idioma, incluyendo navegación en seis grupos y Productividad. Fuente complementaria editable: scripts/quick_manual_navigation.py. La metadata de Recursos está alineada. Edición local en revisión, sin publicar. Véase GEOFIELD_MANUAL_NAVIGATION_UPDATE_REVIEW.md.

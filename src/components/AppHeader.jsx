@@ -58,8 +58,8 @@ export default function AppHeader() {
 
   return (
     <header className="w-full border-b border-slate-200 bg-white">
-      <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-        <Link to={isLogged ? "/inicio" : "/"} className="flex items-center gap-2">
+      <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+        <Link to={isLogged ? "/inicio" : "/"} className="flex min-w-0 items-center gap-2">
           <div className="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center text-white font-semibold">
             AG
           </div>
@@ -77,7 +77,7 @@ export default function AppHeader() {
           </div>
         </Link>
 
-        <div className="flex items-center gap-3 text-xs">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3 text-xs">
           <div className="relative z-50">
             <LanguageSwitcher />
           </div>
@@ -85,10 +85,10 @@ export default function AppHeader() {
           {isLogged ? (
             <>
               {showOrgSelector && (
-                <label className="flex flex-col gap-1 text-[11px] text-slate-500">
+                <label className="flex min-w-0 max-w-full flex-col gap-1 text-[11px] text-slate-500">
                   <span>{safeText(t("app.header.currentOrg", { defaultValue: "Organization" }))}</span>
                   <select
-                    className="min-w-[180px] rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="w-full max-w-[min(22rem,calc(100vw-2rem))] rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
                     value={currentOrg?.id || ""}
                     onChange={(e) => selectOrg(e.target.value)}
                     disabled={switchingOrg}
