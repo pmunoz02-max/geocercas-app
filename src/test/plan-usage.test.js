@@ -1,5 +1,5 @@
 import {it,expect,vi} from 'vitest';
-import {planUsageQuery,planUsageResponse,planUsageMetrics,trackerCapacityRow} from '../../lib/plan-usage.js';
+import {planUsageQuery,planUsageResponse,planUsageMetrics,trackerCapacityRow,reportUsageResponse} from '../../lib/plan-usage.js';
 import {createPlanUsageHandler} from '../../server/operations/plan-usage-api.js';
 const org='10000000-0000-4000-8000-000000000001',user='20000000-0000-4000-8000-000000000001';
 function source(){return {schema_version:1,kind:'plan_usage',org_id:org,user_id:user,queried_at:'2026-12-19T15:00:00+00:00',from:'2026-12-01T00:00:00+00:00',reset_at:'2027-01-01T00:00:00+00:00',metrics:Object.fromEntries(planUsageMetrics.map(k=>[k,{status:['records','geofences'].includes(k)?'measured':'not_measured',value:k==='records'?'1':k==='geofences'?'0':null}])),components:{forms:'1',incidents:'0',actions:'0',visits:'0',progress:'0',captures:'0'},enforcement_enabled:false,billing_changed:false};}
@@ -43,4 +43,20 @@ it('reads tracker capacity only after authorization and explicit opt-in, preserv
  error={code:'42P01'};r=response();await h(q,r);expect(r.json.mock.calls[0][0].metrics.trackers.status).toBe('not_measured');
  error=null;row={org_id:user,trackers_used:9};r=response();await h(q,r);expect(r.status).toHaveBeenCalledWith(503);
  from.mockClear();identify.mockResolvedValue({manager:false,userId:user});r=response();await h(q,r);expect(r.status).toHaveBeenCalledWith(403);expect(from).not.toHaveBeenCalled();
+});
+it('binds generated report counts to the same organization, actor and usage snapshot',()=>{
+ const base=source(),q=planUsageQuery({org_id:org,include:'reports'});
+ const report={kind:'report_usage',org_id:org,user_id:user,as_of:base.queried_at,from:base.from,count:'0'};
+ expect(reportUsageResponse(report,base,q,user)).toBe('0');
+ for(const edit of [v=>v.org_id=user,v=>v.user_id=org,v=>v.as_of='2026-12-19T15:00:01Z',v=>v.from='2026-11-01T00:00:00Z',v=>v.count=null]){const v={...report};edit(v);expect(()=>reportUsageResponse(v,base,q,user)).toThrow('invalid_source');}
+ base.metrics.generatedReports={status:'measured',value:'0'};expect(planUsageResponse(base,q,user)).toBe(base);expect(()=>planUsageResponse(base,planUsageQuery({org_id:org}),user)).toThrow('invalid_source');
+});
+it('uses only the read RPC for opted-in reports and keeps missing installation unknown',async()=>{
+ let payload={kind:'report_usage',org_id:org,user_id:user,as_of:source().queried_at,from:source().from,count:'2'},error=null;
+ const rpc=vi.fn((name)=>({abortSignal:async()=>name==='read_organization_plan_usage'?{data:source()}:{data:payload,error}}));
+ const identify=vi.fn(async()=>({manager:true,userId:user}));const h=createPlanUsageHandler({makeDb:()=>({rpc}),identify,preview:()=>true});
+ const q=request();q.query.include='reports';let r=response();await h(q,r);expect(rpc).toHaveBeenLastCalledWith('read_organization_report_usage',{p_org:org,p_actor:user,p_as_of:source().queried_at});expect(r.json.mock.calls[0][0].metrics.generatedReports.value).toBe('2');
+ error={code:'PGRST202'};r=response();await h(q,r);expect(r.json.mock.calls[0][0].metrics.generatedReports).toEqual({status:'not_measured',value:null});
+ error=null;payload={...payload,org_id:user};r=response();await h(q,r);expect(r.status).toHaveBeenCalledWith(503);
+ rpc.mockClear();identify.mockResolvedValue({manager:false,userId:user});r=response();await h(q,r);expect(r.status).toHaveBeenCalledWith(403);expect(rpc).not.toHaveBeenCalled();
 });
