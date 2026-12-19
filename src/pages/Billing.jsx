@@ -1,4 +1,5 @@
 import PlansProposal from "../components/PlansProposal";
+import PlanUsagePanel from "../components/PlanUsagePanel";
 import {proposalEnabled} from "../config/planProposal";
 // src/pages/Billing.jsx
 import React, { useEffect, useMemo, useState } from "react";
@@ -941,6 +942,8 @@ function CurrentBilling() {
 
 export default function Billing(){
  const {i18n}=useTranslation();
- if(proposalEnabled(import.meta.env.DEV,typeof window!=="undefined"?window.location.search:"",typeof window!=="undefined"?window.location.hostname:""))return <PlansProposal language={String(i18n.resolvedLanguage||i18n.language||"es").slice(0,2)} view="billing"/>;
+ const auth=useAuth(),language=String(i18n.resolvedLanguage||i18n.language||"es").slice(0,2);
+ const canRead=auth.ready&&auth.authenticated&&auth.currentOrgId&&auth.user?.id&&['owner','admin'].includes(String(auth.currentRole||'').toLowerCase());
+ if(proposalEnabled(import.meta.env.DEV,typeof window!=="undefined"?window.location.search:"",typeof window!=="undefined"?window.location.hostname:""))return <PlansProposal language={language} view="billing" liveUsage={canRead?<PlanUsagePanel orgId={auth.currentOrgId} userId={auth.user.id} language={language}/>:null}/>;
  return <CurrentBilling/>;
 }
