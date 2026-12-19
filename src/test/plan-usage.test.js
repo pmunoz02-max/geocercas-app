@@ -1,5 +1,5 @@
 import {it,expect,vi} from 'vitest';
-import {planUsageQuery,planUsageResponse,planUsageMetrics} from '../../lib/plan-usage.js';
+import {planUsageQuery,planUsageResponse,planUsageMetrics,trackerCapacityRow} from '../../lib/plan-usage.js';
 import {createPlanUsageHandler} from '../../server/operations/plan-usage-api.js';
 const org='10000000-0000-4000-8000-000000000001',user='20000000-0000-4000-8000-000000000001';
 function source(){return {schema_version:1,kind:'plan_usage',org_id:org,user_id:user,queried_at:'2026-12-19T15:00:00+00:00',from:'2026-12-01T00:00:00+00:00',reset_at:'2027-01-01T00:00:00+00:00',metrics:Object.fromEntries(planUsageMetrics.map(k=>[k,{status:['records','geofences'].includes(k)?'measured':'not_measured',value:k==='records'?'1':k==='geofences'?'0':null}])),components:{forms:'1',incidents:'0',actions:'0',visits:'0',progress:'0',captures:'0'},enforcement_enabled:false,billing_changed:false};}
@@ -21,4 +21,26 @@ it('binds the RPC to the authenticated manager and rejects runtime identities, m
 it('keeps the read unavailable in Production and reports a missing installation safely',async()=>{
  const makeDb=vi.fn();let r=response();await createPlanUsageHandler({makeDb,preview:()=>false})(request(),r);expect(r.status).toHaveBeenCalledWith(404);expect(makeDb).not.toHaveBeenCalled();
  const h=createPlanUsageHandler({makeDb:()=>({rpc:()=>({abortSignal:async()=>({error:{code:'42883'}})})}),identify:async()=>({manager:true,userId:user}),preview:()=>true});r=response();await h(request(),r);expect(r.json).toHaveBeenCalledWith({error:'usage_not_ready'});
+});
+it('keeps an unavailable tracker count distinct from zero and binds it to the organization',()=>{
+ expect(trackerCapacityRow(null,org)).toBeNull();expect(trackerCapacityRow({org_id:org,trackers_used:null},org)).toBeNull();
+ expect(trackerCapacityRow({org_id:org,trackers_used:0},org)).toBe('0');expect(trackerCapacityRow({org_id:org,trackers_used:'12'},org)).toBe('12');
+ for(const value of [0.5,-1,Number.MAX_SAFE_INTEGER+1,'-1','0.0'])expect(()=>trackerCapacityRow({org_id:org,trackers_used:value},org)).toThrow('invalid_source');
+ expect(()=>trackerCapacityRow({org_id:user,trackers_used:1},org)).toThrow('invalid_source');
+ const v=source();v.metrics.trackers={status:'measured',value:'2'};
+ expect(()=>planUsageResponse(v,planUsageQuery({org_id:org}),user)).toThrow('invalid_source');
+ expect(planUsageResponse(v,planUsageQuery({org_id:org,include:'trackers'}),user)).toBe(v);
+});
+it('reads tracker capacity only after authorization and explicit opt-in, preserving legacy clients',async()=>{
+ let row={org_id:org,trackers_used:2},error=null;
+ const maybeSingle=vi.fn(async()=>({data:row,error})),abortSignal=vi.fn(()=>({maybeSingle})),eq=vi.fn(()=>({abortSignal})),select=vi.fn(()=>({eq})),from=vi.fn(()=>({select}));
+ const db={rpc:()=>({abortSignal:async()=>({data:source()})}),from};
+ const identify=vi.fn(async()=>({manager:true,userId:user}));
+ const h=createPlanUsageHandler({makeDb:()=>db,identify,preview:()=>true});
+ let r=response();await h(request(),r);expect(from).not.toHaveBeenCalled();expect(r.json.mock.calls[0][0].metrics.trackers.status).toBe('not_measured');
+ const q=request();q.query.include='trackers';r=response();await h(q,r);expect(from).toHaveBeenCalledWith('v_billing_panel');expect(select).toHaveBeenCalledWith('org_id,trackers_used');expect(eq).toHaveBeenCalledWith('org_id',org);expect(r.json.mock.calls[0][0].metrics.trackers.value).toBe('2');
+ row=null;r=response();await h(q,r);expect(r.json.mock.calls[0][0].metrics.trackers).toEqual({status:'not_measured',value:null});
+ error={code:'42P01'};r=response();await h(q,r);expect(r.json.mock.calls[0][0].metrics.trackers.status).toBe('not_measured');
+ error=null;row={org_id:user,trackers_used:9};r=response();await h(q,r);expect(r.status).toHaveBeenCalledWith(503);
+ from.mockClear();identify.mockResolvedValue({manager:false,userId:user});r=response();await h(q,r);expect(r.status).toHaveBeenCalledWith(403);expect(from).not.toHaveBeenCalled();
 });
