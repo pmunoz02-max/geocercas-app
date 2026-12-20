@@ -1,4 +1,7 @@
 import PlansProposal from "../components/PlansProposal";
+import PaddlePlans from "../components/PaddlePlans";
+import {paddlePlansEnabled} from "../config/paddlePlans";
+import {getPaddleEnv} from "../config/paddleEnv";
 import {proposalEnabled} from "../config/planProposal";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
@@ -7,7 +10,7 @@ import { Link } from "react-router-dom";
 import UpgradeToProButton from "@/components/Billing/UpgradeToProButton";
 import { useAuth } from "@/context/auth.js";
 import { supabase } from "@/lib/supabaseClient.js";
-import { BILLING_CHECKOUT_MODE } from "@/config/billingCheckout";
+import { BILLING_CHECKOUT_MODE, BILLING_CHECKOUT_PROVIDER } from "@/config/billingCheckout";
 import { PRICING, PLAN_RANK, formatPlanPrice } from "@/config/pricing";
 
 
@@ -369,6 +372,8 @@ function CurrentPublicPricing() {
 
 export default function PublicPricing(){
  const {i18n}=useTranslation();
+ const params=new URLSearchParams(typeof window!=="undefined"?window.location.search:"");
+ if(paddlePlansEnabled(BILLING_CHECKOUT_PROVIDER,getPaddleEnv(),typeof window!=="undefined"?window.location.hostname:"")&&params.get('proposal')!=='1'&&params.get('current')!=='1')return <PaddlePlans language={String(i18n.resolvedLanguage||i18n.language||"es").slice(0,2)}/>;
  if(proposalEnabled(import.meta.env.DEV,typeof window!=="undefined"?window.location.search:"",typeof window!=="undefined"?window.location.hostname:""))return <PlansProposal language={String(i18n.resolvedLanguage||i18n.language||"es").slice(0,2)} view="plans"/>;
  return <CurrentPublicPricing/>;
 }

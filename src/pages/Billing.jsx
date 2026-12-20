@@ -1,4 +1,8 @@
 import PlansProposal from "../components/PlansProposal";
+import PaddlePlans from "../components/PaddlePlans";
+import {paddlePlansEnabled} from "../config/paddlePlans";
+import {getPaddleEnv} from "../config/paddleEnv";
+import {BILLING_CHECKOUT_PROVIDER} from "../config/billingCheckout";
 import PlanUsagePanel from "../components/PlanUsagePanel";
 import {proposalEnabled} from "../config/planProposal";
 // src/pages/Billing.jsx
@@ -944,6 +948,8 @@ export default function Billing(){
  const {i18n}=useTranslation();
  const auth=useAuth(),language=String(i18n.resolvedLanguage||i18n.language||"es").slice(0,2);
  const canRead=auth.ready&&auth.authenticated&&auth.currentOrgId&&auth.user?.id&&['owner','admin'].includes(String(auth.currentRole||'').toLowerCase());
+ const params=new URLSearchParams(typeof window!=="undefined"?window.location.search:"");
+ if(paddlePlansEnabled(BILLING_CHECKOUT_PROVIDER,getPaddleEnv(),typeof window!=="undefined"?window.location.hostname:"")&&params.get('proposal')!=='1'&&params.get('current')!=='1')return <PaddlePlans language={language} view="billing" billingPanel={<CurrentBilling/>} usagePanel={canRead?<PlanUsagePanel orgId={auth.currentOrgId} userId={auth.user.id} language={language}/>:null}/>;
  if(proposalEnabled(import.meta.env.DEV,typeof window!=="undefined"?window.location.search:"",typeof window!=="undefined"?window.location.hostname:""))return <PlansProposal language={language} view="billing" liveUsage={canRead?<PlanUsagePanel orgId={auth.currentOrgId} userId={auth.user.id} language={language}/>:null}/>;
  return <CurrentBilling/>;
 }
