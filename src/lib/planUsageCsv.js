@@ -7,7 +7,7 @@ import {csvDocument} from './csvDocument';
 import {localReportTime,localTimeZone} from './reportTime';
 
 export function planUsageCsv(data,org,user,planId,language='es',zone=localTimeZone()){
- const v=planUsageResponse(data,{org,includeTrackers:true,includeReports:true},user);
+ const v=planUsageResponse(data,{org,includeTrackers:true,includeReports:true,includeStorage:true},user);
  const index=proposedPlans.findIndex(p=>p.id===planId);if(index<0)throw Error('invalid_plan');
  const plan=proposedPlans[index],lang=planUsageWords[language]?language:'es',w=planUsageWords[lang];
  const rows=[['kind','plan_usage_comparison'],['schema_version',1],['organization_id',org],
@@ -18,12 +18,13 @@ export function planUsageCsv(data,org,user,planId,language='es',zone=localTimeZo
   ['proposed_price_usd_per_organization_month',plan.monthlyUsd],['comparison_only',true],
   ['billing_changed',false],['enforcement_enabled',false],['cost_status','not_measured'],
   ['scope',w.intro],['definitions',w.note],
-  ['metric','label','measurement_status','value','proposed_limit','remaining_reference','used_percent','notice_code','notice'],
+  ['metric','label','measurement_status','value','proposed_limit','remaining_reference','used_percent','notice_code','notice','observed_at_utc','observed_at_local'],
  ];
  for(const key of planUsageMetrics){
   const metric=v.metrics[key],cap=referenceLimit(plan,key),c=usageComparison(metric,cap);
   rows.push([key,w.metrics[key],metric.status,c.measured?c.value.toString():'',String(cap),
-   c.measured?c.remaining.toString():'',c.percent??'',c.state,c.measured?w.states[c.state]:w.unknown]);
+   c.measured?c.remaining.toString():'',c.percent??'',c.state,c.measured?w.states[c.state]:w.unknown,
+   metric.observed_at||'',metric.observed_at?localReportTime(metric.observed_at,lang,zone):'']);
  }
  rows.push([],['record_component','label','confirmed_records']);
  recordKinds.forEach((key,i)=>rows.push([key,w.components[i],v.components[key]]));

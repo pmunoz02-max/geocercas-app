@@ -24,3 +24,10 @@ it('binds exports to the visible organization and identity and handles a zero re
  expect(report.slice(3,8)).toEqual(['10','0','0','','limit']);
  const corrupted=source();corrupted.metrics.gpsPoints.value='0';expect(()=>planUsageCsv(corrupted,org,user,'team')).toThrow('invalid_source');
 });
+it('exports exact storage bytes and the independent observation timestamp',()=>{
+ const data=source();data.metrics.storageBytes={status:'measured',value:'9007199254740993',observed_at:'2026-12-19T15:00:01Z'};
+ const row=rows(planUsageCsv(data,org,user,'team','es','America/Guayaquil')).find(r=>r[0]==='storageBytes');
+ expect(row[3]).toBe('9007199254740993');expect(row[9]).toBe('2026-12-19T15:00:01Z');expect(row[10]).not.toBe('');
+ data.metrics.storageBytes.status='not_measured';data.metrics.storageBytes.value=null;
+ const unknown=rows(planUsageCsv(data,org,user,'team','es','UTC')).find(r=>r[0]==='storageBytes');expect(unknown[3]).toBe('');expect(unknown[9]).toBe('2026-12-19T15:00:01Z');
+});

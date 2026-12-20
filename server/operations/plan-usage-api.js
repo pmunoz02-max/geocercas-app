@@ -1,7 +1,7 @@
 import {createClient} from '@supabase/supabase-js';
 import {identifyOperationsActor,operationsPreview} from './index.js';
 import {uuid} from '../../lib/automation-primitives.js';
-import {planUsageQuery,planUsageResponse,trackerCapacityRow,reportUsageResponse} from '../../lib/plan-usage.js';
+import {planUsageQuery,planUsageResponse,trackerCapacityRow,reportUsageResponse,storageUsageResponse} from '../../lib/plan-usage.js';
 export function createPlanUsageHandler({makeDb,identify=identifyOperationsActor,preview=operationsPreview}){return async(req,res)=>{
  res.setHeader('Cache-Control','no-store, private');res.setHeader('X-Content-Type-Options','nosniff');
  if(!preview())return res.status(404).json({error:'not_available'});
@@ -31,6 +31,11 @@ export function createPlanUsageHandler({makeDb,identify=identifyOperationsActor,
     const count=reportUsageResponse(report.data,data,q,actor.userId);
     data={...data,metrics:{...data.metrics,generatedReports:{status:'measured',value:count}}};
    }
+  }
+  if(q.includeStorage){
+   const storage=await db.rpc('read_organization_storage_usage',{p_org:q.org,p_actor:actor.userId}).abortSignal(signal);
+   if(storage.error){if(!['42883','PGRST202','42P01'].includes(storage.error.code))throw storage.error;}
+   else data={...data,metrics:{...data.metrics,storageBytes:storageUsageResponse(storage.data,data,q,actor.userId)}};
   }
   return res.status(200).json(planUsageResponse(data,q,actor.userId));
  }catch(e){const denied=e.code==='42501';return res.status(denied?403:503).json({error:denied?'forbidden':['42883','PGRST202','42P01'].includes(e.code)?'usage_not_ready':'read_failed'});}
