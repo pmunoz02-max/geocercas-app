@@ -22,3 +22,7 @@ Activación únicamente con provider paddle, entorno sandbox y hostname exacto p
 ## Comprobaciones indispensables
 
 Dos comprobaciones locales: coincidencia de importes/capacidades con pricing.ts y separación estricta de entorno. Compilación Vite aprobada. No se completa ningún pago ni se crea una suscripción de prueba. La habilitación Live requiere decisión separada y comprobar el catálogo Live; los IDs Sandbox no se trasladan a Live.
+
+## Publicación y bloqueo observado
+
+41bbd3110079f21e85ad9fd0a653b84b312d7aef publicado en Preview, Vercel Ready dpl_5QKvhZdjN7qNtjVPtEejX4q8VVCU. Tarjetas y botones de los cuatro planes observados en Chrome. La apertura de Equipo falló antes de crear transacción: Paddle Sandbox respondió403/forbidden; la autenticación y el precio seleccionado fueron correctos. La pantalla Authentication de Paddle muestra geocercas-sandbox-preview-2026 caducada el7nov2026 y ninguna clave activa. No se realizaron pagos ni se crearon suscripciones. La contratación no está operativa hasta renovar la credencial y actualizar PADDLE_API_KEY_SANDBOX de Preview. Renovación manual pendiente; nunca copiarla al chat. No desactivar JWT, RLS ni permisos de organización para resolver este fallo.

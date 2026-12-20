@@ -217,7 +217,7 @@ function localizedCopy(language, es, en, fr) {
   return es;
 }
 
-function CurrentBilling() {
+function CurrentBilling({embedded=false}={}) {
     // Get cancellationScheduled from entitlements
     const { cancellationScheduled } = useOrgEntitlements();
   const { t, i18n } = useTranslation();
@@ -483,7 +483,7 @@ function CurrentBilling() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 p-4 md:p-6 lg:p-8">
 
-      <section className="relative overflow-hidden rounded-3xl border border-emerald-200/70 bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 px-5 py-6 text-white shadow-xl shadow-emerald-950/15 md:px-7 md:py-7">
+      {!embedded&&<section className="relative overflow-hidden rounded-3xl border border-emerald-200/70 bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 px-5 py-6 text-white shadow-xl shadow-emerald-950/15 md:px-7 md:py-7">
         <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-white/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-lime-200/10 blur-3xl" />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -508,13 +508,13 @@ function CurrentBilling() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
       <div className="rounded-3xl border border-emerald-100 bg-white p-6 shadow-lg shadow-emerald-950/5">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold text-emerald-950">
+            {!embedded&&<h1 className="text-2xl font-semibold text-emerald-950">
               {tr("billing.title", "Billing")}
-            </h1>
+            </h1>}
           </div>
 
           <div className="flex flex-wrap gap-3">
@@ -582,7 +582,7 @@ function CurrentBilling() {
             );
           }
 
-          return showUpgradeCta ? (
+          return showUpgradeCta && !embedded ? (
             <div className="mt-6 mb-6 rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-6 shadow-sm">
               <div className="text-xl font-bold text-emerald-950">
                 {tr("billing.upgrade.productTitle", "Geocercas PRO")}
@@ -949,7 +949,7 @@ export default function Billing(){
  const auth=useAuth(),language=String(i18n.resolvedLanguage||i18n.language||"es").slice(0,2);
  const canRead=auth.ready&&auth.authenticated&&auth.currentOrgId&&auth.user?.id&&['owner','admin'].includes(String(auth.currentRole||'').toLowerCase());
  const params=new URLSearchParams(typeof window!=="undefined"?window.location.search:"");
- if(paddlePlansEnabled(BILLING_CHECKOUT_PROVIDER,getPaddleEnv(),typeof window!=="undefined"?window.location.hostname:"")&&params.get('proposal')!=='1'&&params.get('current')!=='1')return <PaddlePlans language={language} view="billing" billingPanel={<CurrentBilling/>} usagePanel={canRead?<PlanUsagePanel orgId={auth.currentOrgId} userId={auth.user.id} language={language}/>:null}/>;
+ if(paddlePlansEnabled(BILLING_CHECKOUT_PROVIDER,getPaddleEnv(),typeof window!=="undefined"?window.location.hostname:"")&&params.get('proposal')!=='1'&&params.get('current')!=='1')return <PaddlePlans language={language} view="billing" billingPanel={<CurrentBilling embedded/>} usagePanel={canRead?<PlanUsagePanel orgId={auth.currentOrgId} userId={auth.user.id} language={language}/>:null}/>;
  if(proposalEnabled(import.meta.env.DEV,typeof window!=="undefined"?window.location.search:"",typeof window!=="undefined"?window.location.hostname:""))return <PlansProposal language={language} view="billing" liveUsage={canRead?<PlanUsagePanel orgId={auth.currentOrgId} userId={auth.user.id} language={language}/>:null}/>;
  return <CurrentBilling/>;
 }
