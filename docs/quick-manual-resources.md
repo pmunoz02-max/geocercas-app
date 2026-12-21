@@ -28,3 +28,9 @@ Control editorial: doce páginas renderizadas e inspeccionadas; sin solapamiento
 Validación: build Vite OK; tarjeta revisada en ES/EN/FR; tres archivos con HTTP 200, application/pdf y firma %PDF-, cuatro páginas por idioma.
 
 Actualización local: seis páginas por idioma, incluyendo navegación en seis grupos y Productividad. Fuente complementaria editable: scripts/quick_manual_navigation.py. La metadata de Recursos está alineada. Edición local en revisión, sin publicar. Véase GEOFIELD_MANUAL_NAVIGATION_UPDATE_REVIEW.md.
+
+TEST-01: el inventario real de navegación se comparte desde `src/lib/navigationCatalog.js`
+con `ProtectedShell`. Las pruebas de navegación conservan un inventario independiente y
+versionado en `src/test/fixtures/navigation-catalog.js`; no dependen de mockups externos.
+Las rutas, etiquetas, permisos y orden del catálogo se verifican por separado de la
+presentación agrupada.

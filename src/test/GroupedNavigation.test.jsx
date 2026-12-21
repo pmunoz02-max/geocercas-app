@@ -3,7 +3,8 @@ import {it,expect,vi,afterEach} from 'vitest';
 import {render,screen,fireEvent,cleanup} from '@testing-library/react';
 import {MemoryRouter,Routes,Route,Outlet,useLocation} from 'react-router-dom';
 import {groupNavigation,navigationWords} from '../lib/navigationGroups';
-import {groups as inventory} from '../../scripts/navigation-mockup/catalog';
+import {buildTabs,navigationCatalog,navigationTab,resolveResourcesPath} from '../lib/navigationCatalog';
+import {groups as inventory} from './fixtures/navigation-catalog';
 const auth=vi.hoisted(()=>({currentRole:'owner',role:'owner'}));
 vi.mock('@/context/auth.js',()=>({useAuth:()=>auth}));
 vi.mock('../components/LanguageSwitcher',()=>({default:()=> <span>ES EN FR</span>}));
@@ -14,10 +15,31 @@ import HomeModules from '../components/HomeModules';
 import AppHeader from '../components/AppHeader';
 const tabs=inventory.flatMap(g=>g.items.map(([key,path])=>({path,labelKey:'app.tabs.'+key})));
 const label=tab=>tab.labelKey.split('.').at(-1);
+const available={operations:true,forms:true,captures:true,incidents:true,native:true};
 afterEach(()=>{cleanup();auth.currentRole='owner';});
 function Current(){return <output data-testid="path">{useLocation().pathname}</output>;}
 function show(node,path='/inicio'){return render(<MemoryRouter initialEntries={[path]}>{node}<Current/></MemoryRouter>);}
 it('preserves every existing route exactly once including unknown future modules',()=>{const extended=[...tabs,{path:'/future',labelKey:'app.tabs.future'}],grouped=groupNavigation(extended);expect(grouped).toHaveLength(6);expect(grouped.flatMap(g=>g.items).map(x=>x.path).sort()).toEqual(extended.map(x=>x.path).sort());expect(grouped.at(-1).items.at(-1).path).toBe('/future');});
+it('matches the independent owner inventory and preserves the real tab order',()=>{
+ const expected=[['inicio','/inicio'],['geocerca','/geocerca'],['personal','/personal'],['actividades','/actividades'],['asignaciones','/asignaciones'],['forms','/formularios'],['operations','/operaciones'],['shifts','/jornadas'],['shiftCaptures','/fichajes'],['productivity','/productividad'],['gpsCoverage','/cobertura-gps'],['visitas','/visitas'],['incidents','/incidencias'],['incidentMap','/mapa-incidencias'],['planificacion','/planificacion'],['benchmarking','/benchmarking'],['reportes','/reportes'],['panelCostos','/dashboard-costs'],['tracker','/dashboard'],['invitarTracker','/invitar-tracker'],['pricing','/pricing'],['billing','/billing'],['admins','/admins'],['resources','/recursos']];
+ const actual=buildTabs({role:'owner',isAdmin:true,isAppRoot:true,resourcesPath:'/recursos',availability:available});
+ expect(actual).toEqual(expected.map(([key,path])=>({path,labelKey:'app.tabs.'+key})));
+ expect(actual.map(tab=>tab.path).sort()).toEqual(tabs.filter(tab=>tab.path!=='/tracker-gps').map(tab=>tab.path).sort());
+ expect(navigationCatalog.trackerGps).toEqual({path:'/tracker-gps',labelKey:'app.tabs.tracker'});
+});
+it('preserves tracker and management permissions and localized resources paths',()=>{
+ expect(buildTabs({role:'tracker',isAdmin:true,isAppRoot:true,resourcesPath:'/recursos',availability:available})).toEqual([['tracker','/tracker-gps'],['forms','/formularios'],['operations','/operaciones'],['shiftCaptures','/fichajes'],['incidents','/incidencias']].map(([key,path])=>({path,labelKey:'app.tabs.'+key})));
+ const manager=buildTabs({role:'viewer',isAdmin:false,isAppRoot:false,resourcesPath:'/resources',availability:available});
+ expect(manager.map(tab=>tab.path)).toEqual(['/inicio','/geocerca','/personal','/actividades','/asignaciones','/formularios','/operaciones','/visitas','/incidencias','/planificacion','/benchmarking','/reportes','/dashboard-costs','/dashboard','/resources']);
+ expect(resolveResourcesPath('es')).toBe('/recursos');expect(resolveResourcesPath('en')).toBe('/resources');expect(resolveResourcesPath('fr')).toBe('/ressources');
+});
+it('preserves feature flags and does not expose mutable catalog entries',()=>{
+ const disabled={operations:false,forms:false,captures:false,incidents:false,native:true};
+ expect(buildTabs({role:'owner',isAdmin:true,isAppRoot:false,resourcesPath:'/recursos',availability:disabled}).map(tab=>tab.path)).toEqual(['/inicio','/geocerca','/personal','/actividades','/asignaciones','/visitas','/planificacion','/benchmarking','/reportes','/dashboard-costs','/dashboard','/invitar-tracker','/pricing','/billing','/recursos']);
+ const native=buildTabs({role:'owner',isAdmin:true,isAppRoot:false,resourcesPath:'/recursos',availability:{...available,native:false}});
+ expect(native.map(tab=>tab.path)).not.toContain('/jornadas');expect(native.map(tab=>tab.path)).not.toContain('/productividad');expect(native.map(tab=>tab.path)).toContain('/fichajes');
+ const copy=navigationTab('inicio');copy.path='/changed';expect(navigationCatalog.inicio.path).toBe('/inicio');
+});
 it('groups only the filtered input and never invents permissions or empty groups',()=>{const only=tabs.filter(x=>['/inicio','/fichajes'].includes(x.path));expect(groupNavigation(only).map(g=>g.id)).toEqual(['home','shifts']);show(<GroupedNavigation tabs={only} label={label}/>);expect(screen.queryByRole('button',{name:'Gestión'})).toBeNull();fireEvent.click(screen.getByRole('button',{name:'Jornadas'}));expect(screen.getByRole('link',{name:'shiftCaptures'})).toHaveAttribute('href','/fichajes');expect(screen.queryByRole('link',{name:'billing'})).toBeNull();});
 it('direct historical links select the correct group and preserve module destinations',()=>{show(<GroupedNavigation tabs={tabs} label={label}/>,'/mapa-incidencias/existing');expect(screen.getByRole('button',{name:'Trabajo'})).toHaveAttribute('aria-current','true');fireEvent.click(screen.getByRole('button',{name:'Trabajo'}));expect(screen.getByRole('link',{name:'incidentMap'})).toHaveAttribute('href','/mapa-incidencias');fireEvent.click(screen.getByRole('link',{name:'incidents'}));expect(screen.getByTestId('path')).toHaveTextContent('/incidencias');});
 it('mobile menu selects a group and closes without navigating to a synthetic group route',()=>{show(<GroupedNavigation tabs={tabs} label={label}/>);fireEvent.click(screen.getByRole('button',{name:'Menú'}));expect(screen.getByRole('button',{name:'Cerrar menú'})).toHaveAttribute('aria-expanded','true');fireEvent.click(screen.getByRole('button',{name:'Análisis'}));expect(screen.getByRole('button',{name:'Menú'})).toHaveAttribute('aria-expanded','false');expect(screen.getByTestId('path')).toHaveTextContent('/inicio');expect(screen.getByRole('link',{name:'productivity'})).toBeInTheDocument();});
