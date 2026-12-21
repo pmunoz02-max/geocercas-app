@@ -12,6 +12,7 @@
     "preview": "vite preview --host",
     "test": "vitest run",
     "test:watch": "vitest",
+    "evidence:incident-actions": "node scripts/generate-incident-action-report-evidence.mjs",
     "i18n:audit": "node scripts/i18n-audit.mjs",
     "i18n:sync": "node scripts/i18n-sync.mjs --mode=sync",
     "i18n:validate": "node scripts/i18n-validate.mjs",

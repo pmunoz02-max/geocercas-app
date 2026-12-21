@@ -57,6 +57,7 @@ tmp/i18n-translate-cache.json
 # -----------------------------
 coverage/
 .nyc_output/
+/outputs/
 
 # -----------------------------
 # Misc
