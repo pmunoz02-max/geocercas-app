@@ -310,6 +310,69 @@ versión 20261128043707. Bucket/permisos verificados; 47 comprobaciones HTTP Sto
 aprobadas y limpieza íntegra de fixtures. Revisión visual autenticada y prueba física
 Android/GPS pendientes. La fase 1D no se declara completa ni se inicia 1E.
 
+2026-12-20 — AUD-05: corregido el ciclo entre operaciones administrativas de una orden y
+`start`. Las dependencias explícitas (`dependsOn` → `writes`/`creates`) conservan el orden
+causal y las versiones; `touches` solo registra efectos secundarios y no crea dependencias
+inversas. Crear orden, asignar participante y publicar preceden al inicio cuando producen
+sus prerrequisitos; conflictos bloquean solo dependientes, no entidades independientes.
+Validación local: **345 pruebas en 20 suites aprobadas** con `npm test -- Operations operations`;
+las dos regresiones de ciclo conservan sus expectativas y pasan. Sin cambios SQL ni transporte.
+Reglas y alcance: [AUD-05 en Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#aud-05-dependencias-causales-2026-12-20).
+
+AUD-10 — Validación de recibos reales por acción antes de retirar operaciones o fotos locales.
+Confirmaciones vacías/incompletas conservan UUID, cuerpo y evidencia para reintento
+idempotente; `attach_photo` exige metadatos persistidos coherentes. **374 pruebas en 21 suites
+aprobadas** con `npm test -- Operations operations`; sin SQL ni transporte modificados.
+Detalle: [AUD-10 en Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#aud-10-confirmaciones-válidas-antes-de-retirar-datos-locales).
+
+2026-12-20 — AUD-11: el alta atómica compara `expected_version` con cachés confirmadas del
+mismo alcance e identidades verificables. Rechaza versiones inferiores sin reescribir la
+solicitud; conserva cadenas offline, UUID y evidencia. **383 pruebas en 21 suites aprobadas**
+con `npm test -- Operations operations`; sin SQL ni transporte modificados.
+Detalle: [AUD-11 en Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#aud-11-versiones-confirmadas-al-encolar-2026-12-20).
+
+2026-12-20 — AUD-10A/B: confirmación fotográfica con Web Crypto, SHA-256 y tamaño exactos de
+los bytes enviados; identidades y timestamps del recibo SQL validados. La última foto no
+elimina un padre sin recibo válido, incluso en llamadas directas o concurrentes. **397
+pruebas en 21 suites aprobadas**; sin SQL ni transporte modificados.
+
+2026-12-20 — AUD-11A: versiones de sesión aisladas por alcance, orden y UUID; revisión de
+avances sin sustituir sesiones de otros trabajadores y compatibilidad con aliases históricos.
+**403 pruebas en 21 suites aprobadas**; sin SQL ni transporte modificados.
+
+2026-12-20 — AUD-11B: versiones de cuadrilla persistidas desde lecturas autorizadas y recibos
+válidos, incluso sin caché previa; aislamiento por alcance/UUID y sin retrocesos. **411
+pruebas en 21 suites aprobadas**; sin SQL ni transporte modificados.
+
+2026-12-20 — AUD-11C: mapeos participante–orden solo con alcance verificable y asociación
+coherente; se ignoran ambiguos o ajenos y se conserva evidencia histórica del mismo scope.
+**415 pruebas en 21 suites aprobadas**; sin SQL ni transporte modificados.
+
+2026-12-20 — AUD-11D: validación completa del contexto de dependencias y aislamiento de
+`orderId` ajeno; las vinculaciones históricas conservan solo asociaciones verificables.
+**418 pruebas en 21 suites aprobadas**; sin SQL ni transporte modificados.
+
+2026-12-20 — AUD-12: revalidación antes de cada foto y detención de despachos posteriores al
+archivado; confirmaciones tardías y concurrencia protegidas. **423 pruebas en 21 suites
+aprobadas**; sin SQL ni transporte modificados.
+
+2026-12-20 — AUD-13: estado de sincronización agregado y persistido; conflictos permanentes
+no quedan ocultos por errores transitorios, con mensajes parciales/completos consistentes
+en Panel y Cuadrillas. **426 pruebas en 21 suites aprobadas**; sin SQL ni transporte modificados.
+
+2026-12-20 — Cierre documental **FIX-01**: **19 hallazgos** verificados (AUD-01 a AUD-13
+con sufijos AUD-10A/B y AUD-11A/B/C/D). La [matriz de Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#cierre-documental-fix-01--2026-12-20)
+registra archivo exacto, aislamiento, dependencias, recibos, versiones, concurrencia,
+idempotencia y conservación de evidencia. **426 pruebas de Operations en 21 suites** y
+**5.230 pruebas generales en 255 suites**, todas aprobadas; TEST-01: **21** de navegación;
+TEST-02: **78** del módulo y evidencia CSV sintética **212 filas/52 columnas/BOM UTF-8**.
+Build local exitoso (2.803 módulos), `git diff --check` sin errores. Advertencias pendientes:
+Browserslist (9 meses), chunks >500 kB, `esbuild`/`oxc` y tiempo de plugins; Vitest emite
+diagnósticos simulados y una corrida previa tuvo dos timeouts de UI que pasaron aislados y
+en dos suites completas posteriores. **GO para Preview como validación local, no desplegado**:
+no se ejecutaron publicación, piloto remoto autenticado ni prueba física Android/GPS en
+este cierre; revisión visual autenticada y Android físico de 1D siguen pendientes. Sin SQL,
+transporte ni dependencias modificados.
 
 ## Actualización 2026-11-29 — transición a Fase 3
 

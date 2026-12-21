@@ -7,6 +7,73 @@
 | 1C | API y SQL aplicados; revisión separada; 34 pruebas HTTP Preview; limpieza íntegra | UI/offline/Android fuera de su alcance |
 | 1D | UI ES/EN/FR, cola offline, fotos y APK Preview preparadas; 74 pruebas Android aprobadas | SQL 20261128043707 y Storage HTTP verificados; inspección visual y Android físico pendientes |
 
+2026-12-20 — Cierre documental **FIX-01**: verificados los **19 hallazgos** AUD-01 a AUD-13,
+incluidos AUD-10A/B y AUD-11A/B/C/D; matriz y alcance en
+[Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#cierre-documental-fix-01--2026-12-20).
+**426 pruebas de Operations aprobadas en 21 suites**; **5.230 pruebas generales aprobadas en
+255 suites**. TEST-01: **21** de navegación; TEST-02: **78** del módulo y CSV sintético
+verificado con **212 filas, 52 columnas y BOM UTF-8**. `npm run build` exitoso, 2.803 módulos;
+`git diff --check` sin errores. Pendientes: avisos Browserslist, chunks >500 kB, `esbuild`/`oxc`
+y tiempo en plugins; diagnósticos esperados de Vitest y dos timeouts de UI de una corrida
+previa, aprobados después de forma aislada y en dos suites completas. **GO para Preview solo
+como validación local: FIX-01 no desplegado**; no se ejecutaron publicación, piloto remoto
+autenticado ni prueba física Android/GPS en este cierre. No se cambiaron SQL, transporte ni
+dependencias.
+
+2026-12-20 — AUD-05 corregido en la cola local de Operations. `start` espera las operaciones
+que producen su orden/participante; sus efectos secundarios sobre la orden no generan
+dependencias inversas. Se conservan versiones por entidad y aislamiento de conflictos.
+`npm test -- Operations operations`: **345 pruebas aprobadas en 20 suites**, incluidas las
+dos regresiones de ciclo con expectativas intactas. Sin SQL ni transporte modificados.
+Detalle: [AUD-05 en Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#aud-05-dependencias-causales-2026-12-20).
+
+AUD-10 — La cola valida recibos por acción antes de retirar operaciones o fotos. Respuestas
+vacías/incompletas conservan UUID, cuerpo y bytes para reintento idempotente; los adjuntos
+exigen identidad y metadatos persistidos. `npm test -- Operations operations`: **374 pruebas
+aprobadas en 21 suites**. Sin SQL ni transporte modificados. Detalle:
+[AUD-10 en Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#aud-10-confirmaciones-válidas-antes-de-retirar-datos-locales).
+
+2026-12-20 — AUD-11: el encolado atómico rechaza versiones inferiores a la confirmada en
+caché del mismo alcance, sin reescribir `expected_version`, UUID, cuerpo ni fotos. Se ignoran
+cachés con identidades no verificables y se conserva el funcionamiento offline sin caché.
+`npm test -- Operations operations`: **383 pruebas aprobadas en 21 suites**. Sin SQL ni
+transporte modificados. Detalle:
+[AUD-11 en Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#aud-11-versiones-confirmadas-al-encolar-2026-12-20).
+
+2026-12-20 — AUD-10A: las fotos se reconocen solo tras verificar con Web Crypto el SHA-256
+y tamaño de los bytes enviados, sus identidades y timestamps SQL. Fallos conservan evidencia
+y permiten reintento. `npm test -- Operations operations`: **389 pruebas aprobadas en 21
+suites**. Sin SQL ni transporte modificados.
+
+AUD-10B — Verificado el reconocimiento directo y concurrente de fotos: la última nunca
+elimina un padre sin recibo válido; se conservan registros históricos y evidencia archivada.
+`npm test -- Operations operations`: **397 pruebas aprobadas en 21 suites**.
+
+2026-12-20 — AUD-11A: cachés de sesión aisladas por alcance, orden y UUID; `review_progress`
+no sustituye sesiones de otros trabajadores. Se conservan aliases históricos y se ignoran
+asociaciones ambiguas. `npm test -- Operations operations`: **403 pruebas aprobadas en 21 suites**.
+
+2026-12-20 — AUD-11B: cuadrillas confirmadas persistidas desde lecturas autorizadas y recibos
+válidos, incluso sin caché previa; aislamiento por alcance/UUID y sin retrocesos de versión.
+`npm test -- Operations operations`: **411 pruebas aprobadas en 21 suites**.
+
+2026-12-20 — AUD-11C: `participantOrders` exige alcance verificable y asociación coherente
+participante–orden; se ignoran mapeos ambiguos o de otros alcances y se conserva evidencia
+histórica del mismo scope. `npm test -- Operations operations`: **415 pruebas aprobadas en 21 suites**.
+
+2026-12-20 — AUD-11D: contexto de dependencias saneado por alcance; `orderId` ajeno no se
+asigna a registros históricos y una vinculación sin orden verificado no espera órdenes
+arbitrarias. `npm test -- Operations operations`: **418 pruebas aprobadas en 21 suites**.
+
+2026-12-20 — AUD-12: revalidación persistida antes de cada foto; archivado detiene nuevos
+despachos y protege confirmaciones tardías y concurrencia entre pestañas. `npm test --
+Operations operations`: **423 pruebas aprobadas en 21 suites**.
+
+2026-12-20 — AUD-13: sincronización calculada con todos los resultados y la cola persistida;
+conflictos permanentes visibles junto a errores transitorios y estados parcial/completo
+consistentes en Panel y Cuadrillas. `npm test -- Operations operations`: **426 pruebas
+aprobadas en 21 suites**.
+
 2026-11-27 — Solicitud del usuario: avanzar 1C y registro de avances. Se conserva la separación
 Preview/Producción y el checkout original con cambios ajenos. Implementación en clon limpio
 de rama preview. Se preparan dos tablas y dos RPC, sin ejecutar DDL remoto. Las lecturas de
