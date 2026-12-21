@@ -360,7 +360,37 @@ aprobadas**; sin SQL ni transporte modificados.
 no quedan ocultos por errores transitorios, con mensajes parciales/completos consistentes
 en Panel y Cuadrillas. **426 pruebas en 21 suites aprobadas**; sin SQL ni transporte modificados.
 
-2026-12-20 — Cierre documental **FIX-01**: **19 hallazgos** verificados (AUD-01 a AUD-13
+## Estado vigente FIX-01 a FIX-08 — Preview web
+
+**FIX-01 cerrado: GO funcional en Preview web**, commit `66106781`.
+Despliegue `dpl_4ncwsakFBEaJFcm8cfJGmfivf1DB` Ready y frontend actualizado verificados;
+Supabase `mujwsfhkocsuuahlrssn`, sin acceso a Producción.
+Antecedentes locales: **426/426 pruebas Operations** y **5230/5230 pruebas generales**
+aprobadas, sin repetirlas durante el piloto web.
+
+Prueba real del `2026-12-21T04:15:08.00056+00:00`: creación única de
+**PRUEBA_FIX01_ORDEN_01**, Cosecha, `prueba_1d`, meta 10. Un POST con **HTTP 200**,
+recibo válido versión1, exactamente una orden persistida en Supabase y aparición en UI.
+Orden `5f40b0c9-494c-4660-adad-a29205655cd6`; operación
+`14305503-ed55-4c68-af02-3b1ad05659a4`. Los conflictos `kg` (`9a8a4bd4…`) y
+`tm` (`728e299d…`) se conservaron íntegramente; **cero conflictos nuevos**.
+
+| Corrección | Estado |
+|---|---|
+| FIX-01 | Cerrado: validado funcionalmente en Preview web en el escenario documentado |
+| FIX-02 | Pendiente |
+| FIX-03 | Pendiente |
+| FIX-04 | Pendiente |
+| FIX-05 | Pendiente |
+| FIX-06 | Pendiente |
+| FIX-07 | Pendiente |
+| FIX-08 | Pendiente |
+
+Evidencia completa y límites en [Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#cierre-funcional-fix-01-en-preview-web--2026-12-21).
+**No se declara validación Android ni Producción.** FIX-02 a FIX-08 quedan pendientes;
+no se deduce su alcance ni su cierre de los resultados de FIX-01.
+
+2026-12-20 — Antecedente de cierre local **FIX-01**: **19 hallazgos** verificados (AUD-01 a AUD-13
 con sufijos AUD-10A/B y AUD-11A/B/C/D). La [matriz de Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#cierre-documental-fix-01--2026-12-20)
 registra archivo exacto, aislamiento, dependencias, recibos, versiones, concurrencia,
 idempotencia y conservación de evidencia. **426 pruebas de Operations en 21 suites** y
@@ -369,7 +399,7 @@ TEST-02: **78** del módulo y evidencia CSV sintética **212 filas/52 columnas/B
 Build local exitoso (2.803 módulos), `git diff --check` sin errores. Advertencias pendientes:
 Browserslist (9 meses), chunks >500 kB, `esbuild`/`oxc` y tiempo de plugins; Vitest emite
 diagnósticos simulados y una corrida previa tuvo dos timeouts de UI que pasaron aislados y
-en dos suites completas posteriores. **GO para Preview como validación local, no desplegado**:
+en dos suites completas posteriores. **GO local histórico, sustituido por el cierre funcional Preview web registrado arriba**:
 no se ejecutaron publicación, piloto remoto autenticado ni prueba física Android/GPS en
 este cierre; revisión visual autenticada y Android físico de 1D siguen pendientes. Sin SQL,
 transporte ni dependencias modificados.

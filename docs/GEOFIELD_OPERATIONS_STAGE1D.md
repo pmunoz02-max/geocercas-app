@@ -187,7 +187,86 @@ explícito; si solo quedan conflictos, muestran conflicto; sin pendientes ni fal
 Los errores conservan UUID de operación/foto y se agregan sin ocultar resultados posteriores.
 Validación conjunta: **426 pruebas en 21 suites**; sin SQL ni transporte modificados.
 
+## Cierre funcional FIX-01 en Preview web — 2026-12-21
+
+**Veredicto: GO. FIX-01 cerrado como validado funcionalmente en Preview web**,
+para el escenario real de creación de una orden independiente con dos conflictos
+históricos conservados. Este cierre sustituye el estado anterior limitado a validación
+local; no convierte todos los escenarios unitarios en pruebas remotas.
+
+### Versión, entorno y antecedentes locales
+
+- Commit verificado: `661067812fc6ac5a60878091a32840e8705c2042` (`66106781`), rama `preview`.
+- Alias: `https://preview.tugeocercas.com`; despliegue Preview
+  `dpl_4ncwsakFBEaJFcm8cfJGmfivf1DB`, estado Ready.
+- Frontend cargado: `assets/main-D1DIDYvZ.js`, coincidente con el despliegue exacto.
+  El recurso servido por la caché del navegador coincide con ese archivo actualizado.
+- Supabase exclusivamente Preview: `mujwsfhkocsuuahlrssn`.
+- Organización de la prueba: `5500b0ab-fa37-4232-89ae-31d70ccc56a9` (Test Limite Org).
+- Antecedentes locales ya documentados: **426/426 pruebas Operations en 21 suites**
+  y **5230/5230 pruebas generales en 255 suites** aprobadas. No se repitieron durante
+  la validación funcional web. Los avisos de compilación anteriores no se declaran resueltos.
+
+### Evidencia de la prueba real
+
+1. Se leyó IndexedDB antes de actuar, sin borrar ni archivar operaciones.
+2. Se pulsó **Actualizar y sincronizar**. Las consultas de catálogo/órdenes devolvieron
+   HTTP 200; no se reenviaron los conflictos históricos.
+3. Catálogo confirmado en Supabase: `kg`, `tm` y `prueba_1d`, las tres unidades activas.
+4. Antes de crear, no existía ninguna orden titulada `PRUEBA_FIX01_ORDEN_01`.
+5. Se creó desde la interfaz **una única orden**, actividad **Cosecha**, unidad
+   **Comprobaciones de prueba** (`prueba_1d`) y meta **10**. La interfaz muestra el
+   símbolo `prueba`; el código `prueba_1d` se verificó en Supabase.
+6. Se observó **un POST** a `/api/operations`, acción `save_order`, con respuesta **HTTP 200**.
+   Recibo válido: `ok: true`, `entity: order`, versión **1**, organización e identificadores
+   coincidentes con la solicitud.
+7. La lectura de Supabase confirmó **exactamente una orden** con ese título,
+   estado `draft`, actividad/unidad/meta correctas y los mismos identificadores del recibo.
+8. La orden apareció en la lista y en el detalle: **Borrador · Meta: 10 prueba**.
+   La interfaz mostró **Sincronizado** para el alta. El aviso global de conflicto siguió
+   visible por los dos registros históricos; no indica fallo de la orden nueva.
+9. La comparación completa de los dos registros históricos de IndexedDB antes/después
+   dio igualdad exacta: cuerpo, UUID, alcance, estado, revisión y diagnóstico conservados.
+   Quedaron **dos conflictos históricos y cero conflictos nuevos**; la operación de alta
+   confirmada dejó de estar pendiente y la orden quedó en la caché confirmada.
+
+| Evidencia | Valor |
+|---|---|
+| Orden | `5f40b0c9-494c-4660-adad-a29205655cd6` |
+| Operación idempotente | `14305503-ed55-4c68-af02-3b1ad05659a4` |
+| POST observado | `https://preview.tugeocercas.com/api/operations` |
+| Request ID del navegador | `25616.1111` |
+| Recepción/creación del servidor UTC | `2026-12-21T04:15:08.00056+00:00` |
+| Hora local America/Guayaquil | 2026-12-20 23:15:08 |
+| Unidad | `cd21fa1a-1711-41d8-82f0-c725122edbe3` / `prueba_1d` |
+| Actividad | `cdbe8fc4-6cc8-4c40-a47e-121d876272b5` / Cosecha |
+| Conflicto histórico kg | `9a8a4bd4-b7df-42da-86e4-50ec2de9a718` / `create_unit` / `conflict` |
+| Conflicto histórico tm | `728e299d-8b05-4a4a-be07-8b03b69602da` / `create_unit` / `conflict` |
+
+### Límites del cierre y correcciones pendientes
+
+| Corrección | Estado |
+|---|---|
+| FIX-01 | Cerrado: validado funcionalmente en Preview web en el escenario documentado |
+| FIX-02 | Pendiente |
+| FIX-03 | Pendiente |
+| FIX-04 | Pendiente |
+| FIX-05 | Pendiente |
+| FIX-06 | Pendiente |
+| FIX-07 | Pendiente |
+| FIX-08 | Pendiente |
+
+FIX-02 a FIX-08 no se dan por implementados ni validados con esta prueba; sus alcances
+no se inventan en este cierre. **No se declara validación Android, prueba física GPS ni
+validación o promoción a Producción.** La validación no modificó código, SQL estructural
+ni documentación, ni hizo commit, push o deploy; las consultas directas a Supabase fueron
+de solo lectura. La escritura de negocio fue únicamente la creación autorizada desde UI.
+Esta actualización posterior modifica únicamente ROADMAP, PROGRESS y STAGE1D, sin commit
+ni push y sin tocar los conflictos conservados.
+
 ## Cierre documental FIX-01 — 2026-12-20
+
+**Antecedente local; el estado vigente figura en el cierre funcional anterior.**
 
 Verificación local de los **19 hallazgos** (AUD-01 a AUD-13, incluidos los sufijos):
 
@@ -238,7 +317,8 @@ suite. En una corrida anterior de Operations hubo dos timeouts de UI; pasaron ai
 dos ejecuciones completas posteriores. Este riesgo de inestabilidad de pruebas permanece
 registrado, sin defecto funcional reproducible en los tres escenarios de cierre.
 
-**Veredicto: GO para Preview como validación local; FIX-01 no se declara desplegado.**
+**Veredicto histórico de este cierre local: GO local; entonces FIX-01 no se declaraba desplegado.**
+El estado vigente es el cierre funcional Preview web del 2026-12-21 registrado arriba.
 Esta verificación no publicó código, no ejecutó piloto autenticado remoto ni prueba física
 Android/GPS y no modifica Producción. Persisten revisión visual autenticada y piloto físico
 de 1D; el SQL/HTTP/Storage de la etapa histórica no acredita este código actual en Preview.

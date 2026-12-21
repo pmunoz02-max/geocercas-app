@@ -5,9 +5,39 @@
 | 1A | Fundación aplicada en Supabase Preview; cuatro tablas cerradas | Sin pendientes de su alcance |
 | 1B | Órdenes/unidades/participantes; PT409 aplicado; 17 pruebas HTTP Preview; fixtures retirados | UI y captura de campo fuera del alcance |
 | 1C | API y SQL aplicados; revisión separada; 34 pruebas HTTP Preview; limpieza íntegra | UI/offline/Android fuera de su alcance |
-| 1D | UI ES/EN/FR, cola offline, fotos y APK Preview preparadas; 74 pruebas Android aprobadas | SQL 20261128043707 y Storage HTTP verificados; inspección visual y Android físico pendientes |
+| 1D | UI ES/EN/FR, cola offline, fotos y APK Preview preparadas; FIX-01 validado funcionalmente en Preview web | Android físico y otros escenarios de 1D conservan sus pendientes; este cierre no valida Android ni Producción |
 
-2026-12-20 — Cierre documental **FIX-01**: verificados los **19 hallazgos** AUD-01 a AUD-13,
+## Estado vigente de correcciones — cierre funcional FIX-01
+
+**2026-12-21 UTC (2026-12-20 en America/Guayaquil): GO para FIX-01 en Preview web**,
+commit `66106781`, exclusivamente Supabase Preview `mujwsfhkocsuuahlrssn`.
+Antecedentes locales: **426/426 pruebas Operations** y **5230/5230 pruebas generales**
+aprobadas; no repetidas en el piloto real.
+
+Creación única desde UI de **PRUEBA_FIX01_ORDEN_01**, actividad Cosecha, unidad
+`prueba_1d`, meta 10: un POST, **HTTP 200**, recibo válido `ok: true` / versión 1, persistencia
+confirmada en Supabase (una sola fila) y orden visible en lista/detalle.
+Orden `5f40b0c9-494c-4660-adad-a29205655cd6`; operación
+`14305503-ed55-4c68-af02-3b1ad05659a4`; servidor `2026-12-21T04:15:08.00056+00:00`.
+Conflictos históricos `kg` (`9a8a4bd4…`) y `tm` (`728e299d…`) conservados íntegramente,
+comparados antes/después en IndexedDB; **cero conflictos nuevos**.
+
+| Corrección | Estado |
+|---|---|
+| FIX-01 | Cerrado: validado funcionalmente en Preview web en el escenario documentado |
+| FIX-02 | Pendiente |
+| FIX-03 | Pendiente |
+| FIX-04 | Pendiente |
+| FIX-05 | Pendiente |
+| FIX-06 | Pendiente |
+| FIX-07 | Pendiente |
+| FIX-08 | Pendiente |
+
+Detalle y UUID completos en [cierre funcional de Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#cierre-funcional-fix-01-en-preview-web--2026-12-21).
+**Sin validación Android ni Producción**; el GO se limita al escenario web descrito.
+La conservación de los conflictos es esperada y no invalida la confirmación de la orden.
+
+2026-12-20 — Antecedente de cierre local **FIX-01**: verificados los **19 hallazgos** AUD-01 a AUD-13,
 incluidos AUD-10A/B y AUD-11A/B/C/D; matriz y alcance en
 [Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#cierre-documental-fix-01--2026-12-20).
 **426 pruebas de Operations aprobadas en 21 suites**; **5.230 pruebas generales aprobadas en
@@ -16,7 +46,7 @@ verificado con **212 filas, 52 columnas y BOM UTF-8**. `npm run build` exitoso, 
 `git diff --check` sin errores. Pendientes: avisos Browserslist, chunks >500 kB, `esbuild`/`oxc`
 y tiempo en plugins; diagnósticos esperados de Vitest y dos timeouts de UI de una corrida
 previa, aprobados después de forma aislada y en dos suites completas. **GO para Preview solo
-como validación local: FIX-01 no desplegado**; no se ejecutaron publicación, piloto remoto
+como validación local (estado histórico, sustituido por el cierre web anterior)**; no se ejecutaron publicación, piloto remoto
 autenticado ni prueba física Android/GPS en este cierre. No se cambiaron SQL, transporte ni
 dependencias.
 
