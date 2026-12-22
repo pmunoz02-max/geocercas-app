@@ -1,0 +1,9 @@
+{
+  "path": "src\\test\\auth-router.test.js",
+  "tracked": false,
+  "reachable_history": "",
+  "size_before": 0,
+  "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "action": "remove untracked empty file; no test assertions removed",
+  "replacement_not_needed": "38 router tests remain in auth-router-boundary.fix02g4c5c1.test.js"
+}

@@ -1,0 +1,11 @@
+{
+  "npm_test_exit": 0,
+  "test_suites": 271,
+  "assertions_passed": 6569,
+  "assertions_failed": 0,
+  "npm_build_exit": 0,
+  "sql_executed": false,
+  "empty_file_untracked_removed": true,
+  "test_exclusions_changed": false,
+  "raw_preview_evidence_published": false
+}

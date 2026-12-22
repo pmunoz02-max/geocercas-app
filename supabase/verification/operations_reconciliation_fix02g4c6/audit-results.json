@@ -1,0 +1,40 @@
+{
+  "stage": "FIX-02G.4C.6",
+  "decision": "GO instalar solo SQL en Preview mujwsfhkocsuuahlrssn; no autoriza publicacion",
+  "scope": "Auditoria final acotada; sin cambios funcionales, nuevos tests ni SQL remoto",
+  "npm_test": {
+    "exit_code": 1,
+    "passed_assertions": 6569,
+    "failed_assertions": 0,
+    "passed_suites": 271,
+    "failed_suites": 1,
+    "total_suites": 272,
+    "reason": "src/test/auth-router.test.js vacio (0 bytes): No test suite found in file",
+    "classification": "Higiene del runner no bloqueante para instalacion SQL aditiva; CI global no verde",
+    "duration_seconds": 538.88
+  },
+  "npm_run_build": {
+    "exit_code": 0,
+    "duration_seconds": 21.33,
+    "warnings": [
+      "chunk >500kB",
+      "Browserslist antiguo",
+      "opciones esbuild/oxc y tiempos de plugins"
+    ]
+  },
+  "prior_5c6": {
+    "existing_tests_passed": 1337,
+    "http_real_passed": 349,
+    "sql_passed": 596,
+    "sql_total": 598,
+    "sql_failed": 2,
+    "adv08": "Cerrado aceptado en frontera HTTP publica local; no reabierto"
+  },
+  "integrity": {
+    "unchanged_previous_files": 41
+  },
+  "remote_sql_executed": false,
+  "new_tests_added": false,
+  "tests_removed_or_excluded": false,
+  "commit_push_deploy": false
+}

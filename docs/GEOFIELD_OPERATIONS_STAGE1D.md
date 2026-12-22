@@ -462,3 +462,98 @@ automático rechazó la pausa por falta de autorización expresa para desactivar
 organización compartida. NO se ejecutó ni se eludió. El módulo sigue activo y el móvil
 debe permanecer offline hasta resolver la autorización. SQL concreto de pausa preparado
 para revisión; no se han archivado, borrado ni modificado los pendientes del dispositivo.
+
+
+## FIX-02G.4C.1 — corrección local acotada
+
+ADV-01 y ADV-02 corregidos en la propuesta SQL de reconciliación: objetivos no visibles indistinguibles de ausentes dentro del contexto autorizado e identidades comparadas mediante UUID, conservando payload y hashes C/W/E/D/P. Suites originales intactas: 127/127 y adversarial 59/70; 39/39 regresiones nuevas. Los once fallos restantes pertenecen a ADV-03…ADV-09, pendientes. **NO-GO para aplicar el conjunto en Preview**. Sin SQL remoto, API/UI/IndexedDB real, commit, push ni deploy; Producción intocable. [Informe y evidencias](changes/2026-12-21-fix02g4c1-preview.md).
+
+
+## FIX-02G.4C.2 — evidencia temporal e intención de bajas
+
+ADV-03 y ADV-04 corregidos localmente, conservando ADV-01/02: capturas confirmadas usan fechas históricas persistidas vinculadas por hashes, sin reinterpretarlas con reloj/zona actuales; evidencia temporal ausente se marca unknown. Altas, bajas, vinculaciones y desvinculaciones tienen prerrequisitos diferenciados, sin suponer satisfechas referencias o pertenencias ausentes. Ejecutadas las 236 comprobaciones anteriores: 230 aprobadas y seis fallos conservados de ADV-05…ADV-09; nuevas regresiones 56/56. **NO-GO para aplicar el conjunto en Preview**. Sin SQL remoto, API/UI/IndexedDB real, commit, push o deploy. [Informe y evidencias](changes/2026-12-21-fix02g4c2-preview.md).
+
+
+## FIX-02G.4C.3 — recibos completos y eventos contradictorios
+
+ADV-05 y ADV-07 corregidos localmente: validación estricta de recibos de las 17 acciones, coherencia de identidades/versiones/relaciones y detección de contradicciones materiales en todos los eventos de la operación autorizada. Evidencia inválida o contradicción material impide confirmed; ausencia de evento se advierte por separado. Se conservan ADV-01 a ADV-04 y las pruebas existentes. Ejecutadas 292 comprobaciones anteriores: 289 aprobadas y tres fallos pendientes de ADV-06/08/09. Nuevas regresiones 201/201, incluidas C/W/E/D/P y corrupción privilegiada sintética. **NO-GO para aplicar el conjunto en Preview**. Sin SQL remoto, API/UI/IndexedDB real, commit, push o deploy; Producción intocable. [Informe y evidencias](changes/2026-12-21-fix02g4c3-preview.md).
+
+
+## FIX-02G.4C.4 — evidencia fotográfica y objetos huérfanos
+
+ADV-06 corregido localmente: distingue recibo histórico, metadatos sin recibo válido, objeto huérfano, ausencia y catálogo no verificable; consulta solo rutas canónicas dentro del contexto autorizado. Objeto presente no confirma una operación ni verifica sus bytes. Se preservan ADV-01 a ADV-05 y ADV-07 y las pruebas existentes. Ejecutadas 493 comprobaciones anteriores: 491 aprobadas y dos fallos pendientes de ADV-08/09; nuevas regresiones 44/44. **NO-GO para aplicar el conjunto en Preview**. Sin SQL remoto, API/UI/IndexedDB real, URLs firmadas, transferencias de fotografías, commit, push o deploy; Producción intocable. [Informe y evidencias](changes/2026-12-21-fix02g4c4-preview.md).
+
+
+## FIX-02G.4C.5 — rollback reforzado; confidencialidad pendiente en frontera
+
+ADV-09 implementado localmente: catálogo y fuentes SQL/PLpgSQL detectan consumidores directos/indirectos; se aborta ante SQL dinámico opaco, otros clientes, sentencias preparadas, estado parcial o cuerpo no reconocido. Reversión atómica con cuatro DROP RESTRICT y reinstalación del mismo artefacto verificada; límites de SQL dinámico/conexiones futuras documentados. ADV-08 normaliza diagnósticos dentro de la RPC y preserva autorización/fallos inesperados, pero no puede suprimir el contexto del protocolo ni interceptar conversiones UUID previas al cuerpo. Ejecutadas 537/537 comprobaciones existentes y 61 nuevas: 59 aprobadas, dos fallidas bloqueantes. **NO-GO para cierre integral o aplicación en Preview** hasta resolver la frontera autorizada, sin API/UI en esta entrega. Sin SQL remoto, IndexedDB real, commit, push o deploy; Producción intocable. [Informe y evidencias](changes/2026-12-21-fix02g4c5-preview.md).
+
+
+## FIX-02G.4C.5C.1 — Frontera del router exterior
+
+Implementación local acotada: await de handlers, captura sync/async y del cargador, error público estable sin detail dinámico y sin segunda respuesta tras envío/cierre. Conserva contratos HTTP de Operations/Formularios; autenticación, validadores, transporte y RPC intactos. 148/148 pruebas en seis suites. Las 598 comprobaciones SQL no se modificaron ni reejecutaron; último resultado 596 aprobadas y dos fallidas. GO local para esta entrega; NO-GO para cierre integral de ADV-08 o publicación. Sin SQL remoto, IndexedDB real, commit, push o deploy; Producción intocable. [Informe](changes/2026-12-21-fix02g4c5c1-preview.md).
+
+
+## FIX-02G.4C.5C.2 — Identidad para futura reconciliación
+
+Resolvedor independiente local: actor/runtime verificados por Auth o sesión persistida, organización activa, membresías y rol canónico vigentes; sin confiar en cuerpo o cabeceras de identidad. Distingue 401, 403, 503 y 500 seguro. Roles múltiples sin elevación; revocación consultada en cada llamada. Consumidores existentes y UUID compartido intactos. 54 pruebas nuevas más 148 HTTP anteriores: 202/202 aprobadas. 598 SQL intactas/no reejecutadas (último resultado 596/598). GO local acotado; cierre integral ADV-08 pendiente. Sin endpoint, esquemas, transporte, SQL remoto, IndexedDB real, commit, push o deploy. [Informe](changes/2026-12-21-fix02g4c5c2-preview.md).
+
+
+## FIX-02G.4C.5C.3 — Validación histórica independiente
+
+Módulo local para las 17 acciones C/W/E/D/P: campos, UUID compatibles PostgreSQL, versiones, cantidades, enums y límites; distingue altas/bajas/desvinculaciones. Sin mutación, defaults, normalización o ventanas temporales actuales. Fechas, contexto y precisión de unidad quedan explícitamente deferred cuando requieren evidencia SQL. Adaptador interno preparado para futuros escalares numéricos sin pérdida; transporte no implementado. 181 pruebas nuevas más las 202 anteriores: 383/383 aprobadas. 598 SQL intactas/no reejecutadas (último resultado 596/598). GO local estructural; cierre integral ADV-08 pendiente. Sin endpoint, SQL remoto, IndexedDB real, commit, push o deploy. [Informe](changes/2026-12-21-fix02g4c5c3-preview.md).
+
+
+## FIX-02G.4C.5C.3A — Auditoría adversarial independiente
+
+NO-GO para integrar el validador sin correcciones. PostgreSQL 17.11 local aislado: 65 casos de oráculo y 15 tamaños medidos. 383/383 regresiones anteriores pasan; nuevas 172: 160 pasan y 12 fallan. Cinco hallazgos: tamaño jsonb con exponentes, rango numeric de cero, presupuesto de recorrido, descriptores no enumerables y arrays dispersos; tres medios y dos bajos, sin explotación remota demostrada para los casos de objetos JS. UUID y regex contrastados sin discrepancia en los casos ensayados. Implementación inalterada por SHA256; 598 SQL previas intactas/no reejecutadas. Sin SQL remoto, transporte, endpoint, commit, push o deploy. [Informe y evidencias](changes/2026-12-21-fix02g4c5c3a-preview-audit.md).
+
+
+## FIX-02G.4C.5C.3B.1 — AUD-01/AUD-02 corregidos localmente
+
+Tamaño numérico jsonb según coeficiente/posición/escala de PostgreSQL y ceros con exponentes válidos; sin convertir valores históricos a Number ni expandir potencias arbitrarias. Payloads/hashes intactos. PostgreSQL 17.11 local: 41 casos base y 30 tamaños. Ejecutadas 555 previas (551 pasan, cuatro fallan de AUD-03/04/05) y 157 nuevas (157 pasan): total 712, 708 aprobadas/cuatro pendientes. Pruebas previas intactas por SHA256; 598 SQL intactas/no reejecutadas. GO local acotado; NO-GO de integración mientras sigan los hallazgos 3, 4 y 5. Sin SQL remoto, transporte nuevo, endpoint, commit, push o deploy. [Informe](changes/2026-12-21-fix02g4c5c3b1-preview.md).
+
+
+## FIX-02G.4C.5C.3B.2 — Seguridad estructural VAL-03/04/05
+
+Corregidos recursos, descriptores y arrays: presupuestos fijos, recorrido memoizado, corte temprano, rechazo de accesores/proxies sin trampas e índices densos sin propiedades adicionales. Sin mutación del payload; aritmética 3B.1 preservada. Documentados límites de reflexión nativa, memoria ya asignada y adaptador numérico interno de confianza. 712 previas intactas más 62 nuevas: 774/774 aprobadas. 598 SQL intactas/no reejecutadas (último resultado 596/598). GO local acotado; no declara cierre integral de ADV-08 ni endpoint/transporte. Sin SQL remoto, IndexedDB real, commit, push o deploy. [Informe](changes/2026-12-21-fix02g4c5c3b2-preview.md).
+
+
+## FIX-02G.4C.5C.3C — Auditoría final combinada: NO-GO para 5C.4
+
+774 previas intactas aprobadas; nuevas 157: 156 pasan y una falla. PostgreSQL 17.11 local aceptó 33 solicitudes de las 17 acciones/C-W-E-D-P, con hashes originales comprobados; 27 casos base y 30 tamaños adicionales. Se preservan tamaños, ceros, getters/Proxy y arrays en los casos probados, pero C3C-01 reproduce coste cuadrático en el trim auxiliar de ceros finales de un coeficiente de 100002 dígitos: supera dos segundos bajo el presupuesto lógico. VAL-03 no queda cerrado integralmente; bloquear avance a 5C.4 hasta corregir y repetir. Implementación y once pruebas previas intactas por SHA256; 598 SQL intactas/no reejecutadas. Sin SQL remoto, transporte nuevo, endpoint, commit, push o deploy. [Informe](changes/2026-12-21-fix02g4c5c3c-preview-audit.md).
+
+
+## C3C-01 — Corrección lineal: GO local para continuar 5C.4
+
+Sustituido exclusivamente el recorte regex de ceros finales por un índice inverso lineal, acotado por el límite de lexema ya existente. Sin cambios de payload, precisión, escala o hashes. 931 previas intactas más 30 nuevas: 961/961 aprobadas; el caso original se rechaza por tamaño en ~2.32 ms y ya no agota dos segundos. El bloqueo C3C-01 de la auditoría 3C queda resuelto. 598 SQL intactas/no reejecutadas (último resultado 596/598). GO para continuar el trabajo local de 5C.4, sin declarar cierre integral ADV-08 ni autorizar publicación. Sin SQL remoto, transporte nuevo, endpoint, commit, push o deploy. [Informe](changes/2026-12-21-c3c01-preview-fix.md).
+
+
+## FIX-02G.4C.5C.4 — Parser y transporte JSON sin pérdida
+
+Componentes independientes: bytes UTF-8 originales, números de marca privada sin Number, duplicados rechazados, límites previos a materializar y p_data raw sin serializador SDK. Transporte preparado solo para read_operations_reconciliation de Preview, identidad derivada de 5C.2, sin ruta ni invocación remota; respuestas lossless y errores seguros. PostgreSQL 17.11 local confirmó nueve round-trips C/W/E/D/P, diferencias de escala y bigint. 961 anteriores intactas + 134 nuevas: 1095/1095 aprobadas. 598 SQL intactas/no reejecutadas. GO local de componentes; pendientes integración raw HTTP/endpoint y cierre integral ADV-08. Sin SQL remoto, IndexedDB real, commit, push o deploy. [Informe](changes/2026-12-21-fix02g4c5c4-preview.md).
+
+
+## FIX-02G.4C.5C.5 — Endpoint local: GO para 5C.6
+
+Integrado POST /api/operations-reconciliation mediante función raw independiente: solo Preview mujwsfhkocsuuahlrssn, límites HTTP, identidad 5C.2, validación de 17 acciones y transporte lossless 5C.4. Solo read_operations_reconciliation; recibos/ámbito/actor/versiones y evidencias validados, errores seguros y can_dispatch:false. Sin RPC de escritura ni helpers Storage. 1095 anteriores intactas + 242 nuevas: **1337/1337 aprobadas** en quince suites. 598 SQL preservadas/no ejecutadas (último resultado 596 aprobadas/dos fallidas). **GO local para 5C.6; no declara cierre integral ADV-08 ni autoriza publicación.** HTTP real PostgREST/PostgreSQL reservado a 5C.6. Sin SQL remoto, UI, IndexedDB real, commit, push o deploy. Producción intocable. [Informe](changes/2026-12-21-fix02g4c5c5-preview.md).
+
+
+## FIX-02G.4C.5C.6 — HTTP real: cierre público local de ADV-08
+
+**GO para la frontera HTTP pública local; no para el protocolo SQL privilegiado ni para publicar.** PostgreSQL 17.11 + PostgREST v14.1 aislados: 349/349 comprobaciones HTTP reales, 17 acciones y C/W/E/D/P; bigint y decimales sin pérdida, UUID/fechas inválidos, 401/403/500/503, revocación, aislamiento, respuestas inválidas, errores asíncronos y límites. 1337/1337 pruebas existentes intactas. **598 SQL ejecutadas: 596 aprobadas y los mismos dos fallos privilegiados**, que no atraviesan la API; no se declara 598/598. Cero escrituras del endpoint y Storage API/helpers, sin conexiones remotas. Auth es una fixture JWT HTTP local; consultas de identidad y RPC son PostgREST/SQL reales. 41 fuentes anteriores idénticas; contenedores/redes eliminados. Sin cambios funcionales, SQL remoto, UI, IndexedDB, commit, push o deploy. [Informe y evidencias](changes/2026-12-22-fix02g4c5c6-preview.md).
+
+
+## FIX-02G.4C.6 — Auditoría final acotada: GO SQL Preview
+
+GO técnico para instalar únicamente el lector SQL en Preview mujwsfhkocsuuahlrssn, con procedimiento exacto de instalación/validación/rollback lógico y físico. Seguridad, aislamiento, recibos, ausencia de escrituras y compatibilidad conformes; 41 artefactos anteriores intactos. ADV-08 aceptado cerrado en frontera pública local; SQL conserva 596/598 sin reabrir los dos límites privilegiados. **npm test: 6569 aserciones aprobadas, pero exit 1 por auth-router.test.js vacío (271 suites pasan/una vacía falla); CI global no verde.** Se registra como higiene no bloqueante para esta instalación SQL aditiva, no como permiso para publicar; no se borra ni excluye. npm run build correcto, exit 0. Sin nuevas pruebas, cambios funcionales, SQL remoto, commit, push o deploy. [Informe](changes/2026-12-22-fix02g4c6-preview-audit.md) y [procedimiento](GEOFIELD_OPERATIONS_RECONCILIATION_PREVIEW_INSTALL_ROLLBACK.md).
+
+
+## FIX-02G.4D — Instalación aplicada exclusivamente en Supabase Preview
+
+**GO para 4E.** Proyecto verificado mujwsfhkocsuuahlrssn/pruebatugeo, ACTIVE_HEALTHY. Migración auditada aplicada como **20261222125900 / operations_reconciliation_fix02g4d_preview**, sin editar el archivo. Cuatro cuerpos/firmas/ACL/propiedades exactos; lector solo postgres/service_role, helpers privados, anon/authenticated denegados. Siete comprobaciones RPC en READ ONLY correctas; 13 hashes/conteos de tablas (249 filas), RLS/ACL y seis rutinas anteriores idénticos. Recarga de catálogo enviada. Motor remoto real 17.6; laboratorio anterior 17.11, diferencia documentada. Sin fallo material ni rollback. Sin DML de negocio, fixtures, Storage API, IndexedDB, corrección del test vacío, commit, push o deploy. API HTTP aún no publicada. [Cierre real 4D](changes/2026-12-22-fix02g4d-preview-applied.md).
+
+
+## FIX-02G.4E — Preparación de publicación Preview
+
+Eliminado solo auth-router.test.js no versionado/vacío tras verificar historial; las 38 pruebas reales del router permanecen. npm test **exit 0, 6569/6569, 271 suites**; npm run build **exit 0**. Diff revisado, sin credenciales detectadas; evidencia remota con identidades permanece local y se publica un resumen. Commits por componente y deployment origin/preview en preparación; validación autenticada pendiente de enlace de Chrome. Sin SQL adicional, IndexedDB, push a main o promoción. [Resultado 4E](changes/2026-12-22-fix02g4e-preview-release.md).

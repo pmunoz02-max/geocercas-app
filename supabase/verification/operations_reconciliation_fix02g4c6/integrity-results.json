@@ -1,0 +1,248 @@
+[
+  {
+    "path": "src/test/auth-router-boundary.fix02g4c5c1.test.js",
+    "expected": "7f15fb684189e6d21b7948196f8038a0f39b4447bd4c0894d782048694eb94ed",
+    "actual": "7f15fb684189e6d21b7948196f8038a0f39b4447bd4c0894d782048694eb94ed",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/operations-historical-json.fix02g4c5c4.test.js",
+    "expected": "30be9747c8bccf9bb28e6f300739165aa4560e3c1a406cf735ea8dcf805053a8",
+    "actual": "30be9747c8bccf9bb28e6f300739165aa4560e3c1a406cf735ea8dcf805053a8",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/operations-reconciliation-endpoint.fix02g4c5c5.test.js",
+    "expected": "11f9f299cbaf4f1614cae913fb1f4c3d83115151613aee8adc8db0c48adbbb4a",
+    "actual": "11f9f299cbaf4f1614cae913fb1f4c3d83115151613aee8adc8db0c48adbbb4a",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/operations-reconciliation-identity.fix02g4c5c2.test.js",
+    "expected": "34cbde6bf5269a034bec386b58f120a69b0d1cefe61dd0982d1f2a58083e5eab",
+    "actual": "34cbde6bf5269a034bec386b58f120a69b0d1cefe61dd0982d1f2a58083e5eab",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/operations-reconciliation-validation.fix02g4c5c3.test.js",
+    "expected": "a084b94135804ee9ec677658436db7b2d07e35a4ad2af7b9a4d20398342fd1a7",
+    "actual": "a084b94135804ee9ec677658436db7b2d07e35a4ad2af7b9a4d20398342fd1a7",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/operations-reconciliation-validation.fix02g4c5c3a.test.js",
+    "expected": "487947ee39379c78e692c4c3ce73cc4113c8817151e6659d5c690e07f607412d",
+    "actual": "487947ee39379c78e692c4c3ce73cc4113c8817151e6659d5c690e07f607412d",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/operations-reconciliation-validation.fix02g4c5c3b1.test.js",
+    "expected": "80647150f2e012c1d583ebf31de6b70c1f0d5ae6973678c7f7fffdb3d55347eb",
+    "actual": "80647150f2e012c1d583ebf31de6b70c1f0d5ae6973678c7f7fffdb3d55347eb",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/operations-reconciliation-validation.fix02g4c5c3b2.test.js",
+    "expected": "2e0cdd21b1fd2a0a302dc9607d45c5e4cf552dd520b8f48397227f51f44dd812",
+    "actual": "2e0cdd21b1fd2a0a302dc9607d45c5e4cf552dd520b8f48397227f51f44dd812",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/operations-reconciliation-validation.fix02g4c5c3c.test.js",
+    "expected": "f33d4e5f763fc5fca4ebaf5075c13c2c9f4a88ecf3fcb518564eab760936d383",
+    "actual": "f33d4e5f763fc5fca4ebaf5075c13c2c9f4a88ecf3fcb518564eab760936d383",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/operations-reconciliation-c3c01.test.js",
+    "expected": "5778d03d5fb0b272699795dd1ab8ad1f4d57115c3d9d7f121726c4e5851e29d2",
+    "actual": "5778d03d5fb0b272699795dd1ab8ad1f4d57115c3d9d7f121726c4e5851e29d2",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/operations-api.test.js",
+    "expected": "c0b680c581852ceea29df7ed42e7d933f48b3c4bef3519f3fef24c3fcec4e58f",
+    "actual": "c0b680c581852ceea29df7ed42e7d933f48b3c4bef3519f3fef24c3fcec4e58f",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/operations-execution-api.test.js",
+    "expected": "a437e1a41819785a3b0ed09aa736fc439372852a22b0bb325a4a3831bc6734bb",
+    "actual": "a437e1a41819785a3b0ed09aa736fc439372852a22b0bb325a4a3831bc6734bb",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/forms-api.test.js",
+    "expected": "10d20f8b2d5c0be1a5c4df29126b6ba9f6ebad0f8f70be0ad9a2caa99f585d37",
+    "actual": "10d20f8b2d5c0be1a5c4df29126b6ba9f6ebad0f8f70be0ad9a2caa99f585d37",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/operations-routing.test.js",
+    "expected": "8b73cf4c98b6f18b20a8b2d49143c7d2158e2be8ee3d3fe1de2d21604d22af99",
+    "actual": "8b73cf4c98b6f18b20a8b2d49143c7d2158e2be8ee3d3fe1de2d21604d22af99",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/forms-routing.test.js",
+    "expected": "29305554f6957aa7fb249dd0a939c5a0f4a0d80caa862d38caa234e63ed8eb10",
+    "actual": "29305554f6957aa7fb249dd0a939c5a0f4a0d80caa862d38caa234e63ed8eb10",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/historicalJsonFixture.js",
+    "expected": "eea8133ae6d130ea00356938090f8058c633bb57c7c722a697297c6dd6114793",
+    "actual": "eea8133ae6d130ea00356938090f8058c633bb57c7c722a697297c6dd6114793",
+    "unchanged": true
+  },
+  {
+    "path": "src/test/reconciliationEndpointFixture.js",
+    "expected": "2e338292ab48ad343056818d2e36aab4fb7c2a942f56fdac61f4ce7acb0bff5a",
+    "actual": "2e338292ab48ad343056818d2e36aab4fb7c2a942f56fdac61f4ce7acb0bff5a",
+    "unchanged": true
+  },
+  {
+    "path": "server/operations/reconciliationApi.js",
+    "expected": "a11249e1f4afb892d08dbdbd9a5f22b9ec2b78189cfdd6b4fa9ae6dab9226131",
+    "actual": "a11249e1f4afb892d08dbdbd9a5f22b9ec2b78189cfdd6b4fa9ae6dab9226131",
+    "unchanged": true
+  },
+  {
+    "path": "server/operations/reconciliationResponse.js",
+    "expected": "971da1322fdefdbe6f1b55d015252106df2ca6434a93a01f056669b4f92d5689",
+    "actual": "971da1322fdefdbe6f1b55d015252106df2ca6434a93a01f056669b4f92d5689",
+    "unchanged": true
+  },
+  {
+    "path": "server/operations/reconciliationIdentity.js",
+    "expected": "c9092d1158aa36aab03dcc8f0fd891419d865dc268be3b0aa4dee2df7cd66ded",
+    "actual": "c9092d1158aa36aab03dcc8f0fd891419d865dc268be3b0aa4dee2df7cd66ded",
+    "unchanged": true
+  },
+  {
+    "path": "server/operations/reconciliationValidation.js",
+    "expected": "31af67ea074d17ed7c8ed4ec5ec07596efbf407d67eb285d654c2e189869ecab",
+    "actual": "31af67ea074d17ed7c8ed4ec5ec07596efbf407d67eb285d654c2e189869ecab",
+    "unchanged": true
+  },
+  {
+    "path": "server/operations/historicalJson.js",
+    "expected": "230727b570946fca93894fc1c5c1c2ca0a39f100b0fc12d056d410b2aa0ad350",
+    "actual": "230727b570946fca93894fc1c5c1c2ca0a39f100b0fc12d056d410b2aa0ad350",
+    "unchanged": true
+  },
+  {
+    "path": "server/operations/reconciliationJsonTransport.js",
+    "expected": "35aeba9475d47dc05ac740201f4e9068df3ab09e4273b3b4c422b0eab0baa24a",
+    "actual": "35aeba9475d47dc05ac740201f4e9068df3ab09e4273b3b4c422b0eab0baa24a",
+    "unchanged": true
+  },
+  {
+    "path": "api/operations-reconciliation.js",
+    "expected": "106c6d9b74251f50062a0f373cbf0c951118c9254cb591dcff215c12d2e0af38",
+    "actual": "106c6d9b74251f50062a0f373cbf0c951118c9254cb591dcff215c12d2e0af38",
+    "unchanged": true
+  },
+  {
+    "path": "vercel.json",
+    "expected": "1fcd949f5e54222249eff9365485ce8ca1f914c4fd13e381b2fe17328ccdc810",
+    "actual": "1fcd949f5e54222249eff9365485ce8ca1f914c4fd13e381b2fe17328ccdc810",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/migrations/20261221053000_operations_reconciliation_fix02g4a_preview.sql",
+    "expected": "3785d8fdce114b07511bdebcf17517099af05be68ba7810cc00629124139beac",
+    "actual": "3785d8fdce114b07511bdebcf17517099af05be68ba7810cc00629124139beac",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4a/rollback.sql",
+    "expected": "31f125b6c81f91ad7c543e121353d44fb7297b153d53bfd201cebfc45793eb2f",
+    "actual": "31f125b6c81f91ad7c543e121353d44fb7297b153d53bfd201cebfc45793eb2f",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4a/run-local.py",
+    "expected": "189ec74b2718d4bcc03694eafbbeecd5264842a12985234860de3d11dc41517c",
+    "actual": "189ec74b2718d4bcc03694eafbbeecd5264842a12985234860de3d11dc41517c",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4b/run-adversarial.py",
+    "expected": "b1f46b45055c4f62e9671efe7c45656618cf09ecfff7cb96c3b15848e344e52e",
+    "actual": "b1f46b45055c4f62e9671efe7c45656618cf09ecfff7cb96c3b15848e344e52e",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4c1/run-regressions.py",
+    "expected": "9e1745bb15bd0273589e468b5319b2de21fb527ad56af44373e8dff9afed2c37",
+    "actual": "9e1745bb15bd0273589e468b5319b2de21fb527ad56af44373e8dff9afed2c37",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4c2/run-regressions.py",
+    "expected": "a82b331b5bf03a6a184a0bd2da7be8657747605a1b0f59f986b4ce166e05da38",
+    "actual": "a82b331b5bf03a6a184a0bd2da7be8657747605a1b0f59f986b4ce166e05da38",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4c3/run-adversarial-only.py",
+    "expected": "3a79dea53964de7cf701cc967f740920f3c094055e81d9deb6ac6e7b18971b7a",
+    "actual": "3a79dea53964de7cf701cc967f740920f3c094055e81d9deb6ac6e7b18971b7a",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4c3/run-regressions.py",
+    "expected": "d73c1106fd1a39a16cc1901ce88a738345532df6279de52ef8b3f4f2186d2458",
+    "actual": "d73c1106fd1a39a16cc1901ce88a738345532df6279de52ef8b3f4f2186d2458",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4c4/run-regressions.py",
+    "expected": "5d4fac98082369951d7489f936f6a71654053af83afc966b0636404fb1b6efef",
+    "actual": "5d4fac98082369951d7489f936f6a71654053af83afc966b0636404fb1b6efef",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4c5/run-prepared.py",
+    "expected": "1e437d440059c219a1580861a25179952caa29ad3b1db697e49b628bba27ba79",
+    "actual": "1e437d440059c219a1580861a25179952caa29ad3b1db697e49b628bba27ba79",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4c5/run-regressions.py",
+    "expected": "c586c7ff05cb06d4b03106df7e7806d4d025d171a5e0236da42c2d6a55175550",
+    "actual": "c586c7ff05cb06d4b03106df7e7806d4d025d171a5e0236da42c2d6a55175550",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4c5c3a/run-oracle.py",
+    "expected": "f12756ac5a2d0a80035255f3b037425e18d883e70cd409b4a228a758d2db3f9c",
+    "actual": "f12756ac5a2d0a80035255f3b037425e18d883e70cd409b4a228a758d2db3f9c",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4c5c3b1/run-oracle.py",
+    "expected": "02d664d4c0437a8ffc742587a4e84a549f94824bc49cb8f90121cc1cbaaf43fb",
+    "actual": "02d664d4c0437a8ffc742587a4e84a549f94824bc49cb8f90121cc1cbaaf43fb",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4c5c3c/run-oracle.py",
+    "expected": "02885081e581eef848a9c3b86a86eeae7da4feffedcdaba90767ff8e31e373bb",
+    "actual": "02885081e581eef848a9c3b86a86eeae7da4feffedcdaba90767ff8e31e373bb",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4c5c3c/run-resource-probe.py",
+    "expected": "f5c640cbe60063762d91801232ffa91b1a4f850d886637c4843fd3b8c5866b03",
+    "actual": "f5c640cbe60063762d91801232ffa91b1a4f850d886637c4843fd3b8c5866b03",
+    "unchanged": true
+  },
+  {
+    "path": "supabase/verification/operations_reconciliation_fix02g4c5c4/run-hash-oracle.py",
+    "expected": "88905875be4b4a91d53f155be4173b33266570d4dc27c094d18f3562594904bb",
+    "actual": "88905875be4b4a91d53f155be4173b33266570d4dc27c094d18f3562594904bb",
+    "unchanged": true
+  }
+]

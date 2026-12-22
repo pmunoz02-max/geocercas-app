@@ -1,0 +1,29 @@
+{
+  "tracked_diff": [
+    "api/auth/index.js",
+    "src/lib/operationsOffline.js",
+    "src/lib/operationsDependencies.js",
+    "src/lib/operationsReceipts.js",
+    "src/components/OperationsPanel.jsx",
+    "vercel.json"
+  ],
+  "new_functional_modules": [
+    "src/lib/operationsHistory.js",
+    "src/lib/operationsExport.js",
+    "server/operations/reconciliationApi.js",
+    "server/operations/reconciliationIdentity.js",
+    "server/operations/reconciliationValidation.js",
+    "server/operations/historicalJson.js",
+    "server/operations/reconciliationJsonTransport.js",
+    "server/operations/reconciliationResponse.js",
+    "api/operations-reconciliation.js"
+  ],
+  "sql": [
+    "supabase/migrations/20261221053000_operations_reconciliation_fix02g4a_preview.sql",
+    "supabase/verification/operations_reconciliation_fix02g4a/validate.sql",
+    "supabase/verification/operations_reconciliation_fix02g4a/rollback.sql",
+    "supabase/verification/operations_reconciliation_fix02g4c5/rollback-preflight.sql"
+  ],
+  "test_changes": "Diff y fixtures/regresiones previas revisados; no se modifican en esta auditoria.",
+  "prior_evidence": "5C.6: 1337/1337, HTTP real 349/349, SQL 596/598 con dos limites aceptados."
+}

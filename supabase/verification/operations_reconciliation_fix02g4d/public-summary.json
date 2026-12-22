@@ -1,0 +1,33 @@
+{
+  "project_id": "mujwsfhkocsuuahlrssn",
+  "postgres_version": "17.6",
+  "migration": {
+    "version": "20261222125900",
+    "name": "operations_reconciliation_fix02g4d_preview"
+  },
+  "migration_sha256": "3785d8fdce114b07511bdebcf17517099af05be68ba7810cc00629124139beac",
+  "rollback_sha256": "31f125b6c81f91ad7c543e121353d44fb7297b153d53bfd201cebfc45793eb2f",
+  "checks": {
+    "catalog_ok": true,
+    "rpc_ok": true,
+    "rows_unchanged": true,
+    "table_metadata_unchanged": true,
+    "existing_routines_unchanged": true
+  },
+  "rollback_applied": false,
+  "decision": "GO para 4E; instalacion SQL y lectura RPC verificadas; sin publicacion HTTP",
+  "auth_router_test_modified": false,
+  "commit_push_deploy": false,
+  "publication_note": "Sanitized summary; raw remote metadata, actor identities and exact probe inputs remain local and are not committed.",
+  "tables_checked": 13,
+  "business_rows_checked": 249,
+  "rpc_checks": {
+    "anon_denied": true,
+    "service_role_read": true,
+    "foreign_org_denied": true,
+    "authenticated_denied": true,
+    "foreign_actor_denied": true,
+    "runtime_owner_denied": true,
+    "private_helper_denied": true
+  }
+}

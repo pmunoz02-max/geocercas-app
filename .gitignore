@@ -71,3 +71,7 @@ coverage/
 # Support agent output
 # -----------------------------
 scripts/support-agent/output/
+# Raw Preview verification metadata remains local (contains actor identities).
+/supabase/verification/operations_reconciliation_fix02g4d/preflight-results.json
+/supabase/verification/operations_reconciliation_fix02g4d/postinstall-results.json
+/supabase/verification/operations_reconciliation_fix02g4d/executed-queries.json
