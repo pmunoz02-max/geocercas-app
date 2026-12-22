@@ -25,7 +25,7 @@ describe('Operations durable offline queue',()=>{
   expect(operationsSyncDetails({after:[pending]})).toMatchObject({state:'pending',conflict:false,pending:true});
   expect(operationsSyncDetails({after:[]})).toMatchObject({state:'complete',conflict:false,pending:false});
   expect(operationsSyncDetails({after:[],refreshed:false})).toMatchObject({state:'partial'});
-  const photo={id:'photo'},row={type:'operation',state:'photos',photos:[photo],photoErrors:{photo:{status:503,code:'retry_later'}}};
+  const photo={id:'photo'},confirmedBody=body(),row={scope,body:confirmedBody,response:operationsReceipt(confirmedBody),type:'operation',state:'photos',photos:[photo],photoErrors:{photo:{status:503,code:'retry_later'}}};
   expect(operationsSyncDetails({after:[row]})).toMatchObject({state:'pending',conflict:false,pending:true});
   expect(operationsSyncDetails({after:[{...row,photoErrors:{photo:{code:'retry_later'}}}]})).toMatchObject({state:'pending',conflict:false,pending:true});
   expect(operationsSyncDetails({after:[{...row,photoErrors:{photo:{status:409,code:'operation_conflict'}}}]})).toMatchObject({state:'conflict',conflict:true,pending:false});

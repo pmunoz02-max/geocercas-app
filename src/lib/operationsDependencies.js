@@ -1,3 +1,4 @@
+import {operationRecordReceiptValid} from './operationsReceipts';
 const knownActions=new Set(['configure','create_unit','save_order','set_participant','publish','cancel','archive','save_crew','set_crew_member','bind_participant_crew','start','pause','resume','finish','record_progress','review_progress','attach_photo']);
 const sessionTransitions=new Set(['pause','resume','finish']);
 const orderActions=new Set(['save_order','set_participant','publish','cancel','archive']);
@@ -112,7 +113,7 @@ function participantOrder(row,data,context){
  if(stored)return stored;
  if(mapped)return mapped;
  const response=object(row.response),responseOrder=id(response.order_id),responseData=object(response.data),rowOperation=operationId(row,object(row.body)),rowOrg=id(object(row.body).org_id)||scopeParts(target).org;
- if(responseOrder&&(!id(response.operation_id)||!rowOperation||response.operation_id===rowOperation)&&(!id(responseData.participant_id)||responseData.participant_id===participant)&&(!id(response.org_id)||response.org_id===rowOrg)&&(!id(response.scope)||response.scope===target))return responseOrder;
+ if(operationRecordReceiptValid(row)&&responseOrder&&(!id(response.operation_id)||!rowOperation||response.operation_id===rowOperation)&&(!id(responseData.participant_id)||responseData.participant_id===participant)&&(!id(response.org_id)||response.org_id===rowOrg)&&(!id(response.scope)||response.scope===target))return responseOrder;
  return contextOrderId(row,context);
 }
 
@@ -257,8 +258,8 @@ export function operationQueueBlocker(rows,candidate,context={}){
  const resolved={...validatedDependencyContext(ctx,candidateIdentity.scope),participantOrders},historicalContext={...resolved,orderId:null},left=classifyOperationDependencies(candidate,resolved);
  for(const row of Array.isArray(rows)?rows:[]){
   if(row.type&&row.type!=='operation')continue;
-  if(row.state==='photos'||row.response)continue;
-  if(!['pending','conflict','denied'].includes(row.state))continue;
+  if(operationRecordReceiptValid(row))continue;
+  if(!['pending','photos','conflict','denied'].includes(row.state))continue;
   const right=classifyOperationDependencies(row,historicalContext);
   if(!sameScope(left,right))continue;
   if(left.operationId&&left.operationId===operationId(row,object(row.body)))continue;
@@ -272,4 +273,13 @@ export function operationQueueBlocker(rows,candidate,context={}){
   }
  }
  return null;
+}
+
+/** Required existence/version edges, excluding serialization on names or equal versions. */
+export function operationRequiresProducer(left,right){
+ if(!sameScope(left,right)||left.operationId&&left.operationId===right.operationId)return false;
+ const required=unique([...left.dependsOn,...left.chains.filter(item=>['order','session','crew','progress','participant'].includes(item.type))]);
+ if(intersects(required,right.creates))return true;
+ if(right.action==='set_participant'&&intersects(left.dependsOn,right.writes.filter(item=>item.type==='participant')))return true;
+ return left.version!==null&&right.version!==null&&left.version>right.version&&intersects(left.chains,right.chains);
 }

@@ -112,7 +112,9 @@ describe('Operations dependency classification',()=>{
   expect(classifyOperation(binding,{participantOrders:{participant:'order'}})).toMatchObject({chain:ref('participant','participant'),orderId:null,unresolved:['order']});
   expect(classifyOperation({...binding,orderId:'row-order'},{orderId:'context-order'}).orderId).toBe('row-order');
   expect(classifyOperation({...binding,body:body('bind_participant_crew',{id:'participant',work_order_id:'body-order'})},{orderId:'context-order'}).orderId).toBe('body-order');
-  expect(classifyOperation({...binding,response:{order_id:'response-order'}}).orderId).toBe('response-order');
+  expect(classifyOperation({...binding,response:{order_id:'response-order'}}).orderId).toBeNull();
+  const receipt={ok:true,operation_id:binding.body.operation_id,order_id:'response-order',order_version:4,data:{participant_id:'participant',membership_id:'membership',crew_name_snapshot:'Crew',org_id:binding.body.org_id}};
+  expect(classifyOperation({...binding,response:receipt}).orderId).toBe('response-order');
  });
 
  it('orders starts, transitions and declarations by session version, not by progress or order ID',()=>{

@@ -111,3 +111,33 @@ export function operationsReceiptValid(body,response,context={}){
  const failed=error=>{if(['invalid_response','photo_verification_unavailable'].includes(error?.code))return false;throw error;};
  try{const result=validateOperationsReceipt(body,response,context);return result&&typeof result.then==='function'?result.then(()=>true,failed):true;}catch(error){return failed(error);}
 }
+
+/** Resolve only persisted identity claims; never change the historical body. */
+function recordReceiptInput(row,response){
+ requireValue(object(row)&&object(row.body));
+ const body=row.body,claims={org:[],user:[],operation:[]};
+ const add=(kind,value)=>{if(value!==undefined&&value!==null){requireValue(text(value));claims[kind].push(value);}};
+ const scope=value=>{if(value===undefined||value===null)return;requireValue(text(value));const parts=value.split(':');requireValue(parts.length===2&&parts.every(text));add('org',parts[0]);add('user',parts[1]);};
+ scope(row.scope);
+ const key=typeof row.key==='string'?/^([^:]+):([^:]+):(op|legacy):(.+)$/.exec(row.key):null;
+ if(key){scope(key[1]+':'+key[2]);if(key[3]==='op'||/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(key[4]))add('operation',key[4]);}
+ for(const value of [body.org_id,row.orgId,row.org_id])add('org',value);
+ for(const value of [body.user_id,body.actor_id,row.userId,row.user_id,row.actorId,row.actor_id])add('user',value);
+ for(const value of [body.operation_id,row.operation_id])add('operation',value);
+ for(const values of Object.values(claims))requireValue(values.length>0&&values.every(value=>value===values[0]));
+ const [org,user,operation]=[claims.org[0],claims.user[0],claims.operation[0]];
+ requireValue(object(response));
+ if(response.scope!==undefined)requireValue(response.scope===org+':'+user);
+ if(response.org_id!==undefined)requireValue(response.org_id===org);
+ if(response.actor_id!==undefined)requireValue(response.actor_id===user);
+ return {body:{...body,org_id:org,operation_id:operation},context:{userId:user,orderId:row.orderId||body.data?.work_order_id}};
+}
+export function validateOperationRecordReceipt(row,response=row?.response){
+ const input=recordReceiptInput(row,response);
+ return validateOperationsReceipt(input.body,response,input.context);
+}
+/** Synchronous queue decisions must never interpret a photo-verification Promise as true. */
+export function operationRecordReceiptValid(row,response=row?.response){
+ if(row?.body?.action==='attach_photo')return false;
+ try{return validateOperationRecordReceipt(row,response)===response;}catch(error){if(error?.code==='invalid_response')return false;throw error;}
+}

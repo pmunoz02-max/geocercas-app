@@ -1,6 +1,10 @@
+import {serializeOperationExport} from './operationsExport';
+export {readOperationExport} from './operationsExport';
 // Durable, identity-scoped Operations drafts. Acknowledgment and projection commit together.
 import {classifyOperationDependencies,operationDependsOn,operationQueueBlocker,participantOrdersForScope,validatedDependencyContext} from './operationsDependencies';
-import {operationsReceiptValid,validateOperationsReceipt} from './operationsReceipts';
+import {operationRecordReceiptValid,validateOperationRecordReceipt,validateOperationsReceipt} from './operationsReceipts';
+import {normalizeHistoricalOperation,archivedPrerequisiteBlocker,localArchiveOptions,appendLocalArchiveDecision} from './operationsHistory';
+export {normalizeHistoricalOperation} from './operationsHistory';
 export {classifyOperation,classifyOperationDependencies,operationDependencyKey,operationDependsOn,operationQueueBlocker} from './operationsDependencies';
 export const OPERATIONS_DB='geofield-operations-v1';
 const NAME=OPERATIONS_DB;
@@ -168,6 +172,19 @@ function confirmedVersion(rows,row,context){
  }
  return null;
 }
+// Reuse identity/version-checked server projections; UI selection is never evidence.
+function historicalPrerequisiteBlocker(rows,row,scope,context={}){
+ const fact=confirmedVersion(rows,row,context);
+ const history=fact?rows.filter(prior=>{
+  if(prior.type!=='archive')return true;
+  const n=normalizeHistoricalOperation(prior),c=n.classification;
+  if(n.status!=='normalized'||n.scope!==scope)return true;
+  const produced=c.creates.some(item=>item.type===fact.resource&&item.id===fact.id);
+  const updated=c.writes.some(item=>item.type===fact.resource&&item.id===fact.id)&&c.version!==null;
+  return !((produced&&fact.version>=1)||(updated&&fact.version>=c.version+1));
+ }):rows;
+ return archivedPrerequisiteBlocker(history,row,scope);
+}
 function confirmedVersionBlocker(rows,row,context){
  const confirmed=confirmedVersion(rows,row,context);
  if(!confirmed)return null;
@@ -228,7 +245,7 @@ function writeOperation(scope,body,photos,orderId,context,check){
       const stored=all.result.find(item=>item.scope===scope&&item.body?.operation_id===body.operation_id&&['operation','archive'].includes(item.type));
       if(stored&&finish(existingOperation(stored,row,photos)))return;
       const rows=all.result.filter(item=>item.scope===scope&&item.type==='operation');
-      const blocker=check?(confirmedVersionBlocker(all.result,row,context)||operationQueueBlocker(rows,row,dependencyContext(rows,context,scope))):null;
+      const blocker=check?(confirmedVersionBlocker(all.result,row,context)||historicalPrerequisiteBlocker(all.result,row,scope,context)||operationQueueBlocker(rows,row,dependencyContext(rows,context,scope))):null;
       if(blocker){done({queued:false,blocker});return;}
       s.add(row);done({queued:true,row,existing:false});
      }catch(error){fail(error);}
@@ -251,9 +268,9 @@ export async function markOperation(row,state,error,status){return tx('readwrite
 const receiptContext=row=>({orderId:row.orderId,userId:row.scope?.split(':')[1]});
 const operationSnapshot=row=>tx('readonly',(s,done)=>{const request=s.get(row.key);request.onsuccess=()=>done(request.result?.revision===row.revision&&request.result.type==='operation'&&request.result.scope===row.scope?request.result:null);});
 export async function acknowledgeOperation(row,response){
- if(row.body?.action==='attach_photo'){const current=await operationSnapshot(row);if(!current)return;await validateOperationsReceipt(current.body,response,receiptContext(current));}
+ if(row.body?.action==='attach_photo'){const current=await operationSnapshot(row);if(!current)return;await validateOperationRecordReceipt(current,response);}
  return tx('readwrite',(s,done,fail)=>{const r=s.get(row.key);r.onsuccess=()=>{if(r.result?.revision!==row.revision||r.result?.type!=='operation'||r.result.scope!==row.scope)return;
- if(row.body?.action!=='attach_photo'){try{validateOperationsReceipt(row.body,response,receiptContext(row));}catch(error){fail(error);return;}}
+ if(row.body?.action!=='attach_photo'){try{validateOperationRecordReceipt(r.result,response);}catch(error){fail(error);return;}}
  // Photos remain durable until every separate attachment is acknowledged.
  if(r.result.photos?.length||r.result.archivedPhotos?.length)s.put({...r.result,state:'photos',response});else s.delete(row.key);
  if(['start','pause','resume','finish','record_progress'].includes(row.body.action))storeConfirmedSession(s,row.scope,response.session);
@@ -267,9 +284,21 @@ export async function acknowledgePhoto(row,id,response){
  await validateOperationsReceipt(attachmentBody(current,photo),response,receiptContext(current));
  return tx('readwrite',s=>{const r=s.get(row.key);r.onsuccess=()=>{if(r.result?.revision!==row.revision||r.result?.type!=='operation'||r.result.scope!==row.scope||!r.result.photos?.some(photo=>photo.id===id))return;const photos=(r.result.photos||[]).filter(x=>x.id!==id),photoErrors={...r.result.photoErrors};if(!r.result.archivedPhotos?.some(photo=>photo.id===id))delete photoErrors[id];if(photos.length||r.result.archivedPhotos?.length||!parentAcknowledged(r.result))s.put({...r.result,photos,photoErrors});else s.delete(row.key);};});
 }
-export async function exportOperation(row){const photoErrors={...row.photoErrors};for(const photo of operationPhotoEvidence(row))if(photo.error)photoErrors[photo.id]=photo.error;return JSON.stringify({scope:row.scope,body:row.body,photos:row.photos,state:row.state,error:row.error,photoErrors,archivedPhotos:row.archivedPhotos||[],response:row.response},null,2);}
+export async function exportOperation(row,expectedScope){
+ if(expectedScope!==undefined&&(typeof expectedScope!=='string'||!expectedScope))throw Error('identity_required');
+ const selected=normalizeHistoricalOperation(row),scope=expectedScope||selected.scope;
+ if(!scope||!selected.identityValid||selected.scope!==scope)throw Error('identity_changed');
+ const persisted=typeof row.key==='string'?await tx('readonly',(s,done)=>{const r=s.get(row.key);r.onsuccess=()=>done(r.result);}):null;
+ // The one-argument legacy API can export detached evidence, explicitly labelled.
+ // Interactive callers supply scope and require a current persisted record.
+ if(!persisted&&expectedScope)throw Error('operation_not_found');
+ const snapshot=persisted||structuredClone(row),current=normalizeHistoricalOperation(snapshot);
+ if(!current.identityValid||current.scope!==scope||selected.operationId&&current.operationId!==selected.operationId)throw Error('identity_changed');
+ return serializeOperationExport(snapshot,{source:persisted?'persisted':'detached_legacy'});
+}
+
 const permanentOperationError=error=>[400,403,404,409,422].includes(error?.status);
-const parentAcknowledged=row=>row.body?.action!=='attach_photo'&&!!row.response&&operationsReceiptValid(row.body,row.response,receiptContext(row));
+const parentAcknowledged=row=>operationRecordReceiptValid(row);
 export function operationsSyncErrors(failure){
  if(!failure)return [];
  return Array.isArray(failure.errors)&&failure.errors.length?failure.errors.filter(Boolean):[failure];
@@ -280,12 +309,12 @@ export function operationsSyncConflict(rows=[]){
  return Array.isArray(rows)&&rows.some(row=>row?.type==='operation'&&(['conflict','denied'].includes(row.state)||Object.entries(row.photoErrors||{}).some(([id,error])=>!row.archivedPhotos?.some(photo=>photo.id===id)&&photoSyncConflict(error))));
 }
 export function operationsSyncPending(rows=[]){
- return Array.isArray(rows)&&rows.some(row=>row?.type==='operation'&&(row.state==='pending'||row.state==='photos'&&(!Array.isArray(row.photos)||row.photos.some(photo=>!photoSyncConflict(row.photoErrors?.[photo.id])&&!row.archivedPhotos?.some(item=>item.id===photo.id)))));
+ return Array.isArray(rows)&&rows.some(row=>row?.type==='operation'&&(row.state==='pending'||row.state==='photos'&&(!parentAcknowledged(row)||!Array.isArray(row.photos)||row.photos.some(photo=>!photoSyncConflict(row.photoErrors?.[photo.id])&&!row.archivedPhotos?.some(item=>item.id===photo.id)))));
 }
 export function operationsSyncDetails({before=[],after=[],refreshed=true,failure=null}={}){
  const errors=operationsSyncErrors(failure),permanent=errors.some(permanentOperationError),transient=errors.some(error=>!permanentOperationError(error)),rows=Array.isArray(after)?after.filter(row=>row?.type==='operation'):[];
  const conflict=operationsSyncConflict(rows)||permanent,pending=operationsSyncPending(rows)||transient;
- const changed=Array.isArray(before)&&before.some(old=>{if(old?.type!=='operation')return false;const row=rows.find(item=>item.key===old.key);return !row||(old.state==='pending'&&row.state==='photos')||(old.photos?.length||0)>(row.photos?.length||0);});
+ const changed=Array.isArray(before)&&before.some(old=>{if(old?.type!=='operation')return false;const row=rows.find(item=>item.key===old.key);return !row||(old.state==='pending'&&row.state==='photos'&&parentAcknowledged(row))||(old.photos?.length||0)>(row.photos?.length||0);});
  const state=conflict?(pending||changed||transient?'partial':'conflict'):pending?(!refreshed&&!failure?'partial':'pending'):failure||!refreshed?'partial':'complete';
  return {state,conflict,pending,changed,permanent,transient,errors};
 }
@@ -316,35 +345,36 @@ export function operationPhotoEvidence(row){
  return [...archived,...active.filter(photo=>!archived.some(item=>item.id===photo.id)).map(photo=>{const error=operationPhotoFailure(row,photo);return {...photo,status:row.type==='archive'?'archived':error?'rejected':'pending',error};})];
 }
 async function markPhotoFailure(row,photo,error){return tx('readwrite',s=>{const r=s.get(row.key);r.onsuccess=()=>{if(r.result?.revision!==row.revision||r.result?.type!=='operation'||r.result.scope!==row.scope||!r.result.photos?.some(item=>item.id===photo.id))return;const photoErrors={...r.result.photoErrors,[photo.id]:{status:error.status,code:error.code||null,message:error.message||null,failed_at:new Date().toISOString()}};s.put({...r.result,photoErrors});};});}
-export async function archiveRejectedOperationPhoto(scope,operation,photoId){
+export async function archiveRejectedOperationPhoto(scope,operation,photoId,options={}){
  if(typeof scope!=='string'||!scope)throw Error('identity_required');
  if(typeof operation!=='string'||!operation.trim()||typeof photoId!=='string'||!photoId.trim())throw Error('photo_required');
- return tx('readwrite',(s,done)=>{
-  const matches=row=>row?.scope===scope&&row.body?.operation_id===operation&&(!scope.includes(':')||!row.body?.org_id||row.body.org_id===scope.split(':')[0]);
-  const matchesPhoto=photo=>photo?.id===photoId||photo?.operation_id===photoId;
-  const archive=row=>{
-   if(!row||!matches(row))return false;
-   const already=(row.archivedPhotos||[]).find(matchesPhoto);
-   if(already){done(row);return true;}
-   if(row.body?.action==='attach_photo'&&(row.body.data?.id===photoId||row.body.operation_id===photoId)){
-    const evidence={id:row.body.data.id,operation_id:row.body.operation_id,photo:row.body.data.photo},error=operationPhotoFailure(row,evidence);
-    if(row.type==='archive'&&(error||row.error)){done(row);return true;}
-    if(row.type!=='operation'||!error)return false;
-    const archived={...row,type:'archive',state:'archived',previous_revision:row.revision,revision:crypto.randomUUID(),archived_at:new Date().toISOString(),photoErrors:{...row.photoErrors,[evidence.id]:error}};
-    s.put(archived);done(archived);return true;
+ const intent=localArchiveOptions({reason:'rejected_photo_local_archive',...options});
+ return tx('readwrite',(s,done,fail)=>{
+  const request=s.getAll();request.onsuccess=()=>{try{
+   const candidates=request.result.map(row=>({row,n:normalizeHistoricalOperation(row)})).filter(({n})=>n.claims.scopes.includes(scope)&&n.claims.operationIds.includes(operation));
+   if(candidates.length!==1){done(null);return;}
+   const {row,n}=candidates[0];if(!n.canArchive||n.scope!==scope||n.operationId!==operation){done(null);return;}
+   const matches=photo=>photo?.id===photoId||photo?.operation_id===photoId;
+   if((row.archivedPhotos||[]).some(matches)){done(row);return;}
+   const direct=row.body?.action==='attach_photo'&&(row.body.data?.id===photoId||row.body.operation_id===photoId);
+   if(direct&&row.type==='archive'){done(row);return;}
+   const photo=direct?{id:row.body.data.id,operation_id:row.body.operation_id,photo:row.body.data.photo}:(row.photos||[]).find(matches);
+   const error=operationPhotoFailure(row,photo);if(!photo||!error){done(null);return;}
+   if(Object.hasOwn(intent,'expectedRevision')&&intent.expectedRevision!==row.revision){done(null);return;}
+   const id=intent.decisionId||crypto.randomUUID();
+   if(request.result.some(item=>Array.isArray(item.localHistory?.decisions)&&item.localHistory.decisions.some(d=>d.id===id))){done(null);return;}
+   const at=new Date().toISOString();let next;
+   if(direct)next={...row,type:'archive',state:'archived',...(Object.hasOwn(row,'revision')?{previous_revision:row.revision}:{}),revision:crypto.randomUUID(),archived_at:at,photoErrors:{...row.photoErrors,[photo.id]:error}};
+   else{
+    next={...row,photos:row.photos.filter(item=>item.id!==photo.id),archivedPhotos:[...(row.archivedPhotos||[]),{...photo,error,archived_at:at}],photoErrors:{...row.photoErrors,[photo.id]:error}};
+    if(['conflict','denied'].includes(row.state)&&parentAcknowledged(row))next.state='photos';
    }
-   if(!['operation','archive'].includes(row.type))return false;
-   const photo=(row.photos||[]).find(matchesPhoto),error=operationPhotoFailure(row,photo);
-   if(!photo||!error)return false;
-   const archivedAt=new Date().toISOString(),archived={...photo,error,archived_at:archivedAt};
-   const next={...row,photos:row.photos.filter(item=>item.id!==photo.id),archivedPhotos:[...(row.archivedPhotos||[]),archived],photoErrors:{...row.photoErrors,[photo.id]:error}};
-   if(['conflict','denied'].includes(row.state)&&parentAcknowledged(row))next.state='photos';
-   s.put(next);done(next);return true;
-  };
-  const direct=s.get(scope+':op:'+operation);
-  direct.onsuccess=()=>{if(archive(direct.result))return;if(matches(direct.result)){done(null);return;}const cursor=s.openCursor();cursor.onsuccess=()=>{const item=cursor.result;if(!item){done(null);return;}if(archive(item.value))return;item.continue();};};
+   const archived=appendLocalArchiveDecision(row,next,{scope,id,at,reason:intent.reason,kind:'archive_photo',photoId:photo.id});
+   s.put(archived);done(archived);
+  }catch(error){fail(error);}};
  });
 }
+
 function operationOrder(a,b){
  const at=Number.isFinite(a.created)?a.created:0,bt=Number.isFinite(b.created)?b.created:0;
  return at-bt||String(a.key||a.body?.operation_id||'').localeCompare(String(b.key||b.body?.operation_id||''));
@@ -376,6 +406,9 @@ export async function flushOperations(scope,api,isCurrent=()=>true,context={}){
     if(attempted.has(row.key)||!eligible(row))continue;
     attempted.add(row.key);advanced=true;
     const persisted=await operationSnapshot(row);if(!persisted)continue;
+    // Re-read archive evidence immediately before dispatch, including changes in another tab.
+    const history=await tx('readonly',(s,done)=>{const r=s.getAll();r.onsuccess=()=>done(r.result);});
+    if(historicalPrerequisiteBlocker(history,persisted,scope,dependencies))continue;
     const quarantined=['conflict','denied'].includes(persisted.state),legacyPhotoFailure=quarantined&&parentAcknowledged(persisted);
     if(quarantined&&!legacyPhotoFailure)continue;
     let current={...persisted,photos:Array.isArray(persisted.photos)?persisted.photos:[]};
@@ -414,7 +447,7 @@ export async function flushOperations(scope,api,isCurrent=()=>true,context={}){
 }
 export function projectOperationsSession(confirmed,rows,user,order){
  let value=confirmed?{...confirmed}:null;
- for(const row of rows.filter(x=>x.state!=='photos'&&x.body.data.work_order_id===order)){
+ for(const row of rows.filter(x=>x.type==='operation'&&!parentAcknowledged(x)&&x.body.data.work_order_id===order)){
   const {action,data}=row.body;
   if(action==='start'&&!value)value={id:data.id,actor_id:user,work_order_id:order,version:1,state:'active',device_pending:true};
   else if(value&&data.expected_version===value.version&&(data.session_id===value.id||data.id===value.id)){
@@ -424,15 +457,30 @@ export function projectOperationsSession(confirmed,rows,user,order){
  }
  return value;
 }
-// Archive only the exact operation UUID; a new revision fences in-flight acknowledgments without deleting evidence.
-export async function archiveOperationsOrder(scope,operationOrOrder,legacyOperation){
- const operation=legacyOperation===undefined?operationOrOrder:legacyOperation;
+// Archive only one unambiguous persisted UUID/scope, including recoverable legacy keys.
+// The normalized view is never written into the original body or identity fields.
+export async function archiveOperationsOrder(scope,operationOrOrder,legacyOperation,options={}){
+ const suppliedOptions=legacyOperation&&typeof legacyOperation==='object'?legacyOperation:options;
+ const intent=localArchiveOptions(suppliedOptions);
+ const operation=legacyOperation===undefined||typeof legacyOperation==='object'?operationOrOrder:legacyOperation;
  if(typeof scope!=='string'||!scope)throw Error('identity_required');
  if(typeof operation!=='string'||!operation.trim())throw Error('operation_required');
- return tx('readwrite',(s,done)=>{
-  const matches=row=>row?.scope===scope&&row.body?.operation_id===operation&&(!scope.includes(':')||!row.body?.org_id||row.body.org_id===scope.split(':')[0]);
-  const archive=row=>{if(!row||!matches(row))return false;if(row.type==='archive'){done(row);return true;}if(row.type!=='operation')return false;const archived={...row,type:'archive',state:'archived',previous_revision:row.revision,revision:crypto.randomUUID(),archived_at:new Date().toISOString()};s.put(archived);done(archived);return true;};
-  const direct=s.get(scope+':op:'+operation);
-  direct.onsuccess=()=>{if(archive(direct.result))return;const cursor=s.openCursor();cursor.onsuccess=()=>{const item=cursor.result;if(!item){done(null);return;}if(archive(item.value))return;item.continue();};};
+ return tx('readwrite',(s,done,fail)=>{
+  const request=s.getAll();
+  request.onsuccess=()=>{try{
+   const candidates=request.result.map(row=>({row,normalized:normalizeHistoricalOperation(row)}))
+    .filter(({normalized})=>normalized.claims.scopes.includes(scope)&&normalized.claims.operationIds.includes(operation));
+   // Duplicate aliases or contradictory claims are quarantined; do not pick the first row.
+   if(candidates.length!==1){done(null);return;}
+   const {row,normalized}=candidates[0];
+   if(!normalized.canArchive||normalized.scope!==scope||normalized.operationId!==operation){done(null);return;}
+   if(row.type==='archive'){done(row);return;}
+   if(Object.hasOwn(intent,'expectedRevision')&&intent.expectedRevision!==row.revision){done(null);return;}
+   const id=intent.decisionId||crypto.randomUUID();
+   if(request.result.some(item=>Array.isArray(item.localHistory?.decisions)&&item.localHistory.decisions.some(d=>d.id===id))){done(null);return;}
+   const at=new Date().toISOString(),next={...row,type:'archive',state:'archived',...(Object.hasOwn(row,'revision')?{previous_revision:row.revision}:{}),revision:crypto.randomUUID(),archived_at:at};
+   const archived=appendLocalArchiveDecision(row,next,{scope,id,at,reason:intent.reason});
+   s.put(archived);done(archived);
+  }catch(error){fail(error);}};
  });
 }

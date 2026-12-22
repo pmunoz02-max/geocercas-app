@@ -342,7 +342,7 @@ describe('flushOperations conflict isolation regressions',()=>{
   expectPreserved(find(all,assign),assignRow);expectPreserved(find(all,publish),publishRow);
  });
 
- it('releases a dependent after explicit parent archive without archiving it or losing its UUID',async()=>{
+ it('retains an unconfirmed prerequisite after parent archive without changing the dependent UUID',async()=>{
   const parent=order(100,31,otherUnit),dependent=operation(101,'publish',{id:parent.data.id,expected_version:1}),independent=operation(102,'save_crew',{id:crewB,expected_version:0,name:'Independent',active:true});
   const parentRow=await queueOperation(scope,parent),dependentRow=await queueOperation(scope,dependent);await queueOperation(scope,independent);
   await markOperation(parentRow,'conflict','request_failed');
@@ -350,12 +350,12 @@ describe('flushOperations conflict isolation regressions',()=>{
   expect(sentIds(first)).toEqual([independent.operation_id]);expect((await records(scope)).find(r=>r.body?.operation_id===dependent.operation_id).type).toBe('operation');
   await archiveOperationsOrder(scope,parent.operation_id);
   const second=vi.fn(async body=>{if(body.operation_id===dependent.operation_id)throw Object.assign(Error('not_found'),{status:404,code:'not_found'});return acknowledged(body);});
-  await flushStatus(second,404);
-  expect(sentIds(second)).toEqual([dependent.operation_id]);
+  await flushOperations(scope,second);
+  expect(sentIds(second)).toEqual([]);
   const all=await records(scope);
   expect(all.find(r=>r.body?.operation_id===parent.operation_id)).toMatchObject({type:'archive',state:'archived',body:parent});
   expectPreserved(all.find(r=>r.body?.operation_id===dependent.operation_id),dependentRow);
-  expect(all.find(r=>r.body?.operation_id===dependent.operation_id)).toMatchObject({type:'operation',state:'denied',error:'not_found'});
+  expect(all.find(r=>r.body?.operation_id===dependent.operation_id)).toEqual(dependentRow);
  });
 
  it('keeps rejected historical photos isolated while versions and independent entities continue',async()=>{
