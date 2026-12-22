@@ -1,5 +1,4 @@
-import {types as nodeTypes} from 'node:util';
-import {TextDecoder} from 'node:util';
+import {nodeTypes,TextDecoder,Buffer} from './reconciliationPlatform.js';
 
 export const HISTORICAL_JSON_LIMITS=Object.freeze({bytes:262144,depth:64,nodes:65536,numberUnits:200000});
 const documents=new WeakMap(),numbers=new WeakMap(),failures=new WeakMap();

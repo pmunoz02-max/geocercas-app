@@ -33,6 +33,8 @@ Nueva suite operations-reconciliation-vercel.fix02g4e1.test.js: **14 regresiones
 - git diff --check: correcto.
 - Las 598 comprobaciones SQL y sus resultados anteriores no cambian; no se ejecuta SQL adicional. No se vuelve a afirmar 598/598.
 
-## PublicaciÃ³n y POST real
+## Publicacion y POST real - cierre documentado
 
-Pendiente registrar commit, Ready y POST real posterior. El GO final depende de alcanzar la frontera Auth y obtener respuesta autenticada vÃ¡lida, sin operaciones de escritura ni Storage.
+Correccion 7e98e50dd6d3cba82a0d57c379f03f07fecbad7d publicada solo en preview. Vercel Ready: dpl_8PijxvmTm2RzwYePW8ZjkLmsV5su, target preview y SHA exacto. Sesion administrativa real: POST 200/not_found_as_of/can_dispatch:false, sin recibo inventado; token ausente/invalido 401, organizacion ajena 403, UUID invalido y clave duplicada 400. Cantidad raw 90071992547409.123456 aceptada; 90071992547409.1234567 rechazada sin redondeo. GO acotado para 4E.1, no cierre integral 4E ni comprobacion de un recibo historico confirmado. Evidencia original: supabase/verification/operations_reconciliation_fix02g4e1/results.json.
+
+Esta seccion sustituye un parrafo pendiente que no se habia actualizado por discrepancia de codificacion del texto en el script de cierre. No representa una nueva prueba remota. No hubo SQL adicional, escritura de Operations/Storage, cambio de IndexedDB, main ni Produccion.

@@ -1,4 +1,4 @@
-import {types as nodeTypes} from 'node:util';
+import {nodeTypes,Buffer} from './reconciliationPlatform.js';
 
 // Historical structural validation only. No database, clock, normalization or transport.
 const own = (o,k) => Object.hasOwn(o,k);

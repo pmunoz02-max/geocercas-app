@@ -413,3 +413,13 @@ Causa reproducida: el guard req.body disparaba el getter JSON.parse de Vercel an
 ### FIX-02G.4E.1 — GO del transporte verificado en Preview
 
 7e98e50d publicado exclusivamente en preview; Vercel Ready y SHA exacto, deployment dpl_8PijxvmTm2RzwYePW8ZjkLmsV5su. POST con sesión real: HTTP 200/not_found_as_of/can_dispatch:false, sin recibo inventado. Sin token/inválido 401, organización ajena 403, UUID/claves duplicadas 400. Cantidad raw de seis decimales aceptada y siete rechazada sin redondeo. 1241/1241 pruebas afectadas y build exit 0. GO acotado para 4E.1; no declara validado un recibo histórico remoto ni cierre integral 4E. Sin SQL, Storage, escrituras, IndexedDB o Producción. [Evidencias](changes/2026-12-22-fix02g4e1-preview-raw-body.md).
+
+
+## FIX-02G.5A - Cliente de lectura separado de la cola
+
+Cliente explicito .reconcileHistorical(key, historicalJson), solo Preview y sesion web autenticada. Requiere payload raw original cotejado con registro persistido; legacy ambiguo o escala no verificable queda inconcluso sin enviar. Reutiliza parser/validador auditados sin serializar a Number; separa confirmed/absent/discrepant/inconclusive, todos readOnly y canDispatch:false. Relee solo mediante transacciones readonly y descarta resultados obsoletos; no confirma, reenvia, archiva, elimina ni altera fotos/estados. Sin UI/Android, SQL o Produccion. Pruebas/publicacion en curso. [Informe](changes/2026-12-22-fix02g5a-preview-client.md).
+
+
+### FIX-02G.5A - verificaciones locales aprobadas
+
+1817/1817 pruebas Operations/router en 36 suites, exit 0; suite cliente definitiva 71/71 tras integrar isCurrent (conjuntos solapados, no sumar). Build exit 0; cliente presente en bundle sin dependencias Node externalizadas o credenciales de servicio. GO local acotado; push solo preview y Ready pendientes de registrar. No se ejecuta reconciliacion automatica ni se modifica IndexedDB. [Resultado](changes/2026-12-22-fix02g5a-preview-client.md).

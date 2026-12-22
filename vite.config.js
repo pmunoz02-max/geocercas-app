@@ -30,7 +30,7 @@ function shiftCaptureOfflineAssets(){return {name:'shift-capture-offline-assets'
  if(!entry)throw Error('shift_capture_offline_entry_missing');const names=new Set();function visit(file){if(names.has(file))return;const item=bundle[file];if(!item||item.type!=='chunk')throw Error('shift_capture_offline_chunk_missing');names.add(file);for(const css of item.viteMetadata?.importedCss||[])names.add(css);for(const imported of item.imports)visit(imported);}visit(entry.fileName);
  this.emitFile({type:'asset',fileName:'shift-captures-offline-assets.json',source:JSON.stringify({protocol:'shift-capture-assets-1',assets:[...names].sort().map(n=>'/'+n)})});
  }};}
-export default defineConfig(() => {
+export default defineConfig(({mode}) => {
   const DEBUG_BUILD = process.env.VITE_DEBUG_BUILD === "1";
   const isPreview = process.env.VERCEL_ENV === "preview";
 
@@ -44,10 +44,13 @@ export default defineConfig(() => {
     plugins: [react(), incidentOfflineAssets(), shiftCaptureOfflineAssets(), ...(isPreview ? [previewResources()] : [])],
 
     resolve: {
-      alias: {
-        "@": path.resolve(__dirname, "./src"),
-        process: "process/browser",
-      },
+      alias: [
+        {find:"@",replacement:path.resolve(__dirname,"./src")},
+        {find:"process",replacement:"process/browser"},
+        // Only this protocol platform seam changes in browser builds. Node SQL/
+        // HTTP tests keep the real util.types.isProxy and Buffer capabilities.
+        ...(mode==='test'?[]:[{find:/^\.\/reconciliationPlatform\.js$/,replacement:path.resolve(__dirname,"src/lib/operationsReconciliationPlatform.js")}]),
+      ],
       dedupe: ["react", "react-dom", "react-router-dom"],
     },
 

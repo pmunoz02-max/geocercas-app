@@ -1,0 +1,26 @@
+{
+  "step": "FIX-02G.5A",
+  "local": {
+    "operations_suites": 36,
+    "operations_tests_passed": 1817,
+    "operations_exit": 0,
+    "final_client_tests_passed": 71,
+    "final_client_exit": 0,
+    "counts_overlap": true,
+    "build_exit": 0,
+    "bundle_contains_client": true,
+    "node_externalizations": false,
+    "service_credentials_in_bundle": false
+  },
+  "unchanged": {
+    "sql_migrations": true,
+    "real_indexeddb": true,
+    "production": true,
+    "previous_test_expectations": true
+  },
+  "read_capability": "reconcileHistorical(key, historicalJson)",
+  "requires_original_json": true,
+  "automatic_requests": false,
+  "automatic_acknowledgment": false,
+  "deployment": "pending"
+}
