@@ -1,5 +1,10 @@
 # GeoField Operations: documento maestro
 
+## FIX-03 - Errores HTTP seguros en Preview (2026-12-22)
+
+Transporte corregido para conservar status HTTP con respuestas vacias/no JSON/JSON invalido y codigos publicos especificos del servidor. Errores permanentes, temporales y de red distinguidos; politica previa de reintentos conservada. Mensajes seguros ES/EN/FR, sin detalles internos. **1974/1974 pruebas Operations/UI (41 archivos) y build con exit 0.** Sin SQL, cambios de reconciliacion ni IndexedDB real; kg/tm conservan su estado inconcluso documentado. [Informe, alcance y publicacion](changes/2026-12-22-fix03-http-errors.md). FIX-04 a FIX-08 siguen pendientes; Android fisico y Produccion no validados.
+
+
 ## FIX-02H/I/J - Cierre integral FIX-02 en Preview web (2026-12-22)
 
 **GO para iniciar FIX-03.** FIX-02 cerrado en Preview web: revision material sin bloqueos nuevos, npm test **6690/6690 (275 archivos), exit 0**, npm run build **exit 0**. Evidencia funcional G.6 reutilizada sin repetir pruebas manuales. kg/tm permanecen inconclusos e intactos conforme al corte G.6, sin reenvio, confirmacion, archivo o borrado. Riesgos residuales documentados aceptados; sin SQL ni cambios funcionales, sin validar Android o Produccion. [Informe de cierre y publicacion](changes/2026-12-22-fix02hij-preview-close.md) y [contrato tecnico](GEOFIELD_OPERATIONS_HISTORICAL_CONFLICTS.md). FIX-03 a FIX-08 siguen pendientes.
@@ -389,7 +394,7 @@ Orden `5f40b0c9-494c-4660-adad-a29205655cd6`; operación
 |---|---|
 | FIX-01 | Cerrado: validado funcionalmente en Preview web en el escenario documentado |
 | FIX-02 | Cerrado integralmente en Preview web (H/I/J); kg/tm inconclusos conservados |
-| FIX-03 | Pendiente |
+| FIX-03 | Implementado y comprobado en Preview web: HTTP/codigos preservados y mensajes seguros |
 | FIX-04 | Pendiente |
 | FIX-05 | Pendiente |
 | FIX-06 | Pendiente |

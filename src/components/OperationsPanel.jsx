@@ -1,3 +1,4 @@
+import {operationsErrorMessage} from '../lib/operationsErrors';
 import OperationReconciliation from './OperationReconciliation';
 import {localReportTime} from '../lib/reportTime';
 import OperationsCrews from './OperationsCrews';
@@ -31,8 +32,8 @@ export default function OperationsPanel({orgId,identityUser,runtime=null,transpo
  async function load(append=false){
   if(!scope)return false;
   let ok=true,manager=list?.manager;
-  try{const value=await api(null,append&&list?.next_cursor?{cursor:list.next_cursor}:{});if(!current())return false;manager=value.manager;setList(old=>append?{...value,items:[...(old?.items||[]),...value.items]}:value);setStale(false);await cacheOperations(scope,'list',value);setMessage(previous=>previous===w.error||previous===w.android?'':previous);}
-  catch{ok=false;const cached=await cachedOperations(scope,'list');if(current()){if(cached){setList(cached);manager=cached.manager;}setStale(true);setMessage(w.error);}}
+  try{const value=await api(null,append&&list?.next_cursor?{cursor:list.next_cursor}:{});if(!current())return false;manager=value.manager;setList(old=>append?{...value,items:[...(old?.items||[]),...value.items]}:value);setStale(false);await cacheOperations(scope,'list',value);setMessage(previous=>previous===w.error||previous===w.android||Object.values(w.transportErrors).includes(previous)?'':previous);}
+  catch(error){ok=false;const cached=await cachedOperations(scope,'list');if(current()){if(cached){setList(cached);manager=cached.manager;}setStale(true);setMessage(operationsErrorMessage(w,error));}}
   if(manager&&!runtime){
    let cached;try{cached=await cachedOperations(scope,'setup');}catch{ok=false;}
    const data={activities:[],people:[],units:[],...setup,...cached};
@@ -62,9 +63,7 @@ export default function OperationsPanel({orgId,identityUser,runtime=null,transpo
    const details=operationsSyncDetails({before,after,refreshed,failure}),{state,conflict:conflicts,pending:pendingRows,changed,permanent}=details;
    setSyncState(state);setSyncConflict(conflicts);
    if(failure){
-    if(failure.message==='android_update_required')setMessage(w.android);
-    else if(permanent&&!conflicts)setMessage(failure.status===409?w.conflict:w.denied);
-    else if(!permanent&&!refreshed)setMessage(w.error);
+    setMessage(operationsErrorMessage(w,failure));
    }else if(!pendingRows&&changed&&refreshed)setMessage(previous=>previous===w.local||previous===w.syncPending?w.synced:previous);
    else if(!pendingRows&&!conflicts&&refreshed)setMessage(previous=>previous===w.local||previous===w.syncPending?w.synced:previous);
    else if(conflicts&&!pendingRows&&!changed)setMessage(previous=>previous===w.local||previous===w.syncPending?w.conflict:previous);

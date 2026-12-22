@@ -1,3 +1,4 @@
+import {permanentOperationsError} from './operationsErrors';
 import {serializeOperationExport} from './operationsExport';
 export {readOperationExport} from './operationsExport';
 // Durable, identity-scoped Operations drafts. Acknowledgment and projection commit together.
@@ -297,13 +298,13 @@ export async function exportOperation(row,expectedScope){
  return serializeOperationExport(snapshot,{source:persisted?'persisted':'detached_legacy'});
 }
 
-const permanentOperationError=error=>[400,403,404,409,422].includes(error?.status);
+const permanentOperationError=permanentOperationsError;
 const parentAcknowledged=row=>operationRecordReceiptValid(row);
 export function operationsSyncErrors(failure){
  if(!failure)return [];
  return Array.isArray(failure.errors)&&failure.errors.length?failure.errors.filter(Boolean):[failure];
 }
-const transientSyncCodes=new Set(['retry_later','operations_not_ready','timeout','invalid_response','photo_verification_unavailable','android_update_required']);
+const transientSyncCodes=new Set(['retry_later','operations_not_ready','timeout','invalid_response','photo_verification_unavailable','android_update_required','network_error']);
 const photoSyncConflict=error=>permanentOperationError(error)||error?.status===undefined&&!!error?.code&&!transientSyncCodes.has(error.code);
 export function operationsSyncConflict(rows=[]){
  return Array.isArray(rows)&&rows.some(row=>row?.type==='operation'&&(['conflict','denied'].includes(row.state)||Object.entries(row.photoErrors||{}).some(([id,error])=>!row.archivedPhotos?.some(photo=>photo.id===id)&&photoSyncConflict(error))));

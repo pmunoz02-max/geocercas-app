@@ -61,3 +61,15 @@ describe('Operations interface and durable drafts',()=>{
  });
 
 });
+
+
+describe('FIX-03 public transport diagnostics in Operations UI',()=>{
+ it.each([[401,'Inicia sesión de nuevo'],[503,'El servidor no pudo completar'],[409,'Conflicto: se conserva'],[403,'Acceso o datos rechazados']])('renders safe HTTP %s without internal detail',async(status,text)=>{
+  const error=Object.assign(Error('SQL secret'),{status,code:'request_failed',detail:'private'});api.mockRejectedValue(error);
+  render(<OperationsPanel orgId={org} identityUser={user}/>);expect(await screen.findByText(new RegExp(text))).toBeInTheDocument();expect(document.body.textContent).not.toMatch(/SQL secret|private/);
+ });
+ it('clears translated transport failure after a successful refresh',async()=>{
+  api.mockRejectedValue(Object.assign(Error('network_error'),{code:'network_error'}));render(<OperationsPanel orgId={org} identityUser={user}/>);await screen.findByText(/No se pudo conectar con el servidor/);
+  api.mockResolvedValue({...list,settings:{enabled:false},items:[]});fireEvent.click(screen.getByRole('button',{name:'Actualizar y sincronizar'}));await waitFor(()=>expect(screen.queryByText(/No se pudo conectar con el servidor/)).not.toBeInTheDocument());
+ });
+});
