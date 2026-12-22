@@ -1,0 +1,452 @@
+{
+  "checks": 44,
+  "passed": 44,
+  "failed": 0,
+  "details": [
+    {
+      "name": "valid historical photo receipt classified separately",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "valid catalog observation is never byte integrity proof",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "original actor context and exact metadata descriptor verified",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "historical receipt survives current photo unavailability",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "unavailable photo does not become verified bytes",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "metadata with no receipt for requested UUID is explicitly distinguished",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "corrupt historical receipt does not become valid through Storage",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "absence of evidence is explicit",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "canonical orphan distinguished from absence",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "orphan never confirms operation or bytes",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "orphan uploader is not asserted from path",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no path or object contents added to evidence",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "metadata hash mismatch is contradictory not confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "different hash queries only its own expected route",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "exact P hash remains enforced",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "other organization object cannot pollute scoped evidence",
+      "passed": true,
+      "evidence": {
+        "state": "no_evidence",
+        "receipt": "absent",
+        "storage": {
+          "status": "absent",
+          "verification": "catalog_only",
+          "object_present": false,
+          "bytes_integrity": "unverified",
+          "uploader_verified": false
+        },
+        "metadata": "absent",
+        "request_hash_match": null,
+        "actor_context_verified": true,
+        "metadata_identity_and_hash_match": null
+      }
+    },
+    {
+      "name": "other progress object cannot pollute scoped evidence",
+      "passed": true,
+      "evidence": {
+        "state": "no_evidence",
+        "receipt": "absent",
+        "storage": {
+          "status": "absent",
+          "verification": "catalog_only",
+          "object_present": false,
+          "bytes_integrity": "unverified",
+          "uploader_verified": false
+        },
+        "metadata": "absent",
+        "request_hash_match": null,
+        "actor_context_verified": true,
+        "metadata_identity_and_hash_match": null
+      }
+    },
+    {
+      "name": "other photo object cannot pollute scoped evidence",
+      "passed": true,
+      "evidence": {
+        "state": "no_evidence",
+        "receipt": "absent",
+        "storage": {
+          "status": "absent",
+          "verification": "catalog_only",
+          "object_present": false,
+          "bytes_integrity": "unverified",
+          "uploader_verified": false
+        },
+        "metadata": "absent",
+        "request_hash_match": null,
+        "actor_context_verified": true,
+        "metadata_identity_and_hash_match": null
+      }
+    },
+    {
+      "name": "other hash object cannot pollute scoped evidence",
+      "passed": true,
+      "evidence": {
+        "state": "no_evidence",
+        "receipt": "absent",
+        "storage": {
+          "status": "absent",
+          "verification": "catalog_only",
+          "object_present": false,
+          "bytes_integrity": "unverified",
+          "uploader_verified": false
+        },
+        "metadata": "absent",
+        "request_hash_match": null,
+        "actor_context_verified": true,
+        "metadata_identity_and_hash_match": null
+      }
+    },
+    {
+      "name": "other MIME extension object cannot pollute scoped evidence",
+      "passed": true,
+      "evidence": {
+        "state": "no_evidence",
+        "receipt": "absent",
+        "storage": {
+          "status": "absent",
+          "verification": "catalog_only",
+          "object_present": false,
+          "bytes_integrity": "unverified",
+          "uploader_verified": false
+        },
+        "metadata": "absent",
+        "request_hash_match": null,
+        "actor_context_verified": true,
+        "metadata_identity_and_hash_match": null
+      }
+    },
+    {
+      "name": "noncanonical uppercase route object cannot pollute scoped evidence",
+      "passed": true,
+      "evidence": {
+        "state": "no_evidence",
+        "receipt": "absent",
+        "storage": {
+          "status": "absent",
+          "verification": "catalog_only",
+          "object_present": false,
+          "bytes_integrity": "unverified",
+          "uploader_verified": false
+        },
+        "metadata": "absent",
+        "request_hash_match": null,
+        "actor_context_verified": true,
+        "metadata_identity_and_hash_match": null
+      }
+    },
+    {
+      "name": "path suffix object cannot pollute scoped evidence",
+      "passed": true,
+      "evidence": {
+        "state": "no_evidence",
+        "receipt": "absent",
+        "storage": {
+          "status": "absent",
+          "verification": "catalog_only",
+          "object_present": false,
+          "bytes_integrity": "unverified",
+          "uploader_verified": false
+        },
+        "metadata": "absent",
+        "request_hash_match": null,
+        "actor_context_verified": true,
+        "metadata_identity_and_hash_match": null
+      }
+    },
+    {
+      "name": "same name in another bucket is not photo evidence",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "foreign UUID versus absent UUID has identical own-orphan response",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "foreign metadata pointer does not reveal foreign object existence",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "noncanonical metadata path marked contradictory",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "contradictory persisted photo hash remains incomplete",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "metadata from another actor is opaque like absent metadata",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "foreign and nonexistent unauthorized progress both forbidden",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "revoked actor receives no evidence or catalog facts",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "revoked personal authorization cannot inspect own old photo",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "unknown parent forbidden before unavailable catalog access",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "unavailable catalog is unknown rather than absent",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "catalog outage does not erase valid historical receipt",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "missing catalog privilege is explicitly unverifiable",
+      "passed": true,
+      "evidence": {
+        "scope": {
+          "org_id": "10000000-0000-4000-8000-000000000001",
+          "actor_id": "00000000-0000-4000-8000-000000000002"
+        },
+        "action": "attach_photo",
+        "request": {
+          "reason": null,
+          "status": "confirmed",
+          "receipt": {
+            "ok": true,
+            "photo": {
+              "id": "e197c3a2-fe79-46f6-b7ef-2366e3ea9f25",
+              "org_id": "10000000-0000-4000-8000-000000000001",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "actor_id": "00000000-0000-4000-8000-000000000002",
+              "location": null,
+              "byte_size": 8,
+              "mime_type": "image/png",
+              "attached_at": "2026-12-21T13:16:32.651305+00:00",
+              "progress_id": "2880a47e-c83e-48a5-8c4f-abb9127f2874",
+              "received_at": "2026-12-21T13:16:33.217503+00:00",
+              "storage_path": "10000000-0000-4000-8000-000000000001/2880a47e-c83e-48a5-8c4f-abb9127f2874/e197c3a2-fe79-46f6-b7ef-2366e3ea9f25/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png"
+            }
+          },
+          "sources": [
+            "operations_requests"
+          ],
+          "received_at": "2026-12-21T13:16:33.18597+00:00",
+          "payload_match": true,
+          "temporal_evidence": {
+            "source": "operations_requests.photo",
+            "status": "known",
+            "attached_at": "2026-12-21T13:16:32.651305+00:00",
+            "received_at": "2026-12-21T13:16:33.217503+00:00",
+            "clock_verified": false
+          }
+        },
+        "entities": [
+          {
+            "id": "e197c3a2-fe79-46f6-b7ef-2366e3ea9f25",
+            "data": {
+              "id": "e197c3a2-fe79-46f6-b7ef-2366e3ea9f25",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "byte_size": 8,
+              "mime_type": "image/png",
+              "progress_id": "2880a47e-c83e-48a5-8c4f-abb9127f2874",
+              "object_present": null,
+              "storage_verification": "not_authorized"
+            },
+            "type": "photo",
+            "exists": true,
+            "org_id": "10000000-0000-4000-8000-000000000001"
+          },
+          {
+            "id": "314b4e28-2953-4db0-8edd-4d6c86fc1890",
+            "data": {
+              "id": "314b4e28-2953-4db0-8edd-4d6c86fc1890",
+              "status": "completed",
+              "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+              "version": 9,
+              "activity_id": "20000000-0000-4000-8000-000000000001",
+              "geofence_id": null,
+              "planning_item_id": null
+            },
+            "type": "order",
+            "exists": true,
+            "org_id": "10000000-0000-4000-8000-000000000001"
+          }
+        ],
+        "warnings": [
+          "storage_catalog_not_authorized"
+        ],
+        "observed_at": "2026-12-21T13:23:13.271392Z",
+        "can_dispatch": false,
+        "operation_id": "1561344a-9a34-48ac-8c60-3b9dbbacc68b",
+        "prerequisites": [
+          {
+            "status": "satisfied",
+            "condition": "module_enabled"
+          },
+          {
+            "id": "2880a47e-c83e-48a5-8c4f-abb9127f2874",
+            "status": "satisfied",
+            "evidence": {
+              "id": "2880a47e-c83e-48a5-8c4f-abb9127f2874",
+              "data": {
+                "id": "2880a47e-c83e-48a5-8c4f-abb9127f2874",
+                "version": 2,
+                "session_id": "4f336e00-ab33-4350-868d-4140b813524f",
+                "review_status": "approved"
+              },
+              "type": "progress",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            "resource": "progress",
+            "condition": "reference"
+          },
+          {
+            "status": "unsatisfied",
+            "condition": "progress_pending"
+          },
+          {
+            "status": "unknown",
+            "condition": "remaining_write_admission"
+          }
+        ],
+        "photo_evidence": {
+          "state": "unverifiable",
+          "receipt": "valid",
+          "storage": {
+            "status": "not_authorized",
+            "verification": "catalog_only",
+            "object_present": null,
+            "bytes_integrity": "unverified",
+            "uploader_verified": false
+          },
+          "metadata": "present",
+          "request_hash_match": true,
+          "actor_context_verified": true,
+          "metadata_identity_and_hash_match": true
+        },
+        "contract_version": 1
+      }
+    },
+    {
+      "name": "lack of catalog permission does not fabricate absence",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "temporary authorization fixture fully rolled back",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "caller cannot inject a Storage path",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "all real reads preserve metadata catalogs receipts hashes events and permissions",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4a/run-local.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4b/run-adversarial.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4c1/run-regressions.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4c2/run-regressions.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4c3/run-regressions.py",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "migration_sha256": "d09ad874b4ed1435d0f56378c93431932ea6bd9502d5a0e03e3491af633c113b",
+  "remote_sql_executed": false,
+  "storage_scope": "synthetic PostgreSQL catalog only; no image bytes or Storage API"
+}

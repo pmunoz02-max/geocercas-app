@@ -1,0 +1,23 @@
+{
+  "existing_checks": 493,
+  "existing_passed": 491,
+  "existing_failed": 2,
+  "new_checks": 44,
+  "new_passed": 44,
+  "new_failed": 0,
+  "unique_checks": 537,
+  "unique_passed": 535,
+  "unique_failed": 2,
+  "pending_findings": [
+    "ADV-08",
+    "ADV-09"
+  ],
+  "local_fix_scope": [
+    "ADV-06"
+  ],
+  "decision": "NO-GO for remote application",
+  "original_tests_unchanged": true,
+  "migration_sha256": "d09ad874b4ed1435d0f56378c93431932ea6bd9502d5a0e03e3491af633c113b",
+  "remote_sql_executed": false,
+  "storage_scope": "synthetic PostgreSQL catalog only; no image bytes or Storage API"
+}

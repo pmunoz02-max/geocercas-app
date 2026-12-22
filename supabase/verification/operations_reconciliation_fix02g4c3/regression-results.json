@@ -1,0 +1,1360 @@
+{
+  "checks": 39,
+  "passed": 39,
+  "failed": 0,
+  "details": [
+    {
+      "name": "start complete absence/foreign equivalence False",
+      "passed": true,
+      "evidence": {
+        "absent": {
+          "scope": {
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "actor_id": "00000000-0000-4000-8000-000000000002"
+          },
+          "action": "start",
+          "request": {
+            "reason": null,
+            "status": "not_found_as_of",
+            "receipt": null,
+            "sources": [],
+            "received_at": null,
+            "payload_match": null,
+            "temporal_evidence": {
+              "status": "not_applicable"
+            }
+          },
+          "entities": [
+            {
+              "data": null,
+              "type": "session",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "data": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "status": "in_progress",
+                "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [],
+          "can_dispatch": false,
+          "prerequisites": [
+            {
+              "status": "satisfied",
+              "condition": "module_enabled"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "status": "satisfied",
+              "evidence": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "data": {
+                  "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                  "status": "in_progress",
+                  "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                  "version": 8,
+                  "activity_id": "20000000-0000-4000-8000-000000000001",
+                  "geofence_id": null,
+                  "planning_item_id": null
+                },
+                "type": "order",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "order",
+              "condition": "reference"
+            },
+            {
+              "id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879",
+              "status": "satisfied",
+              "evidence": {
+                "id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879",
+                "data": {
+                  "id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879",
+                  "active": true,
+                  "work_order_id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6"
+                },
+                "type": "participant",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "participant",
+              "condition": "reference"
+            },
+            {
+              "status": "unsatisfied",
+              "condition": "session_creation"
+            },
+            {
+              "status": "unknown",
+              "condition": "remaining_write_admission"
+            }
+          ],
+          "contract_version": 1
+        },
+        "hidden": {
+          "scope": {
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "actor_id": "00000000-0000-4000-8000-000000000002"
+          },
+          "action": "start",
+          "request": {
+            "reason": null,
+            "status": "not_found_as_of",
+            "receipt": null,
+            "sources": [],
+            "received_at": null,
+            "payload_match": null,
+            "temporal_evidence": {
+              "status": "not_applicable"
+            }
+          },
+          "entities": [
+            {
+              "data": null,
+              "type": "session",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "data": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "status": "in_progress",
+                "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [],
+          "can_dispatch": false,
+          "prerequisites": [
+            {
+              "status": "satisfied",
+              "condition": "module_enabled"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "status": "satisfied",
+              "evidence": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "data": {
+                  "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                  "status": "in_progress",
+                  "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                  "version": 8,
+                  "activity_id": "20000000-0000-4000-8000-000000000001",
+                  "geofence_id": null,
+                  "planning_item_id": null
+                },
+                "type": "order",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "order",
+              "condition": "reference"
+            },
+            {
+              "id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879",
+              "status": "satisfied",
+              "evidence": {
+                "id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879",
+                "data": {
+                  "id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879",
+                  "active": true,
+                  "work_order_id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6"
+                },
+                "type": "participant",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "participant",
+              "condition": "reference"
+            },
+            {
+              "status": "unsatisfied",
+              "condition": "session_creation"
+            },
+            {
+              "status": "unknown",
+              "condition": "remaining_write_admission"
+            }
+          ],
+          "contract_version": 1
+        }
+      }
+    },
+    {
+      "name": "start no hidden entity or receipt False",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "start complete absence/foreign equivalence True",
+      "passed": true,
+      "evidence": {
+        "absent": {
+          "scope": {
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "actor_id": "00000000-0000-4000-8000-000000000002"
+          },
+          "action": "start",
+          "request": {
+            "reason": "request_hash_mismatch",
+            "status": "payload_mismatch",
+            "receipt": null,
+            "sources": [
+              "operations_requests"
+            ],
+            "received_at": "2026-12-21T12:50:46.115119+00:00",
+            "payload_match": false,
+            "temporal_evidence": {
+              "status": "not_applicable"
+            }
+          },
+          "entities": [
+            {
+              "data": null,
+              "type": "session",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "data": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "status": "in_progress",
+                "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [],
+          "can_dispatch": false,
+          "prerequisites": [
+            {
+              "status": "satisfied",
+              "condition": "module_enabled"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "status": "satisfied",
+              "evidence": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "data": {
+                  "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                  "status": "in_progress",
+                  "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                  "version": 8,
+                  "activity_id": "20000000-0000-4000-8000-000000000001",
+                  "geofence_id": null,
+                  "planning_item_id": null
+                },
+                "type": "order",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "order",
+              "condition": "reference"
+            },
+            {
+              "id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879",
+              "status": "satisfied",
+              "evidence": {
+                "id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879",
+                "data": {
+                  "id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879",
+                  "active": true,
+                  "work_order_id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6"
+                },
+                "type": "participant",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "participant",
+              "condition": "reference"
+            },
+            {
+              "status": "unsatisfied",
+              "condition": "session_creation"
+            },
+            {
+              "status": "unknown",
+              "condition": "remaining_write_admission"
+            }
+          ],
+          "contract_version": 1
+        },
+        "hidden": {
+          "scope": {
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "actor_id": "00000000-0000-4000-8000-000000000002"
+          },
+          "action": "start",
+          "request": {
+            "reason": "request_hash_mismatch",
+            "status": "payload_mismatch",
+            "receipt": null,
+            "sources": [
+              "operations_requests"
+            ],
+            "received_at": "2026-12-21T12:50:46.115119+00:00",
+            "payload_match": false,
+            "temporal_evidence": {
+              "status": "not_applicable"
+            }
+          },
+          "entities": [
+            {
+              "data": null,
+              "type": "session",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "data": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "status": "in_progress",
+                "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [],
+          "can_dispatch": false,
+          "prerequisites": [
+            {
+              "status": "satisfied",
+              "condition": "module_enabled"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "status": "satisfied",
+              "evidence": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "data": {
+                  "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                  "status": "in_progress",
+                  "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                  "version": 8,
+                  "activity_id": "20000000-0000-4000-8000-000000000001",
+                  "geofence_id": null,
+                  "planning_item_id": null
+                },
+                "type": "order",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "order",
+              "condition": "reference"
+            },
+            {
+              "id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879",
+              "status": "satisfied",
+              "evidence": {
+                "id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879",
+                "data": {
+                  "id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879",
+                  "active": true,
+                  "work_order_id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6"
+                },
+                "type": "participant",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "participant",
+              "condition": "reference"
+            },
+            {
+              "status": "unsatisfied",
+              "condition": "session_creation"
+            },
+            {
+              "status": "unknown",
+              "condition": "remaining_write_admission"
+            }
+          ],
+          "contract_version": 1
+        }
+      }
+    },
+    {
+      "name": "start no hidden entity or receipt True",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "start foreign parent authorization retained",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress complete absence/foreign equivalence False",
+      "passed": true,
+      "evidence": {
+        "absent": {
+          "scope": {
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "actor_id": "00000000-0000-4000-8000-000000000002"
+          },
+          "action": "record_progress",
+          "request": {
+            "reason": null,
+            "status": "not_found_as_of",
+            "receipt": null,
+            "sources": [],
+            "received_at": null,
+            "payload_match": null,
+            "temporal_evidence": {
+              "status": "not_applicable"
+            }
+          },
+          "entities": [
+            {
+              "data": null,
+              "type": "progress",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "data": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "status": "in_progress",
+                "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [],
+          "can_dispatch": false,
+          "prerequisites": [
+            {
+              "status": "satisfied",
+              "condition": "module_enabled"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "status": "satisfied",
+              "evidence": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "data": {
+                  "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                  "status": "in_progress",
+                  "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                  "version": 8,
+                  "activity_id": "20000000-0000-4000-8000-000000000001",
+                  "geofence_id": null,
+                  "planning_item_id": null
+                },
+                "type": "order",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "order",
+              "condition": "reference"
+            },
+            {
+              "id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+              "status": "satisfied",
+              "evidence": {
+                "id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+                "data": {
+                  "id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+                  "state": "active",
+                  "version": 4,
+                  "work_order_id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                  "participant_id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879"
+                },
+                "type": "session",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "session",
+              "condition": "reference"
+            },
+            {
+              "actual": 4,
+              "status": "unsatisfied",
+              "expected": 1,
+              "condition": "expected_version"
+            },
+            {
+              "status": "satisfied",
+              "condition": "session_state"
+            },
+            {
+              "status": "unknown",
+              "condition": "remaining_write_admission"
+            }
+          ],
+          "contract_version": 1
+        },
+        "hidden": {
+          "scope": {
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "actor_id": "00000000-0000-4000-8000-000000000002"
+          },
+          "action": "record_progress",
+          "request": {
+            "reason": null,
+            "status": "not_found_as_of",
+            "receipt": null,
+            "sources": [],
+            "received_at": null,
+            "payload_match": null,
+            "temporal_evidence": {
+              "status": "not_applicable"
+            }
+          },
+          "entities": [
+            {
+              "data": null,
+              "type": "progress",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "data": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "status": "in_progress",
+                "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [],
+          "can_dispatch": false,
+          "prerequisites": [
+            {
+              "status": "satisfied",
+              "condition": "module_enabled"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "status": "satisfied",
+              "evidence": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "data": {
+                  "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                  "status": "in_progress",
+                  "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                  "version": 8,
+                  "activity_id": "20000000-0000-4000-8000-000000000001",
+                  "geofence_id": null,
+                  "planning_item_id": null
+                },
+                "type": "order",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "order",
+              "condition": "reference"
+            },
+            {
+              "id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+              "status": "satisfied",
+              "evidence": {
+                "id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+                "data": {
+                  "id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+                  "state": "active",
+                  "version": 4,
+                  "work_order_id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                  "participant_id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879"
+                },
+                "type": "session",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "session",
+              "condition": "reference"
+            },
+            {
+              "actual": 4,
+              "status": "unsatisfied",
+              "expected": 1,
+              "condition": "expected_version"
+            },
+            {
+              "status": "satisfied",
+              "condition": "session_state"
+            },
+            {
+              "status": "unknown",
+              "condition": "remaining_write_admission"
+            }
+          ],
+          "contract_version": 1
+        }
+      }
+    },
+    {
+      "name": "record_progress no hidden entity or receipt False",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress complete absence/foreign equivalence True",
+      "passed": true,
+      "evidence": {
+        "absent": {
+          "scope": {
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "actor_id": "00000000-0000-4000-8000-000000000002"
+          },
+          "action": "record_progress",
+          "request": {
+            "reason": "request_hash_mismatch",
+            "status": "payload_mismatch",
+            "receipt": null,
+            "sources": [
+              "operations_requests"
+            ],
+            "received_at": "2026-12-21T12:50:46.407161+00:00",
+            "payload_match": false,
+            "temporal_evidence": {
+              "status": "not_applicable"
+            }
+          },
+          "entities": [
+            {
+              "data": null,
+              "type": "progress",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "data": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "status": "in_progress",
+                "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [],
+          "can_dispatch": false,
+          "prerequisites": [
+            {
+              "status": "satisfied",
+              "condition": "module_enabled"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "status": "satisfied",
+              "evidence": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "data": {
+                  "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                  "status": "in_progress",
+                  "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                  "version": 8,
+                  "activity_id": "20000000-0000-4000-8000-000000000001",
+                  "geofence_id": null,
+                  "planning_item_id": null
+                },
+                "type": "order",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "order",
+              "condition": "reference"
+            },
+            {
+              "id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+              "status": "satisfied",
+              "evidence": {
+                "id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+                "data": {
+                  "id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+                  "state": "active",
+                  "version": 4,
+                  "work_order_id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                  "participant_id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879"
+                },
+                "type": "session",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "session",
+              "condition": "reference"
+            },
+            {
+              "actual": 4,
+              "status": "unsatisfied",
+              "expected": 1,
+              "condition": "expected_version"
+            },
+            {
+              "status": "satisfied",
+              "condition": "session_state"
+            },
+            {
+              "status": "unknown",
+              "condition": "remaining_write_admission"
+            }
+          ],
+          "contract_version": 1
+        },
+        "hidden": {
+          "scope": {
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "actor_id": "00000000-0000-4000-8000-000000000002"
+          },
+          "action": "record_progress",
+          "request": {
+            "reason": "request_hash_mismatch",
+            "status": "payload_mismatch",
+            "receipt": null,
+            "sources": [
+              "operations_requests"
+            ],
+            "received_at": "2026-12-21T12:50:46.407161+00:00",
+            "payload_match": false,
+            "temporal_evidence": {
+              "status": "not_applicable"
+            }
+          },
+          "entities": [
+            {
+              "data": null,
+              "type": "progress",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "data": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "status": "in_progress",
+                "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [],
+          "can_dispatch": false,
+          "prerequisites": [
+            {
+              "status": "satisfied",
+              "condition": "module_enabled"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "status": "satisfied",
+              "evidence": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "data": {
+                  "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                  "status": "in_progress",
+                  "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                  "version": 8,
+                  "activity_id": "20000000-0000-4000-8000-000000000001",
+                  "geofence_id": null,
+                  "planning_item_id": null
+                },
+                "type": "order",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "order",
+              "condition": "reference"
+            },
+            {
+              "id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+              "status": "satisfied",
+              "evidence": {
+                "id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+                "data": {
+                  "id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+                  "state": "active",
+                  "version": 4,
+                  "work_order_id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                  "participant_id": "0f2a0b7d-77d3-4fcc-8bd2-4e5c680ec879"
+                },
+                "type": "session",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "session",
+              "condition": "reference"
+            },
+            {
+              "actual": 4,
+              "status": "unsatisfied",
+              "expected": 1,
+              "condition": "expected_version"
+            },
+            {
+              "status": "satisfied",
+              "condition": "session_state"
+            },
+            {
+              "status": "unknown",
+              "condition": "remaining_write_admission"
+            }
+          ],
+          "contract_version": 1
+        }
+      }
+    },
+    {
+      "name": "record_progress no hidden entity or receipt True",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress foreign parent authorization retained",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "attach_photo complete absence/foreign equivalence False",
+      "passed": true,
+      "evidence": {
+        "absent": {
+          "scope": {
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "actor_id": "00000000-0000-4000-8000-000000000002"
+          },
+          "action": "attach_photo",
+          "request": {
+            "reason": null,
+            "status": "not_found_as_of",
+            "receipt": null,
+            "sources": [],
+            "received_at": null,
+            "payload_match": null,
+            "temporal_evidence": {
+              "source": null,
+              "status": "unknown",
+              "attached_at": null,
+              "received_at": null,
+              "clock_verified": false
+            }
+          },
+          "entities": [
+            {
+              "data": null,
+              "type": "photo",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "data": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "status": "in_progress",
+                "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [],
+          "can_dispatch": false,
+          "prerequisites": [
+            {
+              "status": "satisfied",
+              "condition": "module_enabled"
+            },
+            {
+              "id": "201fea78-6ccd-49c0-b757-81a162200473",
+              "status": "satisfied",
+              "evidence": {
+                "id": "201fea78-6ccd-49c0-b757-81a162200473",
+                "data": {
+                  "id": "201fea78-6ccd-49c0-b757-81a162200473",
+                  "version": 1,
+                  "session_id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+                  "review_status": "pending"
+                },
+                "type": "progress",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "progress",
+              "condition": "reference"
+            },
+            {
+              "status": "satisfied",
+              "condition": "progress_pending"
+            },
+            {
+              "status": "unknown",
+              "condition": "remaining_write_admission"
+            }
+          ],
+          "contract_version": 1
+        },
+        "hidden": {
+          "scope": {
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "actor_id": "00000000-0000-4000-8000-000000000002"
+          },
+          "action": "attach_photo",
+          "request": {
+            "reason": null,
+            "status": "not_found_as_of",
+            "receipt": null,
+            "sources": [],
+            "received_at": null,
+            "payload_match": null,
+            "temporal_evidence": {
+              "source": null,
+              "status": "unknown",
+              "attached_at": null,
+              "received_at": null,
+              "clock_verified": false
+            }
+          },
+          "entities": [
+            {
+              "data": null,
+              "type": "photo",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "data": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "status": "in_progress",
+                "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [],
+          "can_dispatch": false,
+          "prerequisites": [
+            {
+              "status": "satisfied",
+              "condition": "module_enabled"
+            },
+            {
+              "id": "201fea78-6ccd-49c0-b757-81a162200473",
+              "status": "satisfied",
+              "evidence": {
+                "id": "201fea78-6ccd-49c0-b757-81a162200473",
+                "data": {
+                  "id": "201fea78-6ccd-49c0-b757-81a162200473",
+                  "version": 1,
+                  "session_id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+                  "review_status": "pending"
+                },
+                "type": "progress",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "progress",
+              "condition": "reference"
+            },
+            {
+              "status": "satisfied",
+              "condition": "progress_pending"
+            },
+            {
+              "status": "unknown",
+              "condition": "remaining_write_admission"
+            }
+          ],
+          "contract_version": 1
+        }
+      }
+    },
+    {
+      "name": "attach_photo no hidden entity or receipt False",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "attach_photo complete absence/foreign equivalence True",
+      "passed": true,
+      "evidence": {
+        "absent": {
+          "scope": {
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "actor_id": "00000000-0000-4000-8000-000000000002"
+          },
+          "action": "attach_photo",
+          "request": {
+            "reason": "request_hash_mismatch",
+            "status": "payload_mismatch",
+            "receipt": null,
+            "sources": [
+              "operations_requests"
+            ],
+            "received_at": "2026-12-21T12:50:49.459421+00:00",
+            "payload_match": false,
+            "temporal_evidence": {
+              "source": null,
+              "status": "unknown",
+              "attached_at": null,
+              "received_at": null,
+              "clock_verified": false
+            }
+          },
+          "entities": [
+            {
+              "data": null,
+              "type": "photo",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "data": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "status": "in_progress",
+                "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [],
+          "can_dispatch": false,
+          "prerequisites": [
+            {
+              "status": "satisfied",
+              "condition": "module_enabled"
+            },
+            {
+              "id": "201fea78-6ccd-49c0-b757-81a162200473",
+              "status": "satisfied",
+              "evidence": {
+                "id": "201fea78-6ccd-49c0-b757-81a162200473",
+                "data": {
+                  "id": "201fea78-6ccd-49c0-b757-81a162200473",
+                  "version": 1,
+                  "session_id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+                  "review_status": "pending"
+                },
+                "type": "progress",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "progress",
+              "condition": "reference"
+            },
+            {
+              "status": "satisfied",
+              "condition": "progress_pending"
+            },
+            {
+              "status": "unknown",
+              "condition": "remaining_write_admission"
+            }
+          ],
+          "contract_version": 1
+        },
+        "hidden": {
+          "scope": {
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "actor_id": "00000000-0000-4000-8000-000000000002"
+          },
+          "action": "attach_photo",
+          "request": {
+            "reason": "request_hash_mismatch",
+            "status": "payload_mismatch",
+            "receipt": null,
+            "sources": [
+              "operations_requests"
+            ],
+            "received_at": "2026-12-21T12:50:49.459421+00:00",
+            "payload_match": false,
+            "temporal_evidence": {
+              "source": null,
+              "status": "unknown",
+              "attached_at": null,
+              "received_at": null,
+              "clock_verified": false
+            }
+          },
+          "entities": [
+            {
+              "data": null,
+              "type": "photo",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+              "data": {
+                "id": "1ed0ca93-4ca5-496e-9ad6-deb7bbc85df6",
+                "status": "in_progress",
+                "unit_id": "5906859c-92d8-4116-a4fd-126e46074661",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [],
+          "can_dispatch": false,
+          "prerequisites": [
+            {
+              "status": "satisfied",
+              "condition": "module_enabled"
+            },
+            {
+              "id": "201fea78-6ccd-49c0-b757-81a162200473",
+              "status": "satisfied",
+              "evidence": {
+                "id": "201fea78-6ccd-49c0-b757-81a162200473",
+                "data": {
+                  "id": "201fea78-6ccd-49c0-b757-81a162200473",
+                  "version": 1,
+                  "session_id": "1a14eff9-da0c-424c-b0f7-1cf4e33ebef5",
+                  "review_status": "pending"
+                },
+                "type": "progress",
+                "exists": true,
+                "org_id": "10000000-0000-4000-8000-000000000001"
+              },
+              "resource": "progress",
+              "condition": "reference"
+            },
+            {
+              "status": "satisfied",
+              "condition": "progress_pending"
+            },
+            {
+              "status": "unknown",
+              "condition": "remaining_write_admission"
+            }
+          ],
+          "contract_version": 1
+        }
+      }
+    },
+    {
+      "name": "attach_photo no hidden entity or receipt True",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "attach_photo foreign parent authorization retained",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "same actor different order remains opaque",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt configure",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt create_unit",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt save_order",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt set_participant",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt save_crew",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt set_crew_member",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt bind_participant_crew",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt publish",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt start",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt record_progress",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt pause",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt resume",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt attach_photo",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt cancel",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt archive",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt finish",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "typed UUID receipt review_progress",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "all 17 identity branches exercised",
+      "passed": true,
+      "evidence": [
+        "archive",
+        "attach_photo",
+        "bind_participant_crew",
+        "cancel",
+        "configure",
+        "create_unit",
+        "finish",
+        "pause",
+        "publish",
+        "record_progress",
+        "resume",
+        "review_progress",
+        "save_crew",
+        "save_order",
+        "set_crew_member",
+        "set_participant",
+        "start"
+      ]
+    },
+    {
+      "name": "original uppercase payload reconciles without rewrite",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "semantic UUID equality does not normalize historical hash",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "reader preserves all persisted payload/evidence",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "original source unchanged supabase/verification/operations_reconciliation_fix02g4a/run-local.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "original source unchanged supabase/verification/operations_reconciliation_fix02g4b/run-adversarial.py",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "migration_sha256": "ceb4ba24e3180c16b21414899554462e9f1e727b2b23fafc476763fdb5e16f8b",
+  "remote_sql_executed": false
+}

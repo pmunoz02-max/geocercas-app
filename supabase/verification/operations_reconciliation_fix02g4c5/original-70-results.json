@@ -1,0 +1,1284 @@
+{
+  "probes": 70,
+  "passed": 70,
+  "failed": 0,
+  "details": [
+    {
+      "name": "positive create_unit",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "id": "5a33f8a6-f724-4bc8-8ab4-b7eb91fbaa45",
+          "ok": true,
+          "data": {
+            "id": "5a33f8a6-f724-4bc8-8ab4-b7eb91fbaa45",
+            "code": "kg",
+            "label": "Audit kilogram",
+            "active": true,
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "symbol": "kg",
+            "dimension": "custom",
+            "created_at": "2026-12-21T13:51:46.480341+00:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "decimal_places": 2
+          },
+          "entity": "unit",
+          "operation_id": "d490c655-8982-4ac3-b8f5-89cdfff699e1"
+        },
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-21T13:51:46.480341+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "positive save_crew",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "data": {
+            "id": "00739c35-4bfa-42dc-914e-267b07ecdc28",
+            "name": "Audit crew",
+            "active": true,
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "created_at": "2026-12-21T13:51:48.571943+00:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T13:51:48.571943+00:00"
+          },
+          "crew_id": "00739c35-4bfa-42dc-914e-267b07ecdc28",
+          "crew_version": 1,
+          "operation_id": "47a2a400-9a38-4b6c-b407-6535b5024455"
+        },
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-21T13:51:48.571943+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "positive record_progress",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "a031a8f3-fa8c-44d3-819f-a8a41cab68e3",
+            "notes": "",
+            "title": "Independent audit",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "5a33f8a6-f724-4bc8-8ab4-b7eb91fbaa45",
+            "version": 6,
+            "priority": "normal",
+            "created_at": "2026-12-21T13:51:47.311568+00:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T13:51:51.613417+00:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "0bf9c5fe-9b33-45da-a4be-5f50baef7391",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 2,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T13:51:50.949879+00:00",
+            "updated_at": "2026-12-21T13:51:51.613417+00:00",
+            "active_since": "2026-12-21T13:51:50.949879+00:00",
+            "completed_at": null,
+            "work_order_id": "a031a8f3-fa8c-44d3-819f-a8a41cab68e3",
+            "participant_id": "58e396b1-836d-4157-bc8f-1fb8543aa3a3",
+            "elapsed_seconds": 0.0
+          },
+          "progress": {
+            "id": "2665b2b6-543c-41f5-b439-5d413192b382",
+            "note": "Original audit evidence",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "session_id": "0bf9c5fe-9b33-45da-a4be-5f50baef7391",
+            "recorded_at": "2026-12-21T13:51:51.613417+00:00",
+            "review_note": "",
+            "reviewed_at": null,
+            "reviewed_by": null,
+            "review_status": "pending",
+            "approved_quantity": null,
+            "declared_quantity": 2.0
+          }
+        },
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-21T13:51:51.549277+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "positive start device",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "5d0b063a-d443-40ce-a75c-6b6f67b764cd",
+            "notes": "",
+            "title": "Independent audit",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "5a33f8a6-f724-4bc8-8ab4-b7eb91fbaa45",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-12-21T13:52:00.884307+00:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T13:52:03.165749+00:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "e9ec4963-8ad4-4399-947f-0600f7d1f3ba",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T13:52:03.165749+00:00",
+            "updated_at": "2026-12-21T13:52:03.165749+00:00",
+            "active_since": "2026-12-21T13:52:03.165749+00:00",
+            "completed_at": null,
+            "work_order_id": "5d0b063a-d443-40ce-a75c-6b6f67b764cd",
+            "participant_id": "361c0e3f-8f22-4fc8-8634-be2158b79666",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T13:51:57.716175+00:00",
+            "received_at": "2026-12-21T13:52:03.201639+00:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T13:52:03.083344+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T13:51:57.716175+00:00",
+          "received_at": "2026-12-21T13:52:03.201639+00:00",
+          "clock_verified": false
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "positive attach_photo",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "photo": {
+            "id": "53acd8fd-a4ca-453d-bea5-34506cf022aa",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "location": null,
+            "byte_size": 8,
+            "mime_type": "image/png",
+            "attached_at": "2026-12-21T13:51:57.716175+00:00",
+            "progress_id": "2665b2b6-543c-41f5-b439-5d413192b382",
+            "received_at": "2026-12-21T13:51:59.116633+00:00",
+            "storage_path": "10000000-0000-4000-8000-000000000001/2665b2b6-543c-41f5-b439-5d413192b382/53acd8fd-a4ca-453d-bea5-34506cf022aa/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png"
+          }
+        },
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-21T13:51:59.015855+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "operations_requests.photo",
+          "status": "known",
+          "attached_at": "2026-12-21T13:51:57.716175+00:00",
+          "received_at": "2026-12-21T13:51:59.116633+00:00",
+          "clock_verified": false
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "independent hash C",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "expected": "2fa69ccc4e8ecea15304035e966baa74fea0aa761e9c15443146a62bbe5987ce",
+        "actual": "2fa69ccc4e8ecea15304035e966baa74fea0aa761e9c15443146a62bbe5987ce"
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "key order C",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "independent hash W",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "expected": "b525d8174c2912bb0e5e84ad56c475737ae7351c53066ac8b93e5e83d62e8059",
+        "actual": "b525d8174c2912bb0e5e84ad56c475737ae7351c53066ac8b93e5e83d62e8059"
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "key order W",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "independent hash E",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "expected": "30b1a274842145bff0d3016ec84f706897cacf1cd8db11d1d10419648e1a06ae",
+        "actual": "30b1a274842145bff0d3016ec84f706897cacf1cd8db11d1d10419648e1a06ae"
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "key order E",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "independent hash D",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "expected": "08929c564f37deeea5cf71d7f2748e2f2df7fe54914b81a94b3a8c0e034c13e5",
+        "actual": "08929c564f37deeea5cf71d7f2748e2f2df7fe54914b81a94b3a8c0e034c13e5"
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "key order D",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "independent hash P",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "expected": "7d33fb690a907040cb382c98d056f21ff6c8fae9896ae85c3d0272f7cfe81cb0",
+        "actual": "7d33fb690a907040cb382c98d056f21ff6c8fae9896ae85c3d0272f7cfe81cb0"
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "key order P",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "changed exact descriptor create_unit",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "reason": "request_hash_mismatch",
+        "status": "payload_mismatch",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-21T13:51:46.480341+00:00",
+        "payload_match": false,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "changed exact descriptor save_crew",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "reason": "request_hash_mismatch",
+        "status": "payload_mismatch",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-21T13:51:48.571943+00:00",
+        "payload_match": false,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "changed exact descriptor record_progress",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "reason": "request_hash_mismatch",
+        "status": "payload_mismatch",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-21T13:51:51.549277+00:00",
+        "payload_match": false,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "changed exact descriptor start",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "reason": "device_request_hash_mismatch",
+        "status": "payload_mismatch",
+        "receipt": null,
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T13:52:03.083344+00:00",
+        "payload_match": false,
+        "temporal_evidence": {
+          "source": null,
+          "status": "unknown",
+          "captured_at": null,
+          "received_at": null,
+          "clock_verified": false
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "changed exact descriptor attach_photo",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "reason": "request_hash_mismatch",
+        "status": "payload_mismatch",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-21T13:51:59.015855+00:00",
+        "payload_match": false,
+        "temporal_evidence": {
+          "source": null,
+          "status": "unknown",
+          "attached_at": null,
+          "received_at": null,
+          "clock_verified": false
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "hash and descriptor probes have no read side effects",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "same UUID other organization isolated",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "nonmember organization denied",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "other actor ledger not returned",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "anon effective EXECUTE denied",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "authenticated effective EXECUTE denied",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "private helper access closed",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "direct history denied operations_requests",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "direct history denied operations_events",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "direct history denied work_device_events",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "direct history denied work_progress_photos",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "temp relation shadowing ineffective",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "RPC really READ ONLY",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "no read side effects before fault injection",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "actor injection rejected",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "foreign session existence indistinguishable",
+      "passed": true,
+      "finding": "ADV-01",
+      "severity": "medium",
+      "evidence": {
+        "absent": {
+          "error": null,
+          "status": "not_found_as_of"
+        },
+        "foreign": {
+          "error": null,
+          "status": "not_found_as_of"
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "foreign progress existence indistinguishable",
+      "passed": true,
+      "finding": "ADV-01",
+      "severity": "medium",
+      "evidence": {
+        "absent": {
+          "error": null,
+          "status": "not_found_as_of"
+        },
+        "foreign": {
+          "error": null,
+          "status": "not_found_as_of"
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "foreign photo existence indistinguishable",
+      "passed": true,
+      "finding": "ADV-01",
+      "severity": "medium",
+      "evidence": {
+        "absent": {
+          "error": null,
+          "status": "not_found_as_of"
+        },
+        "foreign": {
+          "error": null,
+          "status": "not_found_as_of"
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "accepted uppercase UUID receipt recoverable",
+      "passed": true,
+      "finding": "ADV-02",
+      "severity": "medium",
+      "evidence": {
+        "writer_receipt": {
+          "id": "989fcd6a-0527-4060-a69d-c0c7102bced6",
+          "ok": true,
+          "data": {
+            "id": "989fcd6a-0527-4060-a69d-c0c7102bced6",
+            "code": "upper_uuid",
+            "label": "Uppercase UUID",
+            "active": true,
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "symbol": "u",
+            "dimension": "custom",
+            "created_at": "2026-12-21T13:53:22.734015+00:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "decimal_places": 0
+          },
+          "entity": "unit",
+          "operation_id": "2e665bf6-ef9f-4025-87d0-3891a34bbfdb"
+        },
+        "reader": {
+          "reason": null,
+          "status": "confirmed",
+          "receipt": {
+            "id": "989fcd6a-0527-4060-a69d-c0c7102bced6",
+            "ok": true,
+            "data": {
+              "id": "989fcd6a-0527-4060-a69d-c0c7102bced6",
+              "code": "upper_uuid",
+              "label": "Uppercase UUID",
+              "active": true,
+              "org_id": "10000000-0000-4000-8000-000000000001",
+              "symbol": "u",
+              "dimension": "custom",
+              "created_at": "2026-12-21T13:53:22.734015+00:00",
+              "created_by": "00000000-0000-4000-8000-000000000001",
+              "decimal_places": 0
+            },
+            "entity": "unit",
+            "operation_id": "2e665bf6-ef9f-4025-87d0-3891a34bbfdb"
+          },
+          "sources": [
+            "operations_requests"
+          ],
+          "received_at": "2026-12-21T13:53:22.734015+00:00",
+          "payload_match": true,
+          "temporal_evidence": {
+            "status": "not_applicable"
+          }
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "accepted relative device date recoverable",
+      "passed": true,
+      "finding": "ADV-03",
+      "severity": "medium",
+      "evidence": {
+        "writer_capture": {
+          "verified": false,
+          "captured_at": "2026-12-21T13:53:25.633933+00:00",
+          "received_at": "2026-12-21T13:53:25.721366+00:00"
+        },
+        "reader": {
+          "reason": null,
+          "status": "confirmed",
+          "receipt": {
+            "ok": true,
+            "order": {
+              "id": "852cd3a4-42a2-4c68-8d02-0f7afd410dab",
+              "notes": "",
+              "title": "Independent audit",
+              "org_id": "10000000-0000-4000-8000-000000000001",
+              "status": "in_progress",
+              "unit_id": "5a33f8a6-f724-4bc8-8ab4-b7eb91fbaa45",
+              "version": 4,
+              "priority": "normal",
+              "created_at": "2026-12-21T13:53:23.865587+00:00",
+              "created_by": "00000000-0000-4000-8000-000000000001",
+              "updated_at": "2026-12-21T13:53:25.675587+00:00",
+              "activity_id": "20000000-0000-4000-8000-000000000001",
+              "archived_at": null,
+              "geofence_id": null,
+              "scheduled_end": null,
+              "scheduled_start": null,
+              "target_quantity": 10.0,
+              "planning_item_id": null
+            },
+            "session": {
+              "id": "b0cfc849-8840-476b-ab1c-5c8b55f826d9",
+              "state": "active",
+              "org_id": "10000000-0000-4000-8000-000000000001",
+              "version": 1,
+              "actor_id": "00000000-0000-4000-8000-000000000002",
+              "started_at": "2026-12-21T13:53:25.675587+00:00",
+              "updated_at": "2026-12-21T13:53:25.675587+00:00",
+              "active_since": "2026-12-21T13:53:25.675587+00:00",
+              "completed_at": null,
+              "work_order_id": "852cd3a4-42a2-4c68-8d02-0f7afd410dab",
+              "participant_id": "6139573d-a9d7-4269-9942-f16b97c52ef5",
+              "elapsed_seconds": 0.0
+            },
+            "progress": null,
+            "device_capture": {
+              "verified": false,
+              "captured_at": "2026-12-21T13:53:25.633933+00:00",
+              "received_at": "2026-12-21T13:53:25.721366+00:00"
+            }
+          },
+          "sources": [
+            "operations_requests",
+            "work_device_events"
+          ],
+          "received_at": "2026-12-21T13:53:25.633933+00:00",
+          "payload_match": true,
+          "temporal_evidence": {
+            "source": "work_device_events",
+            "status": "known",
+            "captured_at": "2026-12-21T13:53:25.633933+00:00",
+            "received_at": "2026-12-21T13:53:25.721366+00:00",
+            "clock_verified": false
+          }
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "historical capture independent of reader session timezone",
+      "passed": true,
+      "finding": "ADV-03",
+      "severity": "medium",
+      "evidence": {
+        "writer_capture": {
+          "verified": false,
+          "captured_at": "2026-12-21T13:53:28.912686+00:00",
+          "received_at": "2026-12-21T13:53:29.592089+00:00"
+        },
+        "reader": {
+          "reason": null,
+          "status": "confirmed",
+          "receipt": {
+            "ok": true,
+            "order": {
+              "id": "f42f72f3-a7fb-44d8-8d5d-c48653121f86",
+              "notes": "",
+              "title": "Independent audit",
+              "org_id": "10000000-0000-4000-8000-000000000001",
+              "status": "in_progress",
+              "unit_id": "5a33f8a6-f724-4bc8-8ab4-b7eb91fbaa45",
+              "version": 4,
+              "priority": "normal",
+              "created_at": "2026-12-21T13:53:27.528541+00:00",
+              "created_by": "00000000-0000-4000-8000-000000000001",
+              "updated_at": "2026-12-21T13:53:29.536234+00:00",
+              "activity_id": "20000000-0000-4000-8000-000000000001",
+              "archived_at": null,
+              "geofence_id": null,
+              "scheduled_end": null,
+              "scheduled_start": null,
+              "target_quantity": 10.0,
+              "planning_item_id": null
+            },
+            "session": {
+              "id": "feecb231-b49b-4eda-8ed0-c9a7976bd76f",
+              "state": "active",
+              "org_id": "10000000-0000-4000-8000-000000000001",
+              "version": 1,
+              "actor_id": "00000000-0000-4000-8000-000000000002",
+              "started_at": "2026-12-21T13:53:29.536234+00:00",
+              "updated_at": "2026-12-21T13:53:29.536234+00:00",
+              "active_since": "2026-12-21T13:53:29.536234+00:00",
+              "completed_at": null,
+              "work_order_id": "f42f72f3-a7fb-44d8-8d5d-c48653121f86",
+              "participant_id": "55629386-751c-440a-abed-aa031873541f",
+              "elapsed_seconds": 0.0
+            },
+            "progress": null,
+            "device_capture": {
+              "verified": false,
+              "captured_at": "2026-12-21T08:53:28.912686-05:00",
+              "received_at": "2026-12-21T08:53:29.592089-05:00"
+            }
+          },
+          "sources": [
+            "operations_requests",
+            "work_device_events"
+          ],
+          "received_at": "2026-12-21T08:53:29.454156-05:00",
+          "payload_match": true,
+          "temporal_evidence": {
+            "source": "work_device_events",
+            "status": "known",
+            "captured_at": "2026-12-21T08:53:28.912686-05:00",
+            "received_at": "2026-12-21T08:53:29.592089-05:00",
+            "clock_verified": false
+          }
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "deactivation does not require active personal",
+      "passed": true,
+      "finding": "ADV-04",
+      "severity": "medium",
+      "evidence": {
+        "original_writer_accepted": true,
+        "prerequisites": []
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "membership close does not require active personal",
+      "passed": true,
+      "finding": "ADV-04",
+      "severity": "medium",
+      "evidence": {
+        "original_writer_accepted": true,
+        "prerequisites": []
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "unbind does not require active participant",
+      "passed": true,
+      "finding": "ADV-04",
+      "severity": "medium",
+      "evidence": {
+        "original_writer_accepted": true,
+        "prerequisites": []
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "string progress version never confirms",
+      "passed": true,
+      "finding": "ADV-05",
+      "severity": "medium",
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-21T13:51:51.549277+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      },
+      "origin": "privileged corruption of synthetic ledger"
+    },
+    {
+      "name": "contradictory immutable participant never confirms",
+      "passed": true,
+      "finding": "ADV-05",
+      "severity": "medium",
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-21T13:51:51.549277+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      },
+      "origin": "privileged corruption of synthetic ledger"
+    },
+    {
+      "name": "wrong receipt actor rejected",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "privileged corruption of synthetic ledger"
+    },
+    {
+      "name": "wrong progress parent rejected",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "privileged corruption of synthetic ledger"
+    },
+    {
+      "name": "device contradiction action rejected",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "reason": "device_evidence_mismatch",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T13:52:03.083344+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": null,
+          "status": "unknown",
+          "captured_at": null,
+          "received_at": null,
+          "clock_verified": false
+        }
+      },
+      "origin": "privileged corruption of synthetic device evidence"
+    },
+    {
+      "name": "device contradiction received_at rejected",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "reason": "device_evidence_mismatch",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T13:52:03.083344+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": null,
+          "status": "unknown",
+          "captured_at": null,
+          "received_at": null,
+          "clock_verified": false
+        }
+      },
+      "origin": "privileged corruption of synthetic device evidence"
+    },
+    {
+      "name": "orphan upload distinguishable from no stored object",
+      "passed": true,
+      "finding": "ADV-06",
+      "severity": "medium",
+      "evidence": {
+        "absent": {
+          "request": {
+            "reason": null,
+            "status": "not_found_as_of",
+            "receipt": null,
+            "sources": [],
+            "received_at": null,
+            "payload_match": null,
+            "temporal_evidence": {
+              "source": null,
+              "status": "unknown",
+              "attached_at": null,
+              "received_at": null,
+              "clock_verified": false
+            }
+          },
+          "entities": [
+            {
+              "id": "eaee9702-8cb3-43df-906b-84b1e4be93f6",
+              "data": null,
+              "type": "photo",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "a031a8f3-fa8c-44d3-819f-a8a41cab68e3",
+              "data": {
+                "id": "a031a8f3-fa8c-44d3-819f-a8a41cab68e3",
+                "status": "in_progress",
+                "unit_id": "5a33f8a6-f724-4bc8-8ab4-b7eb91fbaa45",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": []
+        },
+        "orphan": {
+          "request": {
+            "reason": null,
+            "status": "not_found_as_of",
+            "receipt": null,
+            "sources": [],
+            "received_at": null,
+            "payload_match": null,
+            "temporal_evidence": {
+              "source": null,
+              "status": "unknown",
+              "attached_at": null,
+              "received_at": null,
+              "clock_verified": false
+            }
+          },
+          "entities": [
+            {
+              "id": "eaee9702-8cb3-43df-906b-84b1e4be93f6",
+              "data": null,
+              "type": "photo",
+              "exists": false,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            },
+            {
+              "id": "a031a8f3-fa8c-44d3-819f-a8a41cab68e3",
+              "data": {
+                "id": "a031a8f3-fa8c-44d3-819f-a8a41cab68e3",
+                "status": "in_progress",
+                "unit_id": "5a33f8a6-f724-4bc8-8ab4-b7eb91fbaa45",
+                "version": 8,
+                "activity_id": "20000000-0000-4000-8000-000000000001",
+                "geofence_id": null,
+                "planning_item_id": null
+              },
+              "type": "order",
+              "exists": true,
+              "org_id": "10000000-0000-4000-8000-000000000001"
+            }
+          ],
+          "warnings": [
+            "storage_orphan_object"
+          ]
+        }
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "contradictory event reported",
+      "passed": true,
+      "finding": "ADV-07",
+      "severity": "low",
+      "evidence": {
+        "status": "evidence_incomplete",
+        "warnings": [
+          "audit_event_identity_contradiction"
+        ]
+      },
+      "origin": "privileged corruption of synthetic audit event"
+    },
+    {
+      "name": "invalid timestamp has sanitized invalid_request",
+      "passed": true,
+      "finding": "ADV-08",
+      "severity": "low",
+      "evidence": {
+        "error": "22023",
+        "detail": "ERROR:  22023: invalid_request\nDETAIL:  \nHINT:  \nCONTEXT:  PL/pgSQL function public.read_operations_reconciliation(uuid,uuid,boolean,uuid,text,jsonb) line 214 at RAISE\nSCHEMA NAME:  \nTABLE NAME:  \nCOLUMN NAME:  \nDATATYPE NAME:  \nCONSTRAINT NAME:  \nLOCATION:  exec_stmt_raise, pl_exec.c:3897\n"
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "catalog owner and SECURITY DEFINER boundary",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": [
+        {
+          "name": "operations_reconciliation_receipt_valid",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "volatility": "s"
+        },
+        {
+          "name": "operations_reconciliation_entity",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "volatility": "s"
+        },
+        {
+          "name": "operations_reconciliation_prerequisites",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": false,
+          "volatility": "s"
+        },
+        {
+          "name": "read_operations_reconciliation",
+          "owner": "postgres",
+          "config": [
+            "search_path=\"\""
+          ],
+          "definer": true,
+          "volatility": "s"
+        }
+      ],
+      "origin": "normal inputs"
+    },
+    {
+      "name": "all routines STABLE and empty search_path",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "PUBLIC has no effective explicit RPC grant",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "inherited authenticated role still denied",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "history RLS remains active without policies",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "same statement keeps one authorization and entity snapshot",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": {
+        "output": "[{\"scope\": {\"org_id\": \"10000000-0000-4000-8000-000000000001\", \"actor_id\": \"00000000-0000-4000-8000-000000000002\"}, \"action\": \"record_progress\", \"request\": {\"reason\": null, \"status\": \"confirmed\", \"receipt\": {\"ok\": true, \"order\": {\"id\": \"a031a8f3-fa8c-44d3-819f-a8a41cab68e3\", \"notes\": \"\", \"title\": \"In",
+        "reader_error": ""
+      },
+      "origin": "normal inputs"
+    },
+    {
+      "name": "new statement sees the concurrently committed revocation",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "viewer role denied",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "runtime role no longer tracker denied",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "same actor web admin allowed own execution",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "effective RPC grant revocation",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "authorization reader does not acquire explicit member row lock",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": "",
+      "origin": "normal inputs"
+    },
+    {
+      "name": "committed revocation enforced on next statement",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "tracked dependency blocks rollback atomically",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": "ERROR:  2BP01: reconciliation_rollback_dependency_detected\nCONTEXT:  PL/pgSQL function inline_code_block line 43 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3897\n",
+      "origin": "normal inputs"
+    },
+    {
+      "name": "rollback detects untracked PLpgSQL consumer",
+      "passed": true,
+      "finding": "ADV-09",
+      "severity": "low",
+      "evidence": {
+        "rollback_succeeded": false,
+        "consumer_broken": false,
+        "error": ""
+      },
+      "origin": "future operational dependency, not present in current delivery"
+    },
+    {
+      "name": "rollback does not delete business history",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    },
+    {
+      "name": "reinstall restores future consumer and prior receipt",
+      "passed": true,
+      "finding": null,
+      "severity": null,
+      "evidence": null,
+      "origin": "normal inputs"
+    }
+  ],
+  "postgres_version": "17.11",
+  "implementation_sha256": "3785d8fdce114b07511bdebcf17517099af05be68ba7810cc00629124139beac",
+  "no_remote_sql": true,
+  "implementation_modified": false,
+  "storage_test_scope": "synthetic catalog only",
+  "decision": "GO",
+  "execution_adapter": "Unchanged AST function bodies and all 70 assertions; old artifact-only SHA gate replaced by recorded revised artifact SHA.",
+  "original_test_checksums": {
+    "supabase/verification/operations_reconciliation_fix02g4a/run-local.py": "189ec74b2718d4bcc03694eafbbeecd5264842a12985234860de3d11dc41517c",
+    "supabase/verification/operations_reconciliation_fix02g4b/run-adversarial.py": "b1f46b45055c4f62e9671efe7c45656618cf09ecfff7cb96c3b15848e344e52e"
+  }
+}

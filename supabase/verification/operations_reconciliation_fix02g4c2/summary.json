@@ -1,0 +1,20 @@
+{
+  "existing_checks": 236,
+  "existing_passed": 230,
+  "existing_failed": 6,
+  "new_checks": 56,
+  "new_passed": 56,
+  "new_failed": 0,
+  "pending_findings": [
+    "ADV-05",
+    "ADV-06",
+    "ADV-07",
+    "ADV-08",
+    "ADV-09"
+  ],
+  "decision": "NO-GO for remote application",
+  "local_fix_scope": "ADV-03 and ADV-04",
+  "migration_sha256": "3a9a2f4fd06aeeab53b33d3d9a6b94468da6c08d71f1d5af7f829c3b386a862f",
+  "original_tests_unchanged": true,
+  "remote_sql_executed": false
+}

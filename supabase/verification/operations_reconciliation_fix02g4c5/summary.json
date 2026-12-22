@@ -1,0 +1,22 @@
+{
+  "existing_checks": 537,
+  "existing_passed": 537,
+  "existing_failed": 0,
+  "new_checks": 61,
+  "new_passed": 59,
+  "new_failed": 2,
+  "unique_checks": 598,
+  "unique_passed": 596,
+  "unique_failed": 2,
+  "adv09": "implemented_locally_with_conservative_guards",
+  "adv08": "partial_inside_rpc_protocol_boundary_blocked",
+  "decision": "NO-GO for integral closure or remote application",
+  "blocking_tests": [
+    "raw protocol omits internal SQL context",
+    "pre-entry UUID coercion is normalized and redacted"
+  ],
+  "original_tests_unchanged": true,
+  "migration_sha256": "3785d8fdce114b07511bdebcf17517099af05be68ba7810cc00629124139beac",
+  "rollback_sha256": "31f125b6c81f91ad7c543e121353d44fb7297b153d53bfd201cebfc45793eb2f",
+  "remote_sql_executed": false
+}

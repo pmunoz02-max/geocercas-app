@@ -1,0 +1,4 @@
+{
+  "supabase\\migrations\\20261221053000_operations_reconciliation_fix02g4a_preview.sql": "d09ad874b4ed1435d0f56378c93431932ea6bd9502d5a0e03e3491af633c113b",
+  "supabase\\verification\\operations_reconciliation_fix02g4a\\rollback.sql": "a6dfd278910a8e686cbf05bd220566ea0e6a972a1e56070ce92de4fb92ffd227"
+}

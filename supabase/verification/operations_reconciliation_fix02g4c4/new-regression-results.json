@@ -1,0 +1,2076 @@
+{
+  "checks": 56,
+  "passed": 56,
+  "failed": 0,
+  "details": [
+    {
+      "name": "relative now preserves historical instant in UTC",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T13:18:14.283557+00:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "28d48492-85ab-471a-b9ef-f2a3a5f740c1",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T13:18:14.523981+00:00",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "active_since": "2026-12-21T13:18:14.523981+00:00",
+            "completed_at": null,
+            "work_order_id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "participant_id": "a3d97ed0-cb7c-4502-a613-ae0b5f941771",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T13:18:14.497406+00:00",
+            "received_at": "2026-12-21T13:18:14.538836+00:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T13:18:14.497406+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T13:18:14.497406+00:00",
+          "received_at": "2026-12-21T13:18:14.538836+00:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "relative now preserves historical instant in America/Guayaquil",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T13:18:14.283557+00:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "28d48492-85ab-471a-b9ef-f2a3a5f740c1",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T13:18:14.523981+00:00",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "active_since": "2026-12-21T13:18:14.523981+00:00",
+            "completed_at": null,
+            "work_order_id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "participant_id": "a3d97ed0-cb7c-4502-a613-ae0b5f941771",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T08:18:14.497406-05:00",
+            "received_at": "2026-12-21T08:18:14.538836-05:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T08:18:14.497406-05:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T08:18:14.497406-05:00",
+          "received_at": "2026-12-21T08:18:14.538836-05:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "relative now preserves historical instant in Asia/Kathmandu",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T13:18:14.283557+00:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "28d48492-85ab-471a-b9ef-f2a3a5f740c1",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T13:18:14.523981+00:00",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "active_since": "2026-12-21T13:18:14.523981+00:00",
+            "completed_at": null,
+            "work_order_id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "participant_id": "a3d97ed0-cb7c-4502-a613-ae0b5f941771",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T19:03:14.497406+05:45",
+            "received_at": "2026-12-21T19:03:14.538836+05:45"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T19:03:14.497406+05:45",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T19:03:14.497406+05:45",
+          "received_at": "2026-12-21T19:03:14.538836+05:45",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "relative now preserves historical instant in Pacific/Kiritimati",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T13:18:14.283557+00:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "28d48492-85ab-471a-b9ef-f2a3a5f740c1",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T13:18:14.523981+00:00",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "active_since": "2026-12-21T13:18:14.523981+00:00",
+            "completed_at": null,
+            "work_order_id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "participant_id": "a3d97ed0-cb7c-4502-a613-ae0b5f941771",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-22T03:18:14.497406+14:00",
+            "received_at": "2026-12-22T03:18:14.538836+14:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-22T03:18:14.497406+14:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-22T03:18:14.497406+14:00",
+          "received_at": "2026-12-22T03:18:14.538836+14:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "relative now preserves historical instant in Pacific/Pago_Pago",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T13:18:14.283557+00:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "28d48492-85ab-471a-b9ef-f2a3a5f740c1",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T13:18:14.523981+00:00",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "active_since": "2026-12-21T13:18:14.523981+00:00",
+            "completed_at": null,
+            "work_order_id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "participant_id": "a3d97ed0-cb7c-4502-a613-ae0b5f941771",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T02:18:14.497406-11:00",
+            "received_at": "2026-12-21T02:18:14.538836-11:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T02:18:14.497406-11:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T02:18:14.497406-11:00",
+          "received_at": "2026-12-21T02:18:14.538836-11:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "relative now preserves historical instant in America/New_York",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T13:18:14.283557+00:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "28d48492-85ab-471a-b9ef-f2a3a5f740c1",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T13:18:14.523981+00:00",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "active_since": "2026-12-21T13:18:14.523981+00:00",
+            "completed_at": null,
+            "work_order_id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "participant_id": "a3d97ed0-cb7c-4502-a613-ae0b5f941771",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T08:18:14.497406-05:00",
+            "received_at": "2026-12-21T08:18:14.538836-05:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T08:18:14.497406-05:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T08:18:14.497406-05:00",
+          "received_at": "2026-12-21T08:18:14.538836-05:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "relative now preserves historical instant in Europe/Paris",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T13:18:14.283557+00:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "28d48492-85ab-471a-b9ef-f2a3a5f740c1",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T13:18:14.523981+00:00",
+            "updated_at": "2026-12-21T13:18:14.523981+00:00",
+            "active_since": "2026-12-21T13:18:14.523981+00:00",
+            "completed_at": null,
+            "work_order_id": "1ee7a1bb-493a-4f93-b72e-cabf0c2de852",
+            "participant_id": "a3d97ed0-cb7c-4502-a613-ae0b5f941771",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T14:18:14.497406+01:00",
+            "received_at": "2026-12-21T14:18:14.538836+01:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T14:18:14.497406+01:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T14:18:14.497406+01:00",
+          "received_at": "2026-12-21T14:18:14.538836+01:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "yesterday across dates preserves historical instant in UTC",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-23T03:18:17.693049+14:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "602479a4-968e-4a4b-99e3-3ed9f83ea730",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-22T03:18:17.937872+14:00",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "active_since": "2026-12-22T03:18:17.937872+14:00",
+            "completed_at": null,
+            "work_order_id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "participant_id": "cfbaba9d-2cec-4e98-9d18-4ade5c26e37b",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-20T10:00:00+00:00",
+            "received_at": "2026-12-21T13:18:17.950862+00:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T13:18:17.911499+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-20T10:00:00+00:00",
+          "received_at": "2026-12-21T13:18:17.950862+00:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "yesterday across dates preserves historical instant in America/Guayaquil",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-23T03:18:17.693049+14:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "602479a4-968e-4a4b-99e3-3ed9f83ea730",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-22T03:18:17.937872+14:00",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "active_since": "2026-12-22T03:18:17.937872+14:00",
+            "completed_at": null,
+            "work_order_id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "participant_id": "cfbaba9d-2cec-4e98-9d18-4ade5c26e37b",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-20T05:00:00-05:00",
+            "received_at": "2026-12-21T08:18:17.950862-05:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T08:18:17.911499-05:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-20T05:00:00-05:00",
+          "received_at": "2026-12-21T08:18:17.950862-05:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "yesterday across dates preserves historical instant in Asia/Kathmandu",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-23T03:18:17.693049+14:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "602479a4-968e-4a4b-99e3-3ed9f83ea730",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-22T03:18:17.937872+14:00",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "active_since": "2026-12-22T03:18:17.937872+14:00",
+            "completed_at": null,
+            "work_order_id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "participant_id": "cfbaba9d-2cec-4e98-9d18-4ade5c26e37b",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-20T15:45:00+05:45",
+            "received_at": "2026-12-21T19:03:17.950862+05:45"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T19:03:17.911499+05:45",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-20T15:45:00+05:45",
+          "received_at": "2026-12-21T19:03:17.950862+05:45",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "yesterday across dates preserves historical instant in Pacific/Kiritimati",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-23T03:18:17.693049+14:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "602479a4-968e-4a4b-99e3-3ed9f83ea730",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-22T03:18:17.937872+14:00",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "active_since": "2026-12-22T03:18:17.937872+14:00",
+            "completed_at": null,
+            "work_order_id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "participant_id": "cfbaba9d-2cec-4e98-9d18-4ade5c26e37b",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T00:00:00+14:00",
+            "received_at": "2026-12-22T03:18:17.950862+14:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-22T03:18:17.911499+14:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T00:00:00+14:00",
+          "received_at": "2026-12-22T03:18:17.950862+14:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "yesterday across dates preserves historical instant in Pacific/Pago_Pago",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-23T03:18:17.693049+14:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "602479a4-968e-4a4b-99e3-3ed9f83ea730",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-22T03:18:17.937872+14:00",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "active_since": "2026-12-22T03:18:17.937872+14:00",
+            "completed_at": null,
+            "work_order_id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "participant_id": "cfbaba9d-2cec-4e98-9d18-4ade5c26e37b",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-19T23:00:00-11:00",
+            "received_at": "2026-12-21T02:18:17.950862-11:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T02:18:17.911499-11:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-19T23:00:00-11:00",
+          "received_at": "2026-12-21T02:18:17.950862-11:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "yesterday across dates preserves historical instant in America/New_York",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-23T03:18:17.693049+14:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "602479a4-968e-4a4b-99e3-3ed9f83ea730",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-22T03:18:17.937872+14:00",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "active_since": "2026-12-22T03:18:17.937872+14:00",
+            "completed_at": null,
+            "work_order_id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "participant_id": "cfbaba9d-2cec-4e98-9d18-4ade5c26e37b",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-20T05:00:00-05:00",
+            "received_at": "2026-12-21T08:18:17.950862-05:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T08:18:17.911499-05:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-20T05:00:00-05:00",
+          "received_at": "2026-12-21T08:18:17.950862-05:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "yesterday across dates preserves historical instant in Europe/Paris",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-23T03:18:17.693049+14:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "602479a4-968e-4a4b-99e3-3ed9f83ea730",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-22T03:18:17.937872+14:00",
+            "updated_at": "2026-12-22T03:18:17.937872+14:00",
+            "active_since": "2026-12-22T03:18:17.937872+14:00",
+            "completed_at": null,
+            "work_order_id": "06059cdc-e126-4a28-a6c1-d3a07aeab60c",
+            "participant_id": "cfbaba9d-2cec-4e98-9d18-4ade5c26e37b",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-20T11:00:00+01:00",
+            "received_at": "2026-12-21T14:18:17.950862+01:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T14:18:17.911499+01:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-20T11:00:00+01:00",
+          "received_at": "2026-12-21T14:18:17.950862+01:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "naive Guayaquil preserves historical instant in UTC",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06545986-37e6-485c-9000-35640071288b",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T08:18:21.006264-05:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "2fc4bf29-e399-4dad-9b5a-9e56c3a04a0e",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T08:18:21.259182-05:00",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "active_since": "2026-12-21T08:18:21.259182-05:00",
+            "completed_at": null,
+            "work_order_id": "06545986-37e6-485c-9000-35640071288b",
+            "participant_id": "2b68e5b4-3aaf-4a63-9f69-88af9cf1fcfe",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T13:18:13.290016+00:00",
+            "received_at": "2026-12-21T13:18:21.271028+00:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T13:18:21.234622+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T13:18:13.290016+00:00",
+          "received_at": "2026-12-21T13:18:21.271028+00:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "naive Guayaquil preserves historical instant in America/Guayaquil",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06545986-37e6-485c-9000-35640071288b",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T08:18:21.006264-05:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "2fc4bf29-e399-4dad-9b5a-9e56c3a04a0e",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T08:18:21.259182-05:00",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "active_since": "2026-12-21T08:18:21.259182-05:00",
+            "completed_at": null,
+            "work_order_id": "06545986-37e6-485c-9000-35640071288b",
+            "participant_id": "2b68e5b4-3aaf-4a63-9f69-88af9cf1fcfe",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T08:18:13.290016-05:00",
+            "received_at": "2026-12-21T08:18:21.271028-05:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T08:18:21.234622-05:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T08:18:13.290016-05:00",
+          "received_at": "2026-12-21T08:18:21.271028-05:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "naive Guayaquil preserves historical instant in Asia/Kathmandu",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06545986-37e6-485c-9000-35640071288b",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T08:18:21.006264-05:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "2fc4bf29-e399-4dad-9b5a-9e56c3a04a0e",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T08:18:21.259182-05:00",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "active_since": "2026-12-21T08:18:21.259182-05:00",
+            "completed_at": null,
+            "work_order_id": "06545986-37e6-485c-9000-35640071288b",
+            "participant_id": "2b68e5b4-3aaf-4a63-9f69-88af9cf1fcfe",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T19:03:13.290016+05:45",
+            "received_at": "2026-12-21T19:03:21.271028+05:45"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T19:03:21.234622+05:45",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T19:03:13.290016+05:45",
+          "received_at": "2026-12-21T19:03:21.271028+05:45",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "naive Guayaquil preserves historical instant in Pacific/Kiritimati",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06545986-37e6-485c-9000-35640071288b",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T08:18:21.006264-05:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "2fc4bf29-e399-4dad-9b5a-9e56c3a04a0e",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T08:18:21.259182-05:00",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "active_since": "2026-12-21T08:18:21.259182-05:00",
+            "completed_at": null,
+            "work_order_id": "06545986-37e6-485c-9000-35640071288b",
+            "participant_id": "2b68e5b4-3aaf-4a63-9f69-88af9cf1fcfe",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-22T03:18:13.290016+14:00",
+            "received_at": "2026-12-22T03:18:21.271028+14:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-22T03:18:21.234622+14:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-22T03:18:13.290016+14:00",
+          "received_at": "2026-12-22T03:18:21.271028+14:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "naive Guayaquil preserves historical instant in Pacific/Pago_Pago",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06545986-37e6-485c-9000-35640071288b",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T08:18:21.006264-05:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "2fc4bf29-e399-4dad-9b5a-9e56c3a04a0e",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T08:18:21.259182-05:00",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "active_since": "2026-12-21T08:18:21.259182-05:00",
+            "completed_at": null,
+            "work_order_id": "06545986-37e6-485c-9000-35640071288b",
+            "participant_id": "2b68e5b4-3aaf-4a63-9f69-88af9cf1fcfe",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T02:18:13.290016-11:00",
+            "received_at": "2026-12-21T02:18:21.271028-11:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T02:18:21.234622-11:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T02:18:13.290016-11:00",
+          "received_at": "2026-12-21T02:18:21.271028-11:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "naive Guayaquil preserves historical instant in America/New_York",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06545986-37e6-485c-9000-35640071288b",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T08:18:21.006264-05:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "2fc4bf29-e399-4dad-9b5a-9e56c3a04a0e",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T08:18:21.259182-05:00",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "active_since": "2026-12-21T08:18:21.259182-05:00",
+            "completed_at": null,
+            "work_order_id": "06545986-37e6-485c-9000-35640071288b",
+            "participant_id": "2b68e5b4-3aaf-4a63-9f69-88af9cf1fcfe",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T08:18:13.290016-05:00",
+            "received_at": "2026-12-21T08:18:21.271028-05:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T08:18:21.234622-05:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T08:18:13.290016-05:00",
+          "received_at": "2026-12-21T08:18:21.271028-05:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "naive Guayaquil preserves historical instant in Europe/Paris",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "06545986-37e6-485c-9000-35640071288b",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T08:18:21.006264-05:00",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "2fc4bf29-e399-4dad-9b5a-9e56c3a04a0e",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T08:18:21.259182-05:00",
+            "updated_at": "2026-12-21T08:18:21.259182-05:00",
+            "active_since": "2026-12-21T08:18:21.259182-05:00",
+            "completed_at": null,
+            "work_order_id": "06545986-37e6-485c-9000-35640071288b",
+            "participant_id": "2b68e5b4-3aaf-4a63-9f69-88af9cf1fcfe",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-12-21T14:18:13.290016+01:00",
+            "received_at": "2026-12-21T14:18:21.271028+01:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T14:18:21.234622+01:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-12-21T14:18:13.290016+01:00",
+          "received_at": "2026-12-21T14:18:21.271028+01:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "old offset capture preserves historical instant in UTC",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T19:03:24.264988+05:45",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "bff84598-7238-4252-aca2-a9c92abbe051",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T19:03:24.506111+05:45",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "active_since": "2026-12-21T19:03:24.506111+05:45",
+            "completed_at": null,
+            "work_order_id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "participant_id": "073e4f27-c1f6-48db-841d-9dfbc859fb66",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-11-23T13:18:13.290016+00:00",
+            "received_at": "2026-12-21T13:18:24.522934+00:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T13:18:24.480126+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-11-23T13:18:13.290016+00:00",
+          "received_at": "2026-12-21T13:18:24.522934+00:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "old offset capture preserves historical instant in America/Guayaquil",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T19:03:24.264988+05:45",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "bff84598-7238-4252-aca2-a9c92abbe051",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T19:03:24.506111+05:45",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "active_since": "2026-12-21T19:03:24.506111+05:45",
+            "completed_at": null,
+            "work_order_id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "participant_id": "073e4f27-c1f6-48db-841d-9dfbc859fb66",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-11-23T08:18:13.290016-05:00",
+            "received_at": "2026-12-21T08:18:24.522934-05:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T08:18:24.480126-05:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-11-23T08:18:13.290016-05:00",
+          "received_at": "2026-12-21T08:18:24.522934-05:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "old offset capture preserves historical instant in Asia/Kathmandu",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T19:03:24.264988+05:45",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "bff84598-7238-4252-aca2-a9c92abbe051",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T19:03:24.506111+05:45",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "active_since": "2026-12-21T19:03:24.506111+05:45",
+            "completed_at": null,
+            "work_order_id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "participant_id": "073e4f27-c1f6-48db-841d-9dfbc859fb66",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-11-23T19:03:13.290016+05:45",
+            "received_at": "2026-12-21T19:03:24.522934+05:45"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T19:03:24.480126+05:45",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-11-23T19:03:13.290016+05:45",
+          "received_at": "2026-12-21T19:03:24.522934+05:45",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "old offset capture preserves historical instant in Pacific/Kiritimati",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T19:03:24.264988+05:45",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "bff84598-7238-4252-aca2-a9c92abbe051",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T19:03:24.506111+05:45",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "active_since": "2026-12-21T19:03:24.506111+05:45",
+            "completed_at": null,
+            "work_order_id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "participant_id": "073e4f27-c1f6-48db-841d-9dfbc859fb66",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-11-24T03:18:13.290016+14:00",
+            "received_at": "2026-12-22T03:18:24.522934+14:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-22T03:18:24.480126+14:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-11-24T03:18:13.290016+14:00",
+          "received_at": "2026-12-22T03:18:24.522934+14:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "old offset capture preserves historical instant in Pacific/Pago_Pago",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T19:03:24.264988+05:45",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "bff84598-7238-4252-aca2-a9c92abbe051",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T19:03:24.506111+05:45",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "active_since": "2026-12-21T19:03:24.506111+05:45",
+            "completed_at": null,
+            "work_order_id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "participant_id": "073e4f27-c1f6-48db-841d-9dfbc859fb66",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-11-23T02:18:13.290016-11:00",
+            "received_at": "2026-12-21T02:18:24.522934-11:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T02:18:24.480126-11:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-11-23T02:18:13.290016-11:00",
+          "received_at": "2026-12-21T02:18:24.522934-11:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "old offset capture preserves historical instant in America/New_York",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T19:03:24.264988+05:45",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "bff84598-7238-4252-aca2-a9c92abbe051",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T19:03:24.506111+05:45",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "active_since": "2026-12-21T19:03:24.506111+05:45",
+            "completed_at": null,
+            "work_order_id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "participant_id": "073e4f27-c1f6-48db-841d-9dfbc859fb66",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-11-23T08:18:13.290016-05:00",
+            "received_at": "2026-12-21T08:18:24.522934-05:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T08:18:24.480126-05:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-11-23T08:18:13.290016-05:00",
+          "received_at": "2026-12-21T08:18:24.522934-05:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "old offset capture preserves historical instant in Europe/Paris",
+      "passed": true,
+      "evidence": {
+        "reason": null,
+        "status": "confirmed",
+        "receipt": {
+          "ok": true,
+          "order": {
+            "id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "notes": "",
+            "title": "4C2 temporal",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "status": "in_progress",
+            "unit_id": "60b6acb6-7725-42e0-8cac-3fda859a9ce6",
+            "version": 4,
+            "priority": "normal",
+            "created_at": "2026-11-22T19:03:24.264988+05:45",
+            "created_by": "00000000-0000-4000-8000-000000000001",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "activity_id": "20000000-0000-4000-8000-000000000001",
+            "archived_at": null,
+            "geofence_id": null,
+            "scheduled_end": null,
+            "scheduled_start": null,
+            "target_quantity": 10.0,
+            "planning_item_id": null
+          },
+          "session": {
+            "id": "bff84598-7238-4252-aca2-a9c92abbe051",
+            "state": "active",
+            "org_id": "10000000-0000-4000-8000-000000000001",
+            "version": 1,
+            "actor_id": "00000000-0000-4000-8000-000000000002",
+            "started_at": "2026-12-21T19:03:24.506111+05:45",
+            "updated_at": "2026-12-21T19:03:24.506111+05:45",
+            "active_since": "2026-12-21T19:03:24.506111+05:45",
+            "completed_at": null,
+            "work_order_id": "01d93368-2ab2-4318-909e-4d6108b1c454",
+            "participant_id": "073e4f27-c1f6-48db-841d-9dfbc859fb66",
+            "elapsed_seconds": 0.0
+          },
+          "progress": null,
+          "device_capture": {
+            "verified": false,
+            "captured_at": "2026-11-23T14:18:13.290016+01:00",
+            "received_at": "2026-12-21T14:18:24.522934+01:00"
+          }
+        },
+        "sources": [
+          "operations_requests",
+          "work_device_events"
+        ],
+        "received_at": "2026-12-21T14:18:24.480126+01:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": "work_device_events",
+          "status": "known",
+          "captured_at": "2026-11-23T14:18:13.290016+01:00",
+          "received_at": "2026-12-21T14:18:24.522934+01:00",
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "synthetically aged persisted capture is not readmitted against current clock",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "missing device evidence remains incomplete and temporal unknown",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "nonfinite persisted capture is temporal unknown",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "different original temporal text keeps exact D hash mismatch",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "missing temporal payload cannot consume device evidence",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "historical temporal evidence works in another org and role",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "temporal evidence remains isolated from another actor",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "historical relative photo timestamp in America/Guayaquil",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "historical relative photo timestamp in Pacific/Kiritimati",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "participant removal matches original removal writer despite inactivity",
+      "passed": true,
+      "evidence": [
+        {
+          "status": "satisfied",
+          "condition": "membership_intent"
+        },
+        {
+          "status": "satisfied",
+          "condition": "module_enabled"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000001",
+          "status": "satisfied",
+          "evidence": {
+            "id": "30000000-0000-4000-8000-000000000001",
+            "data": {
+              "id": "30000000-0000-4000-8000-000000000001",
+              "vigente": false,
+              "is_deleted": true
+            },
+            "type": "personal",
+            "exists": true,
+            "org_id": "10000000-0000-4000-8000-000000000001"
+          },
+          "resource": "personal",
+          "condition": "reference"
+        },
+        {
+          "actual": 3,
+          "status": "satisfied",
+          "expected": 3,
+          "condition": "expected_version"
+        },
+        {
+          "status": "satisfied",
+          "condition": "order_state"
+        },
+        {
+          "status": "unknown",
+          "condition": "remaining_write_admission"
+        }
+      ]
+    },
+    {
+      "name": "membership close matches original removal writer despite inactivity",
+      "passed": true,
+      "evidence": [
+        {
+          "status": "satisfied",
+          "condition": "membership_intent"
+        },
+        {
+          "status": "satisfied",
+          "condition": "module_enabled"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000001",
+          "status": "satisfied",
+          "evidence": {
+            "id": "30000000-0000-4000-8000-000000000001",
+            "data": {
+              "id": "30000000-0000-4000-8000-000000000001",
+              "vigente": false,
+              "is_deleted": true
+            },
+            "type": "personal",
+            "exists": true,
+            "org_id": "10000000-0000-4000-8000-000000000001"
+          },
+          "resource": "personal",
+          "condition": "reference"
+        },
+        {
+          "status": "satisfied",
+          "evidence": {
+            "id": "14e80b48-6430-492f-99ce-3d42de0b911f",
+            "data": {
+              "id": "14e80b48-6430-492f-99ce-3d42de0b911f",
+              "active": false,
+              "version": 2
+            },
+            "type": "crew",
+            "exists": true,
+            "org_id": "10000000-0000-4000-8000-000000000001"
+          },
+          "condition": "crew_for_membership"
+        },
+        {
+          "status": "satisfied",
+          "condition": "open_membership_present"
+        },
+        {
+          "actual": 2,
+          "status": "satisfied",
+          "expected": 2,
+          "condition": "expected_version"
+        },
+        {
+          "status": "unknown",
+          "condition": "remaining_write_admission"
+        }
+      ]
+    },
+    {
+      "name": "unbind matches original removal writer despite inactivity",
+      "passed": true,
+      "evidence": [
+        {
+          "status": "satisfied",
+          "condition": "binding_intent"
+        },
+        {
+          "status": "satisfied",
+          "condition": "module_enabled"
+        },
+        {
+          "id": "9086ee10-2204-4f4b-afa8-fd7fd55ef89d",
+          "status": "satisfied",
+          "evidence": {
+            "id": "9086ee10-2204-4f4b-afa8-fd7fd55ef89d",
+            "data": {
+              "id": "9086ee10-2204-4f4b-afa8-fd7fd55ef89d",
+              "active": false,
+              "work_order_id": "b5d8070b-8e32-44fe-ab87-27ac15b0435e"
+            },
+            "type": "participant",
+            "exists": true,
+            "org_id": "10000000-0000-4000-8000-000000000001"
+          },
+          "resource": "participant",
+          "condition": "reference"
+        },
+        {
+          "actual": 3,
+          "status": "satisfied",
+          "expected": 3,
+          "condition": "expected_version"
+        },
+        {
+          "status": "satisfied",
+          "condition": "order_state"
+        },
+        {
+          "status": "unknown",
+          "condition": "remaining_write_admission"
+        }
+      ]
+    },
+    {
+      "name": "membership close requires actual open row",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "inactive crew allowed for membership close with evidence",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "participant activation requires active personal evidence",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "crew activation cannot reuse removal exemptions",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "link requires active participant crew and personal",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "missing open membership cannot satisfy close dependency",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "link cannot infer membership from closed history",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "unlink does not require an open membership",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "missing membership intent is unknown not satisfied",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "missing binding intent is unknown not assumed unlink",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "participant removal still requires actual personal reference",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "foreign organization reference does not satisfy removal",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "temporal reads conserve persisted payload hashes dates and original receipts",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "existing suite unchanged supabase/verification/operations_reconciliation_fix02g4a/run-local.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "existing suite unchanged supabase/verification/operations_reconciliation_fix02g4b/run-adversarial.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "existing suite unchanged supabase/verification/operations_reconciliation_fix02g4c1/run-regressions.py",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "migration_sha256": "d09ad874b4ed1435d0f56378c93431932ea6bd9502d5a0e03e3491af633c113b",
+  "remote_sql_executed": false
+}

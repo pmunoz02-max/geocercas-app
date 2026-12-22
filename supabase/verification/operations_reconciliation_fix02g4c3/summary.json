@@ -1,0 +1,32 @@
+{
+  "existing_checks": 292,
+  "existing_passed": 289,
+  "existing_failed": 3,
+  "new_checks": 201,
+  "new_passed": 201,
+  "new_failed": 0,
+  "unique_checks": 493,
+  "unique_passed": 490,
+  "unique_failed": 3,
+  "actions": 17,
+  "families": [
+    "C",
+    "W",
+    "E",
+    "D",
+    "P"
+  ],
+  "pending_findings": [
+    "ADV-06",
+    "ADV-08",
+    "ADV-09"
+  ],
+  "local_fix_scope": [
+    "ADV-05",
+    "ADV-07"
+  ],
+  "decision": "NO-GO for remote application",
+  "original_tests_unchanged": true,
+  "migration_sha256": "ceb4ba24e3180c16b21414899554462e9f1e727b2b23fafc476763fdb5e16f8b",
+  "remote_sql_executed": false
+}
