@@ -4,7 +4,7 @@
 
 Revision final acotada de seguridad, perdida de datos y falsas confirmaciones. No se modifica codigo funcional, SQL, RPC, permisos, esquema ni IndexedDB real. Se reutiliza el piloto [FIX-02G.6](2026-12-22-fix02g6-preview-functional-close.md), sin repetir pruebas manuales. Produccion y main quedan fuera de alcance.
 
-**GO tecnico para cerrar integralmente FIX-02 en Preview web e iniciar FIX-03.** npm test y npm run build terminaron con exit 0. La publicacion y su Vercel Ready se registran al concluir la entrega; no se declara validacion Android ni Produccion.
+**GO tecnico para cerrar integralmente FIX-02 en Preview web e iniciar FIX-03.** npm test y npm run build terminaron con exit 0. Publicacion origin/preview y Vercel Ready verificados con SHA exacto; no se declara validacion Android ni Produccion.
 
 ## H - Revision material
 
@@ -39,7 +39,14 @@ No se vuelve a abrir Chrome ni IndexedDB en H/I/J. La integridad referida tiene 
 
 Logs completos locales ignorados: outputs/fix02hij-npm-test.log y outputs/fix02hij-build.log; codigos de salida en sus archivos test-exit/build-exit. Los mensajes de errores inducidos de las pruebas no sustituyen el resumen: todas las suites finalizaron aprobadas. Los avisos de bundle/Browserslist no bloquearon el build. No se repiten las 598 comprobaciones SQL ni pruebas manuales.
 
-Publicacion exclusivamente origin/preview: pendiente de anotar el commit y deployment exactos tras el push autorizado.
+Publicacion exclusivamente origin/preview completada:
+
+- Commit de cierre: e6c789971ac987e6ecb13cfd545b51e00c297f16, docs(operations): close FIX-02 in Preview web [allow-docs].
+- Deployment: dpl_HYdeAbise3krnJVsTqLn1tWqB1Kp, READY; gitSource.ref preview y gitSource.sha exacto, comprobados por lectura de Vercel a 2026-12-22T18:43:14.4820198Z.
+- URL del deployment: https://geocercas-app-v3-2j95sii4r-pietros-projects-338208c7.vercel.app.
+- Este registro de evidencia se publica en un segundo commit documental; no cambia la implementacion probada. No se incluyen exports privados, logs completos, credenciales ni datos de sesion.
+
+**Decision final: GO para el cierre integral FIX-02 en Preview web y para iniciar FIX-03.** No existe un bloqueo material nuevo y no se repiten pruebas manuales. FIX-03 todavia no se implementa.
 
 ## Riesgos residuales aceptados y limites
 
