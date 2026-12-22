@@ -28,7 +28,16 @@ function checkHeaders(req){
  return null;
 }
 function readRaw(req,timeoutMs){
- if(req.body!==undefined){if(typeof req.body!=='string'&&!Buffer.isBuffer(req.body))fail('invalid_json_input');return Promise.resolve(req.body);}
+ // Vercel's standalone Node helper installs a lazy JSON.parse getter on body,
+ // independently of Next's config.api.bodyParser, and replays the original bytes.
+ // Never invoke that getter: it rounds historical numbers before validation.
+ const body=Object.getOwnPropertyDescriptor(req,'body');
+ if(body&&Object.hasOwn(body,'value')&&body.value!==undefined){
+  if(typeof body.value!=='string'&&!Buffer.isBuffer(body.value))fail('invalid_json_input');
+  return Promise.resolve(body.value);
+ }
+ // Only the original/replayed stream or an own raw value is authoritative.
+ // Already parsed objects are rejected; no JSON.stringify reconstruction.
  return new Promise((resolve,reject)=>{
   let size=0,count=0,done=false;const parts=[];
   const finish=(error)=>{if(done)return;done=true;clearTimeout(timer);for(const [event,fn] of [['data',data],['end',end],['error',errorFn],['aborted',aborted],['close',close]])req.removeListener(event,fn);if(error){req.pause();req.once('error',()=>{});reject(error);}else resolve(Buffer.concat(parts,size));};

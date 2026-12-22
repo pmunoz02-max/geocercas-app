@@ -1138,3 +1138,8 @@ Eliminado solo auth-router.test.js no versionado/vacío tras verificar historial
 
 ### FIX-02G.4E — resultado real de publicación
 6569/6569 pruebas, 271 suites y build: exit 0. Publicados 88ba13c9, 5e86bc64, 91b31804 y 603663de solo en preview. Vercel Ready y SHA verificado. Sesión administrativa real: el endpoint rechaza el JSON válido con HTTP 400 invalid_json_input; NO-GO para cierre 4E, pendientes aislamiento/recibos tras corregir transporte desplegado. Sin SQL adicional, Storage, escrituras de operaciones o cambios en IndexedDB. Véase docs/changes/2026-12-22-fix02g4e-preview-release.md.
+
+
+## FIX-02G.4E.1 — corrección del cuerpo raw standalone
+
+Causa reproducida: el guard req.body disparaba el getter JSON.parse de Vercel antes de leer el stream original. Corrección aislada mediante descriptor sin ejecutar accessor, sin reconstruir objetos parseados. 1241/1241 pruebas afectadas (14 nuevas), build exit 0. Publicación y POST real pendientes; no se anticipa GO. Sin SQL adicional, otros transportes ni IndexedDB. [Informe 4E.1](changes/2026-12-22-fix02g4e1-preview-raw-body.md).
