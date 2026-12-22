@@ -22,5 +22,14 @@
   "requires_original_json": true,
   "automatic_requests": false,
   "automatic_acknowledgment": false,
-  "deployment": "pending"
+  "deployment": {
+    "state": "READY",
+    "target": "preview",
+    "id": "dpl_7r13WkesxkhSg2w766oZxajiDKey",
+    "git_ref": "preview",
+    "git_sha": "258792d9ff2d3f2b8598231b2ec5320be5e472f3",
+    "url": "https://geocercas-app-v3-3nijp2l8d-pietros-projects-338208c7.vercel.app"
+  },
+  "decision": "GO_FIX_02G_5A",
+  "live_client_pilot": false
 }

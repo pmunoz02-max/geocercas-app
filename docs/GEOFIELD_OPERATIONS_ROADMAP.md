@@ -1158,3 +1158,8 @@ Cliente explicito .reconcileHistorical(key, historicalJson), solo Preview y sesi
 ### FIX-02G.5A - verificaciones locales aprobadas
 
 1817/1817 pruebas Operations/router en 36 suites, exit 0; suite cliente definitiva 71/71 tras integrar isCurrent (conjuntos solapados, no sumar). Build exit 0; cliente presente en bundle sin dependencias Node externalizadas o credenciales de servicio. GO local acotado; push solo preview y Ready pendientes de registrar. No se ejecuta reconciliacion automatica ni se modifica IndexedDB. [Resultado](changes/2026-12-22-fix02g5a-preview-client.md).
+
+
+### FIX-02G.5A - GO publicado en Preview
+
+258792d9 publicado solo en preview. Vercel READY, deployment dpl_7r13WkesxkhSg2w766oZxajiDKey y SHA exacto verificados. Cliente explicito de lectura y cuatro estados separado de la cola; original JSON obligatorio, sin inferencias ni cambios en IndexedDB. 1817 Operations/router y 71 cliente definitivo aprobados (solapados), build final exit 0. Sin piloto remoto de cliente, UI, Android, SQL o Produccion. [Informe final](changes/2026-12-22-fix02g5a-preview-client.md).

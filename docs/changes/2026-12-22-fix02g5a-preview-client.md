@@ -47,3 +47,12 @@ Pruebas ejecutadas:
 - `git diff --check`: correcto.
 
 **GO local para FIX-02G.5A**, con publicacion exclusiva origin/preview y comprobacion Ready posteriores al commit. No se declara un piloto remoto del cliente sobre conflictos reales. El resultado del despliegue se registrara aparte, sin ejecutar consultas automaticas ni modificar IndexedDB. Las 598 comprobaciones SQL no cambian ni se ejecutan de nuevo; se conserva el antecedente 596 aprobadas/dos limites privilegiados aceptados. No se declara 598/598.
+
+
+## Publicacion verificada - GO
+
+Publicado exclusivamente en origin/preview: **258792d9ff2d3f2b8598231b2ec5320be5e472f3**. Vercel devolvio **READY** para **dpl_7r13WkesxkhSg2w766oZxajiDKey**, con ref preview y SHA coincidente; consulta limitada a target preview. [Deployment verificado](https://geocercas-app-v3-3nijp2l8d-pietros-projects-338208c7.vercel.app). Build final local: exit 0, 16.29 s.
+
+**GO para cerrar FIX-02G.5A**, como cliente de lectura explicita con contrato cubierto localmente y desplegado en Preview. No se declara piloto autenticado remoto del cliente, consulta sobre kg/tm reales, integracion de UI, actualizacion Android ni certificacion de Produccion. La falta de raw historico verificable sigue siendo inconclusa, no una excusa para reconstruirlo.
+
+Las verificaciones de IndexedDB son exclusivamente de laboratorio fake-indexeddb, con archivos inventados. No se abrio ni modifico IndexedDB real en esta entrega. No se enviaron operaciones para comprobar su estado, no se ejecuto SQL y no se cambio ningun estado local o remoto de negocio. Main y Produccion intactos.
