@@ -14,7 +14,75 @@
     "new_regressions": 14,
     "vercel_node_version": "5.7.1"
   },
-  "remote_after": "pending",
+  "remote_after": {
+    "deployment_id": "dpl_8PijxvmTm2RzwYePW8ZjkLmsV5su",
+    "state": "READY",
+    "target": "preview",
+    "git_ref": "preview",
+    "git_sha": "7e98e50dd6d3cba82a0d57c379f03f07fecbad7d",
+    "url": "https://geocercas-app-v3-7sxdk4n7m-pietros-projects-338208c7.vercel.app",
+    "alias": "https://preview.tugeocercas.com",
+    "session": "existing_admin_in_browser_token_not_exported",
+    "checks": [
+      {
+        "case": "missing_token",
+        "http": 401,
+        "error": "authentication_required"
+      },
+      {
+        "case": "invalid_token",
+        "http": 401,
+        "error": "authentication_required"
+      },
+      {
+        "case": "authorized",
+        "http": 200,
+        "contract_version": 1,
+        "status": "not_found_as_of",
+        "scope_matches": true,
+        "operation_matches": true,
+        "payload_match": null,
+        "receipt_present": false,
+        "can_dispatch": false
+      },
+      {
+        "case": "foreign_org",
+        "http": 403,
+        "error": "forbidden"
+      },
+      {
+        "case": "invalid_uuid",
+        "http": 400,
+        "error": "invalid_request"
+      },
+      {
+        "case": "duplicate_key",
+        "http": 400,
+        "error": "duplicate_json_key"
+      },
+      {
+        "case": "numeric_six_decimals",
+        "lexeme": "90071992547409.123456",
+        "http": 200,
+        "status": "not_found_as_of",
+        "receipt_present": false,
+        "can_dispatch": false
+      },
+      {
+        "case": "numeric_seven_decimals",
+        "lexeme": "90071992547409.1234567",
+        "http": 400,
+        "error": "invalid_request"
+      }
+    ],
+    "internal_detail_exposed": false,
+    "notes": [
+      "An initial six-request CDP batch exceeded its response wait; its uncollected results are not counted. All calls were to the read endpoint.",
+      "Authenticated absence was also verified once separately.",
+      "No confirmed historical receipt tested in this bounded transport fix."
+    ]
+  },
   "sql_executed": false,
-  "indexeddb_modified": false
+  "indexeddb_modified": false,
+  "decision": "GO_FIX_02G_4E_1_ONLY"
 }
