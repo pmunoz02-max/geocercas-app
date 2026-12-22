@@ -1,5 +1,15 @@
 # Registro de avances de GeoField Operations
 
+## FIX-02H/I/J - Cierre integral FIX-02 en Preview web (2026-12-22)
+
+**GO para iniciar FIX-03.** FIX-02 cerrado en Preview web: revision material sin bloqueos nuevos, npm test **6690/6690 (275 archivos), exit 0**, npm run build **exit 0**. Evidencia funcional G.6 reutilizada sin repetir pruebas manuales. kg/tm permanecen inconclusos e intactos conforme al corte G.6, sin reenvio, confirmacion, archivo o borrado. Riesgos residuales documentados aceptados; sin SQL ni cambios funcionales, sin validar Android o Produccion. [Informe de cierre y publicacion](changes/2026-12-22-fix02hij-preview-close.md) y [contrato tecnico](GEOFIELD_OPERATIONS_HISTORICAL_CONFLICTS.md). FIX-03 a FIX-08 siguen pendientes.
+
+
+## FIX-02G - Cierre funcional Preview web (2026-12-22)
+
+**GO, validacion real FIX-02G.6.** Interfaz de conflictos y consultas manuales inconclusas verificadas en ES/EN/FR; exportaciones versionadas de kg/tm leidas de forma reversible e identicas al snapshot completo, UUID/revisiones/diagnosticos conservados. Se mantienen dos conflictos inconclusos por falta del JSON original, sin confirmacion, reenvio, archivo o borrado. Alta independiente PRUEBA_FIX02G6_INDEPENDIENTE_01 con un solo POST/HTTP 200, recibo valido, detalle persistido y ningun conflicto nuevo. Se cierra FIX-02G web Preview, no FIX-02 completo, Android ni Produccion. [Informe y evidencias](changes/2026-12-22-fix02g6-preview-functional-close.md).
+
+
 | Etapa | Entregado y comprobado | Pendiente |
 |---|---|---|
 | 1A | Fundación aplicada en Supabase Preview; cuatro tablas cerradas | Sin pendientes de su alcance |
@@ -25,7 +35,7 @@ comparados antes/después en IndexedDB; **cero conflictos nuevos**.
 | Corrección | Estado |
 |---|---|
 | FIX-01 | Cerrado: validado funcionalmente en Preview web en el escenario documentado |
-| FIX-02 | Pendiente |
+| FIX-02 | Cerrado integralmente en Preview web (H/I/J); kg/tm inconclusos conservados |
 | FIX-03 | Pendiente |
 | FIX-04 | Pendiente |
 | FIX-05 | Pendiente |
