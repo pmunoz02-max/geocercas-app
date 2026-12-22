@@ -1,0 +1,2519 @@
+{
+  "checks": 349,
+  "passed": 349,
+  "failed": 0,
+  "details": [
+    {
+      "name": "zero row changes 0",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 0 C/configure",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 0",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 3",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 1 C/create_unit",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 1",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 6",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 2 C/create_unit",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 2",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 9",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 3 C/save_order",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 3",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 12",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 4 C/set_participant",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 4",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 15",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 5 W/save_crew",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted W hash 5",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 18",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 6 W/set_crew_member",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted W hash 6",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 21",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 7 W/bind_participant_crew",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted W hash 7",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 24",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 8 C/publish",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 8",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 27",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 9 E/start",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted E hash 9",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 30",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 10 E/pause",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted E hash 10",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 33",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 11 E/resume",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted E hash 11",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 36",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 12 E/record_progress",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted E hash 12",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 39",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 13 P/attach_photo",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted P hash 13",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 42",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 14 E/review_progress",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted E hash 14",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 45",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 15 E/finish",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted E hash 15",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 48",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 16 C/save_order",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 16",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 51",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 17 C/cancel",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 17",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 54",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 18 C/archive",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 18",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 57",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 19 C/save_order",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 19",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 60",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 20 C/set_participant",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 20",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 63",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 21 C/publish",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 21",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 66",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 22 D/start",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted D hash 22",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "D also preserves E base hash 22",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 70",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 23 D/pause",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted D hash 23",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "D also preserves E base hash 23",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 74",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 24 D/resume",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted D hash 24",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "D also preserves E base hash 24",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 78",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 25 D/record_progress",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted D hash 25",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "D also preserves E base hash 25",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 82",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 26 D/finish",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted D hash 26",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "D also preserves E base hash 26",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 86",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 27 C/create_unit",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 27",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 89",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 28 W/save_crew",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted W hash 28",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 92",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 29 C/save_order",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 29",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 95",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 30 C/set_participant",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 30",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 98",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 31 C/publish",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 31",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 101",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 32 E/start",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted E hash 32",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 104",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 33 E/record_progress",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted E hash 33",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 107",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 34 D/record_progress",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted D hash 34",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "D also preserves E base hash 34",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 111",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 35 P/attach_photo",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted P hash 35",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 114",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 36 C/save_order",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 36",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 117",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 37 C/set_participant",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 37",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 120",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP contract 38 C/publish",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "actual persisted C hash 38",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "all 17 actions requested",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "five hash families exercised",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "complete positive sweep does not write",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 126",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "numeric end to end 9007199254740993",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 128",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "numeric end to end 99999999999999.999999",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 130",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "numeric end to end 90071992547409.123456",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 132",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "bigint version exact through actual HTTP/PostgREST/SQL",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 134",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "numeric spelling matches original hash D",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 136",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "scale change cannot silently confirm D",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 138",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "numeric spelling matches original hash P",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 140",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "scale change cannot silently confirm P",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 142",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 143",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 144",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "reject invalid UUID external org",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "text": "{\"error\":\"invalid_request\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "invalid UUID never reaches RPC external org",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 147",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 148",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 149",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "reject invalid UUID external operation",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "text": "{\"error\":\"invalid_request\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "invalid UUID never reaches RPC external operation",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 152",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 153",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 154",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "reject invalid UUID internal unit",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "text": "{\"error\":\"invalid_request\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "invalid UUID never reaches RPC internal unit",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 157",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 158",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 159",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "reject invalid UUID internal session",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "text": "{\"error\":\"invalid_request\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "invalid UUID never reaches RPC internal session",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "privileged typed UUID protocol still exposes original value",
+      "passed": true,
+      "evidence": {
+        "status": 400
+      }
+    },
+    {
+      "name": "zero row changes 163",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 164",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 165",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "typed UUID cannot cross public HTTP",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "text": "{\"error\":\"invalid_request\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "public typed UUID contains no supplied value",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "privileged raw SQL context failure still reproduced",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 169",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 170",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 171",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "SQL date context cannot cross public HTTP",
+      "passed": true,
+      "evidence": {
+        "status": 422,
+        "text": "{\"error\":\"invalid_rpc_request\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "date goes through real RPC, is not a fake validator success",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 174",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 175",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 176",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "invalid temporal 2026-99-99T00:00:00Z",
+      "passed": true,
+      "evidence": {
+        "status": 422,
+        "text": "{\"error\":\"invalid_rpc_request\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 178",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 179",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 180",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "invalid temporal infinity",
+      "passed": true,
+      "evidence": {
+        "status": 422,
+        "text": "{\"error\":\"invalid_rpc_request\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 182",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 183",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 184",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "invalid temporal -infinity",
+      "passed": true,
+      "evidence": {
+        "status": 422,
+        "text": "{\"error\":\"invalid_rpc_request\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 186",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 187",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 188",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "photo invalid date safely redacted",
+      "passed": true,
+      "evidence": {
+        "status": 422,
+        "text": "{\"error\":\"invalid_rpc_request\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 190",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 191",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 192",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "missing token",
+      "passed": true,
+      "evidence": {
+        "status": 401,
+        "text": "{\"error\":\"authentication_required\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 194",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 195",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 196",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "invalid token",
+      "passed": true,
+      "evidence": {
+        "status": 401,
+        "text": "{\"error\":\"authentication_required\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 198",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 199",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 200",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "expired token",
+      "passed": true,
+      "evidence": {
+        "status": 401,
+        "text": "{\"error\":\"authentication_required\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 202",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 203",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 204",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "valid nonmember",
+      "passed": true,
+      "evidence": {
+        "status": 403,
+        "text": "{\"error\":\"forbidden\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 206",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 207",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 208",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "cross organization",
+      "passed": true,
+      "evidence": {
+        "status": 403,
+        "text": "{\"error\":\"forbidden\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 210",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 211",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 212",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "tracker cannot inspect core",
+      "passed": true,
+      "evidence": {
+        "status": 403,
+        "text": "{\"error\":\"forbidden\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 214",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 215",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 216",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "manager cannot impersonate tracker execution",
+      "passed": true,
+      "evidence": {
+        "status": 403,
+        "text": "{\"error\":\"forbidden\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 218",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 219",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 220",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "revocation memberships",
+      "passed": true,
+      "evidence": {
+        "status": 403,
+        "text": "{\"error\":\"forbidden\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 222",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 223",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 224",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "revocation org_members",
+      "passed": true,
+      "evidence": {
+        "status": 403,
+        "text": "{\"error\":\"forbidden\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 226",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 227",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 228",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "revocation organizations",
+      "passed": true,
+      "evidence": {
+        "status": 403,
+        "text": "{\"error\":\"forbidden\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 230",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 231",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 232",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "revocation personal",
+      "passed": true,
+      "evidence": {
+        "status": 403,
+        "text": "{\"error\":\"forbidden\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 234",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real persisted runtime allowed",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "text": "{\"scope\": {\"org_id\": \"10000000-0000-4000-8000-000000000001\", \"actor_id\": \"00000000-0000-4000-8000-000000000002\"}, \"action\": \"start\", \"reques",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 236",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 237",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 238",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "runtime revocation",
+      "passed": true,
+      "evidence": {
+        "status": 401,
+        "text": "{\"error\":\"authentication_required\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 240",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 241",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 242",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real HTTP fault auth_unavailable",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "text": "{\"error\":\"identity_unavailable\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 244",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 245",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 246",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real HTTP fault membership_unavailable",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "text": "{\"error\":\"identity_unavailable\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 248",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 249",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 250",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real HTTP fault auth_unexpected",
+      "passed": true,
+      "evidence": {
+        "status": 500,
+        "text": "{\"error\":\"request_failed\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 252",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 253",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 254",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real HTTP fault disconnect",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "text": "{\"error\":\"reconciliation_unavailable\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 256",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 257",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 258",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real HTTP fault stall",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "text": "{\"error\":\"reconciliation_unavailable\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 260",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 261",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 262",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real HTTP fault throw_async",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "text": "{\"error\":\"reconciliation_unavailable\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 264",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 265",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 266",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real HTTP fault bad_json",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "text": "{\"error\":\"invalid_response\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 268",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 269",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 270",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real HTTP fault bad_scope",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "text": "{\"error\":\"invalid_response\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 272",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 273",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 274",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real HTTP fault bad_receipt",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "text": "{\"error\":\"invalid_response\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 276",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 277",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 278",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real HTTP fault bad_absence",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "text": "{\"error\":\"invalid_response\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 280",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 281",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 282",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real HTTP fault oversize_response",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "text": "{\"error\":\"invalid_response\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 284",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 285",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 286",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "PostgreSQL SQLSTATE XX001",
+      "passed": true,
+      "evidence": {
+        "status": 500,
+        "text": "{\"error\":\"request_failed\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 288",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 289",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 290",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "PostgreSQL SQLSTATE 42501",
+      "passed": true,
+      "evidence": {
+        "status": 403,
+        "text": "{\"error\":\"forbidden\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 292",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 293",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 294",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "PostgreSQL SQLSTATE 57014",
+      "passed": true,
+      "evidence": {
+        "status": 503,
+        "text": "{\"error\":\"reconciliation_unavailable\"}",
+        "rpcCalls": 1
+      }
+    },
+    {
+      "name": "zero row changes 296",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real-equivalent kg never UUID-confirms",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 298",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "real-equivalent tm never UUID-confirms",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero row changes 300",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 301",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 302",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP limit nodes",
+      "passed": true,
+      "evidence": {
+        "status": 413,
+        "text": "{\"error\":\"json_limit\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 304",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 305",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 306",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP limit number-token",
+      "passed": true,
+      "evidence": {
+        "status": 413,
+        "text": "{\"error\":\"json_limit\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 308",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 309",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 310",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP limit oversize",
+      "passed": true,
+      "evidence": {
+        "status": 413,
+        "text": "{\"error\":\"json_too_large\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 312",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 313",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 314",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP limit deep",
+      "passed": true,
+      "evidence": {
+        "status": 413,
+        "text": "{\"error\":\"json_limit\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 316",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 317",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 318",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP limit invalid UTF8",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "text": "{\"error\":\"invalid_utf8\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 320",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 321",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 322",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP limit duplicate",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "text": "{\"error\":\"duplicate_json_key\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 324",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 325",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 326",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "HTTP limit malformed",
+      "passed": true,
+      "evidence": {
+        "status": 400,
+        "text": "{\"error\":\"invalid_json\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 328",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 329",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 330",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "token byte limit",
+      "passed": true,
+      "evidence": {
+        "status": 401,
+        "text": "{\"error\":\"authentication_required\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 332",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 333",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 334",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "unsupported MIME",
+      "passed": true,
+      "evidence": {
+        "status": 415,
+        "text": "{\"error\":\"unsupported_media_type\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "zero row changes 336",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "safe public error 337",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "failure is never evidence 338",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "method denied",
+      "passed": true,
+      "evidence": {
+        "status": 405,
+        "text": "{\"error\":\"method_not_allowed\"}",
+        "rpcCalls": 0
+      }
+    },
+    {
+      "name": "slow body is bounded and redacted",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "no writer RPC or non-identity table network call",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "zero Storage API operations",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "no remote fetch attempted",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "all RPC requests have exactly read-only target",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "no asynchronous unhandled failures",
+      "passed": true,
+      "evidence": {
+        "unhandled": [],
+        "uncaught": []
+      }
+    },
+    {
+      "name": "max HTTP duration bounded",
+      "passed": true,
+      "evidence": {
+        "max_ms": 3947.7077000000004
+      }
+    },
+    {
+      "name": "PostgREST login forces read-only transactions",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "Node heap budget respected",
+      "passed": true,
+      "evidence": {
+        "heap_used": 44896904,
+        "max_rss_kib": 110892
+      }
+    }
+  ],
+  "resources": [
+    {
+      "ms": 3947.7077000000004,
+      "heap_delta": 109024,
+      "cpu_us": 187000
+    },
+    {
+      "ms": 1985.9210999999996,
+      "heap_delta": 2096328,
+      "cpu_us": 78000
+    },
+    {
+      "ms": 1977.9346999999998,
+      "heap_delta": -2181240,
+      "cpu_us": 47000
+    },
+    {
+      "ms": 2392.2921000000006,
+      "heap_delta": 384040,
+      "cpu_us": 47000
+    },
+    {
+      "ms": 2661.820099999997,
+      "heap_delta": 234312,
+      "cpu_us": 0
+    },
+    {
+      "ms": 2434.7973999999995,
+      "heap_delta": -206384,
+      "cpu_us": 15000
+    },
+    {
+      "ms": 2450.425500000001,
+      "heap_delta": 317760,
+      "cpu_us": 47000
+    },
+    {
+      "ms": 2133.5300000000025,
+      "heap_delta": 348512,
+      "cpu_us": 0
+    },
+    {
+      "ms": 2556.4385,
+      "heap_delta": 350296,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 2162.4084000000003,
+      "heap_delta": 377200,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 1944.2381000000023,
+      "heap_delta": 367176,
+      "cpu_us": 15000
+    },
+    {
+      "ms": 1822.527399999999,
+      "heap_delta": 298920,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 3154.6198000000004,
+      "heap_delta": -64760,
+      "cpu_us": 32000
+    },
+    {
+      "ms": 2836.4069000000018,
+      "heap_delta": 276504,
+      "cpu_us": 0
+    },
+    {
+      "ms": 3277.1633999999976,
+      "heap_delta": 901400,
+      "cpu_us": 0
+    },
+    {
+      "ms": 2466.5736000000034,
+      "heap_delta": 298512,
+      "cpu_us": 32000
+    },
+    {
+      "ms": 2264.321800000005,
+      "heap_delta": 348992,
+      "cpu_us": 62000
+    },
+    {
+      "ms": 2305.266499999998,
+      "heap_delta": 315920,
+      "cpu_us": 0
+    },
+    {
+      "ms": 2200.1602999999886,
+      "heap_delta": 264504,
+      "cpu_us": 0
+    },
+    {
+      "ms": 1913.5601000000024,
+      "heap_delta": 238232,
+      "cpu_us": 32000
+    },
+    {
+      "ms": 2131.013300000006,
+      "heap_delta": -6173016,
+      "cpu_us": 78000
+    },
+    {
+      "ms": 2112.5641999999934,
+      "heap_delta": 166320,
+      "cpu_us": 94000
+    },
+    {
+      "ms": 1925.6958999999915,
+      "heap_delta": 304664,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 1858.9434000000037,
+      "heap_delta": 360008,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 2963.108699999997,
+      "heap_delta": 364120,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 2555.1224000000075,
+      "heap_delta": 276480,
+      "cpu_us": 47000
+    },
+    {
+      "ms": 2437.5991000000067,
+      "heap_delta": 358136,
+      "cpu_us": 15000
+    },
+    {
+      "ms": 2388.8655,
+      "heap_delta": 213560,
+      "cpu_us": 63000
+    },
+    {
+      "ms": 2572.1659000000072,
+      "heap_delta": 123192,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 2165.4712,
+      "heap_delta": 234056,
+      "cpu_us": 47000
+    },
+    {
+      "ms": 2162.8225999999995,
+      "heap_delta": -246336,
+      "cpu_us": 63000
+    },
+    {
+      "ms": 2333.0093999999954,
+      "heap_delta": 141416,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 1982.2527000000118,
+      "heap_delta": 174288,
+      "cpu_us": 0
+    },
+    {
+      "ms": 1999.0453999999881,
+      "heap_delta": 404272,
+      "cpu_us": 63000
+    },
+    {
+      "ms": 2076.9081000000006,
+      "heap_delta": 321560,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 2484.0138000000006,
+      "heap_delta": 828168,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 2235.584200000012,
+      "heap_delta": 767080,
+      "cpu_us": 32000
+    },
+    {
+      "ms": 3428.4841000000015,
+      "heap_delta": 178928,
+      "cpu_us": 15000
+    },
+    {
+      "ms": 2721.564699999988,
+      "heap_delta": 127096,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 3509.600299999991,
+      "heap_delta": 194072,
+      "cpu_us": 63000
+    },
+    {
+      "ms": 3188.521800000017,
+      "heap_delta": 216360,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 2821.50529999999,
+      "heap_delta": -7173752,
+      "cpu_us": 0
+    },
+    {
+      "ms": 2821.2439000000013,
+      "heap_delta": 367440,
+      "cpu_us": 78000
+    },
+    {
+      "ms": 2566.394500000024,
+      "heap_delta": 334464,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 2643.4958000000042,
+      "heap_delta": 760936,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 2736.4651000000013,
+      "heap_delta": 201384,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 2326.6420999999973,
+      "heap_delta": 236136,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 615.3413,
+      "heap_delta": -338256,
+      "cpu_us": 0
+    },
+    {
+      "ms": 713.9525999999896,
+      "heap_delta": 204168,
+      "cpu_us": 0
+    },
+    {
+      "ms": 585.220799999981,
+      "heap_delta": 222608,
+      "cpu_us": 0
+    },
+    {
+      "ms": 893.9069000000018,
+      "heap_delta": -461856,
+      "cpu_us": 0
+    },
+    {
+      "ms": 614.2939000000188,
+      "heap_delta": 209032,
+      "cpu_us": 0
+    },
+    {
+      "ms": 2618.7527999999875,
+      "heap_delta": 52736,
+      "cpu_us": 0
+    },
+    {
+      "ms": 2736.3846000000194,
+      "heap_delta": 131056,
+      "cpu_us": 32000
+    },
+    {
+      "ms": 2500.6417000000074,
+      "heap_delta": 238224,
+      "cpu_us": 15000
+    },
+    {
+      "ms": 3069.114899999986,
+      "heap_delta": 727488,
+      "cpu_us": 47000
+    },
+    {
+      "ms": 3014.6733999999997,
+      "heap_delta": 124144,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 943.114499999996,
+      "heap_delta": 175592,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 2017.8205000000016,
+      "heap_delta": -80408,
+      "cpu_us": 15000
+    },
+    {
+      "ms": 1118.9254000000074,
+      "heap_delta": 35712,
+      "cpu_us": 0
+    },
+    {
+      "ms": 1016.0119999999879,
+      "heap_delta": 165624,
+      "cpu_us": 32000
+    },
+    {
+      "ms": 1272.079700000002,
+      "heap_delta": 154968,
+      "cpu_us": 0
+    },
+    {
+      "ms": 1639.9226000000199,
+      "heap_delta": -86048,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 2210.9391999999934,
+      "heap_delta": 681072,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 1046.0162999999884,
+      "heap_delta": 156304,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 1972.4936000000162,
+      "heap_delta": -195000,
+      "cpu_us": 32000
+    },
+    {
+      "ms": 984.7980000000098,
+      "heap_delta": 4016,
+      "cpu_us": 0
+    },
+    {
+      "ms": 3104.7464000000036,
+      "heap_delta": 65760,
+      "cpu_us": 46000
+    },
+    {
+      "ms": 3668.4420999999857,
+      "heap_delta": 611088,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 1239.4998999999953,
+      "heap_delta": -1976,
+      "cpu_us": 0
+    },
+    {
+      "ms": 542.1472999999824,
+      "heap_delta": 341952,
+      "cpu_us": 0
+    },
+    {
+      "ms": 735.5077999999921,
+      "heap_delta": -41704,
+      "cpu_us": 15000
+    },
+    {
+      "ms": 525.5090999999957,
+      "heap_delta": -186760,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 1914.5895999999775,
+      "heap_delta": 696416,
+      "cpu_us": 47000
+    },
+    {
+      "ms": 1860.2042000000074,
+      "heap_delta": -8100768,
+      "cpu_us": 93000
+    },
+    {
+      "ms": 1705.9751000000106,
+      "heap_delta": -74672,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 1328.598399999988,
+      "heap_delta": 176696,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 2101.983199999988,
+      "heap_delta": 757232,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 2083.8852999999945,
+      "heap_delta": 128240,
+      "cpu_us": 47000
+    },
+    {
+      "ms": 1644.3288000000175,
+      "heap_delta": 110624,
+      "cpu_us": 0
+    },
+    {
+      "ms": 1558.81700000001,
+      "heap_delta": 449016,
+      "cpu_us": 0
+    },
+    {
+      "ms": 1385.4801000000152,
+      "heap_delta": -119728,
+      "cpu_us": 15000
+    },
+    {
+      "ms": 1842.50940000001,
+      "heap_delta": 1162656,
+      "cpu_us": 31000
+    },
+    {
+      "ms": 1338.9142000000284,
+      "heap_delta": -413344,
+      "cpu_us": 15000
+    },
+    {
+      "ms": 2043.3686999999627,
+      "heap_delta": 174080,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 1514.5321999999578,
+      "heap_delta": 211728,
+      "cpu_us": 94000
+    },
+    {
+      "ms": 924.2348999999813,
+      "heap_delta": 22456120,
+      "cpu_us": 500000
+    },
+    {
+      "ms": 392.7783000000054,
+      "heap_delta": 646072,
+      "cpu_us": 0
+    },
+    {
+      "ms": 363.1631000000052,
+      "heap_delta": 444256,
+      "cpu_us": 0
+    },
+    {
+      "ms": 422.5819999999949,
+      "heap_delta": 248384,
+      "cpu_us": 0
+    },
+    {
+      "ms": 334.258600000001,
+      "heap_delta": 184416,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 291.7435000000405,
+      "heap_delta": 183472,
+      "cpu_us": 15000
+    },
+    {
+      "ms": 336.57280000002356,
+      "heap_delta": 182784,
+      "cpu_us": 0
+    },
+    {
+      "ms": 301.41949999995995,
+      "heap_delta": 200456,
+      "cpu_us": 0
+    },
+    {
+      "ms": 461.3155000000261,
+      "heap_delta": 175304,
+      "cpu_us": 16000
+    },
+    {
+      "ms": 333.718200000003,
+      "heap_delta": 164600,
+      "cpu_us": 0
+    }
+  ],
+  "network": {
+    "blocked_remote": 0,
+    "storage_calls": 0,
+    "forbidden_calls": 0
+  },
+  "completed": true,
+  "auth": "local HTTP JWT authority fixture; real SDK + real PostgREST identity queries, not deployed GoTrue",
+  "rpc": "actual unchanged SQL read_operations_reconciliation through PostgREST",
+  "http_server": "Node IncomingMessage/ServerResponse, not a Vercel deployment"
+}

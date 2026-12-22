@@ -1,0 +1,34 @@
+{
+  "checks": 5,
+  "passed": 5,
+  "failed": 0,
+  "details": [
+    {
+      "name": "prepared statement blocks rollback before any target drop",
+      "passed": true,
+      "evidence": "ERROR:  2BP01: reconciliation_rollback_unassessed_prepared_sql\nCONTEXT:  PL/pgSQL function inline_code_block line 42 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3897\n"
+    },
+    {
+      "name": "prepared-statement abort preserves all four targets",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "without prepared statements safe rollback succeeds",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "fresh reinstallation after safe rollback succeeds",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "same-artifact source fingerprint accepts CRLF/LF transfer",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "migration_sha256": "3785d8fdce114b07511bdebcf17517099af05be68ba7810cc00629124139beac",
+  "rollback_sha256": "31f125b6c81f91ad7c543e121353d44fb7297b153d53bfd201cebfc45793eb2f"
+}

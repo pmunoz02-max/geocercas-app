@@ -1,0 +1,32 @@
+{
+  "decision_for_5C4": "NO-GO",
+  "blocking_finding": "C3C-01 residual quadratic numeric trimming cost under VAL-03",
+  "severity": "medium; no remote endpoint exposure demonstrated",
+  "previous_tests": 774,
+  "previous_passed": 774,
+  "new_tests": 157,
+  "new_passed": 156,
+  "new_failed": 1,
+  "total": 931,
+  "passed": 930,
+  "failed": 1,
+  "postgres_version": "17.11",
+  "oracle_base_cases": 27,
+  "oracle_padded_sizes": 30,
+  "actual_writer_requests": 33,
+  "actual_actions": 17,
+  "families": [
+    "C",
+    "D",
+    "E",
+    "P",
+    "W"
+  ],
+  "all_writer_hashes_match": true,
+  "implementation_sha256_before_and_after": "2f101b3e0924c8fdc3ce83e5ee31660f828b50b99fd1e2764b608fb02c09b4fa",
+  "old_test_files_unchanged": 11,
+  "sql_598": "untouched, not rerun; last result 596 passed and 2 failed",
+  "failed_tests": [
+    "bounded-process numeric resource regression rejects the oversized numeric coefficient within the existing resource guardrail"
+  ]
+}

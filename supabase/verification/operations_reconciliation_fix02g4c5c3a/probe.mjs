@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import {validateHistoricalReconciliation as validate} from '../../../server/operations/reconciliationValidation.js';
+const id='00000000-0000-0000-0000-000000000001',ref='ffffffff-ffff-ffff-ffff-ffffffffffff';
+const r={org_id:ref,operation_id:id,action:'start',data:{work_order_id:ref,participant_id:ref}};
+let reads=0;Object.defineProperty(r.data,'id',{enumerable:false,get(){reads++;r.data.work_order_id=id;return id;}});
+const original=r.data.work_order_id;const result=validate(r);
+let visits=0;
+const large={org_id:ref,operation_id:id,action:'configure',data:{enabled:false,timezone:'UTC',unknown:Array(30000).fill(1)}};
+const largeResult=validate(large,{numberText:v=>{visits++;return typeof v==='number'?String(v):null;}});
+fs.writeFileSync(new URL('./observations.json',import.meta.url),JSON.stringify({hidden_getter:{reads,original_work_order_id:original,resulting_work_order_id:r.data.work_order_id,result},unknown_oversized_field:{array_length:30000,number_reader_calls:visits,result:largeResult}},null,2));

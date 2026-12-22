@@ -1,0 +1,11 @@
+{
+  "src/test/auth-router-boundary.fix02g4c5c1.test.js": "7f15fb684189e6d21b7948196f8038a0f39b4447bd4c0894d782048694eb94ed",
+  "src/test/operations-reconciliation-identity.fix02g4c5c2.test.js": "34cbde6bf5269a034bec386b58f120a69b0d1cefe61dd0982d1f2a58083e5eab",
+  "src/test/operations-reconciliation-validation.fix02g4c5c3.test.js": "a084b94135804ee9ec677658436db7b2d07e35a4ad2af7b9a4d20398342fd1a7",
+  "src/test/operations-reconciliation-validation.fix02g4c5c3a.test.js": "487947ee39379c78e692c4c3ce73cc4113c8817151e6659d5c690e07f607412d",
+  "src/test/operations-api.test.js": "c0b680c581852ceea29df7ed42e7d933f48b3c4bef3519f3fef24c3fcec4e58f",
+  "src/test/operations-execution-api.test.js": "a437e1a41819785a3b0ed09aa736fc439372852a22b0bb325a4a3831bc6734bb",
+  "src/test/forms-api.test.js": "10d20f8b2d5c0be1a5c4df29126b6ba9f6ebad0f8f70be0ad9a2caa99f585d37",
+  "src/test/operations-routing.test.js": "8b73cf4c98b6f18b20a8b2d49143c7d2158e2be8ee3d3fe1de2d21604d22af99",
+  "src/test/forms-routing.test.js": "29305554f6957aa7fb249dd0a939c5a0f4a0d80caa862d38caa234e63ed8eb10"
+}

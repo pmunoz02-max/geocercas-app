@@ -1,0 +1,88 @@
+{
+  "postgres_version": "17.11",
+  "cases": [
+    {
+      "after": "2286b98ecc66a4bbe27bb1fbd7fb02f6ce2ff079a8d9001dc6eff4b4c18b14c1",
+      "equal": true,
+      "index": 0,
+      "before": "2286b98ecc66a4bbe27bb1fbd7fb02f6ce2ff079a8d9001dc6eff4b4c18b14c1",
+      "family": "C",
+      "data_text": "{\"id\": \"00000000-0000-0000-0000-000000000001\", \"title\": \"Prueba \u00f1\", \"unit_id\": \"00000000-0000-0000-0000-000000000002\", \"activity_id\": \"00000000-0000-0000-0000-000000000002\", \"scheduled_start\": null, \"target_quantity\": 2.000000, \"expected_version\": null}",
+      "device_base_equal": null
+    },
+    {
+      "after": "243b07fe4e6f339262da1fb880b1b76a2edb99f6064b1ded4c3312bf339d3afc",
+      "equal": true,
+      "index": 1,
+      "before": "243b07fe4e6f339262da1fb880b1b76a2edb99f6064b1ded4c3312bf339d3afc",
+      "family": "W",
+      "data_text": "{\"id\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Hist\u00f3rica\", \"active\": true, \"expected_version\": 0}",
+      "device_base_equal": null
+    },
+    {
+      "after": "b9c29104af96438c9c1dc48b2dc8d084b6c567edf011494361678dbea1fefbc7",
+      "equal": true,
+      "index": 2,
+      "before": "b9c29104af96438c9c1dc48b2dc8d084b6c567edf011494361678dbea1fefbc7",
+      "family": "E",
+      "data_text": "{\"id\": \"00000000-0000-0000-0000-000000000001\", \"note\": \" Original \", \"quantity\": 2.000000, \"session_id\": \"00000000-0000-0000-0000-000000000002\", \"work_order_id\": \"00000000-0000-0000-0000-000000000002\", \"expected_version\": 1}",
+      "device_base_equal": null
+    },
+    {
+      "after": "dc234efa6a0b06cb105b369db62dc6bc30e7652a3b6fef48712f4db380d163df",
+      "equal": true,
+      "index": 3,
+      "before": "dc234efa6a0b06cb105b369db62dc6bc30e7652a3b6fef48712f4db380d163df",
+      "family": "D",
+      "data_text": "{\"id\": \"00000000-0000-0000-0000-000000000001\", \"quantity\": 2.000000, \"session_id\": \"00000000-0000-0000-0000-000000000002\", \"captured_at\": \"01/02/2001 PST\", \"work_order_id\": \"00000000-0000-0000-0000-000000000002\", \"expected_version\": 1}",
+      "device_base_equal": true
+    },
+    {
+      "after": "660fc34be7ac421fc34fbd7138e8a64ced714085cc240a5aeacae2efca6df0c1",
+      "equal": true,
+      "index": 4,
+      "before": "660fc34be7ac421fc34fbd7138e8a64ced714085cc240a5aeacae2efca6df0c1",
+      "family": "P",
+      "data_text": "{\"id\": \"00000000-0000-0000-0000-000000000001\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"location\": {\"large\": 9007199254740993, \"precise\": 99999999999999.999999, \"exponent\": 1, \"negativeZero\": 0}, \"byte_size\": 1, \"mime_type\": \"image/png\", \"attached_at\": \"2000-01-01\", \"progress_id\": \"00000000-0000-0000-0000-000000000002\"}",
+      "device_base_equal": null
+    },
+    {
+      "after": "a49fc52aad5fd7d8c83f17b2bdd5ebdcdb737f3fffa7900af1f32aece4e801cb",
+      "equal": true,
+      "index": 5,
+      "before": "a49fc52aad5fd7d8c83f17b2bdd5ebdcdb737f3fffa7900af1f32aece4e801cb",
+      "family": "C",
+      "data_text": "{\"id\": \"00000000-0000-0000-0000-000000000001\", \"title\": \"Prueba \u00f1\", \"unit_id\": \"00000000-0000-0000-0000-000000000002\", \"activity_id\": \"00000000-0000-0000-0000-000000000002\", \"scheduled_start\": null, \"target_quantity\": 2.0, \"expected_version\": null}",
+      "device_base_equal": null
+    },
+    {
+      "after": "2f5740ab745867ffe26e57d040a3a2c11ec7958f51967301520ed18cfa107ff8",
+      "equal": true,
+      "index": 6,
+      "before": "2f5740ab745867ffe26e57d040a3a2c11ec7958f51967301520ed18cfa107ff8",
+      "family": "C",
+      "data_text": "{\"id\": \"00000000-0000-0000-0000-000000000001\", \"title\": \"Prueba \u00f1\", \"unit_id\": \"00000000-0000-0000-0000-000000000002\", \"activity_id\": \"00000000-0000-0000-0000-000000000002\", \"scheduled_start\": null, \"target_quantity\": 2, \"expected_version\": null}",
+      "device_base_equal": null
+    },
+    {
+      "after": "a49fc52aad5fd7d8c83f17b2bdd5ebdcdb737f3fffa7900af1f32aece4e801cb",
+      "equal": true,
+      "index": 7,
+      "before": "a49fc52aad5fd7d8c83f17b2bdd5ebdcdb737f3fffa7900af1f32aece4e801cb",
+      "family": "C",
+      "data_text": "{\"id\": \"00000000-0000-0000-0000-000000000001\", \"title\": \"Prueba \u00f1\", \"unit_id\": \"00000000-0000-0000-0000-000000000002\", \"activity_id\": \"00000000-0000-0000-0000-000000000002\", \"scheduled_start\": null, \"target_quantity\": 2.0, \"expected_version\": null}",
+      "device_base_equal": null
+    },
+    {
+      "after": "ee9bec8616532ea794d9a4e879cb82077c46b780777c60e7074f13eb922e68c8",
+      "equal": true,
+      "index": 8,
+      "before": "ee9bec8616532ea794d9a4e879cb82077c46b780777c60e7074f13eb922e68c8",
+      "family": "C",
+      "data_text": "{\"id\": \"00000000-0000-0000-0000-000000000001\", \"title\": \"Prueba \u00f1\", \"unit_id\": \"00000000-0000-0000-0000-000000000002\", \"activity_id\": \"00000000-0000-0000-0000-000000000002\", \"scheduled_start\": null, \"target_quantity\": 2.000000, \"expected_version\": 9223372036854775807}",
+      "device_base_equal": null
+    }
+  ],
+  "scale_difference_verified": true,
+  "canonical_exponent_equivalence_verified": true
+}

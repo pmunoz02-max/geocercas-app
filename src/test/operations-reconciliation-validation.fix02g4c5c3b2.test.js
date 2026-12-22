@@ -1,0 +1,67 @@
+import {describe,it,expect} from 'vitest';
+import {types as nodeTypes} from 'node:util';
+import {validateHistoricalReconciliation as validate,HISTORICAL_VALIDATION_LIMITS as limits} from '../../server/operations/reconciliationValidation.js';
+const id='00000000-0000-0000-0000-000000000001',ref='ffffffff-ffff-ffff-ffff-ffffffffffff';
+const photo=location=>({org_id:ref,operation_id:id,action:'attach_photo',data:{id,progress_id:ref,sha256:'a'.repeat(64),mime_type:'image/png',byte_size:1,attached_at:'2001-01-01',location}});
+const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
+const failed=(result,code)=>{expect(result.ok).toBe(false);if(code)expect(result.issues.some(i=>i.code===code)).toBe(true);};
+describe('VAL-03 bounded structural resources',()=>{
+ it('publishes fixed immutable budgets',()=>{expect(Object.isFrozen(limits)).toBe(true);expect(limits).toMatchObject({depth:64,nodes:65536,jsonbBytes:262144});});
+ it('accepts a deep but bounded tree without mutation',()=>{let v=true;for(let i=0;i<30;i++)v={v};const r=freeze(photo({v})),before=JSON.stringify(r);expect(validate(r).ok).toBe(true);expect(JSON.stringify(r)).toBe(before);});
+ it('rejects depth 65+ before stack overflow',()=>{let v=true;for(let i=0;i<80;i++)v={v};failed(validate(photo({v})),'json_depth');});
+ it('rejects huge array length before enumerating or reading elements',()=>{const a=[];a.length=1e9;let reads=0;Object.defineProperty(a,'0',{get(){reads++;return 1;},enumerable:true});failed(validate(photo({a})),'json_container_budget');expect(reads).toBe(0);});
+ it('rejects an excessively long object key before processing its value',()=>{const key='x'.repeat(limits.work+1);failed(validate(photo({[key]:true})),'json_work_budget');});
+ it('rejects a numeric-looking oversized array property before coercion',()=>{const a=[1];a['1'.repeat(100000)]=true;failed(validate(photo({a})),'invalid_array_property');});
+ it('rejects excessive own property count',()=>{const o=Object.fromEntries(Array.from({length:limits.keysPerContainer+1},(_,i)=>[String(i),true]));failed(validate(photo(o)),'json_container_budget');});
+ it('enforces the global node count on a shallow compact array',()=>{const a=Array(limits.nodes).fill(0);failed(validate(photo({a})),'json_node_budget');});
+ it('rejects a huge string by cheap length before visiting its next sibling',()=>{const r=photo({large:'x'.repeat(limits.stringUnits+1),later:0});let calls=0;const result=validate(r,{numberText:v=>{calls++;return typeof v==='number'?String(v):null;}});failed(result,'json_string_budget');expect(calls).toBeLessThan(20);});
+ it('does not use quadratic whitespace trimming on a bounded title',()=>{const r={org_id:ref,operation_id:id,action:'save_order',data:{id,activity_id:ref,unit_id:ref,title:'x'+' '.repeat(30000)+'x',target_quantity:1}};failed(validate(r));expect(r.data.title.length).toBe(30002);});
+ it('checks integer text width without materializing an oversized BigInt',()=>{const r={org_id:ref,operation_id:id,action:'publish',data:{id,expected_version:'9'.repeat(50000)}};failed(validate(r));expect(r.data.expected_version.length).toBe(50000);});
+ it('preserves leading zero integer text while checking its bounded value',()=>{const value=' +0000000000001 ',r={org_id:ref,operation_id:id,action:'publish',data:{id,expected_version:value}};expect(validate(r).ok).toBe(true);expect(r.data.expected_version).toBe(value);});
+ it('bounds cumulative string work and does not scan later contents',()=>{failed(validate(photo({a:'x'.repeat(150000),b:'x'.repeat(150000),later:[]})),'json_work_budget');});
+ it('bounds the rendered size of exponentially shared graphs',()=>{let n=true;for(let i=0;i<40;i++)n={a:n,b:n};failed(validate(photo({n})),'json_size_budget');});
+ it('permits small shared references without cloning or modifying them',()=>{const shared=freeze({v:1}),r=freeze(photo({a:shared,b:shared}));expect(validate(r).ok).toBe(true);expect(r.data.location.a).toBe(r.data.location.b);});
+ it('shared subtree depth is checked at each occurrence',()=>{const shared={v:true};let deep=shared;for(let i=0;i<63;i++)deep={next:deep};failed(validate(photo({first:shared,deep})),'json_depth');});
+ it('rejects cycles without modifying them',()=>{const cycle={};cycle.self=cycle;failed(validate(photo(cycle)),'cyclic_json');expect(cycle.self).toBe(cycle);});
+ it('counts repeated cached subtree bytes rather than just unique-object bytes',()=>{const shared={s:'x'.repeat(50000)};failed(validate(photo({a:shared,b:shared})),'payload_too_large');});
+ it('retains exact payload size checks below structural budgets',()=>{failed(validate(photo({text:'x'.repeat(60000)})),'payload_too_large');});
+ it('bounded pass still validates oversized unknown values without expanding them twice',()=>{let calls=0;const r={org_id:ref,operation_id:id,action:'configure',data:{enabled:false,timezone:'UTC',unknown:Array(30000).fill(1)}};const result=validate(r,{numberText:v=>{calls++;return typeof v==='number'?String(v):null;}});failed(result);expect(calls).toBeGreaterThan(30000);expect(calls).toBeLessThan(30100);});
+});
+describe('VAL-04 descriptor-only reads and Proxy rejection',()=>{
+ for(const enumerable of [true,false])for(const position of ['request','data','location'])it(`never invokes ${enumerable?'enumerable':'hidden'} getter in ${position}`,()=>{
+  const r=photo({}),target=position==='request'?r:position==='data'?r.data:r.data.location;let reads=0;
+  Object.defineProperty(target,position==='data'?'id':'extra',{enumerable,get(){reads++;r.data.attached_at='changed';return id;}});
+  const before=r.data.attached_at;failed(validate(r),'accessor_not_allowed');expect(reads).toBe(0);expect(r.data.attached_at).toBe(before);
+ });
+ it('rejects setters without invoking them',()=>{let calls=0;const r=photo({});Object.defineProperty(r.data.location,'setter',{set(){calls++;},enumerable:true});failed(validate(r),'accessor_not_allowed');expect(calls).toBe(0);});
+ it.each(['request','data','location'])('rejects hidden data properties in %s',position=>{const r=photo({}),target=position==='request'?r:position==='data'?r.data:r.data.location;Object.defineProperty(target,'hidden',{value:1,enumerable:false});failed(validate(r),'invalid_json_property');});
+ it('rejects Symbol properties without coercing the Symbol',()=>{const r=photo({[Symbol('synthetic')]:1});failed(validate(r),'invalid_json_property');});
+ it('does not execute toJSON, coercion functions or hidden methods',()=>{let calls=0;const r=photo({});Object.defineProperty(r.data.location,'toJSON',{value(){calls++;throw Error('SECRET');},enumerable:false});failed(validate(r),'invalid_json_property');expect(calls).toBe(0);});
+ it('frozen readonly fields remain accepted',()=>{const r=freeze(photo({a:1,n:null,at:'old text'}));expect(validate(r).ok).toBe(true);});
+ it('null-prototype dictionaries remain accepted',()=>{const location=Object.create(null);location.a=1;expect(validate(photo(location)).ok).toBe(true);});
+ it('never accepts inherited required fields',()=>{const r=photo({});delete r.data.id;Object.setPrototypeOf(r.data,{id});failed(validate(r),'invalid_json_value');});
+ for(const position of ['request','data','location','array'])it(`rejects Proxy at ${position} without invoking traps`,()=>{
+  let traps=0;const handler={get(){traps++;throw Error('trap');},ownKeys(){traps++;throw Error('trap');},getPrototypeOf(){traps++;throw Error('trap');},getOwnPropertyDescriptor(){traps++;throw Error('trap');}};
+  const r=photo({}),value=position==='array'?[]:position==='request'?r:position==='data'?r.data:r.data.location,proxy=new Proxy(value,handler);
+  const input=position==='request'?proxy:r;if(position==='data')r.data=proxy;else if(position==='location')r.data.location=proxy;else if(position==='array')r.data.location={proxy};
+  failed(validate(input));expect(traps).toBe(0);expect(nodeTypes.isProxy(proxy)).toBe(true);
+ });
+ it('rejects revoked Proxy without throwing',()=>{const {proxy,revoke}=Proxy.revocable({},{});revoke();failed(validate(photo({proxy})));});
+ it('rejects options getters without calling them',()=>{let calls=0;const options={get numberText(){calls++;return ()=>null;}};failed(validate(photo({}),options),'accessor_not_allowed');expect(calls).toBe(0);});
+ it('rejects Proxy options without traps',()=>{let calls=0;const options=new Proxy({},{getPrototypeOf(){calls++;throw Error('trap');}});failed(validate(photo({}),options));expect(calls).toBe(0);});
+ it('checks numeric scalar descriptors before invoking the trusted adapter',()=>{let reads=0;const n={get lex(){reads++;return '1';}};const result=validate(photo({n}),{numberText:v=>v===n?v.lex:typeof v==='number'?String(v):null});failed(result,'accessor_not_allowed');expect(reads).toBe(0);});
+ it('keeps opaque trusted numeric scalars and original lexemes',()=>{const n=Object.freeze({lex:'0.00010e3'}),r=freeze(photo({n})),before=JSON.stringify(r);const result=validate(r,{numberText:v=>v===n?n.lex:typeof v==='number'?String(v):null});expect(result.ok).toBe(true);expect(JSON.stringify(r)).toBe(before);});
+ it('a numeric scalar cannot masquerade as an object location',()=>{const n={lex:'1'};failed(validate(photo(n),{numberText:v=>v===n?n.lex:typeof v==='number'?String(v):null}),'object_required');});
+});
+describe('VAL-05 strict JSON arrays',()=>{
+ it.each([[],[null,true,0,'old'],[[1],[2]],Object.freeze([1,2])].map(a=>[a]))('accepts dense JSON array %#',a=>expect(validate(photo({a})).ok).toBe(true));
+ it('accepts a null-prototype dense array',()=>{const a=[1,2];Object.setPrototypeOf(a,null);expect(validate(photo({a})).ok).toBe(true);});
+ it('rejects holes',()=>failed(validate(photo({a:Array(2)})),'sparse_array'));
+ it('rejects a hole compensated by an extra property',()=>{const a=[1];a.length=2;a.extra=true;failed(validate(photo({a})),'invalid_array_property');});
+ it.each(['extra','01','-1','1.0','4294967295'])('rejects additional array property %s',key=>{const a=[1,2];a[key]=true;failed(validate(photo({a})),'invalid_array_property');});
+ it('rejects hidden array properties',()=>{const a=[1];Object.defineProperty(a,'hidden',{value:1});failed(validate(photo({a})),'invalid_json_property');});
+ it('rejects Symbol array properties',()=>{const a=[1];a[Symbol('extra')]=true;failed(validate(photo({a})),'invalid_json_property');});
+ it('rejects a non-enumerable array index',()=>{const a=[1];Object.defineProperty(a,'0',{enumerable:false,value:1});failed(validate(photo({a})),'invalid_json_property');});
+ it('rejects getter index without reading it',()=>{let calls=0;const a=[1];Object.defineProperty(a,'0',{enumerable:true,get(){calls++;return 1;}});failed(validate(photo({a})),'accessor_not_allowed');expect(calls).toBe(0);});
+ it('rejects undefined rather than replacing it with null',()=>{const a=[undefined],r=photo({a});failed(validate(r),'invalid_json_value');expect(r.data.location.a[0]).toBeUndefined();});
+});

@@ -1,0 +1,1466 @@
+{
+  "checks": 201,
+  "passed": 201,
+  "failed": 0,
+  "details": [
+    {
+      "name": "configure original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "configure missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:00.619939+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "configure corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:00.619939+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "configure foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "configure incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "configure contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "configure contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "configure incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "configure missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "configure contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "create_unit original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "create_unit missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:01.737441+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "create_unit corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:01.737441+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "create_unit foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "create_unit incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "create_unit contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "create_unit contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "create_unit incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "create_unit missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "create_unit contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_order original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_order missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:02.296493+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "save_order corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:02.296493+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "save_order foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_order incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_order contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_order contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_order incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_order missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_order contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_participant original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_participant missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:03.039134+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "set_participant corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:03.039134+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "set_participant foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_participant incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_participant contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_participant contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_participant incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_participant missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_participant contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_crew original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_crew missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:03.499416+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "save_crew corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:03.499416+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "save_crew foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_crew incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_crew contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_crew contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_crew incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_crew missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "save_crew contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_crew_member original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_crew_member missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:03.953432+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "set_crew_member corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:03.953432+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "set_crew_member foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_crew_member incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_crew_member contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_crew_member contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_crew_member incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_crew_member missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "set_crew_member contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "bind_participant_crew original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "bind_participant_crew missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:04.392607+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "bind_participant_crew corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:04.392607+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "bind_participant_crew foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "bind_participant_crew incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "bind_participant_crew contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "bind_participant_crew contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "bind_participant_crew incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "bind_participant_crew missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "bind_participant_crew contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "publish original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "publish missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:04.911878+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "publish corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:04.911878+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "publish foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "publish incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "publish contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "publish contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "publish incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "publish missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "publish contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "start original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "start missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:05.476267+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "start corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:05.476267+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "start foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "start incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "start contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "start contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "start incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "start missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "start contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:06.026849+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "record_progress corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:06.026849+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "record_progress foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "pause original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "pause missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:06.536318+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "pause corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:06.536318+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "pause foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "pause incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "pause contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "pause contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "pause incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "pause missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "pause contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "resume original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "resume missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:07.00606+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "resume corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:07.00606+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "resume foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "resume incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "resume contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "resume contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "resume incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "resume missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "resume contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "attach_photo original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "attach_photo missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:11.049044+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": null,
+          "status": "unknown",
+          "attached_at": null,
+          "received_at": null,
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "attach_photo corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:13:11.049044+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "source": null,
+          "status": "unknown",
+          "attached_at": null,
+          "received_at": null,
+          "clock_verified": false
+        }
+      }
+    },
+    {
+      "name": "attach_photo foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "attach_photo incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "attach_photo contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "attach_photo contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "attach_photo incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "attach_photo missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "attach_photo contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "cancel original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "cancel missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:16:04.82031+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "cancel corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:16:04.82031+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "cancel foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "cancel incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "cancel contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "cancel contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "cancel incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "cancel missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "cancel contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "archive original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "archive missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:16:06.462832+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "archive corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:16:06.462832+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "archive foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "archive incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "archive contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "archive contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "archive incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "archive missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "archive contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "finish original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "finish missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:16:07.157982+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "finish corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:16:07.157982+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "finish foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "finish incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "finish contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "finish contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "finish incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "finish missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "finish contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "review_progress original historical receipt accepted",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "review_progress missing required field is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:16:07.844642+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "review_progress corrupt scalar type is incomplete",
+      "passed": true,
+      "evidence": {
+        "reason": "invalid_receipt",
+        "status": "evidence_incomplete",
+        "receipt": null,
+        "sources": [
+          "operations_requests"
+        ],
+        "received_at": "2026-12-22T12:16:07.844642+00:00",
+        "payload_match": true,
+        "temporal_evidence": {
+          "status": "not_applicable"
+        }
+      }
+    },
+    {
+      "name": "review_progress foreign identity claim never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "review_progress incoherent version or action data never confirms",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "review_progress contradictory event action blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "review_progress contradictory event identity blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "review_progress incomplete event after-image blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "review_progress missing event differs from contradiction",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "review_progress contradictory duplicate not hidden by good event",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "C matching hash plus coordinated malformed evidence cannot confirm",
+      "passed": true,
+      "evidence": [
+        "audit_event_invalid_after_data"
+      ]
+    },
+    {
+      "name": "C UUID case comparison preserves historical semantics",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "W matching hash plus coordinated malformed evidence cannot confirm",
+      "passed": true,
+      "evidence": [
+        "audit_event_invalid_after_data"
+      ]
+    },
+    {
+      "name": "W UUID case comparison preserves historical semantics",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "E matching hash plus coordinated malformed evidence cannot confirm",
+      "passed": true,
+      "evidence": [
+        "audit_event_invalid_after_data"
+      ]
+    },
+    {
+      "name": "E UUID case comparison preserves historical semantics",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "D matching hash plus coordinated malformed evidence cannot confirm",
+      "passed": true,
+      "evidence": [
+        "audit_event_invalid_after_data"
+      ]
+    },
+    {
+      "name": "D UUID case comparison preserves historical semantics",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "P matching hash plus coordinated malformed evidence cannot confirm",
+      "passed": true,
+      "evidence": [
+        "audit_event_invalid_after_data"
+      ]
+    },
+    {
+      "name": "P UUID case comparison preserves historical semantics",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "set_participant contradictory before-image version blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "publish contradictory before-image version blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "cancel contradictory before-image version blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "archive contradictory before-image version blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "pause contradictory before-image version blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "resume contradictory before-image version blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "finish contradictory before-image version blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "review_progress contradictory before-image version blocks confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "session immutable participant relation cannot be forged",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress fractional version is not coerced",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "record_progress impossible declared quantity cannot confirm",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "review_progress fractional version is not coerced",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "review_progress impossible declared quantity cannot confirm",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "session state and timestamps must agree",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "binding must reference actual immutable membership identity",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "other org/actor event does not pollute scoped reconciliation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "reads preserve all receipt event payload hash and date evidence",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4a/run-local.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4b/run-adversarial.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4c1/run-regressions.py",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4c2/run-regressions.py",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "actions": [
+    "archive",
+    "attach_photo",
+    "bind_participant_crew",
+    "cancel",
+    "configure",
+    "create_unit",
+    "finish",
+    "pause",
+    "publish",
+    "record_progress",
+    "resume",
+    "review_progress",
+    "save_crew",
+    "save_order",
+    "set_crew_member",
+    "set_participant",
+    "start"
+  ],
+  "families": [
+    "C",
+    "D",
+    "E",
+    "P",
+    "W"
+  ],
+  "migration_sha256": "3785d8fdce114b07511bdebcf17517099af05be68ba7810cc00629124139beac",
+  "remote_sql_executed": false
+}

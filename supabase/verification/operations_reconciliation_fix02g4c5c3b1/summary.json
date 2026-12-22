@@ -1,0 +1,24 @@
+{
+  "scope": "FIX-02G.4C.5C.3B.1 AUD-01 and AUD-02 only",
+  "decision": "GO scoped; NO-GO integration",
+  "postgres_version": "17.11",
+  "oracle_base_cases": 41,
+  "oracle_padded_sizes": 30,
+  "previous_checks": 555,
+  "previous_passed": 551,
+  "previous_failed": 4,
+  "new_tests": 157,
+  "new_passed": 157,
+  "total": 712,
+  "passed": 708,
+  "failed": 4,
+  "remaining_findings": [
+    "AUD-03",
+    "AUD-04",
+    "AUD-05"
+  ],
+  "before_sha256": "8a07c7a7fb536732df45d9226af5d4bb287411b3958c128f45ff45dceeaccbd5",
+  "after_sha256": "a64215a74ec2b2a52faf0ae047d28c7ab942102f2eb5302a2bca7967ee71d8f7",
+  "old_test_files_unchanged": 9,
+  "sql_598": "unchanged, not rerun; previous result 596 passed and 2 failed"
+}

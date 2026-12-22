@@ -1,0 +1,20 @@
+{
+  "scope": "C3C-01 only",
+  "decision": "GO to close C3C-01 and proceed locally to 5C.4; no endpoint or full ADV-08 closure claimed",
+  "previous_tests": 931,
+  "previous_passed": 931,
+  "new_tests": 30,
+  "new_passed": 30,
+  "total": 961,
+  "passed": 961,
+  "failed": 0,
+  "old_test_files_unchanged": 12,
+  "original_case_elapsed_ms": 2.3232,
+  "original_case_result": false,
+  "matrix_cases": 12,
+  "matrix_elapsed_ms": 9.715399999999995,
+  "only_coefficient_suffix_block_changed": true,
+  "before_sha256": "2f101b3e0924c8fdc3ce83e5ee31660f828b50b99fd1e2764b608fb02c09b4fa",
+  "after_sha256": "31af67ea074d17ed7c8ed4ec5ec07596efbf407d67eb285d654c2e189869ecab",
+  "sql_598": "untouched and not rerun; last documented result 596 passed and 2 failed"
+}

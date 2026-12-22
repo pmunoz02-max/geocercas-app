@@ -1,0 +1,130 @@
+{
+  "elapsed_ms": 9.715399999999995,
+  "rss_before": 48730112,
+  "rss_after": 51118080,
+  "rows": [
+    {
+      "zeros": 1000,
+      "mode": "interior",
+      "lexeme_length": 1002,
+      "elapsed_ms": 3.9225000000000065,
+      "ok": true,
+      "preserved": true,
+      "issues": []
+    },
+    {
+      "zeros": 1000,
+      "mode": "trailing",
+      "lexeme_length": 1001,
+      "elapsed_ms": 0.597999999999999,
+      "ok": true,
+      "preserved": true,
+      "issues": []
+    },
+    {
+      "zeros": 1000,
+      "mode": "mixed",
+      "lexeme_length": 1102,
+      "elapsed_ms": 0.20239999999999725,
+      "ok": true,
+      "preserved": true,
+      "issues": []
+    },
+    {
+      "zeros": 10000,
+      "mode": "interior",
+      "lexeme_length": 10002,
+      "elapsed_ms": 0.24050000000000438,
+      "ok": true,
+      "preserved": true,
+      "issues": []
+    },
+    {
+      "zeros": 10000,
+      "mode": "trailing",
+      "lexeme_length": 10001,
+      "elapsed_ms": 0.9265000000000043,
+      "ok": true,
+      "preserved": true,
+      "issues": []
+    },
+    {
+      "zeros": 10000,
+      "mode": "mixed",
+      "lexeme_length": 11002,
+      "elapsed_ms": 0.2575000000000003,
+      "ok": true,
+      "preserved": true,
+      "issues": []
+    },
+    {
+      "zeros": 50000,
+      "mode": "interior",
+      "lexeme_length": 50002,
+      "elapsed_ms": 0.22760000000000247,
+      "ok": true,
+      "preserved": true,
+      "issues": []
+    },
+    {
+      "zeros": 50000,
+      "mode": "trailing",
+      "lexeme_length": 50001,
+      "elapsed_ms": 0.5369000000000028,
+      "ok": true,
+      "preserved": true,
+      "issues": []
+    },
+    {
+      "zeros": 50000,
+      "mode": "mixed",
+      "lexeme_length": 55002,
+      "elapsed_ms": 1.2109999999999985,
+      "ok": true,
+      "preserved": true,
+      "issues": []
+    },
+    {
+      "zeros": 100000,
+      "mode": "interior",
+      "lexeme_length": 100002,
+      "elapsed_ms": 0.32849999999999824,
+      "ok": false,
+      "preserved": true,
+      "issues": [
+        {
+          "path": "data",
+          "code": "payload_too_large"
+        }
+      ]
+    },
+    {
+      "zeros": 100000,
+      "mode": "trailing",
+      "lexeme_length": 100001,
+      "elapsed_ms": 0.6783000000000001,
+      "ok": false,
+      "preserved": true,
+      "issues": [
+        {
+          "path": "data",
+          "code": "payload_too_large"
+        }
+      ]
+    },
+    {
+      "zeros": 100000,
+      "mode": "mixed",
+      "lexeme_length": 110002,
+      "elapsed_ms": 0.27729999999999677,
+      "ok": false,
+      "preserved": true,
+      "issues": [
+        {
+          "path": "data",
+          "code": "payload_too_large"
+        }
+      ]
+    }
+  ]
+}

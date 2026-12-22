@@ -1,0 +1,132 @@
+{
+  "previous": {
+    "src/test/auth-router-boundary.fix02g4c5c1.test.js": {
+      "expected": "7f15fb684189e6d21b7948196f8038a0f39b4447bd4c0894d782048694eb94ed",
+      "actual": "7f15fb684189e6d21b7948196f8038a0f39b4447bd4c0894d782048694eb94ed",
+      "unchanged": true
+    },
+    "src/test/operations-historical-json.fix02g4c5c4.test.js": {
+      "expected": "30be9747c8bccf9bb28e6f300739165aa4560e3c1a406cf735ea8dcf805053a8",
+      "actual": "30be9747c8bccf9bb28e6f300739165aa4560e3c1a406cf735ea8dcf805053a8",
+      "unchanged": true
+    },
+    "src/test/operations-reconciliation-identity.fix02g4c5c2.test.js": {
+      "expected": "34cbde6bf5269a034bec386b58f120a69b0d1cefe61dd0982d1f2a58083e5eab",
+      "actual": "34cbde6bf5269a034bec386b58f120a69b0d1cefe61dd0982d1f2a58083e5eab",
+      "unchanged": true
+    },
+    "src/test/operations-reconciliation-validation.fix02g4c5c3.test.js": {
+      "expected": "a084b94135804ee9ec677658436db7b2d07e35a4ad2af7b9a4d20398342fd1a7",
+      "actual": "a084b94135804ee9ec677658436db7b2d07e35a4ad2af7b9a4d20398342fd1a7",
+      "unchanged": true
+    },
+    "src/test/operations-reconciliation-validation.fix02g4c5c3a.test.js": {
+      "expected": "487947ee39379c78e692c4c3ce73cc4113c8817151e6659d5c690e07f607412d",
+      "actual": "487947ee39379c78e692c4c3ce73cc4113c8817151e6659d5c690e07f607412d",
+      "unchanged": true
+    },
+    "src/test/operations-reconciliation-validation.fix02g4c5c3b1.test.js": {
+      "expected": "80647150f2e012c1d583ebf31de6b70c1f0d5ae6973678c7f7fffdb3d55347eb",
+      "actual": "80647150f2e012c1d583ebf31de6b70c1f0d5ae6973678c7f7fffdb3d55347eb",
+      "unchanged": true
+    },
+    "src/test/operations-reconciliation-validation.fix02g4c5c3b2.test.js": {
+      "expected": "2e0cdd21b1fd2a0a302dc9607d45c5e4cf552dd520b8f48397227f51f44dd812",
+      "actual": "2e0cdd21b1fd2a0a302dc9607d45c5e4cf552dd520b8f48397227f51f44dd812",
+      "unchanged": true
+    },
+    "src/test/operations-reconciliation-validation.fix02g4c5c3c.test.js": {
+      "expected": "f33d4e5f763fc5fca4ebaf5075c13c2c9f4a88ecf3fcb518564eab760936d383",
+      "actual": "f33d4e5f763fc5fca4ebaf5075c13c2c9f4a88ecf3fcb518564eab760936d383",
+      "unchanged": true
+    },
+    "src/test/operations-reconciliation-c3c01.test.js": {
+      "expected": "5778d03d5fb0b272699795dd1ab8ad1f4d57115c3d9d7f121726c4e5851e29d2",
+      "actual": "5778d03d5fb0b272699795dd1ab8ad1f4d57115c3d9d7f121726c4e5851e29d2",
+      "unchanged": true
+    },
+    "src/test/operations-api.test.js": {
+      "expected": "c0b680c581852ceea29df7ed42e7d933f48b3c4bef3519f3fef24c3fcec4e58f",
+      "actual": "c0b680c581852ceea29df7ed42e7d933f48b3c4bef3519f3fef24c3fcec4e58f",
+      "unchanged": true
+    },
+    "src/test/operations-execution-api.test.js": {
+      "expected": "a437e1a41819785a3b0ed09aa736fc439372852a22b0bb325a4a3831bc6734bb",
+      "actual": "a437e1a41819785a3b0ed09aa736fc439372852a22b0bb325a4a3831bc6734bb",
+      "unchanged": true
+    },
+    "src/test/forms-api.test.js": {
+      "expected": "10d20f8b2d5c0be1a5c4df29126b6ba9f6ebad0f8f70be0ad9a2caa99f585d37",
+      "actual": "10d20f8b2d5c0be1a5c4df29126b6ba9f6ebad0f8f70be0ad9a2caa99f585d37",
+      "unchanged": true
+    },
+    "src/test/operations-routing.test.js": {
+      "expected": "8b73cf4c98b6f18b20a8b2d49143c7d2158e2be8ee3d3fe1de2d21604d22af99",
+      "actual": "8b73cf4c98b6f18b20a8b2d49143c7d2158e2be8ee3d3fe1de2d21604d22af99",
+      "unchanged": true
+    },
+    "src/test/forms-routing.test.js": {
+      "expected": "29305554f6957aa7fb249dd0a939c5a0f4a0d80caa862d38caa234e63ed8eb10",
+      "actual": "29305554f6957aa7fb249dd0a939c5a0f4a0d80caa862d38caa234e63ed8eb10",
+      "unchanged": true
+    },
+    "src/test/historicalJsonFixture.js": {
+      "expected": "eea8133ae6d130ea00356938090f8058c633bb57c7c722a697297c6dd6114793",
+      "actual": "eea8133ae6d130ea00356938090f8058c633bb57c7c722a697297c6dd6114793",
+      "unchanged": true
+    },
+    "server/operations/reconciliationValidation.js": {
+      "expected": "31af67ea074d17ed7c8ed4ec5ec07596efbf407d67eb285d654c2e189869ecab",
+      "actual": "31af67ea074d17ed7c8ed4ec5ec07596efbf407d67eb285d654c2e189869ecab",
+      "unchanged": true
+    },
+    "supabase/migrations/20261221053000_operations_reconciliation_fix02g4a_preview.sql": {
+      "expected": "3785d8fdce114b07511bdebcf17517099af05be68ba7810cc00629124139beac",
+      "actual": "3785d8fdce114b07511bdebcf17517099af05be68ba7810cc00629124139beac",
+      "unchanged": true
+    },
+    "supabase/verification/operations_reconciliation_fix02g4a/rollback.sql": {
+      "expected": "31f125b6c81f91ad7c543e121353d44fb7297b153d53bfd201cebfc45793eb2f",
+      "actual": "31f125b6c81f91ad7c543e121353d44fb7297b153d53bfd201cebfc45793eb2f",
+      "unchanged": true
+    }
+  },
+  "sql_scripts": {
+    "supabase/verification/operations_reconciliation_fix02g4a/run-local.py": {
+      "expected": "189ec74b2718d4bcc03694eafbbeecd5264842a12985234860de3d11dc41517c",
+      "actual": "189ec74b2718d4bcc03694eafbbeecd5264842a12985234860de3d11dc41517c",
+      "unchanged": true
+    },
+    "supabase/verification/operations_reconciliation_fix02g4b/run-adversarial.py": {
+      "expected": "b1f46b45055c4f62e9671efe7c45656618cf09ecfff7cb96c3b15848e344e52e",
+      "actual": "b1f46b45055c4f62e9671efe7c45656618cf09ecfff7cb96c3b15848e344e52e",
+      "unchanged": true
+    },
+    "supabase/verification/operations_reconciliation_fix02g4c1/run-regressions.py": {
+      "expected": "9e1745bb15bd0273589e468b5319b2de21fb527ad56af44373e8dff9afed2c37",
+      "actual": "9e1745bb15bd0273589e468b5319b2de21fb527ad56af44373e8dff9afed2c37",
+      "unchanged": true
+    },
+    "supabase/verification/operations_reconciliation_fix02g4c2/run-regressions.py": {
+      "expected": "a82b331b5bf03a6a184a0bd2da7be8657747605a1b0f59f986b4ce166e05da38",
+      "actual": "a82b331b5bf03a6a184a0bd2da7be8657747605a1b0f59f986b4ce166e05da38",
+      "unchanged": true
+    },
+    "supabase/verification/operations_reconciliation_fix02g4c3/run-regressions.py": {
+      "expected": "d73c1106fd1a39a16cc1901ce88a738345532df6279de52ef8b3f4f2186d2458",
+      "actual": "d73c1106fd1a39a16cc1901ce88a738345532df6279de52ef8b3f4f2186d2458",
+      "unchanged": true
+    },
+    "supabase/verification/operations_reconciliation_fix02g4c4/run-regressions.py": {
+      "expected": "5d4fac98082369951d7489f936f6a71654053af83afc966b0636404fb1b6efef",
+      "actual": "5d4fac98082369951d7489f936f6a71654053af83afc966b0636404fb1b6efef",
+      "unchanged": true
+    }
+  },
+  "sql_assertions": 598,
+  "sql_executed": false,
+  "last_documented_sql_result": {
+    "passed": 596,
+    "failed": 2
+  }
+}

@@ -1,0 +1,314 @@
+[
+  {
+    "action": "configure",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "211036a1-e3d2-4381-ad23-e3d45525b568",
+    "family": "C",
+    "data_raw": "{\"enabled\":true,\"timezone\":\"America/Guayaquil\"}"
+  },
+  {
+    "action": "create_unit",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "152a03a1-a8f5-416b-b251-058b329b2b29",
+    "family": "C",
+    "data_raw": "{\"id\":\"d17f5c4a-0d1c-4bda-a1d8-03ab4a1a9b83\",\"code\":\"kg\",\"label\":\"Kilogramo\",\"symbol\":\"kg\",\"dimension\":\"custom\",\"decimal_places\":2}"
+  },
+  {
+    "action": "create_unit",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "385c7ec0-2e87-499d-89c2-89dc88cbaa73",
+    "family": "C",
+    "data_raw": "{\"id\":\"e76b23e8-a9c3-40a9-8bc5-fd4bf70baece\",\"code\":\"tm\",\"label\":\"Tonelada\",\"symbol\":\"TM\",\"dimension\":\"custom\",\"decimal_places\":2}"
+  },
+  {
+    "action": "save_order",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "77047e4d-519f-40f4-b03a-a47651e3ed50",
+    "family": "C",
+    "data_raw": "{\"id\":\"b5a6a7c9-5ddf-458c-972e-67828c374b6c\",\"activity_id\":\"20000000-0000-4000-8000-000000000001\",\"unit_id\":\"d17f5c4a-0d1c-4bda-a1d8-03ab4a1a9b83\",\"title\":\"Synthetic reconciliation\",\"target_quantity\":10}"
+  },
+  {
+    "action": "set_participant",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "04728091-6bbd-4d57-bba6-55d47a697454",
+    "family": "C",
+    "data_raw": "{\"id\":\"b5a6a7c9-5ddf-458c-972e-67828c374b6c\",\"expected_version\":1,\"participant_id\":\"d5fcdc6b-bb67-4a2c-9f94-1aa29ca7fbbc\",\"personal_id\":\"30000000-0000-4000-8000-000000000001\",\"active\":true}"
+  },
+  {
+    "action": "save_crew",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "8ff61b2c-0b80-4391-80e7-8b43a37eedc4",
+    "family": "W",
+    "data_raw": "{\"id\":\"c8f23919-7182-40b7-b98a-81d8cc4022ac\",\"expected_version\":0,\"name\":\"Synthetic crew\",\"active\":true}"
+  },
+  {
+    "action": "set_crew_member",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "b05acc74-95cf-4ede-ba9b-96ba4dd00770",
+    "family": "W",
+    "data_raw": "{\"id\":\"c8f23919-7182-40b7-b98a-81d8cc4022ac\",\"expected_version\":1,\"personal_id\":\"30000000-0000-4000-8000-000000000001\",\"active\":true}"
+  },
+  {
+    "action": "bind_participant_crew",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "ec8c6b95-3db3-413b-b2e9-9d530609ff1f",
+    "family": "W",
+    "data_raw": "{\"id\":\"d5fcdc6b-bb67-4a2c-9f94-1aa29ca7fbbc\",\"crew_id\":\"c8f23919-7182-40b7-b98a-81d8cc4022ac\",\"expected_version\":2}"
+  },
+  {
+    "action": "publish",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "ae28a1d7-935d-42c9-b238-52d91366ba7d",
+    "family": "C",
+    "data_raw": "{\"id\":\"b5a6a7c9-5ddf-458c-972e-67828c374b6c\",\"expected_version\":3}"
+  },
+  {
+    "action": "start",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "488e78d7-7f6f-4b8f-95ea-b81c3ce19b67",
+    "family": "E",
+    "data_raw": "{\"id\":\"8ffa3e26-b644-4f96-a8c7-01efb78cb8e8\",\"work_order_id\":\"b5a6a7c9-5ddf-458c-972e-67828c374b6c\",\"participant_id\":\"d5fcdc6b-bb67-4a2c-9f94-1aa29ca7fbbc\"}"
+  },
+  {
+    "action": "pause",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "c97773c9-a93b-4304-bc48-23673f37aa38",
+    "family": "E",
+    "data_raw": "{\"id\":\"8ffa3e26-b644-4f96-a8c7-01efb78cb8e8\",\"work_order_id\":\"b5a6a7c9-5ddf-458c-972e-67828c374b6c\",\"expected_version\":1}"
+  },
+  {
+    "action": "resume",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "f85d470d-3fd0-4548-94ab-c3ea39f20ed3",
+    "family": "E",
+    "data_raw": "{\"id\":\"8ffa3e26-b644-4f96-a8c7-01efb78cb8e8\",\"work_order_id\":\"b5a6a7c9-5ddf-458c-972e-67828c374b6c\",\"expected_version\":2}"
+  },
+  {
+    "action": "record_progress",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "527e538c-3e68-4770-9079-685c96ebf398",
+    "family": "E",
+    "data_raw": "{\"id\":\"5db73552-9daf-427c-bb83-684438c1ef05\",\"work_order_id\":\"b5a6a7c9-5ddf-458c-972e-67828c374b6c\",\"session_id\":\"8ffa3e26-b644-4f96-a8c7-01efb78cb8e8\",\"expected_version\":3,\"quantity\":2,\"note\":\"Original synthetic declaration\"}"
+  },
+  {
+    "action": "attach_photo",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "19bb9170-aa38-45ff-8bf1-e9dcd56d1fc8",
+    "family": "P",
+    "data_raw": "{\"id\":\"9cabc12a-82f4-4fbc-9366-c1679cf4b238\",\"progress_id\":\"5db73552-9daf-427c-bb83-684438c1ef05\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"mime_type\":\"image/png\",\"byte_size\":8,\"attached_at\":\"2026-12-22T12:25:10.721090+00:00\",\"location\":null}"
+  },
+  {
+    "action": "review_progress",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "a4ccd11c-bbca-42e0-b574-03d64ac8f4f6",
+    "family": "E",
+    "data_raw": "{\"id\":\"5db73552-9daf-427c-bb83-684438c1ef05\",\"work_order_id\":\"b5a6a7c9-5ddf-458c-972e-67828c374b6c\",\"expected_version\":1,\"status\":\"approved\",\"approved_quantity\":1,\"review_note\":\"Partial approval\"}"
+  },
+  {
+    "action": "finish",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "a4147bd8-8ac2-4f26-b043-a995079be946",
+    "family": "E",
+    "data_raw": "{\"id\":\"8ffa3e26-b644-4f96-a8c7-01efb78cb8e8\",\"work_order_id\":\"b5a6a7c9-5ddf-458c-972e-67828c374b6c\",\"expected_version\":4}"
+  },
+  {
+    "action": "save_order",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "f52ec7a5-0fda-4716-8fd4-10d7d18c9579",
+    "family": "C",
+    "data_raw": "{\"id\":\"4be8322a-d929-4293-996d-3313cff98dde\",\"activity_id\":\"20000000-0000-4000-8000-000000000001\",\"unit_id\":\"d17f5c4a-0d1c-4bda-a1d8-03ab4a1a9b83\",\"title\":\"Cancelled synthetic\",\"target_quantity\":1}"
+  },
+  {
+    "action": "cancel",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "66e6a4ff-cc2a-4f9b-82e6-77a4c36522e7",
+    "family": "C",
+    "data_raw": "{\"id\":\"4be8322a-d929-4293-996d-3313cff98dde\",\"expected_version\":1}"
+  },
+  {
+    "action": "archive",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "352e6024-a414-4186-82b6-f9de066518d8",
+    "family": "C",
+    "data_raw": "{\"id\":\"4be8322a-d929-4293-996d-3313cff98dde\",\"expected_version\":2}"
+  },
+  {
+    "action": "save_order",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "8e774b09-aa3f-4973-b99a-d01fe03efbd9",
+    "family": "C",
+    "data_raw": "{\"id\":\"d5d53921-dc60-4cf8-a5ba-3debab1ebf72\",\"activity_id\":\"20000000-0000-4000-8000-000000000001\",\"unit_id\":\"d17f5c4a-0d1c-4bda-a1d8-03ab4a1a9b83\",\"title\":\"Device synthetic\",\"target_quantity\":1}"
+  },
+  {
+    "action": "set_participant",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "7ae52583-aee9-4edc-95a2-9d3a039bfd03",
+    "family": "C",
+    "data_raw": "{\"id\":\"d5d53921-dc60-4cf8-a5ba-3debab1ebf72\",\"expected_version\":1,\"participant_id\":\"fa19de4c-5a1a-4bf7-bc85-a045fb04f560\",\"personal_id\":\"30000000-0000-4000-8000-000000000001\",\"active\":true}"
+  },
+  {
+    "action": "publish",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "42797e1f-7895-4a8a-88cb-421388f5469d",
+    "family": "C",
+    "data_raw": "{\"id\":\"d5d53921-dc60-4cf8-a5ba-3debab1ebf72\",\"expected_version\":2}"
+  },
+  {
+    "action": "start",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "9666fe25-25fc-4105-a403-3ec63bd8b77c",
+    "family": "D",
+    "data_raw": "{\"id\":\"79c5ed64-085f-4d8c-9f40-74906a4290c4\",\"work_order_id\":\"d5d53921-dc60-4cf8-a5ba-3debab1ebf72\",\"participant_id\":\"fa19de4c-5a1a-4bf7-bc85-a045fb04f560\",\"captured_at\":\"2026-12-22T12:25:15.728363+00:00\"}"
+  },
+  {
+    "action": "pause",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "53a19e15-d6de-4a04-a802-4d7e656c68f7",
+    "family": "D",
+    "data_raw": "{\"id\":\"79c5ed64-085f-4d8c-9f40-74906a4290c4\",\"work_order_id\":\"d5d53921-dc60-4cf8-a5ba-3debab1ebf72\",\"expected_version\":1,\"captured_at\":\"2026-12-22T12:25:16.728363+00:00\"}"
+  },
+  {
+    "action": "resume",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "0803e383-ba9d-447e-a1e3-a5e325275c42",
+    "family": "D",
+    "data_raw": "{\"id\":\"79c5ed64-085f-4d8c-9f40-74906a4290c4\",\"work_order_id\":\"d5d53921-dc60-4cf8-a5ba-3debab1ebf72\",\"expected_version\":2,\"captured_at\":\"2026-12-22T12:25:17.728363+00:00\"}"
+  },
+  {
+    "action": "record_progress",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "25fe77df-80b7-45fe-883d-699b05027fc6",
+    "family": "D",
+    "data_raw": "{\"id\":\"77051397-49c2-43f9-9250-77ec27f87f96\",\"work_order_id\":\"d5d53921-dc60-4cf8-a5ba-3debab1ebf72\",\"session_id\":\"79c5ed64-085f-4d8c-9f40-74906a4290c4\",\"expected_version\":3,\"quantity\":1,\"captured_at\":\"2026-12-22T12:25:18.728363+00:00\"}"
+  },
+  {
+    "action": "finish",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "c08c2f3d-6b26-45c8-9b71-1bf7541a3747",
+    "family": "D",
+    "data_raw": "{\"id\":\"79c5ed64-085f-4d8c-9f40-74906a4290c4\",\"work_order_id\":\"d5d53921-dc60-4cf8-a5ba-3debab1ebf72\",\"expected_version\":4,\"captured_at\":\"2026-12-22T12:25:19.728363+00:00\"}"
+  },
+  {
+    "action": "create_unit",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "94c3b410-23b8-4950-934d-251f8c22f4a1",
+    "family": "C",
+    "data_raw": "{\"id\": \"dfdebb38-550f-454f-bc7f-5573a71618be\", \"code\": \"precise\", \"label\": \"Precise\", \"symbol\": \"p\", \"dimension\": \"custom\", \"decimal_places\": 6e0}"
+  },
+  {
+    "action": "save_crew",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "34f71bcf-620e-422f-9e1e-b8e5a0c4fb97",
+    "family": "W",
+    "data_raw": "{\"id\": \"dd24432d-0a7e-4fcc-87f3-b31a8fbfe38c\", \"name\": \"Raw numeric crew\", \"active\": true, \"expected_version\": 0e+2}"
+  },
+  {
+    "action": "save_order",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "bd1f8006-ac85-4c4d-97ea-e9cea14d346f",
+    "family": "C",
+    "data_raw": "{\"id\": \"110aba5c-8483-495d-892a-0db4ab4f2960\", \"activity_id\": \"20000000-0000-4000-8000-000000000001\", \"unit_id\": \"dfdebb38-550f-454f-bc7f-5573a71618be\", \"title\": \"Precision 5C6\", \"target_quantity\": 99999999999999.999999}"
+  },
+  {
+    "action": "set_participant",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "af9339dc-14bd-41ac-8069-269574c71da6",
+    "family": "C",
+    "data_raw": "{\"id\":\"110aba5c-8483-495d-892a-0db4ab4f2960\",\"expected_version\":1,\"participant_id\":\"c1aee3ad-0ddb-4a3c-a4c4-0dede0b51a2f\",\"personal_id\":\"30000000-0000-4000-8000-000000000001\",\"active\":true}"
+  },
+  {
+    "action": "publish",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "a81bffeb-389b-4fc5-b4aa-20c1eba1829f",
+    "family": "C",
+    "data_raw": "{\"id\":\"110aba5c-8483-495d-892a-0db4ab4f2960\",\"expected_version\":2}"
+  },
+  {
+    "action": "start",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "288fef93-b6b4-4884-8a5c-bdb38f17612b",
+    "family": "E",
+    "data_raw": "{\"id\": \"ab319949-b8b1-45d7-a004-01b507e7d6cb\", \"work_order_id\": \"110aba5c-8483-495d-892a-0db4ab4f2960\", \"participant_id\": \"c1aee3ad-0ddb-4a3c-a4c4-0dede0b51a2f\"}"
+  },
+  {
+    "action": "record_progress",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "99e23341-f270-4269-b89a-73e675921877",
+    "family": "E",
+    "data_raw": "{\"id\": \"6d3d9cc3-5603-447c-91df-c884c17ba7b4\", \"work_order_id\": \"110aba5c-8483-495d-892a-0db4ab4f2960\", \"session_id\": \"ab319949-b8b1-45d7-a004-01b507e7d6cb\", \"expected_version\": 1, \"quantity\": 90071992547409.123456}"
+  },
+  {
+    "action": "record_progress",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "e15ae12e-354e-4549-95f9-fe8506878a04",
+    "family": "D",
+    "data_raw": "{\"id\": \"05153f9c-8f39-43a1-b95b-4687908c0112\", \"work_order_id\": \"110aba5c-8483-495d-892a-0db4ab4f2960\", \"session_id\": \"ab319949-b8b1-45d7-a004-01b507e7d6cb\", \"expected_version\": 2, \"quantity\": 2.000000, \"captured_at\": \"2026-12-22T12:25:21.544074+00:00\"}"
+  },
+  {
+    "action": "attach_photo",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000002",
+    "operation": "261077c6-6e5d-4b13-abc4-d20b61ea7178",
+    "family": "P",
+    "data_raw": "{\"id\": \"6232bd3b-01b3-4060-8407-477a0554e353\", \"progress_id\": \"6d3d9cc3-5603-447c-91df-c884c17ba7b4\", \"sha256\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\", \"mime_type\": \"image/png\", \"byte_size\": 1, \"attached_at\": \"2000-01-01T00:00:00Z\", \"location\": {\"large\": 9007199254740993, \"precise\": 99999999999999.999999, \"zero\": -0.000000e+2}}"
+  },
+  {
+    "action": "save_order",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "87684de5-1076-4407-83f0-ee59cd8e48c4",
+    "family": "C",
+    "data_raw": "{\"id\":\"25bff13b-aca6-4209-a76d-b561b13dca6d\",\"activity_id\":\"20000000-0000-4000-8000-000000000001\",\"unit_id\":\"dfdebb38-550f-454f-bc7f-5573a71618be\",\"title\":\"Bigint version synthetic\",\"target_quantity\":10}"
+  },
+  {
+    "action": "set_participant",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "d09d8e35-70bc-45d8-a0c5-3d51414905a2",
+    "family": "C",
+    "data_raw": "{\"id\":\"25bff13b-aca6-4209-a76d-b561b13dca6d\",\"expected_version\":1,\"participant_id\":\"d6591039-8c89-4989-83c8-74796845ea68\",\"personal_id\":\"30000000-0000-4000-8000-000000000001\",\"active\":true}"
+  },
+  {
+    "action": "publish",
+    "org": "10000000-0000-4000-8000-000000000001",
+    "actor": "00000000-0000-4000-8000-000000000001",
+    "operation": "4d29a03d-446e-45cc-a1de-1d0160540466",
+    "family": "C",
+    "data_raw": "{\"id\":\"25bff13b-aca6-4209-a76d-b561b13dca6d\",\"expected_version\":9007199254740993}"
+  }
+]

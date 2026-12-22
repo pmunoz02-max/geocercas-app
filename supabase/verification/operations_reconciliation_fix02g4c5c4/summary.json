@@ -1,0 +1,29 @@
+{
+  "stage": "FIX-02G.4C.5C.4",
+  "decision": "GO local for parser and prepared transport; endpoint and full ADV-08 closure pending",
+  "previous_tests": 961,
+  "previous_passed": 961,
+  "new_tests": 134,
+  "new_passed": 134,
+  "total": 1095,
+  "passed": 1095,
+  "failed": 0,
+  "old_test_files_unchanged": 13,
+  "postgres_version": "17.11",
+  "hash_roundtrip_cases": 9,
+  "families": [
+    "C",
+    "W",
+    "E",
+    "D",
+    "P"
+  ],
+  "scale_difference_verified": true,
+  "exponent_canonical_equivalence_verified": true,
+  "http_tests": "mocked only; no Supabase HTTP requests executed",
+  "sql_598": "untouched, not rerun; last documented result 596 passed and 2 failed",
+  "modules": {
+    "server/operations/historicalJson.js": "230727b570946fca93894fc1c5c1c2ca0a39f100b0fc12d056d410b2aa0ad350",
+    "server/operations/reconciliationJsonTransport.js": "62283ffa9dfeb9a12325508bba77370d8ce7102106311708cf5ec6f7c5e29f3e"
+  }
+}

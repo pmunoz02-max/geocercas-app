@@ -1,0 +1,8 @@
+{
+  "postgres_version": "17.11",
+  "postgrest_image": "public.ecr.aws/supabase/postgrest:v14.1",
+  "network_internal": true,
+  "port_bind": "none; internal TCP via docker exec nc bridge",
+  "downloaded_images": false,
+  "real_data": false
+}

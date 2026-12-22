@@ -1,0 +1,77 @@
+{
+  "decision": "NO-GO",
+  "previous_tests": 383,
+  "previous_passed": 383,
+  "adversarial_tests": 172,
+  "adversarial_passed": 160,
+  "adversarial_failed": 12,
+  "total": 555,
+  "passed": 543,
+  "failed": 12,
+  "postgres_version": "17.11",
+  "postgres_scalar_and_base_cases": 65,
+  "postgres_padded_size_cases": 15,
+  "implementation_sha256_before_and_after": "8a07c7a7fb536732df45d9226af5d4bb287411b3958c128f45ff45dceeaccbd5",
+  "sql_598": "untouched and not rerun; last documented result 596 passed / 2 failed",
+  "suites": [
+    {
+      "file": "auth-router-boundary.fix02g4c5c1.test.js",
+      "tests": 38,
+      "failed": 0
+    },
+    {
+      "file": "forms-api.test.js",
+      "tests": 38,
+      "failed": 0
+    },
+    {
+      "file": "forms-routing.test.js",
+      "tests": 2,
+      "failed": 0
+    },
+    {
+      "file": "operations-api.test.js",
+      "tests": 57,
+      "failed": 0
+    },
+    {
+      "file": "operations-execution-api.test.js",
+      "tests": 12,
+      "failed": 0
+    },
+    {
+      "file": "operations-reconciliation-identity.fix02g4c5c2.test.js",
+      "tests": 54,
+      "failed": 0
+    },
+    {
+      "file": "operations-reconciliation-validation.fix02g4c5c3.test.js",
+      "tests": 181,
+      "failed": 0
+    },
+    {
+      "file": "operations-reconciliation-validation.fix02g4c5c3a.test.js",
+      "tests": 172,
+      "failed": 12
+    },
+    {
+      "file": "operations-routing.test.js",
+      "tests": 1,
+      "failed": 0
+    }
+  ],
+  "failed_tests": [
+    "numeric oracle: precision, scale, exponents, bigint nested metadata numeric SQL range 0e131072",
+    "numeric oracle: precision, scale, exponents, bigint nested metadata numeric SQL range 0e200000",
+    "numeric oracle: precision, scale, exponents, bigint nested metadata numeric SQL range 0.0e131073",
+    "PostgreSQL exact jsonb text size at 60000 bytes 0.01e2 at 59999 PostgreSQL bytes",
+    "PostgreSQL exact jsonb text size at 60000 bytes 0.01e2 at 60000 PostgreSQL bytes",
+    "PostgreSQL exact jsonb text size at 60000 bytes 0.00000000000001e14 at 59999 PostgreSQL bytes",
+    "PostgreSQL exact jsonb text size at 60000 bytes 0.00000000000001e14 at 60000 PostgreSQL bytes",
+    "PostgreSQL exact jsonb text size at 60000 bytes 0.1e1 at 60000 PostgreSQL bytes",
+    "resource and non-mutation adversaries non-enumerable getter must not execute or mutate the payload",
+    "resource and non-mutation adversaries a required non-enumerable field must not certify a different JSON payload",
+    "resource and non-mutation adversaries sparse nested array with compensating extra property must not be accepted",
+    "resource and non-mutation adversaries small shared graph must not cause unbounded expansion (isolated process, 2s ceiling)"
+  ]
+}

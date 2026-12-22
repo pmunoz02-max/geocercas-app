@@ -1,0 +1,697 @@
+{
+  "postgres_version": "17.11",
+  "cases": [
+    {
+      "kind": "number",
+      "value": "0",
+      "postgres": {
+        "ok": true,
+        "text": "0",
+        "bigint": "0",
+        "bigint_ok": true,
+        "smallint_ok": true,
+        "text_length": 1,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "-0",
+      "postgres": {
+        "ok": true,
+        "text": "0",
+        "bigint": "0",
+        "bigint_ok": true,
+        "smallint_ok": true,
+        "text_length": 1,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0.00",
+      "postgres": {
+        "ok": true,
+        "text": "0.00",
+        "bigint_ok": false,
+        "smallint_ok": false,
+        "text_length": 4,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "-0.00",
+      "postgres": {
+        "ok": true,
+        "text": "0.00",
+        "bigint_ok": false,
+        "smallint_ok": false,
+        "text_length": 4,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0e131072",
+      "postgres": {
+        "ok": true,
+        "text": "0",
+        "bigint": "0",
+        "bigint_ok": true,
+        "smallint_ok": true,
+        "text_length": 1,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0e200000",
+      "postgres": {
+        "ok": true,
+        "text": "0",
+        "bigint": "0",
+        "bigint_ok": true,
+        "smallint_ok": true,
+        "text_length": 1,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0.0e131073",
+      "postgres": {
+        "ok": true,
+        "text": "0",
+        "bigint": "0",
+        "bigint_ok": true,
+        "smallint_ok": true,
+        "text_length": 1,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0e1073741823",
+      "postgres": {
+        "ok": true,
+        "text": "0",
+        "bigint": "0",
+        "bigint_ok": true,
+        "smallint_ok": true,
+        "text_length": 1,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0e1073741824",
+      "postgres": {
+        "ok": false,
+        "sqlstate": "22003"
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0e2147483647",
+      "postgres": {
+        "ok": false,
+        "sqlstate": "22003"
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0e2147483648",
+      "postgres": {
+        "ok": false,
+        "sqlstate": "22003"
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0e999999999999999999999999999999999999",
+      "postgres": {
+        "ok": false,
+        "sqlstate": "22003"
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0e-16383",
+      "postgres": {
+        "ok": true,
+        "text": null,
+        "bigint_ok": false,
+        "smallint_ok": false,
+        "text_length": 16385,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0e-16384",
+      "postgres": {
+        "ok": false,
+        "sqlstate": "22003"
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0.01e2",
+      "postgres": {
+        "ok": true,
+        "text": "1",
+        "bigint": "1",
+        "bigint_ok": true,
+        "smallint_ok": true,
+        "text_length": 1,
+        "quantity_valid": true
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0.00000000000001e14",
+      "postgres": {
+        "ok": true,
+        "text": "1",
+        "bigint": "1",
+        "bigint_ok": true,
+        "smallint_ok": true,
+        "text_length": 1,
+        "quantity_valid": true
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0.1e1",
+      "postgres": {
+        "ok": true,
+        "text": "1",
+        "bigint": "1",
+        "bigint_ok": true,
+        "smallint_ok": true,
+        "text_length": 1,
+        "quantity_valid": true
+      }
+    },
+    {
+      "kind": "number",
+      "value": "1e0",
+      "postgres": {
+        "ok": true,
+        "text": "1",
+        "bigint": "1",
+        "bigint_ok": true,
+        "smallint_ok": true,
+        "text_length": 1,
+        "quantity_valid": true
+      }
+    },
+    {
+      "kind": "number",
+      "value": "1.2300e2",
+      "postgres": {
+        "ok": true,
+        "text": "123.00",
+        "bigint_ok": false,
+        "smallint_ok": false,
+        "text_length": 6,
+        "quantity_valid": true
+      }
+    },
+    {
+      "kind": "number",
+      "value": "1.2300e-2",
+      "postgres": {
+        "ok": true,
+        "text": "0.012300",
+        "bigint_ok": false,
+        "smallint_ok": false,
+        "text_length": 8,
+        "quantity_valid": true
+      }
+    },
+    {
+      "kind": "number",
+      "value": "0.00010e3",
+      "postgres": {
+        "ok": true,
+        "text": "0.10",
+        "bigint_ok": false,
+        "smallint_ok": false,
+        "text_length": 4,
+        "quantity_valid": true
+      }
+    },
+    {
+      "kind": "number",
+      "value": "-0.00100e2",
+      "postgres": {
+        "ok": true,
+        "text": "-0.100",
+        "bigint_ok": false,
+        "smallint_ok": false,
+        "text_length": 6,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "1e131071",
+      "postgres": {
+        "ok": true,
+        "text": null,
+        "bigint_ok": false,
+        "smallint_ok": false,
+        "text_length": 131072,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "1e131072",
+      "postgres": {
+        "ok": false,
+        "sqlstate": "22003"
+      }
+    },
+    {
+      "kind": "number",
+      "value": "1e-16383",
+      "postgres": {
+        "ok": true,
+        "text": null,
+        "bigint_ok": false,
+        "smallint_ok": false,
+        "text_length": 16385,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "1e-16384",
+      "postgres": {
+        "ok": false,
+        "sqlstate": "22003"
+      }
+    },
+    {
+      "kind": "number",
+      "value": "1.0e-16382",
+      "postgres": {
+        "ok": true,
+        "text": null,
+        "bigint_ok": false,
+        "smallint_ok": false,
+        "text_length": 16385,
+        "quantity_valid": false
+      }
+    },
+    {
+      "kind": "number",
+      "value": "1.0e-16383",
+      "postgres": {
+        "ok": false,
+        "sqlstate": "22003"
+      }
+    },
+    {
+      "kind": "number",
+      "value": "99999999999999.999999",
+      "postgres": {
+        "ok": true,
+        "text": "99999999999999.999999",
+        "bigint_ok": false,
+        "smallint_ok": false,
+        "text_length": 21,
+        "quantity_valid": true
+      }
+    },
+    {
+      "kind": "number",
+      "value": "1.0000000",
+      "postgres": {
+        "ok": true,
+        "text": "1.0000000",
+        "bigint_ok": false,
+        "smallint_ok": false,
+        "text_length": 9,
+        "quantity_valid": true
+      }
+    },
+    {
+      "kind": "number",
+      "value": "1.2e1",
+      "postgres": {
+        "ok": true,
+        "text": "12",
+        "bigint": "12",
+        "bigint_ok": true,
+        "smallint_ok": true,
+        "text_length": 2,
+        "quantity_valid": true
+      }
+    },
+    {
+      "kind": "jsonb_size",
+      "value": "{\"id\":\"00000000-0000-0000-0000-000000000001\",\"progress_id\":\"ffffffff-ffff-ffff-ffff-ffffffffffff\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"mime_type\":\"image/jpeg\",\"byte_size\":1,\"attached_at\":\"2000-01-01\",\"location\":{\"n\":0.01e2,\"padding\":\"\"}}",
+      "token": "0.01e2",
+      "target": 60000,
+      "postgres": {
+        "ok": true,
+        "bytes": 288
+      },
+      "padding": 59712,
+      "variants": [
+        {
+          "delta": -1,
+          "postgres": {
+            "ok": true,
+            "bytes": 59999
+          }
+        },
+        {
+          "delta": 0,
+          "postgres": {
+            "ok": true,
+            "bytes": 60000
+          }
+        },
+        {
+          "delta": 1,
+          "postgres": {
+            "ok": true,
+            "bytes": 60001
+          }
+        }
+      ]
+    },
+    {
+      "kind": "jsonb_size",
+      "value": "{\"id\":\"00000000-0000-0000-0000-000000000001\",\"progress_id\":\"ffffffff-ffff-ffff-ffff-ffffffffffff\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"mime_type\":\"image/jpeg\",\"byte_size\":1,\"attached_at\":\"2000-01-01\",\"location\":{\"n\":0.00000000000001e14,\"padding\":\"\"}}",
+      "token": "0.00000000000001e14",
+      "target": 60000,
+      "postgres": {
+        "ok": true,
+        "bytes": 288
+      },
+      "padding": 59712,
+      "variants": [
+        {
+          "delta": -1,
+          "postgres": {
+            "ok": true,
+            "bytes": 59999
+          }
+        },
+        {
+          "delta": 0,
+          "postgres": {
+            "ok": true,
+            "bytes": 60000
+          }
+        },
+        {
+          "delta": 1,
+          "postgres": {
+            "ok": true,
+            "bytes": 60001
+          }
+        }
+      ]
+    },
+    {
+      "kind": "jsonb_size",
+      "value": "{\"id\":\"00000000-0000-0000-0000-000000000001\",\"progress_id\":\"ffffffff-ffff-ffff-ffff-ffffffffffff\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"mime_type\":\"image/jpeg\",\"byte_size\":1,\"attached_at\":\"2000-01-01\",\"location\":{\"n\":0.1e1,\"padding\":\"\"}}",
+      "token": "0.1e1",
+      "target": 60000,
+      "postgres": {
+        "ok": true,
+        "bytes": 288
+      },
+      "padding": 59712,
+      "variants": [
+        {
+          "delta": -1,
+          "postgres": {
+            "ok": true,
+            "bytes": 59999
+          }
+        },
+        {
+          "delta": 0,
+          "postgres": {
+            "ok": true,
+            "bytes": 60000
+          }
+        },
+        {
+          "delta": 1,
+          "postgres": {
+            "ok": true,
+            "bytes": 60001
+          }
+        }
+      ]
+    },
+    {
+      "kind": "jsonb_size",
+      "value": "{\"id\":\"00000000-0000-0000-0000-000000000001\",\"progress_id\":\"ffffffff-ffff-ffff-ffff-ffffffffffff\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"mime_type\":\"image/jpeg\",\"byte_size\":1,\"attached_at\":\"2000-01-01\",\"location\":{\"n\":1e0,\"padding\":\"\"}}",
+      "token": "1e0",
+      "target": 60000,
+      "postgres": {
+        "ok": true,
+        "bytes": 288
+      },
+      "padding": 59712,
+      "variants": [
+        {
+          "delta": -1,
+          "postgres": {
+            "ok": true,
+            "bytes": 59999
+          }
+        },
+        {
+          "delta": 0,
+          "postgres": {
+            "ok": true,
+            "bytes": 60000
+          }
+        },
+        {
+          "delta": 1,
+          "postgres": {
+            "ok": true,
+            "bytes": 60001
+          }
+        }
+      ]
+    },
+    {
+      "kind": "jsonb_size",
+      "value": "{\"id\":\"00000000-0000-0000-0000-000000000001\",\"progress_id\":\"ffffffff-ffff-ffff-ffff-ffffffffffff\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"mime_type\":\"image/jpeg\",\"byte_size\":1,\"attached_at\":\"2000-01-01\",\"location\":{\"n\":-0.00e2,\"padding\":\"\"}}",
+      "token": "-0.00e2",
+      "target": 60000,
+      "postgres": {
+        "ok": true,
+        "bytes": 288
+      },
+      "padding": 59712,
+      "variants": [
+        {
+          "delta": -1,
+          "postgres": {
+            "ok": true,
+            "bytes": 59999
+          }
+        },
+        {
+          "delta": 0,
+          "postgres": {
+            "ok": true,
+            "bytes": 60000
+          }
+        },
+        {
+          "delta": 1,
+          "postgres": {
+            "ok": true,
+            "bytes": 60001
+          }
+        }
+      ]
+    },
+    {
+      "kind": "jsonb_size",
+      "value": "{\"id\":\"00000000-0000-0000-0000-000000000001\",\"progress_id\":\"ffffffff-ffff-ffff-ffff-ffffffffffff\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"mime_type\":\"image/jpeg\",\"byte_size\":1,\"attached_at\":\"2000-01-01\",\"location\":{\"n\":0.00010e3,\"padding\":\"\"}}",
+      "token": "0.00010e3",
+      "target": 60000,
+      "postgres": {
+        "ok": true,
+        "bytes": 291
+      },
+      "padding": 59709,
+      "variants": [
+        {
+          "delta": -1,
+          "postgres": {
+            "ok": true,
+            "bytes": 59999
+          }
+        },
+        {
+          "delta": 0,
+          "postgres": {
+            "ok": true,
+            "bytes": 60000
+          }
+        },
+        {
+          "delta": 1,
+          "postgres": {
+            "ok": true,
+            "bytes": 60001
+          }
+        }
+      ]
+    },
+    {
+      "kind": "jsonb_size",
+      "value": "{\"id\":\"00000000-0000-0000-0000-000000000001\",\"progress_id\":\"ffffffff-ffff-ffff-ffff-ffffffffffff\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"mime_type\":\"image/jpeg\",\"byte_size\":1,\"attached_at\":\"2000-01-01\",\"location\":{\"n\":-0.00100e2,\"padding\":\"\"}}",
+      "token": "-0.00100e2",
+      "target": 60000,
+      "postgres": {
+        "ok": true,
+        "bytes": 293
+      },
+      "padding": 59707,
+      "variants": [
+        {
+          "delta": -1,
+          "postgres": {
+            "ok": true,
+            "bytes": 59999
+          }
+        },
+        {
+          "delta": 0,
+          "postgres": {
+            "ok": true,
+            "bytes": 60000
+          }
+        },
+        {
+          "delta": 1,
+          "postgres": {
+            "ok": true,
+            "bytes": 60001
+          }
+        }
+      ]
+    },
+    {
+      "kind": "jsonb_size",
+      "value": "{\"id\":\"00000000-0000-0000-0000-000000000001\",\"progress_id\":\"ffffffff-ffff-ffff-ffff-ffffffffffff\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"mime_type\":\"image/jpeg\",\"byte_size\":1,\"attached_at\":\"2000-01-01\",\"location\":{\"n\":1.2300e-2,\"padding\":\"\"}}",
+      "token": "1.2300e-2",
+      "target": 60000,
+      "postgres": {
+        "ok": true,
+        "bytes": 295
+      },
+      "padding": 59705,
+      "variants": [
+        {
+          "delta": -1,
+          "postgres": {
+            "ok": true,
+            "bytes": 59999
+          }
+        },
+        {
+          "delta": 0,
+          "postgres": {
+            "ok": true,
+            "bytes": 60000
+          }
+        },
+        {
+          "delta": 1,
+          "postgres": {
+            "ok": true,
+            "bytes": 60001
+          }
+        }
+      ]
+    },
+    {
+      "kind": "jsonb_size",
+      "value": "{\"id\":\"00000000-0000-0000-0000-000000000001\",\"progress_id\":\"ffffffff-ffff-ffff-ffff-ffffffffffff\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"mime_type\":\"image/jpeg\",\"byte_size\":1,\"attached_at\":\"2000-01-01\",\"location\":{\"n\":0.00e131074,\"padding\":\"\"}}",
+      "token": "0.00e131074",
+      "target": 60000,
+      "postgres": {
+        "ok": true,
+        "bytes": 288
+      },
+      "padding": 59712,
+      "variants": [
+        {
+          "delta": -1,
+          "postgres": {
+            "ok": true,
+            "bytes": 59999
+          }
+        },
+        {
+          "delta": 0,
+          "postgres": {
+            "ok": true,
+            "bytes": 60000
+          }
+        },
+        {
+          "delta": 1,
+          "postgres": {
+            "ok": true,
+            "bytes": 60001
+          }
+        }
+      ]
+    },
+    {
+      "kind": "jsonb_size",
+      "value": "{\"id\":\"00000000-0000-0000-0000-000000000001\",\"progress_id\":\"ffffffff-ffff-ffff-ffff-ffffffffffff\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"mime_type\":\"image/jpeg\",\"byte_size\":1,\"attached_at\":\"2000-01-01\",\"location\":{\"n\":0e-16383,\"padding\":\"\"}}",
+      "token": "0e-16383",
+      "target": 60000,
+      "postgres": {
+        "ok": true,
+        "bytes": 16672
+      },
+      "padding": 43328,
+      "variants": [
+        {
+          "delta": -1,
+          "postgres": {
+            "ok": true,
+            "bytes": 59999
+          }
+        },
+        {
+          "delta": 0,
+          "postgres": {
+            "ok": true,
+            "bytes": 60000
+          }
+        },
+        {
+          "delta": 1,
+          "postgres": {
+            "ok": true,
+            "bytes": 60001
+          }
+        }
+      ]
+    }
+  ],
+  "implementation_sha256": "8a07c7a7fb536732df45d9226af5d4bb287411b3958c128f45ff45dceeaccbd5"
+}

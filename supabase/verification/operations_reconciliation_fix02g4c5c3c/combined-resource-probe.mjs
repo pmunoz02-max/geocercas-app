@@ -1,0 +1,13 @@
+import {validateHistoricalReconciliation as validate} from '../../../server/operations/reconciliationValidation.js';
+const brand=new WeakMap(),scalar=lex=>{const n=Object.freeze(Object.create(null));brand.set(n,lex);return n;};
+const numberText=v=>v&&typeof v==='object'&&brand.has(v)?brand.get(v):typeof v==='number'?String(v):null;
+const id='00000000-0000-0000-0000-000000000001';
+const photo=location=>({org_id:id,operation_id:id,action:'attach_photo',data:{id,progress_id:id,sha256:'a'.repeat(64),mime_type:'image/png',byte_size:1,attached_at:'2000-01-01',location}});
+const rss_before=process.memoryUsage().rss,start=performance.now(),results=[];
+let graph={n:scalar('0e-16383')};for(let i=0;i<35;i++)graph={a:graph,b:graph};
+results.push(validate(photo({graph}),{numberText}));
+results.push(validate(photo({a:Array(100000).fill(0)}),{numberText}));
+results.push(validate(photo({a:'x'.repeat(150000),b:'x'.repeat(150000)}),{numberText}));
+let traps=0;const proxy=new Proxy({},{ownKeys(){traps++;throw Error('trap');},getPrototypeOf(){traps++;throw Error('trap');}});
+results.push(validate(photo({n:scalar('0.01e2'),proxy}),{numberText}));
+console.log(JSON.stringify({rss_before,rss_after:process.memoryUsage().rss,elapsed_ms:performance.now()-start,traps,results}));

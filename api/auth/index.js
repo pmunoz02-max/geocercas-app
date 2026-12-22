@@ -139,34 +139,40 @@ async function loadHandler(route) {
   }
 }
 
-export default async function handler(req, res) {
-  try {
-    const route = String(req.query?.route || "").trim();
+export function createAuthRouter(resolveHandler = loadHandler) {
+  return async function handler(req, res) {
+    try {
+      const route = String(req.query?.route || "").trim();
 
-    if (!ROUTES.has(route)) {
-      return res.status(404).json({
-        ok: false,
-        error: "AUTH_ROUTE_NOT_FOUND",
-        got: route,
-        expected: Array.from(ROUTES),
-      });
-    }
+      if (!ROUTES.has(route)) {
+        return res.status(404).json({
+          ok: false,
+          error: "AUTH_ROUTE_NOT_FOUND",
+          got: route,
+          expected: Array.from(ROUTES),
+        });
+      }
 
-    const fn = await loadHandler(route);
-    if (typeof fn !== "function") {
+      const fn = await resolveHandler(route);
+      if (typeof fn !== "function") {
+        return res.status(500).json({
+          ok: false,
+          error: "AUTH_HANDLER_LOAD_FAILED",
+          route,
+        });
+      }
+
+      return await fn(req, res);
+    } catch {
+      // A handler may fail after sending a response or after disconnection.
+      // Never attempt a second response or serialize the thrown value.
+      if (res.headersSent || res.writableEnded || res.finished || res.destroyed) return;
       return res.status(500).json({
         ok: false,
-        error: "AUTH_HANDLER_LOAD_FAILED",
-        route,
+        error: "AUTH_INDEX_EXCEPTION",
       });
     }
-
-    return fn(req, res);
-  } catch (e) {
-    return res.status(500).json({
-      ok: false,
-      error: "AUTH_INDEX_EXCEPTION",
-      detail: String(e?.message || e),
-    });
-  }
+  };
 }
+
+export default createAuthRouter();

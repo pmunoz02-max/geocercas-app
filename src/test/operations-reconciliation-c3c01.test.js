@@ -1,0 +1,18 @@
+import {describe,it,expect} from 'vitest';
+import {spawnSync} from 'node:child_process';
+import {validateHistoricalReconciliation as validate} from '../../server/operations/reconciliationValidation.js';
+const id='00000000-0000-0000-0000-000000000001';
+const brand=new WeakMap(),numberText=v=>v&&typeof v==='object'&&brand.has(v)?brand.get(v):typeof v==='number'?String(v):null;
+function fixture(lex){const n=Object.freeze(Object.create(null));brand.set(n,lex);const r=Object.freeze({org_id:id,operation_id:id,action:'attach_photo',data:Object.freeze({id,progress_id:id,sha256:'a'.repeat(64),mime_type:'image/png',byte_size:1,attached_at:'2000-01-01',location:Object.freeze({n})})});return {n,r};}
+describe('C3C-01 linear bounded coefficient trimming',()=>{
+ for(const zeros of [0,1,6,1000,10000,100000])for(const mode of ['interior','trailing','mixed'])it(`${mode} zero run ${zeros}: correct size and original lexeme`,()=>{
+  const lex=mode==='interior'?'1'+'0'.repeat(zeros)+'1':mode==='trailing'?'1'+'0'.repeat(zeros):'1'+'0'.repeat(zeros)+'1'+'0'.repeat(zeros/10);
+  const {r,n}=fixture(lex),result=validate(r,{numberText});expect(result.ok).toBe(lex.length<59000);expect(brand.get(n)).toBe(lex);expect(r.data.location.n).toBe(n);expect(Object.isFrozen(r)).toBe(true);
+ });
+ it.each(['1.230000','0.0012300','-0.000','0e1073741823','0e-16383','1.000000000000000000000000000000001','1.000000000000000000000000000000000'])('preserves scale/sign/exponent %s',lex=>{const {r,n}=fixture(lex);expect(validate(r,{numberText}).ok).toBe(true);expect(brand.get(n)).toBe(lex);});
+ it('keeps effective quantity precision while preserving trailing scale',()=>{const lex='1.234567'+'0'.repeat(10000);const {n}=fixture(lex);const r=Object.freeze({org_id:id,operation_id:id,action:'record_progress',data:Object.freeze({id,work_order_id:id,session_id:id,expected_version:1,quantity:n})});expect(validate(r,{numberText}).ok).toBe(true);expect(brand.get(n)).toBe(lex);});
+ it('does not round a significant final fractional digit away',()=>{const lex='1.234567'+'0'.repeat(10000)+'1';const {n}=fixture(lex);const r={org_id:id,operation_id:id,action:'record_progress',data:{id,work_order_id:id,session_id:id,expected_version:1,quantity:n}};expect(validate(r,{numberText}).ok).toBe(false);expect(brand.get(n)).toBe(lex);});
+ it('retains the existing lexeme cap',()=>{const lex='1'+'0'.repeat(200000),{r,n}=fixture(lex);const result=validate(r,{numberText});expect(result.ok).toBe(false);expect(result.issues.some(i=>i.code==='invalid_numeric')).toBe(true);expect(brand.get(n)).toBe(lex);});
+ it('closes the original isolated timeout without weakening the prior regression',()=>{const result=spawnSync(process.execPath,['--max-old-space-size=96','supabase/verification/operations_reconciliation_fix02g4c5c3c/numeric-resource-probe.mjs'],{cwd:process.cwd(),timeout:2000,maxBuffer:4096});expect(result.error).toBeUndefined();expect(result.status).toBe(0);const last=JSON.parse(result.stdout.toString().trim().split('\n').at(-1));expect(last.ok).toBe(false);expect(last.issues).toContainEqual({path:'data',code:'payload_too_large'});});
+ it('handles scaling, true suffix zeros and mixed runs within the existing guardrail',()=>{const result=spawnSync(process.execPath,['--max-old-space-size=96','supabase/verification/operations_reconciliation_c3c01/bounded-resource-probe.mjs'],{cwd:process.cwd(),timeout:2000,maxBuffer:16384});expect(result.error).toBeUndefined();expect(result.status).toBe(0);const metrics=JSON.parse(result.stdout.toString());expect(metrics.rows).toHaveLength(12);expect(metrics.rows.every(r=>r.preserved)).toBe(true);for(const row of metrics.rows)expect(row.ok).toBe(row.lexeme_length<59000);});
+});

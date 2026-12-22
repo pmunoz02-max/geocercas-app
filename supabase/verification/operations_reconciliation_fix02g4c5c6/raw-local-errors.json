@@ -1,0 +1,57 @@
+[
+  {
+    "path": "/rest/v1/rpc/read_operations_reconciliation",
+    "status": 400,
+    "text": "{\"code\":\"22P02\",\"details\":null,\"hint\":null,\"message\":\"invalid input syntax for type uuid: \\\"C6_SECRET_TYPED_UUID\\\"\"}"
+  },
+  {
+    "path": "/rest/v1/rpc/read_operations_reconciliation",
+    "status": 400,
+    "text": "{\"code\":\"22023\",\"details\":\"\",\"hint\":\"\",\"message\":\"invalid_request\"}"
+  },
+  {
+    "path": "/rest/v1/rpc/read_operations_reconciliation",
+    "status": 400,
+    "text": "{\"code\":\"22023\",\"details\":\"\",\"hint\":\"\",\"message\":\"invalid_request\"}"
+  },
+  {
+    "path": "/rest/v1/rpc/read_operations_reconciliation",
+    "status": 400,
+    "text": "{\"code\":\"22023\",\"details\":\"\",\"hint\":\"\",\"message\":\"invalid_request\"}"
+  },
+  {
+    "path": "/rest/v1/rpc/read_operations_reconciliation",
+    "status": 400,
+    "text": "{\"code\":\"22023\",\"details\":\"\",\"hint\":\"\",\"message\":\"invalid_request\"}"
+  },
+  {
+    "path": "/rest/v1/rpc/read_operations_reconciliation",
+    "status": 400,
+    "text": "{\"code\":\"22023\",\"details\":\"\",\"hint\":\"\",\"message\":\"invalid_request\"}"
+  },
+  {
+    "path": "/rest/v1/rpc/read_operations_reconciliation",
+    "status": 403,
+    "text": "{\"code\":\"42501\",\"details\":\"\",\"hint\":\"\",\"message\":\"forbidden\"}"
+  },
+  {
+    "path": "/rest/v1/rpc/read_operations_reconciliation",
+    "status": 403,
+    "text": "{\"code\":\"42501\",\"details\":\"\",\"hint\":\"\",\"message\":\"forbidden\"}"
+  },
+  {
+    "path": "/rest/v1/rpc/read_operations_reconciliation",
+    "status": 500,
+    "text": "{\"code\":\"XX001\",\"details\":\"\",\"hint\":\"\",\"message\":\"reconciliation_unavailable\"}"
+  },
+  {
+    "path": "/rest/v1/rpc/read_operations_reconciliation",
+    "status": 403,
+    "text": "{\"code\":\"42501\",\"details\":\"\",\"hint\":\"\",\"message\":\"forbidden\"}"
+  },
+  {
+    "path": "/rest/v1/rpc/read_operations_reconciliation",
+    "status": 500,
+    "text": "{\"code\":\"57014\",\"details\":\"\",\"hint\":\"\",\"message\":\"reconciliation_unavailable\"}"
+  }
+]

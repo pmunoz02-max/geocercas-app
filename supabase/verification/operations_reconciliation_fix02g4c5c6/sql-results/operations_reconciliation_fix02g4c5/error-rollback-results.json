@@ -1,0 +1,526 @@
+{
+  "checks": 56,
+  "passed": 54,
+  "failed": 2,
+  "details": [
+    {
+      "name": "invalid date normalized public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "22023",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid_request",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "invalid date cannot become successful absent evidence",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "date overflow normalized public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "22023",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid_request",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "date overflow cannot become successful absent evidence",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "infinite date normalized public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "22023",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid_request",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "infinite date cannot become successful absent evidence",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "negative infinite date normalized public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "22023",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid_request",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "negative infinite date cannot become successful absent evidence",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "invalid UUID normalized public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "22023",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid_request",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "invalid UUID cannot become successful absent evidence",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "unknown action normalized public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "22023",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid_request",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "unknown action cannot become successful absent evidence",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "array payload normalized public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "22023",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid_request",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "array payload cannot become successful absent evidence",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "unknown field normalized public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "22023",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid_request",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "unknown field cannot become successful absent evidence",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "photo invalid date normalized public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "22023",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid_request",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "photo invalid date cannot become successful absent evidence",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "photo null date normalized public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "22023",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid_request",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "photo null date cannot become successful absent evidence",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "fractional version normalized public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "22023",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid_request",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "fractional version cannot become successful absent evidence",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "version overflow normalized public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "22023",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid_request",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "version overflow cannot become successful absent evidence",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "authorization SQLSTATE and safe domain message retained",
+      "passed": true,
+      "evidence": {
+        "code": "42501",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "forbidden",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "unexpected XX001 preserved without sensitive public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "XX001",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "reconciliation_unavailable",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "unexpected 40001 preserved without sensitive public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "40001",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "reconciliation_unavailable",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "unexpected 57014 preserved without sensitive public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "57014",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "reconciliation_unavailable",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "unexpected P0004 preserved without sensitive public diagnostics",
+      "passed": true,
+      "evidence": {
+        "code": "P0004",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "reconciliation_unavailable",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": false
+    },
+    {
+      "name": "raw protocol omits internal SQL context",
+      "passed": false,
+      "evidence": "ERROR:  22023: invalid_request\nDETAIL:  \nHINT:  \nCONTEXT:  PL/pgSQL function public.read_operations_reconciliation(uuid,uuid,boolean,uuid,text,jsonb) line 214 at RAISE\nSCHEMA NAME:  \nTABLE NAME:  \nCOLUMN NAME:  \nDATATYPE NAME:  \nCONSTRAINT NAME:  \nLOCATION:  exec_stmt_raise, pl_exec.c:3897\n",
+      "platform_limitation": true
+    },
+    {
+      "name": "pre-entry UUID coercion is normalized and redacted",
+      "passed": false,
+      "evidence": {
+        "code": "22P02",
+        "hint": "",
+        "table": "",
+        "column": "",
+        "detail": "",
+        "schema": "",
+        "message": "invalid input syntax for type uuid: \"C5_SECRET_TYPED_UUID\"",
+        "datatype": "",
+        "constraint": ""
+      },
+      "platform_limitation": true
+    },
+    {
+      "name": "direct view blocks rollback",
+      "passed": true,
+      "evidence": "ERROR:  2BP01: reconciliation_rollback_dependency_detected\nCONTEXT:  PL/pgSQL function inline_code_block line 43 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3897\n",
+      "platform_limitation": false
+    },
+    {
+      "name": "direct view blocked rollback is atomic",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "PLpgSQL string body blocks rollback",
+      "passed": true,
+      "evidence": "ERROR:  2BP01: reconciliation_rollback_dependency_detected\nCONTEXT:  PL/pgSQL function inline_code_block line 43 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3897\n",
+      "platform_limitation": false
+    },
+    {
+      "name": "PLpgSQL string body blocked rollback is atomic",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "SQL string body blocks rollback",
+      "passed": true,
+      "evidence": "ERROR:  2BP01: reconciliation_rollback_dependency_detected\nCONTEXT:  PL/pgSQL function inline_code_block line 43 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3897\n",
+      "platform_limitation": false
+    },
+    {
+      "name": "SQL string body blocked rollback is atomic",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "cross-schema multi-hop PLpgSQL/SQL/view consumers block rollback",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "preflight identifies direct and indirect consumers",
+      "passed": true,
+      "evidence": "dependency|rule _RETURN on view c5_chain|3|\ndependency|type c5_outer|7|\ndependency|rule _RETURN on view c5_outer|5|\ndependency|view c5_chain|4|\ndependency|type c5_outer[]|8|\ndependency|type c5_chain|5|\ndependency|function c5_consumers.first()|1|\ndependency|function c5_consumers.second()|2|\ndependency|type c5_chain[]|6|\ndependency|view c5_outer|6|",
+      "platform_limitation": false
+    },
+    {
+      "name": "split dynamic function name aborts conservatively",
+      "passed": true,
+      "evidence": "ERROR:  2BP01: reconciliation_rollback_unassessed_dynamic_sql\nCONTEXT:  PL/pgSQL function inline_code_block line 44 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3897\n",
+      "platform_limitation": false
+    },
+    {
+      "name": "unrelated unassessed dynamic SQL aborts conservatively",
+      "passed": true,
+      "evidence": "ERROR:  2BP01: reconciliation_rollback_unassessed_dynamic_sql\nCONTEXT:  PL/pgSQL function inline_code_block line 44 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3897\n",
+      "platform_limitation": false
+    },
+    {
+      "name": "unassessed opaque routine aborts rollback",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "drifted target definition blocks without repair",
+      "passed": true,
+      "evidence": "ERROR:  55000: reconciliation_rollback_definition_requires_review\nCONTEXT:  PL/pgSQL function inline_code_block line 8 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3897\n",
+      "platform_limitation": false
+    },
+    {
+      "name": "same artifact reinstalls safely while consumer survives",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "another client blocks rollback rather than assuming quiescence",
+      "passed": true,
+      "evidence": "ERROR:  55006: reconciliation_rollback_clients_not_quiescent\nCONTEXT:  PL/pgSQL function inline_code_block line 12 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3897\n",
+      "platform_limitation": false
+    },
+    {
+      "name": "safe rollback removes exactly four target signatures",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "safe rollback preserves all history and synthetic Storage",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "reinstallation recovers original receipt without resend",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "reinstalled private helpers remain closed to service_role",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "partial installation guard aborts atomically",
+      "passed": true,
+      "evidence": "ERROR:  55000: reconciliation_rollback_partial_or_absent_installation\nCONTEXT:  PL/pgSQL function inline_code_block line 6 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3897\n",
+      "platform_limitation": false
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4a/run-local.py",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4b/run-adversarial.py",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4c1/run-regressions.py",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4c2/run-regressions.py",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4c3/run-regressions.py",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    },
+    {
+      "name": "existing test file unchanged supabase/verification/operations_reconciliation_fix02g4c4/run-regressions.py",
+      "passed": true,
+      "evidence": null,
+      "platform_limitation": false
+    }
+  ],
+  "migration_sha256": "3785d8fdce114b07511bdebcf17517099af05be68ba7810cc00629124139beac",
+  "rollback_sha256": "31f125b6c81f91ad7c543e121353d44fb7297b153d53bfd201cebfc45793eb2f",
+  "remote_sql_executed": false
+}

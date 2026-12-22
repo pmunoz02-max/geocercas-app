@@ -1,0 +1,23 @@
+{
+  "scope": "FIX-02G.4C.5C.3B.2 VAL-03 VAL-04 VAL-05",
+  "decision": "GO local scoped; endpoint/transport and full ADV-08 closure not claimed",
+  "previous_checks": 712,
+  "previous_passed": 712,
+  "new_checks": 62,
+  "new_passed": 62,
+  "total": 774,
+  "passed": 774,
+  "failed": 0,
+  "old_test_files_unchanged": 10,
+  "before_sha256": "a64215a74ec2b2a52faf0ae047d28c7ab942102f2eb5302a2bca7967ee71d8f7",
+  "after_sha256": "2f101b3e0924c8fdc3ce83e5ee31660f828b50b99fd1e2764b608fb02c09b4fa",
+  "budgets": {
+    "depth": 64,
+    "nodes": 65536,
+    "keysPerContainer": 65536,
+    "work": 262144,
+    "stringUnits": 524288,
+    "jsonbBytes": 262144
+  },
+  "sql_598": "untouched and not rerun; previous result 596 passed and 2 failed"
+}

@@ -1,0 +1,34 @@
+{
+  "hidden_getter": {
+    "reads": 2,
+    "original_work_order_id": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+    "resulting_work_order_id": "00000000-0000-0000-0000-000000000001",
+    "result": {
+      "ok": true,
+      "issues": [],
+      "deferred": [],
+      "family": "E"
+    }
+  },
+  "unknown_oversized_field": {
+    "array_length": 30000,
+    "number_reader_calls": 60005,
+    "result": {
+      "ok": false,
+      "issues": [
+        {
+          "path": "data",
+          "code": "unknown_field"
+        },
+        {
+          "path": "data",
+          "code": "payload_too_large"
+        }
+      ],
+      "deferred": [
+        "postgres_timezone_catalog"
+      ],
+      "family": "C"
+    }
+  }
+}

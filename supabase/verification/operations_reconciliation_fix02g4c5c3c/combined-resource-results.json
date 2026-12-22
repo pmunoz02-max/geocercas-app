@@ -1,0 +1,52 @@
+{
+  "rss_before": 48701440,
+  "rss_after": 49790976,
+  "elapsed_ms": 5.462800000000001,
+  "traps": 0,
+  "results": [
+    {
+      "ok": false,
+      "issues": [
+        {
+          "path": "request.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*",
+          "code": "json_size_budget"
+        }
+      ],
+      "deferred": [],
+      "family": null
+    },
+    {
+      "ok": false,
+      "issues": [
+        {
+          "path": "request.*.*.*",
+          "code": "json_container_budget"
+        }
+      ],
+      "deferred": [],
+      "family": null
+    },
+    {
+      "ok": false,
+      "issues": [
+        {
+          "path": "request.*.*.*",
+          "code": "json_work_budget"
+        }
+      ],
+      "deferred": [],
+      "family": null
+    },
+    {
+      "ok": false,
+      "issues": [
+        {
+          "path": "request.*.*.*",
+          "code": "invalid_json_value"
+        }
+      ],
+      "deferred": [],
+      "family": null
+    }
+  ]
+}

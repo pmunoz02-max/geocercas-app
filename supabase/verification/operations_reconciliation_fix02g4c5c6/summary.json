@@ -1,0 +1,75 @@
+{
+  "previous_http": {
+    "checks": 1337,
+    "passed": 1337,
+    "failed": 0
+  },
+  "sql": {
+    "checks": 598,
+    "passed": 596,
+    "failed": 2,
+    "failures": [
+      "raw protocol omits internal SQL context",
+      "pre-entry UUID coercion is normalized and redacted"
+    ],
+    "suites": [
+      {
+        "file": "sql-results\\original-127-results.json",
+        "checks": 127,
+        "passed": 127,
+        "failed": 0
+      },
+      {
+        "file": "sql-results\\operations_reconciliation_fix02g4c5\\original-70-results.json",
+        "checks": 70,
+        "passed": 70,
+        "failed": 0
+      },
+      {
+        "file": "sql-results\\operations_reconciliation_fix02g4c5\\regression-results.json",
+        "checks": 39,
+        "passed": 39,
+        "failed": 0
+      },
+      {
+        "file": "sql-results\\operations_reconciliation_fix02g4c5\\new-regression-results.json",
+        "checks": 56,
+        "passed": 56,
+        "failed": 0
+      },
+      {
+        "file": "sql-results\\operations_reconciliation_fix02g4c5\\receipt-event-results.json",
+        "checks": 201,
+        "passed": 201,
+        "failed": 0
+      },
+      {
+        "file": "sql-results\\operations_reconciliation_fix02g4c5\\photo-evidence-results.json",
+        "checks": 44,
+        "passed": 44,
+        "failed": 0
+      },
+      {
+        "file": "sql-results\\operations_reconciliation_fix02g4c5\\error-rollback-results.json",
+        "checks": 56,
+        "passed": 54,
+        "failed": 2
+      },
+      {
+        "file": "sql-results\\operations_reconciliation_fix02g4c5\\prepared-results.json",
+        "checks": 5,
+        "passed": 5,
+        "failed": 0
+      }
+    ]
+  },
+  "new_real_http": {
+    "checks": 349,
+    "passed": 349,
+    "failed": 0,
+    "completed": true
+  },
+  "unchanged_artifacts": 41,
+  "cleanup": true,
+  "remote_connections": false
+}

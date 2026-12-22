@@ -1,0 +1,15 @@
+{
+  "elapsed_ms": 2.3232,
+  "ok": false,
+  "issues": [
+    {
+      "path": "data",
+      "code": "payload_too_large"
+    }
+  ],
+  "initial_marker": {
+    "stage": "before",
+    "rss": 48775168,
+    "lexeme_length": 100002
+  }
+}

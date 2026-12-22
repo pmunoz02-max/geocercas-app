@@ -1,0 +1,14 @@
+[
+  {
+    "script": "operations_reconciliation_fix02g4a/run-local.py",
+    "exit_code": 0
+  },
+  {
+    "script": "operations_reconciliation_fix02g4c5/run-regressions.py",
+    "exit_code": 1
+  },
+  {
+    "script": "operations_reconciliation_fix02g4c5/run-prepared.py",
+    "exit_code": 0
+  }
+]
