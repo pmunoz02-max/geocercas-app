@@ -41,4 +41,11 @@ Puente Android probado solo mediante simulacion de eventos en tests; no se decla
 
 ## Publicacion y decision
 
-**GO tecnico FIX-03 en Preview web.** Suites afectadas y build aprobados; publicacion y Vercel Ready se registran al terminar. Push exclusivamente a origin/preview; main y Produccion intocables.
+**GO FIX-03 en Preview web.** Suites afectadas y build aprobados. Publicado exclusivamente en origin/preview:
+
+- Commit de implementacion: 49f82511197db5d299293b16b8dc215b1684cad0.
+- Vercel: dpl_8zJH7xUVeY6MGudyz1fMXZeYMrv1, READY, ref preview y SHA identico verificados por lectura del servicio.
+- Deployment: https://geocercas-app-v3-8ffu7mak5-pietros-projects-338208c7.vercel.app.
+- Este registro se entrega en un commit documental posterior, sin cambios al codigo probado.
+
+No se ejecutaron solicitudes escritoras de piloto, SQL, capturas, cambios en IndexedDB real ni promocion. main y Produccion intactos. FIX-04 a FIX-08 continúan pendientes.
