@@ -1,0 +1,31 @@
+{
+  "step": "FIX-02G.5C",
+  "focused_suites": 6,
+  "tests_passed": 139,
+  "new_tests": 36,
+  "tests_exit": 0,
+  "build_exit": 0,
+  "build_seconds": 14.41,
+  "languages": [
+    "es",
+    "en",
+    "fr"
+  ],
+  "diagnostics": [
+    "confirmed",
+    "absent",
+    "discrepant",
+    "inconclusive"
+  ],
+  "manual_only": true,
+  "deduplication": "in-memory scope/operation with payload/context equality",
+  "queue_mutation": false,
+  "automatic_acknowledgment": false,
+  "automatic_resend": false,
+  "sql_changes": false,
+  "existing_export_archive_preserved": true,
+  "real_indexeddb_accessed": false,
+  "android_runtime_ui_changed": false,
+  "production_changed": false,
+  "deployment": "pending"
+}

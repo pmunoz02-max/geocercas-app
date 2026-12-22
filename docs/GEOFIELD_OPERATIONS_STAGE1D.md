@@ -586,3 +586,13 @@ Cliente explicito .reconcileHistorical(key, historicalJson), solo Preview y sesi
 ### FIX-02G.5A - GO publicado en Preview
 
 258792d9 publicado solo en preview. Vercel READY, deployment dpl_7r13WkesxkhSg2w766oZxajiDKey y SHA exacto verificados. Cliente explicito de lectura y cuatro estados separado de la cola; original JSON obligatorio, sin inferencias ni cambios en IndexedDB. 1817 Operations/router y 71 cliente definitivo aprobados (solapados), build final exit 0. Sin piloto remoto de cliente, UI, Android, SQL o Produccion. [Informe final](changes/2026-12-22-fix02g5a-preview-client.md).
+
+
+## FIX-02G.5B - Piloto Chrome: kg/tm inconclusos y conservados
+
+Sesion administrativa real y proyecto Preview verificados. Ambos UUID historicos localizados; body es objeto y no hay JSON original verificable en los registros. Cliente 5A desplegado invocado dos veces: inconclusive/historical_payload_required, canDispatch:false, cero llamadas HTTP de reconciliacion. GET de catalogo 200: kg/tm/prueba_1d activos; los IDs actuales de kg/tm difieren de los IDs historicos, sin inferir confirmacion por codigo. Fingerprints completos identicos antes/despues; dos conflictos, mismas revisiones/errores, sin response anadido. GO para avanzar a 5C manteniendo ambos inconclusos; NO-GO para darlos por confirmados o resolverlos automaticamente. Sin codigo, SQL, reenvios, archivo, borrado, commit/push/deploy o Produccion. [Informe 5B](changes/2026-12-22-fix02g5b-preview-pilot.md).
+
+
+## FIX-02G.5C - Interfaz manual de diagnosticos
+
+Componente reutilizable en conflictos/denegados web: consulta explicita a 5A, cuatro diagnosticos ES/EN/FR, archivo original opcional en memoria, sin reconstruir payloads. Evita consultas simultaneas por scope/operacion y descarta resultados al cambiar revision/identidad. Exportar y Archivar intactos; diagnostico separado del estado local, sin acknowledgment, flush, reenvio o escritura. 139/139 pruebas focalizadas (36 nuevas), seis suites y build exit 0. GO local; publicacion solo preview/Ready pendientes de verificar. Sin SQL, IndexedDB real, Android o Produccion. [Informe 5C](changes/2026-12-22-fix02g5c-preview-conflicts-ui.md).
