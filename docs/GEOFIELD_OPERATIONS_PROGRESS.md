@@ -438,3 +438,8 @@ Sesion administrativa real y proyecto Preview verificados. Ambos UUID historicos
 ## FIX-02G.5C - Interfaz manual de diagnosticos
 
 Componente reutilizable en conflictos/denegados web: consulta explicita a 5A, cuatro diagnosticos ES/EN/FR, archivo original opcional en memoria, sin reconstruir payloads. Evita consultas simultaneas por scope/operacion y descarta resultados al cambiar revision/identidad. Exportar y Archivar intactos; diagnostico separado del estado local, sin acknowledgment, flush, reenvio o escritura. 139/139 pruebas focalizadas (36 nuevas), seis suites y build exit 0. GO local; publicacion solo preview/Ready pendientes de verificar. Sin SQL, IndexedDB real, Android o Produccion. [Informe 5C](changes/2026-12-22-fix02g5c-preview-conflicts-ui.md).
+
+
+### FIX-02G.5C - GO publicado en Preview
+
+Interfaz cf18f103 publicada solo en preview; Vercel READY, deployment dpl_3c1fWAgvDx68jjuYyKcRZqgrdibd y SHA exacto verificados. 139/139 pruebas focalizadas, seis suites, build exit 0. Consulta manual ES/EN/FR sin escrituras; Exportar/Archivar intactos. No se repite el piloto 5B ni se declaran resueltos kg/tm, que siguen inconclusos sin original verificable. Sin SQL, main o Produccion. [Cierre 5C](changes/2026-12-22-fix02g5c-preview-conflicts-ui.md).

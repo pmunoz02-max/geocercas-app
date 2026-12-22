@@ -27,5 +27,13 @@
   "real_indexeddb_accessed": false,
   "android_runtime_ui_changed": false,
   "production_changed": false,
-  "deployment": "pending"
+  "deployment": {
+    "state": "READY",
+    "id": "dpl_3c1fWAgvDx68jjuYyKcRZqgrdibd",
+    "target": "preview",
+    "git_ref": "preview",
+    "git_sha": "cf18f1032c696ff47c5d6814369bbc1809a22d67",
+    "url": "https://geocercas-app-v3-et6nbj5u3-pietros-projects-338208c7.vercel.app"
+  },
+  "decision": "GO_FIX_02G_5C"
 }

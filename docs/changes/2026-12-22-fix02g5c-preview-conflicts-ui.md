@@ -47,3 +47,12 @@ La capacidad de consulta se muestra solo en los conflictos web, no en la ruta ru
 ## Publicacion
 
 GO local para 5C, sujeto a verificar el deployment Preview del commit publicado. Se publicara exclusivamente origin/preview. No se realizo un nuevo piloto en Chrome ni se modifico IndexedDB real. Resultado Ready y commit pendientes de registrar.
+
+
+### Cierre de publicacion - GO
+
+Commit de interfaz **cf18f1032c696ff47c5d6814369bbc1809a22d67**, publicado exclusivamente origin/preview. Vercel confirmo **READY**, deployment **dpl_3c1fWAgvDx68jjuYyKcRZqgrdibd**, ref preview y SHA exacto. [Deployment verificado](https://geocercas-app-v3-et6nbj5u3-pietros-projects-338208c7.vercel.app).
+
+**GO para cerrar FIX-02G.5C** dentro del alcance de interfaz manual web, pruebas focalizadas y deployment Preview. No se declara un nuevo piloto autenticado de la interfaz sobre kg/tm, ni confirmacion de sus operaciones, ni validacion Android/Produccion. Estos historicos siguen inconclusos mientras falte un JSON original verificable.
+
+No hubo SQL, cambios de esquema, reenvios, modificaciones de IndexedDB real, acknowledgment automatico, push a main o promocion a Produccion.
