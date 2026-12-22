@@ -399,3 +399,7 @@ GO técnico para instalar únicamente el lector SQL en Preview mujwsfhkocsuuahlr
 ## FIX-02G.4E — Preparación de publicación Preview
 
 Eliminado solo auth-router.test.js no versionado/vacío tras verificar historial; las 38 pruebas reales del router permanecen. npm test **exit 0, 6569/6569, 271 suites**; npm run build **exit 0**. Diff revisado, sin credenciales detectadas; evidencia remota con identidades permanece local y se publica un resumen. Commits por componente y deployment origin/preview en preparación; validación autenticada pendiente de enlace de Chrome. Sin SQL adicional, IndexedDB, push a main o promoción. [Resultado 4E](changes/2026-12-22-fix02g4e-preview-release.md).
+
+
+### FIX-02G.4E — resultado real de publicación
+6569/6569 pruebas, 271 suites y build: exit 0. Publicados 88ba13c9, 5e86bc64, 91b31804 y 603663de solo en preview. Vercel Ready y SHA verificado. Sesión administrativa real: el endpoint rechaza el JSON válido con HTTP 400 invalid_json_input; NO-GO para cierre 4E, pendientes aislamiento/recibos tras corregir transporte desplegado. Sin SQL adicional, Storage, escrituras de operaciones o cambios en IndexedDB. Véase docs/changes/2026-12-22-fix02g4e-preview-release.md.
