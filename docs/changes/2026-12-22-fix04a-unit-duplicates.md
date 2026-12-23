@@ -42,4 +42,11 @@ Resultados finales reales:
 
 La prevencion UI es informativa/conservadora, no un reemplazo de la unicidad transaccional. Un catalogo viejo puede desconocer una unidad creada por otro actor; se mantiene la respuesta de conflicto existente del servidor sin reconstruir operaciones ni reutilizar IDs. No se incorpora gestion de reactivacion ni cambios SQL a FIX-04A.
 
-**GO tecnico FIX-04A en Preview web.** Pruebas afectadas y build aprobados. Commit y Vercel Ready se registran al completar la publicacion. Solo origin/preview; main y Produccion intocables. FIX-04A no declara completadas otras fases de FIX-04.
+**GO FIX-04A en Preview web.** Pruebas afectadas y build aprobados. Publicacion exclusivamente origin/preview:
+
+- Commit funcional: 64be9b7e6f93accc8e5b04ba536f964bc6ca5910.
+- Vercel: dpl_5EfkQJbYv2nhcCdCSZBXeB5Prwdh, READY; ref preview y SHA exacto verificados por lectura del servicio.
+- Deployment: https://geocercas-app-v3-hhmuncxjg-pietros-projects-338208c7.vercel.app.
+- Esta evidencia se incorpora en un commit documental posterior, sin cambios al codigo probado.
+
+Sin SQL, acceso a IndexedDB real ni solicitudes escritoras de piloto. main y Produccion intactos. FIX-04A no declara completadas otras fases de FIX-04.
