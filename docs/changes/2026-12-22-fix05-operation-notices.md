@@ -47,4 +47,11 @@ Resultados finales reales:
 
 Avisos/deduplicacion en memoria de la sesion de UI, aislados por scope; no son una nueva auditoria persistida ni mecanismo de recuperacion de operaciones. Un recibo valido acredita su resultado historico, no sustituye la consulta del estado actual de una entidad. kg/tm conservan su estado inconcluso documentado y no se accede a su IndexedDB real. No se declara validacion Android fisica ni Produccion.
 
-**GO tecnico FIX-05 en Preview web.** Pruebas afectadas y build aprobados. Commit y Vercel Ready se registran al finalizar la publicacion exclusivamente origin/preview. FIX-06 a FIX-08 siguen pendientes.
+**GO FIX-05 en Preview web.** Pruebas afectadas y build aprobados. Publicacion exclusivamente origin/preview:
+
+- Commit funcional: 288ae1b55e2252c6fb4229dbd289e4515cac4888.
+- Deployment dpl_3Nayrovpy8yH2KgNwYnQoQSoRXHG, READY; ref preview y SHA exacto verificados por lectura de Vercel.
+- URL: https://geocercas-app-v3-liyxwtprt-pietros-projects-338208c7.vercel.app.
+- Esta evidencia se publica en un segundo commit documental, sin modificar el codigo probado.
+
+Sin SQL, mutaciones reales de IndexedDB, pruebas manuales ni promocion. main y Produccion intactos. FIX-06 a FIX-08 siguen pendientes.
