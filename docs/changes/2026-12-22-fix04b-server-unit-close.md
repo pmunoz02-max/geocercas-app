@@ -67,4 +67,11 @@ kg/tm reales permanecen inconclusos segun el corte G.6: no se abrio IndexedDB, n
 
 Aceptados los limites ya registrados de catalogo viejo/carreras y conflictos locales que requieren revision; ninguna coincidencia de codigo permite confirmar el UUID historico. No se certifica Android fisico ni Produccion. FIX-05 a FIX-08 siguen pendientes.
 
-Publicacion documental exclusivamente origin/preview y Vercel Ready: se registraran al completar el push autorizado. No hay cambio funcional que requiera otro build.
+Publicacion documental exclusivamente origin/preview completada:
+
+- Commit de cierre: 791311f330b7f88ac282d1e5414cb4356916baae.
+- Deployment dpl_4d8mueTJcYhX3nC9koNpYsJZia5r, READY; ref preview y SHA exacto verificados por lectura de Vercel.
+- URL: https://geocercas-app-v3-9s4c8e7zz-pietros-projects-338208c7.vercel.app.
+- Esta evidencia se publica en un segundo commit documental sin modificaciones funcionales. No hay cambio funcional que requiera otro build.
+
+**GO final para iniciar FIX-05.** FIX-04 cerrado exclusivamente en Preview web; main y Produccion intactos.
