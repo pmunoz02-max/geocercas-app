@@ -1,3 +1,4 @@
+import {operationsUnitCodeIssue,readOperationsUnitCatalog,cachedOperationsUnitCatalog} from '../lib/operationsUnitCatalog';
 import {operationsErrorMessage} from '../lib/operationsErrors';
 import OperationReconciliation from './OperationReconciliation';
 import {localReportTime} from '../lib/reportTime';
@@ -18,6 +19,8 @@ export default function OperationsPanel({orgId,identityUser,runtime=null,transpo
  const api=useMemo(()=>transport||operationsTransport({orgId,userId:user,runtime}),[orgId,user,runtime?.runtimeToken,transport]);
  const [list,setList]=useState(null),[detail,setDetail]=useState(null),[execution,setExecution]=useState(null),[progress,setProgress]=useState(null),[outbox,setOutbox]=useState([]),[archives,setArchives]=useState([]),[setup,setSetup]=useState({activities:[],people:[],units:[]}),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[stale,setStale]=useState(false),[photos,setPhotos]=useState([]),[preparingPhoto,setPreparingPhoto]=useState(false),[photoLinks,setPhotoLinks]=useState({});
  const [orderUnit,setOrderUnit]=useState(''),[unitCode,setUnitCode]=useState('');
+ const [unitCatalog,setUnitCatalog]=useState({scope:null,items:[],fresh:false}),[unitNotice,setUnitNotice]=useState(null);
+ const catalogGeneration=useRef(0);
  const [syncState,setSyncState]=useState(null),[syncConflict,setSyncConflict]=useState(false);
  const generation=useRef(0),running=useRef(false),selected=useRef(null),alive=useRef(true),photoRequest=useRef(0),writing=useRef(false),syncAgain=useRef(false);
  useEffect(()=>{if(window.location.hostname==='preview.tugeocercas.com'&&navigator.serviceWorker)navigator.serviceWorker.register('/operations-sw.js',{scope:'/'}).catch(()=>{});},[]);
@@ -29,12 +32,26 @@ export default function OperationsPanel({orgId,identityUser,runtime=null,transpo
   try{const [d,e,p]=await Promise.all([api(null,{mode:'order',id}),api(null,{mode:'execution_device',id}),api(null,{mode:'progress_device',id})]);if(!current()||gen!==generation.current)return false;setDetail(d);setExecution(e);setProgress(p);setStale(false);await cacheOperations(scope,'order:'+id,{d,e,p});return true;}
   catch{const cached=await cachedOperations(scope,'order:'+id);if(!current()||gen!==generation.current)return false;if(cached){const items=Array.isArray(cached.e?.items)?cached.e.items:[],confirmed=await Promise.all(items.filter(item=>item.actor_id===undefined||item.actor_id===user).map(async item=>cachedOperationsSession(scope,id,item.id)));if(!current()||gen!==generation.current)return false;const legacy=await cachedOperations(scope,'session:'+id);if(!current()||gen!==generation.current)return false;const own=(value,missing=false)=>value?.id&&value.work_order_id===id&&(value.actor_id===user||missing&&value.actor_id===undefined);const merged=items.map(item=>{const value=confirmed.find(value=>value?.id===item.id&&own(value,item.actor_id===user));return value&&(!Number.isFinite(item.version)||value.version>=item.version)?value:item;});if(own(legacy)&&!merged.some(item=>item.id===legacy.id))merged.push(legacy);setDetail(cached.d);setExecution(cached.e?{...cached.e,items:merged}:merged.length?{items:merged}:cached.e);setProgress(cached.p);}else{setDetail(null);setExecution(null);setProgress(null);}setStale(true);setMessage(w.error);return false;}
  }
+ async function loadUnitCatalog(catalogGen){
+  const catalogCurrent=()=>current()&&catalogGen===catalogGeneration.current;
+  if(!catalogCurrent())return;
+  setUnitCatalog(old=>old.scope===scope?{...old,fresh:false}:{scope,items:[],fresh:false});
+   try{
+    const cached=await cachedOperations(scope,'unitCatalog');
+    if(catalogCurrent())setUnitCatalog({scope,items:cachedOperationsUnitCatalog(cached,scope,orgId),fresh:false});
+    const items=await readOperationsUnitCatalog(api,orgId,catalogCurrent);
+    if(catalogCurrent()){await cacheOperations(scope,'unitCatalog',{scope,orgId,complete:true,items});if(catalogCurrent())setUnitCatalog({scope,items,fresh:true});}
+   }catch{if(catalogCurrent())setUnitCatalog(old=>old.scope===scope?{...old,fresh:false}:{scope,items:[],fresh:false});}
+ }
  async function load(append=false){
   if(!scope)return false;
   let ok=true,manager=list?.manager;
+  const catalogGen=++catalogGeneration.current;
   try{const value=await api(null,append&&list?.next_cursor?{cursor:list.next_cursor}:{});if(!current())return false;manager=value.manager;setList(old=>append?{...value,items:[...(old?.items||[]),...value.items]}:value);setStale(false);await cacheOperations(scope,'list',value);setMessage(previous=>previous===w.error||previous===w.android||Object.values(w.transportErrors).includes(previous)?'':previous);}
   catch(error){ok=false;const cached=await cachedOperations(scope,'list');if(current()){if(cached){setList(cached);manager=cached.manager;}setStale(true);setMessage(operationsErrorMessage(w,error));}}
   if(manager&&!runtime){
+   void loadUnitCatalog(catalogGen);
+
    let cached;try{cached=await cachedOperations(scope,'setup');}catch{ok=false;}
    const data={activities:[],people:[],units:[],...setup,...cached};
    for(const kind of ['activities','people','units']){
@@ -71,7 +88,7 @@ export default function OperationsPanel({orgId,identityUser,runtime=null,transpo
   running.current=false;try{await pending();}catch{if(current())setMessage(w.error);}
   if(syncAgain.current&&current()){syncAgain.current=false;void sync();}
  }
- useEffect(()=>{alive.current=true;load();const online=()=>sync();window.addEventListener('online',online);const timer=setInterval(online,30000);return()=>{alive.current=false;generation.current++;window.removeEventListener('online',online);clearInterval(timer);};},[scope,api]);
+ useEffect(()=>{alive.current=true;load();const online=()=>sync();window.addEventListener('online',online);const timer=setInterval(online,30000);return()=>{alive.current=false;catalogGeneration.current++;generation.current++;window.removeEventListener('online',online);clearInterval(timer);};},[scope,api]);
  const dependencyContext=(orderId=detail?.order?.id)=>({scope,orgId,orderId,participantOrders:new Map((detail?.participants||[]).filter(p=>detail?.order?.id).map(p=>[p.id,detail.order.id]))});
  const blockerMessage=blocker=>blocker.reason==='pending'?w.dependencyPending:w.dependencyBlocked;
  const actionBlocker=(action,data,orderId=detail?.order?.id)=>operationQueueBlocker(outbox,{org_id:orgId,action,data},dependencyContext(orderId));
@@ -95,6 +112,10 @@ export default function OperationsPanel({orgId,identityUser,runtime=null,transpo
  const localQuantity=localDeclarations.reduce((sum,row)=>sum+Number(row.body.data.quantity||0),0);
  const orderUnitBlocker=actionBlocker('save_order',{id:'__new_order__',unit_id:orderUnit||'__unselected__'});
  const unitCodeBlocker=unitCode?actionBlocker('create_unit',{id:'__new_unit__',code:unitCode}):null;
+ const catalogItems=unitCatalog.scope===scope?unitCatalog.items:[];
+ const unitIssue=unitCode?operationsUnitCodeIssue(unitCode,catalogItems,orgId):null;
+ const unitNoticeText=unitNotice?.scope===scope?unitNotice.message:'';
+ const unitIssueText=issue=>issue==='active'?w.unitDuplicateActive:issue==='inactive'?w.unitDuplicateInactive:w.unitCodeInvalid;
  const sessionBlocker=action=>session?actionBlocker(action,{id:action==='record_progress'?'__new_progress__':session.id,session_id:session.id,work_order_id:order.id,expected_version:session.version},order.id):null;
  const startBlocker=participant=>actionBlocker('start',{id:'__new_session__',work_order_id:order.id,participant_id:participant},order.id);
  async function declare(event){event.preventDefault();if(!session||busy||writing.current||preparingPhoto)return;const f=new FormData(event.currentTarget),quantity=Number(f.get('quantity'));if(!Number.isFinite(quantity)||quantity<=0)return;if(localDeclarations.length&&!confirm(w.additionalProgress))return;writing.current=true;setBusy(true);let queued=false;try{
@@ -123,7 +144,7 @@ export default function OperationsPanel({orgId,identityUser,runtime=null,transpo
  {manager&&<button className={button} disabled={busy||!!actionBlocker('configure',{enabled:!list.settings.enabled,timezone:list.settings.timezone||'UTC'})} onClick={()=>mutate('configure',{enabled:!list.settings.enabled,timezone:list.settings.timezone||'UTC'})}>{list.settings.enabled?w.disable:w.enable}</button>}
  {!list.settings.enabled&&<p>{w.disabled}</p>}
  {manager&&list.settings.enabled&&<details className="rounded-xl border p-4"><summary className="cursor-pointer font-bold">{w.manager}</summary>
- <form className="mt-4 grid gap-3 sm:grid-cols-2" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);mutate('create_unit',{id:crypto.randomUUID(),code:f.get('code'),label:f.get('label'),symbol:f.get('symbol'),dimension:'custom',decimal_places:Number(f.get('precision'))});}}><h3 className="sm:col-span-2">{w.newUnit}</h3>{['code','label','symbol'].map(k=><label key={k}>{w[k]}<input name={k} required maxLength={k==='label'?80:20} pattern={k==='code'?'[a-z][a-z0-9_]*':undefined} value={k==='code'?unitCode:undefined} onChange={k==='code'?e=>setUnitCode(e.target.value):undefined} className={box}/></label>)}<label>{w.precision}<input name="precision" type="number" min="0" max="6" defaultValue="0" className={box}/></label><button className={button} disabled={busy||!!unitCodeBlocker}>{w.saveUnit}</button>{unitCodeBlocker&&<p role="status" className="sm:col-span-2">{blockerMessage(unitCodeBlocker)}</p>}</form>
+ <form className="mt-4 grid gap-3 sm:grid-cols-2" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const code=f.get('code'),issue=operationsUnitCodeIssue(code,catalogItems,orgId);if(issue){setUnitNotice({scope,message:unitIssueText(issue)});return;}setUnitNotice(null);mutate('create_unit',{id:crypto.randomUUID(),code,label:f.get('label'),symbol:f.get('symbol'),dimension:'custom',decimal_places:Number(f.get('precision'))});}}><h3 className="sm:col-span-2">{w.newUnit}</h3>{['code','label','symbol'].map(k=><label key={k}>{w[k]}<input name={k} required maxLength={k==='label'?80:k==='code'?40:20} pattern={k==='code'?'[a-z][a-z0-9_]*':undefined} value={k==='code'?unitCode:undefined} onChange={k==='code'?e=>{setUnitCode(e.target.value);setUnitNotice(null);}:undefined} className={box}/></label>)}<label>{w.precision}<input name="precision" type="number" min="0" max="6" defaultValue="0" className={box}/></label><button className={button} disabled={busy||!!unitCodeBlocker||!!unitIssue}>{w.saveUnit}</button>{(unitIssue||unitNoticeText)&&<p role="status" className="sm:col-span-2">{unitIssue?unitIssueText(unitIssue):unitNoticeText}</p>}{(unitCatalog.scope!==scope||!unitCatalog.fresh)&&<p className="sm:col-span-2">{w.unitCatalogUnverified}</p>}{unitCodeBlocker&&<p role="status" className="sm:col-span-2">{blockerMessage(unitCodeBlocker)}</p>}</form>
  <form className="mt-5 grid gap-3 sm:grid-cols-2" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);mutate('save_order',{id:crypto.randomUUID(),title:f.get('title'),activity_id:f.get('activity'),unit_id:f.get('unit'),target_quantity:Number(f.get('target'))});}}><label>{w.titleField}<input name="title" required maxLength={160} className={box}/></label><label>{w.activity}<select required name="activity" className={box}><option value="">{w.select}</option>{setup.activities.map(a=><option key={a.id} value={a.id}>{a.name}</option>)}</select></label><label>{w.unit}<select required name="unit" value={orderUnit} onChange={e=>setOrderUnit(e.target.value)} className={box}><option value="">{w.select}</option>{setup.units.map(a=><option key={a.id} value={a.id}>{a.label} ({a.symbol})</option>)}</select></label><label>{w.target}<input name="target" type="number" min="0.000001" step="any" required className={box}/></label><button className={button} disabled={busy||!!orderUnitBlocker}>{w.create}</button>{orderUnitBlocker&&<p role="status" className="sm:col-span-2">{blockerMessage(orderUnitBlocker)}</p>}</form>
  </details>}
  {manager&&list.settings.enabled&&<OperationsCrews key={scope} api={api} people={setup.people} detail={detail} refreshKey={list} disabled={busy} outbox={outbox} scope={scope} syncState={syncState} syncConflict={syncConflict} onWrite={(action,data)=>mutate(action,data,detail?.order?.id)} w={w}/>}

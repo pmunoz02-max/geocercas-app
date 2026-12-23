@@ -1,5 +1,10 @@
 # Registro de avances de GeoField Operations
 
+## FIX-04A - Prevencion de duplicados de unidades en Preview (2026-12-22)
+
+Catalogo administrativo paginado existente, con codigo y estado activo/inactivo por organizacion; prevencion al editar/enviar, cache por usuario/organizacion y avisos ES/EN/FR. Sin UUID reutilizados, reactivaciones ni cambios SQL; offline e idempotencia conservados. Lectura asesora no bloquea sincronizacion. **2011/2011 pruebas en 42 archivos y build con exit 0.** kg/tm reales no modificados. [Informe y publicacion](changes/2026-12-22-fix04a-unit-duplicates.md). GO tecnico para FIX-04A web Preview; no se cierra el resto de FIX-04 ni se valida Android fisico o Produccion.
+
+
 ## FIX-03 - Errores HTTP seguros en Preview (2026-12-22)
 
 Transporte corregido para conservar status HTTP con respuestas vacias/no JSON/JSON invalido y codigos publicos especificos del servidor. Errores permanentes, temporales y de red distinguidos; politica previa de reintentos conservada. Mensajes seguros ES/EN/FR, sin detalles internos. **1974/1974 pruebas Operations/UI (41 archivos) y build con exit 0.** Sin SQL, cambios de reconciliacion ni IndexedDB real; kg/tm conservan su estado inconcluso documentado. [Informe, alcance y publicacion](changes/2026-12-22-fix03-http-errors.md). FIX-04 a FIX-08 siguen pendientes; Android fisico y Produccion no validados.
@@ -42,7 +47,7 @@ comparados antes/después en IndexedDB; **cero conflictos nuevos**.
 | FIX-01 | Cerrado: validado funcionalmente en Preview web en el escenario documentado |
 | FIX-02 | Cerrado integralmente en Preview web (H/I/J); kg/tm inconclusos conservados |
 | FIX-03 | Implementado y comprobado en Preview web: HTTP/codigos preservados y mensajes seguros |
-| FIX-04 | Pendiente |
+| FIX-04 | FIX-04A implementado y comprobado en Preview web; resto del alcance no declarado cerrado |
 | FIX-05 | Pendiente |
 | FIX-06 | Pendiente |
 | FIX-07 | Pendiente |
