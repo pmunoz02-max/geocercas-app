@@ -1,5 +1,10 @@
 # GeoField Operations: documento maestro
 
+## FIX-04B - Cierre integral FIX-04 en Preview web (2026-12-22)
+
+**GO para iniciar FIX-05.** Inspeccion de estructura Preview confirma UNIQUE(org_id,code) para activas/inactivas y escritor identico al contrato local. 15 comprobaciones nuevas de concurrencia/idempotencia/recibo aprobadas en PostgreSQL local aislado; codigo SQL 23505 -> HTTP 409/request_failed seguro, sin inventar unit_duplicate. Mismo UUID/payload recupera el recibo original; payload distinto -> operation_conflict. Evidencia FIX-04A reutilizada, sin repetir suites/build ni pilotos. Sin cambios funcionales o SQL; kg/tm reales intactos e inconclusos. [Informe de cierre y publicacion](changes/2026-12-22-fix04b-server-unit-close.md). FIX-05 a FIX-08 pendientes; Android fisico y Produccion no validados.
+
+
 ## FIX-04A - Prevencion de duplicados de unidades en Preview (2026-12-22)
 
 Catalogo administrativo paginado existente, con codigo y estado activo/inactivo por organizacion; prevencion al editar/enviar, cache por usuario/organizacion y avisos ES/EN/FR. Sin UUID reutilizados, reactivaciones ni cambios SQL; offline e idempotencia conservados. Lectura asesora no bloquea sincronizacion. **2011/2011 pruebas en 42 archivos y build con exit 0.** kg/tm reales no modificados. [Informe y publicacion](changes/2026-12-22-fix04a-unit-duplicates.md). GO tecnico para FIX-04A web Preview; no se cierra el resto de FIX-04 ni se valida Android fisico o Produccion.
@@ -400,7 +405,7 @@ Orden `5f40b0c9-494c-4660-adad-a29205655cd6`; operación
 | FIX-01 | Cerrado: validado funcionalmente en Preview web en el escenario documentado |
 | FIX-02 | Cerrado integralmente en Preview web (H/I/J); kg/tm inconclusos conservados |
 | FIX-03 | Implementado y comprobado en Preview web: HTTP/codigos preservados y mensajes seguros |
-| FIX-04 | FIX-04A implementado y comprobado en Preview web; resto del alcance no declarado cerrado |
+| FIX-04 | Cerrado en Preview web: UI 4A y proteccion servidor/idempotencia 4B; sin SQL nuevo |
 | FIX-05 | Pendiente |
 | FIX-06 | Pendiente |
 | FIX-07 | Pendiente |

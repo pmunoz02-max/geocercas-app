@@ -1,0 +1,105 @@
+{
+  "preview_project": "mujwsfhkocsuuahlrssn",
+  "remote_inspection": "pg_proc/pg_constraint only; no business rows",
+  "remote_source_md5": "10aa8f21d494c21aa806903651cf6f6d",
+  "remote_postgres": "17.6.1.063",
+  "unique_constraint": "UNIQUE (org_id, code), all active states",
+  "local": {
+    "scope": "isolated-local-preview-contract",
+    "network": "none",
+    "public_ports": false,
+    "postgres_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "source_md5": "10aa8f21d494c21aa806903651cf6f6d",
+    "checks": [
+      {
+        "name": "writer identical to inspected Supabase Preview",
+        "passed": true,
+        "source_md5": "10aa8f21d494c21aa806903651cf6f6d"
+      },
+      {
+        "name": "parallel distinct creates: exactly one success",
+        "passed": true
+      },
+      {
+        "name": "loser gets unique violation, not serialization retry",
+        "passed": true,
+        "sqlstate": "23505",
+        "constraint": "operation_units_org_id_code_key"
+      },
+      {
+        "name": "winner valid unit receipt",
+        "passed": true
+      },
+      {
+        "name": "one catalog unit after race",
+        "passed": true
+      },
+      {
+        "name": "winner one original receipt and event",
+        "passed": true
+      },
+      {
+        "name": "loser no receipt and no event",
+        "passed": true
+      },
+      {
+        "name": "lost response recovery returns exact original receipt",
+        "passed": true
+      },
+      {
+        "name": "changed payload same UUID gets operation_conflict",
+        "passed": true,
+        "sqlstate": "PT409",
+        "message": "operation_conflict"
+      },
+      {
+        "name": "parallel identical operation recovers same receipt twice",
+        "passed": true
+      },
+      {
+        "name": "parallel identical operation only one unit request event",
+        "passed": true
+      },
+      {
+        "name": "inactive code still protected by same uniqueness",
+        "passed": true
+      },
+      {
+        "name": "duplicate does not reactivate inactive unit",
+        "passed": true
+      },
+      {
+        "name": "inactive duplicate no false receipt or event",
+        "passed": true
+      },
+      {
+        "name": "old receipt remains historical after deactivation",
+        "passed": true
+      }
+    ],
+    "passed": 15,
+    "failed": 0,
+    "remote_writes": false,
+    "real_indexeddb_access": false,
+    "container_removed": true,
+    "probe_sha256": "d6d5fb16f892156a9a1e4e12059a2966d67f3d7f34320ba7a61bf2b2280658e7"
+  },
+  "http_mapping": {
+    "source": "actual handler and transport modules, RPC error fixture from verified unique violation",
+    "http_status": 409,
+    "public_code": "request_failed",
+    "classification": "permanent",
+    "languages": [
+      "es",
+      "en",
+      "fr"
+    ],
+    "safe": true,
+    "rpc_calls": 1,
+    "remote_calls": 0
+  },
+  "functional_changes": false,
+  "sql_changes": false,
+  "previous_tests_repeated": false,
+  "decision": "GO FIX-04 Preview web; GO to start FIX-05"
+}
