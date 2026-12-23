@@ -73,3 +73,19 @@ describe('FIX-03 public transport diagnostics in Operations UI',()=>{
   api.mockResolvedValue({...list,settings:{enabled:false},items:[]});fireEvent.click(screen.getByRole('button',{name:'Actualizar y sincronizar'}));await waitFor(()=>expect(screen.queryByText(/No se pudo conectar con el servidor/)).not.toBeInTheDocument());
  });
 });
+
+
+describe('FIX-05 integrated receipt-driven feedback',()=>{
+ it('shows one processing notice then one green confirmation for a valid configuration receipt',async()=>{
+  const {operationsReceipt}=await import('./operationsReceiptFixture');let finish;
+  api.mockImplementation(async(body,q)=>{if(body)return new Promise(resolve=>{finish=()=>resolve(operationsReceipt(body,user));});return q?.mode==='setup'||q?.mode==='units'||q?.mode==='crews'?{items:[],next_cursor:null}:{manager:true,settings:{enabled:false,timezone:'UTC'},items:[]};});
+  render(<OperationsPanel orgId={org} identityUser={user}/>);fireEvent.click(await screen.findByRole('button',{name:'Activar Operations'}));
+  await screen.findByText(/Configuración de Operations: Procesando/);expect(document.querySelector('[data-feedback-tone="success"]')).toBeNull();expect(api.mock.calls.filter(c=>c[0])).toHaveLength(1);
+  finish();await screen.findByText(/Configuración de Operations: Confirmado por el servidor con recibo válido/);expect(document.querySelectorAll('[data-feedback-tone="success"]')).toHaveLength(1);expect(api.mock.calls.filter(c=>c[0])).toHaveLength(1);
+ });
+ it('a malformed successful response shows red and preserves the queued operation',async()=>{
+  api.mockImplementation(async(body,q)=>body?{ok:true}:q?.mode==='setup'||q?.mode==='units'||q?.mode==='crews'?{items:[],next_cursor:null}:{manager:true,settings:{enabled:false,timezone:'UTC'},items:[]});
+  render(<OperationsPanel orgId={org} identityUser={user}/>);fireEvent.click(await screen.findByRole('button',{name:'Activar Operations'}));
+  await screen.findByText(/Configuración de Operations: La respuesta del servidor no es válida/);expect(document.querySelector('[data-feedback-tone="success"]')).toBeNull();const row=(await records(scope)).find(r=>r.type==='operation');expect(row.state).toBe('pending');expect(row.body.action).toBe('configure');expect(api.mock.calls.filter(c=>c[0])).toHaveLength(1);
+ });
+});

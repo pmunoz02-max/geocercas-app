@@ -1,5 +1,10 @@
 # GeoField Operations: documento maestro
 
+## FIX-05 - Avisos unificados en Preview web (2026-12-22)
+
+Verde solo con recibo validado, visible cinco segundos y descartable; amarillo para guardado local pendiente; rojo especifico persistente hasta cierre o resolucion, tambien durante reintentos; procesamiento accesible. Mensajes ES/EN/FR para las 17 acciones de Operations/Cuadrillas, sin avisos espejo ni confirmacion por HTTP 200/cola vacia. **2057/2057 pruebas en 43 archivos y build con exit 0.** Sin cambios de sincronizacion, validadores, reconciliacion, SQL o IndexedDB real. [Informe y publicacion](changes/2026-12-22-fix05-operation-notices.md). GO tecnico FIX-05 web Preview; FIX-06 a FIX-08 pendientes, Android fisico y Produccion no validados.
+
+
 ## FIX-04B - Cierre integral FIX-04 en Preview web (2026-12-22)
 
 **GO para iniciar FIX-05.** Inspeccion de estructura Preview confirma UNIQUE(org_id,code) para activas/inactivas y escritor identico al contrato local. 15 comprobaciones nuevas de concurrencia/idempotencia/recibo aprobadas en PostgreSQL local aislado; codigo SQL 23505 -> HTTP 409/request_failed seguro, sin inventar unit_duplicate. Mismo UUID/payload recupera el recibo original; payload distinto -> operation_conflict. Evidencia FIX-04A reutilizada, sin repetir suites/build ni pilotos. Sin cambios funcionales o SQL; kg/tm reales intactos e inconclusos. [Informe de cierre y publicacion](changes/2026-12-22-fix04b-server-unit-close.md). FIX-05 a FIX-08 pendientes; Android fisico y Produccion no validados.
@@ -406,7 +411,7 @@ Orden `5f40b0c9-494c-4660-adad-a29205655cd6`; operación
 | FIX-02 | Cerrado integralmente en Preview web (H/I/J); kg/tm inconclusos conservados |
 | FIX-03 | Implementado y comprobado en Preview web: HTTP/codigos preservados y mensajes seguros |
 | FIX-04 | Cerrado en Preview web: UI 4A y proteccion servidor/idempotencia 4B; sin SQL nuevo |
-| FIX-05 | Pendiente |
+| FIX-05 | Implementado y comprobado en Preview web: avisos de recibo/local/error y procesamiento unificados |
 | FIX-06 | Pendiente |
 | FIX-07 | Pendiente |
 | FIX-08 | Pendiente |

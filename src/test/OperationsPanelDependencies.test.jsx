@@ -70,7 +70,7 @@ describe('Operations UI dependency regressions',()=>{
   expect(sent.operation_id).not.toBe(historical.body.operation_id);
   expect((await records(scope)).filter(r=>r.type==='operation')).toEqual([historical]);
   expect(api.mock.calls.some(c=>c[0]?.action==='create_unit')).toBe(false);
-  await screen.findByText('Sincronizado');
+  await screen.findByText(/Orden de trabajo: Confirmado por el servidor con recibo válido/);
  });
 
  it('does not claim a dependent order was saved when kg is conflicted',async()=>{
@@ -213,7 +213,7 @@ describe('Operations UI dependency regressions',()=>{
   refreshed=true;fireEvent.click(screen.getByRole('button',{name:'Actualizar y sincronizar'}));
   await waitFor(()=>expect(screen.getAllByText('Refreshed order')).toHaveLength(2));
   await screen.findByText('Refreshed unit (u)');await screen.findByText('Refreshed crew');
-  await screen.findByText(operationsWords.es.syncPartial);await screen.findByText(operationsWords.es.crewSyncPartial);
+  await screen.findByText(operationsWords.es.syncPartial);expect(screen.queryByText(operationsWords.es.crewSyncPartial)).not.toBeInTheDocument();
   expect((await cachedOperations(scope,'list')).items[0].title).toBe('Refreshed order');
   expect((await cachedOperations(scope,'order:'+orderId)).d.order.title).toBe('Refreshed order');
   expect((await records(scope)).filter(r=>r.type==='operation')).toHaveLength(1);
@@ -228,12 +228,12 @@ describe('Operations UI dependency regressions',()=>{
   await screen.findByText(operationsWords.es.syncPending);
   await markOperation((await records(scope)).find(r=>r.type==='operation'),'conflict','request_failed');
   fireEvent.click(screen.getByRole('button',{name:'Actualizar y sincronizar'}));
-  await screen.findByText(operationsWords.es.syncConflict);
-  expect(screen.queryByText(operationsWords.es.syncPending)).not.toBeInTheDocument();
+  await waitFor(()=>expect(screen.getAllByRole('alert').some(el=>el.textContent.includes(operationsWords.es.conflict))).toBe(true));
+  await waitFor(()=>expect(screen.queryByText(operationsWords.es.syncPending)).not.toBeInTheDocument());
   const row=(await records(scope)).find(r=>r.type==='operation');
   await import('../lib/operationsOffline').then(mod=>mod.archiveOperationsOrder(scope,row.body.operation_id));
   fireEvent.click(screen.getByRole('button',{name:'Actualizar y sincronizar'}));
-  await screen.findByText(operationsWords.es.syncComplete);
+  await screen.findByText(operationsWords.es.feedbackRefreshed);
  });
 
  it('shows partial and permanent conflict in Panel and Crews when a transient error happens first',async()=>{
@@ -244,9 +244,9 @@ describe('Operations UI dependency regressions',()=>{
   await screen.findByText('Administración');
   fireEvent.click(screen.getByRole('button',{name:'Actualizar y sincronizar'}));
   await screen.findByText(operationsWords.es.syncPartial);
-  await screen.findByText(operationsWords.es.syncConflict);
-  await screen.findByText(operationsWords.es.crewSyncPartial);
-  await screen.findByText(operationsWords.es.crewSyncConflict);
+  await waitFor(()=>expect(screen.getAllByRole('alert').some(el=>el.textContent.includes(operationsWords.es.conflict))).toBe(true));
+  expect(screen.queryByText(operationsWords.es.crewSyncPartial)).not.toBeInTheDocument();
+  expect(screen.queryByText(operationsWords.es.crewSyncConflict)).not.toBeInTheDocument();
   expect((await records(scope)).filter(row=>row.type==='operation').map(row=>row.state).sort()).toEqual(['conflict','pending']);
  });
 
