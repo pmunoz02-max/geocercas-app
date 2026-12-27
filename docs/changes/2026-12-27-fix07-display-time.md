@@ -31,4 +31,4 @@ Build final: **npm run build, exit 0**, 15.04 s. Avisos de bundle/Browserslist n
 
 ## Decision
 
-**GO tecnico FIX-07 en Preview web.** Pruebas afectadas y build aprobados. Commit y Vercel Ready se registran al completar la publicacion exclusivamente origin/preview; main y Produccion intocables. FIX-08 sigue pendiente.
+**GO tecnico FIX-07 en Preview web.** Pruebas afectadas y build aprobados. Publicado exclusivamente en origin/preview: commit fccf09a8b25be6d3abb8ec90a228ad73998650f0. Vercel READY verificado para ese SHA y ref preview, deployment dpl_Es4uA3qQubjMXWGAkdjQyKCjaZYC: https://geocercas-app-v3-gooojxkkn-pietros-projects-338208c7.vercel.app. Main y Produccion intocables. FIX-08 sigue pendiente.
