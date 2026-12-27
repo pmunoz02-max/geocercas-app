@@ -60,7 +60,7 @@
     "configured_zone_unchanged": true,
     "override_restored": true
   },
-  "status": "Full suite and build exit 0; pending deployed corrective Chrome validation",
+  "status": "GO: full suite and build exit 0; corrective deployment READY and Chrome validation completed",
   "unchanged_other_stores": [
     {
       "store": "geofield-external-csv-imports-v1:archive",
@@ -232,5 +232,60 @@
       "exit": 0,
       "seconds": 13.52
     }
+  },
+  "closure": "GO - FIX-01 through FIX-08, Preview web only",
+  "functional_deployment": {
+    "commit": "f14fbc63d03b745261242b4840feb6082eb6e40c",
+    "id": "dpl_E5CJvVfy1yN28C6aW5BjUbPEsD6K",
+    "state": "READY",
+    "branch": "preview",
+    "url": "https://geocercas-app-v3-oi49lm05o-pietros-projects-338208c7.vercel.app"
+  },
+  "final_chrome": {
+    "old_main": "main-UPNij5es.js",
+    "new_main": "main-Ca6dVn-9.js",
+    "old_time_origin_unchanged_while_waiting": 1798382346457.5,
+    "waiting_observed_in_two_tabs": true,
+    "activation": "natural after voluntary close of both tabs",
+    "operation_records_exactly_unchanged": true,
+    "remaining_conflicts": 2,
+    "local_archives": 1,
+    "new_conflicts_remaining": 0,
+    "languages": [
+      "ES",
+      "EN",
+      "FR"
+    ],
+    "single_translated_conflict_notice": true,
+    "dismissal_survives_language_change": true,
+    "final_alerts": 0,
+    "success_visible_ms": 5024,
+    "success_appeared_ms": 1862,
+    "success_removed_ms": 6886,
+    "processing_observed_ms": 1151,
+    "pending_observed_ms": 918
+  },
+  "independent_order": {
+    "title": "PILOTO_CIERRE_FIX_01_08_ORDEN_01",
+    "operation": "ef206b8b-f4de-4f3c-ad4c-c3a2c0ebcd38",
+    "id": "94468a76-2960-47c0-a731-716a92b47b03",
+    "http": 200,
+    "receipt_valid": true,
+    "version": 1,
+    "state": "draft",
+    "visible_in_ui": true,
+    "submitted_once": true,
+    "created_at": "2026-12-27T19:52:13.811466+00:00"
+  },
+  "independent_crew": {
+    "name": "PILOTO_CIERRE_FIX_01_08_CUADRILLA",
+    "operation": "97cfff7e-737b-43fc-b20d-b8faa52d3514",
+    "id": "c4d7d62b-d47c-4a4e-aed1-ac5fff0496d7",
+    "http": 200,
+    "receipt_valid": true,
+    "crew_version": 1,
+    "submitted_once": true,
+    "participants": 0,
+    "created_at": "2026-12-27T19:54:46.593142+00:00"
   }
 }

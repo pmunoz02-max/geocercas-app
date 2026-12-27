@@ -1,5 +1,12 @@
 # Operations 1D: interfaz, offline, fotos y Android Preview
 
+## Cierre integral FIX-01 a FIX-08 - Preview web (2026-12-27)
+
+**GO para cerrar el ciclo de correcciones y retomar Evolution.** 7015/7015 pruebas completas (285 archivos), npm test exit 0; npm run build exit 0. Chrome acredita avisos ES/EN/FR sin duplicados, verde con recibo durante 5024 ms, archivo asistido de un UUID nuevo, fechas configuradas y actualizacion real entre versiones sin recarga forzada ni perdida de registros. kg y tm permanecen intactos e inconclusos. Correctivo material acotado a traduccion/deduplicacion de avisos, commit f14fbc63, Vercel Preview READY. [Informe, evidencias y limitaciones](changes/2026-12-27-fix01-fix08-cycle-close.md).
+
+Estado actual: FIX-01, FIX-02, FIX-03, FIX-04, FIX-05, FIX-06, FIX-07 y FIX-08 cerrados en Preview web. Las entradas anteriores conservan su estado historico a la fecha indicada. No se declara Android fisico ni Produccion; no se ejecuta SQL ni se activa operacion permanente. Siguiente entrega: delimitar consumidores y compatibilidad de la Fase 2, modelo canonico de geocercas, antes de cualquier propuesta estructural.
+
+
 ## FIX-08 - Actualizacion coordinada en Preview web (2026-12-27)
 
 Worker por release verificada, sin activacion forzada ni recargas. Coordinacion por ciclo de vida de todos los clientes; aviso ES/EN/FR en web y capturas offline. IndexedDB, fotos, sesiones, colas, recibos y API sin modificaciones. **2268/2268 pruebas afectadas (60 archivos) y build exit 0**; manifiesto del build verificado. [Diagnostico, resultados y limites](changes/2026-12-27-fix08-service-worker-update.md). GO tecnico Preview web; sin SQL ni Produccion, sin certificacion fisica Android/TWA.

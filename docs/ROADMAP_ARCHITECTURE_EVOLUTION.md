@@ -1,4 +1,9 @@
 ROADMAP_ARCHITECTURE_EVOLUTION.md
+
+## Preview correction gate - 2026-12-27
+
+FIX-01 through FIX-08 closed for Preview web: full tests 7015/7015 and build exit 0, real Chrome update and data preservation verified. [Closure and residual limits](changes/2026-12-27-fix01-fix08-cycle-close.md). This does not certify the entire architecture Phase 1 or Android hardware. Next functional scope: Phase 2 canonical geofence consolidation, first mapping consumers and compatibility for one screen; no structural SQL or legacy removal authorized by this closure.
+
 1. Purpose
 
 This document defines the architectural evolution roadmap for App Geocercas.
