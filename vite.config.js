@@ -1,3 +1,4 @@
+import {operationsShellBuild} from './scripts/operationsShellBuild.mjs';
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
@@ -41,7 +42,7 @@ export default defineConfig(({mode}) => {
     "local";
 
   return {
-    plugins: [react(), incidentOfflineAssets(), shiftCaptureOfflineAssets(), ...(isPreview ? [previewResources()] : [])],
+    plugins: [operationsShellBuild(), react(), incidentOfflineAssets(), shiftCaptureOfflineAssets(), ...(isPreview ? [previewResources()] : [])],
 
     resolve: {
       alias: [

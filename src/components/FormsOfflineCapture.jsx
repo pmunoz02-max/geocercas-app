@@ -1,3 +1,4 @@
+import OperationsUpdateNotice from './OperationsUpdateNotice';
 import React,{useEffect,useRef,useState} from 'react';
 import {deviceFormsIdentity,rememberFormsIdentity,FORMS_OFFLINE_IDENTITY} from '../lib/formsOfflineShell';
 import {formsScope,formsOfflineRecords,formsOfflineScopes,queueFormsResponse} from '../lib/formsOffline';
@@ -39,10 +40,10 @@ export default function FormsOfflineCapture(){
   const next=deviceFormsIdentity();selected.current=next;generation.current++;setIdentity(next);setCapture(null);setDirty(false);setMessage('');
  }
  useEffect(()=>{const warn=e=>{if(dirty){e.preventDefault();e.returnValue='';}};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);},[dirty]);
- if(!identity)return <main className="m-6"><p>{ew.offlineUnavailable}</p><a href={returnPath}>{ew.returnOnline}</a></main>;
+ if(!identity)return <main className="m-6"><OperationsUpdateNotice language={language}/><p>{ew.offlineUnavailable}</p><a href={returnPath}>{ew.returnOnline}</a></main>;
  const loaded=snapshot.loaded&&snapshot.scope===scope,rows=loaded?snapshot.rows:[],otherPending=loaded?snapshot.scopes.filter(s=>s.org!==identity.org).reduce((n,s)=>n+s.pending,0):0;
  const scopes=loaded?snapshot.scopes:[];
- return <main className="mx-auto max-w-3xl space-y-5 p-5">
+ return <main className="mx-auto max-w-3xl space-y-5 p-5"><OperationsUpdateNotice language={language}/>
   <h1 className="text-2xl font-bold">{w.title}</h1><p>{ew.identity}: {identity.userLabel||identity.user} · {identity.orgLabel||identity.org}</p><p>{ew.localOnly}</p>
   <a className="underline" href={returnPath}>{ew.returnOnline}</a> <button className="underline" disabled={busy} onClick={()=>void reload()}>{ew.refreshLocal}</button>
   {message&&<p role="status">{message}</p>}

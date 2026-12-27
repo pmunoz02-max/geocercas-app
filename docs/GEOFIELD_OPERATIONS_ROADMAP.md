@@ -1,5 +1,10 @@
 # GeoField Operations: documento maestro
 
+## FIX-08 - Actualizacion coordinada en Preview web (2026-12-27)
+
+Worker por release verificada, sin activacion forzada ni recargas. Coordinacion por ciclo de vida de todos los clientes; aviso ES/EN/FR en web y capturas offline. IndexedDB, fotos, sesiones, colas, recibos y API sin modificaciones. **2268/2268 pruebas afectadas (60 archivos) y build exit 0**; manifiesto del build verificado. [Diagnostico, resultados y limites](changes/2026-12-27-fix08-service-worker-update.md). GO tecnico Preview web; sin SQL ni Produccion, sin certificacion fisica Android/TWA.
+
+
 ## FIX-07 - Fechas de presentacion en Preview web (2026-12-27)
 
 Formato central de Operations, Cuadrillas e historial local, reutilizando reportTime sin modificarlo. Idioma ES/EN/FR, zona configurada en Operations con respaldo de dispositivo/UTC, offsets historicos para DST y raya para fechas invalidas o ambiguas. Solo presentacion: timestamps, calculos, exportaciones, recibos y datos intactos. **92/92 pruebas finales afectadas y build con exit 0**; matriz previa Operations 2123/2123 antes del ultimo ajuste visual del informe, sin sumar ambas. [Informe y publicacion](changes/2026-12-27-fix07-display-time.md). GO tecnico FIX-07 web Preview; sin SQL o Produccion, FIX-08 pendiente.
@@ -424,7 +429,7 @@ Orden `5f40b0c9-494c-4660-adad-a29205655cd6`; operación
 | FIX-05 | Implementado y comprobado en Preview web: avisos de recibo/local/error y procesamiento unificados |
 | FIX-06 | Implementado y comprobado en Preview web: resolucion local asistida, sin reenvio ni confirmacion automatica |
 | FIX-07 | Implementado y comprobado en Preview web: formato temporal visual con idioma/zona/DST, sin cambiar datos o exportaciones |
-| FIX-08 | Pendiente |
+| FIX-08 | Implementado en Preview web: releases inmutables, actualizacion sin recarga forzada y aviso ES/EN/FR; pruebas locales aprobadas |
 
 Evidencia completa y límites en [Operations 1D](GEOFIELD_OPERATIONS_STAGE1D.md#cierre-funcional-fix-01-en-preview-web--2026-12-21).
 **No se declara validación Android ni Producción.** FIX-02 a FIX-08 quedan pendientes;

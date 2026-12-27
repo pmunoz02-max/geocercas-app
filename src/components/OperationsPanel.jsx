@@ -25,7 +25,6 @@ export default function OperationsPanel({orgId,identityUser,runtime=null,transpo
  const catalogGeneration=useRef(0);
  const [syncState,setSyncState]=useState(null),[syncConflict,setSyncConflict]=useState(false);
  const generation=useRef(0),running=useRef(false),selected=useRef(null),alive=useRef(true),photoRequest=useRef(0),writing=useRef(false),syncAgain=useRef(false);
- useEffect(()=>{if(window.location.hostname==='preview.tugeocercas.com'&&navigator.serviceWorker)navigator.serviceWorker.register('/operations-sw.js',{scope:'/'}).catch(()=>{});},[]);
  const current=()=>alive.current;
  const time=value=>operationsTime(value,i18n.language,list?.settings?.timezone);
  async function pending(){if(scope&&current()){const all=await records(scope);if(!current())return;const rows=all.filter(x=>x.type==='operation');feedback.trackRows(rows);setOutbox(rows);setArchives(all.filter(x=>x.type==='archive'));return rows;}}
