@@ -43,4 +43,17 @@ El codigo no puede impedir que el usuario cierre con un formulario sin guardar; 
 
 ## Decision y publicacion
 
-**GO tecnico FIX-08 en Preview web.** Regresiones y build aprobados, diff de los mecanismos de datos/servidor/SQL vacio. Pendientes commit origin/preview y comprobacion de Vercel Ready. No se declara piloto fisico Android ni se activa operacion permanente.
+**GO tecnico FIX-08 en Preview web.** Regresiones y build aprobados, diff de los mecanismos de datos/servidor/SQL vacio. Publicacion exclusivamente origin/preview y Vercel Ready verificados en el commit funcional indicado abajo. No se declara piloto fisico Android ni se activa operacion permanente.
+
+
+## Publicacion y comprobacion HTTP real
+
+- Commit funcional: **810274ca320b3f858a02c6bb4630f9fdcb7c3f06**, exclusivamente origin/preview.
+- Vercel **READY**, deployment **dpl_Cf3hamtEfD6drfA1gNNeZicwEDnQ**; ref preview y SHA exacto comprobados.
+- Deployment: https://geocercas-app-v3-cozzcoi34-pietros-projects-338208c7.vercel.app.
+- Lectura HTTP sin sesion de https://preview.tugeocercas.com/operations-sw.js: **200**, application/javascript; charset=utf-8, manifiesto compilado presente. Cabecera efectiva observada: public, must-revalidate, max-age=0; el registro usa updateViaCache none. No se confunde la declaracion de no-store del repositorio con esa cabecera efectiva de Vercel.
+- Release remota de este commit: **48de20e7cc67555d87048617d02f904337a621f8c0bd4d7e1d04eec729e2dcf1**. La release local anterior difiere porque se construyo en modo local, sin el SHA/entorno de Vercel; no se utiliza para validar bytes remotos.
+- Los cuatro documentos remotos /index.html, /forms-offline.html, /incident-responses-offline.html y /shift-captures-offline.html devuelven **HTTP 200 y SHA-256 coincidente con el manifiesto remoto**, verificados sobre bytes. Evita asumir que un Ready basta si la plataforma modificase el HTML durante la entrega.
+- Esta comprobacion HTTP no equivale a una prueba manual de instalacion/multiples pestañas/Android. No hubo cookies, datos privados, llamadas API escritoras, Storage ni IndexedDB real.
+
+**GO final FIX-08 para Preview web, dentro del alcance y limites registrados.** El commit documental siguiente conserva estas evidencias del commit funcional; no cambia codigo. Main, Produccion y operacion permanente intactos.
