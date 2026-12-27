@@ -1,5 +1,10 @@
 # Operations 1D: interfaz, offline, fotos y Android Preview
 
+## FIX-06 - Resolucion local asistida en Preview web (2026-12-27)
+
+Asistente segun los cuatro diagnosticos, por defecto Conservar sin cambios. Archivo local opcional con exportacion completa previa, advertencias de prerrequisitos/relaciones, UUID exacto, motivo y aceptacion explicita. Reutiliza el archivo trazable FIX-02, conserva originales/fotos/historial, bloquea revisiones obsoletas y no reenvia, aplica recibos ni reactiva operaciones. **2108/2108 pruebas en 44 archivos y build con exit 0.** Repeticion final con un trabajador tras timeout preexistente de carga, sin modificar el test ni su limite. [Informe y publicacion](changes/2026-12-27-fix06-assisted-resolution.md). GO tecnico FIX-06 web Preview; sin SQL/nueva arquitectura/IndexedDB real, kg/tm intactos. FIX-07/FIX-08 pendientes; Android fisico y Produccion no validados.
+
+
 ## FIX-05 - Avisos unificados en Preview web (2026-12-22)
 
 Verde solo con recibo validado, visible cinco segundos y descartable; amarillo para guardado local pendiente; rojo especifico persistente hasta cierre o resolucion, tambien durante reintentos; procesamiento accesible. Mensajes ES/EN/FR para las 17 acciones de Operations/Cuadrillas, sin avisos espejo ni confirmacion por HTTP 200/cola vacia. **2057/2057 pruebas en 43 archivos y build con exit 0.** Sin cambios de sincronizacion, validadores, reconciliacion, SQL o IndexedDB real. [Informe y publicacion](changes/2026-12-22-fix05-operation-notices.md). GO tecnico FIX-05 web Preview; FIX-06 a FIX-08 pendientes, Android fisico y Produccion no validados.
@@ -282,7 +287,7 @@ local; no convierte todos los escenarios unitarios en pruebas remotas.
 | FIX-03 | Implementado y comprobado en Preview web: HTTP/codigos preservados y mensajes seguros |
 | FIX-04 | Cerrado en Preview web: UI 4A y proteccion servidor/idempotencia 4B; sin SQL nuevo |
 | FIX-05 | Implementado y comprobado en Preview web: avisos de recibo/local/error y procesamiento unificados |
-| FIX-06 | Pendiente |
+| FIX-06 | Implementado y comprobado en Preview web: resolucion local asistida, sin reenvio ni confirmacion automatica |
 | FIX-07 | Pendiente |
 | FIX-08 | Pendiente |
 
