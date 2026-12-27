@@ -1,5 +1,10 @@
 # Operations 1D: interfaz, offline, fotos y Android Preview
 
+## FIX-07 - Fechas de presentacion en Preview web (2026-12-27)
+
+Formato central de Operations, Cuadrillas e historial local, reutilizando reportTime sin modificarlo. Idioma ES/EN/FR, zona configurada en Operations con respaldo de dispositivo/UTC, offsets historicos para DST y raya para fechas invalidas o ambiguas. Solo presentacion: timestamps, calculos, exportaciones, recibos y datos intactos. **92/92 pruebas finales afectadas y build con exit 0**; matriz previa Operations 2123/2123 antes del ultimo ajuste visual del informe, sin sumar ambas. [Informe y publicacion](changes/2026-12-27-fix07-display-time.md). GO tecnico FIX-07 web Preview; sin SQL o Produccion, FIX-08 pendiente.
+
+
 ## FIX-06 - Resolucion local asistida en Preview web (2026-12-27)
 
 Asistente segun los cuatro diagnosticos, por defecto Conservar sin cambios. Archivo local opcional con exportacion completa previa, advertencias de prerrequisitos/relaciones, UUID exacto, motivo y aceptacion explicita. Reutiliza el archivo trazable FIX-02, conserva originales/fotos/historial, bloquea revisiones obsoletas y no reenvia, aplica recibos ni reactiva operaciones. **2108/2108 pruebas en 44 archivos y build con exit 0.** Repeticion final con un trabajador tras timeout preexistente de carga, sin modificar el test ni su limite. [Informe y publicacion](changes/2026-12-27-fix06-assisted-resolution.md). GO tecnico FIX-06 web Preview; sin SQL/nueva arquitectura/IndexedDB real, kg/tm intactos. FIX-07/FIX-08 pendientes; Android fisico y Produccion no validados.
@@ -288,7 +293,7 @@ local; no convierte todos los escenarios unitarios en pruebas remotas.
 | FIX-04 | Cerrado en Preview web: UI 4A y proteccion servidor/idempotencia 4B; sin SQL nuevo |
 | FIX-05 | Implementado y comprobado en Preview web: avisos de recibo/local/error y procesamiento unificados |
 | FIX-06 | Implementado y comprobado en Preview web: resolucion local asistida, sin reenvio ni confirmacion automatica |
-| FIX-07 | Pendiente |
+| FIX-07 | Implementado y comprobado en Preview web: formato temporal visual con idioma/zona/DST, sin cambiar datos o exportaciones |
 | FIX-08 | Pendiente |
 
 FIX-02 a FIX-08 no se dan por implementados ni validados con esta prueba; sus alcances
