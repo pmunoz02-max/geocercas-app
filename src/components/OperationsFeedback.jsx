@@ -1,3 +1,4 @@
+import {operationsWords} from '../lib/operationsWords';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {validateOperationsReceipt} from '../lib/operationsReceipts';
 import {operationsErrorMessage} from '../lib/operationsErrors';
@@ -67,17 +68,29 @@ export function useOperationsFeedback(rawApi,scope,userId){
  const dismiss=id=>{if(live())setEntries(old=>old.map(e=>e.id===id?{...e,closed:true}:e));};
  return {api,local,trackRows,entries:entries.filter(e=>e.scope===scope),processing:processing>0,hasConfirmation:seen.current.size>0,dismiss};
 }
+// Legacy panel state stores translated text. Resolve only known, exact catalog
+// messages at render time: never rewrite records or infer a receipt from text.
+export function localizedFeedbackMessage(message,w){
+ const catalogs=Object.values(operationsWords);
+ for(const key of ['local','synced','syncPending','syncComplete','error','conflict','denied','notSaved']){
+  if(typeof message==='string'&&catalogs.some(words=>words[key]===message))return {text:w[key]||message,id:key};
+ }
+ for(const key of Object.keys(w.transportErrors||{}))if(catalogs.some(words=>words.transportErrors?.[key]===message))return {text:w.transportErrors[key],id:'transport:'+key};
+ return {text:message,id:message};
+}
 export default function OperationsFeedback({feedback,message,syncState,syncConflict,busy,w}){
+ const localized=localizedFeedbackMessage(message,w);message=localized.text;
  const entries=feedback.entries;
  const operationError=entries.some(e=>e.tone==='error'),operationPending=entries.some(e=>e.tone==='pending');
  const genericError=message&&![w.local,w.synced,w.syncPending,w.syncComplete].includes(message);
  const showMessage=message&&!(operationError&&([w.error,w.conflict,w.denied,...Object.values(w.transportErrors||{})].includes(message)))&&!(entries.length&&[w.local,w.synced].includes(message));
  const summary=syncState==='partial'?w.syncPartial:syncState==='conflict'?w.syncConflict:syncState==='pending'?w.syncPending:syncState==='not_saved'?w.notSaved:syncState==='complete'?w.feedbackRefreshed:null;
  const summaryTone=syncConflict||syncState==='not_saved'?'error':syncState==='pending'||syncState==='partial'?'pending':'neutral';
- const showSummary=summary&&summary!==message&&!(syncState==='pending'&&operationPending)&&!(syncState==='conflict'&&operationError)&&!(syncState==='complete'&&feedback.hasConfirmation);
+ const duplicateConflict=syncState==='conflict'&&[w.conflict,w.denied,w.syncConflict].includes(message);
+ const showSummary=summary&&summary!==message&&!duplicateConflict&&!(syncState==='pending'&&operationPending)&&!(syncState==='conflict'&&operationError)&&!(syncState==='complete'&&feedback.hasConfirmation);
  return <div className="space-y-2" aria-label={w.feedbackTitle}>
  {entries.filter(entry=>!entry.closed).map(entry=>{const action=feedbackAction(w,entry),text=action+': '+(entry.tone==='success'?w.feedbackConfirmed:entry.stage==='sending'?w.feedbackProcessing:entry.tone==='pending'?w.feedbackLocal:feedbackErrorText(w,entry.error));return <OperationsNotice key={entry.id} id={entry.id+':'+entry.tone+':'+entry.stage+':'+(entry.error?.code||'')+':'+(entry.error?.status||'')} text={text} tone={entry.tone} processing={entry.stage==='sending'||entry.stage==='retrying'} w={w} onDismiss={()=>feedback.dismiss(entry.id)}/>;})}
- {showMessage&&<OperationsNotice id={'message:'+message} text={message} tone={genericError?'error':message===w.local?'pending':'neutral'} w={w}/>}
+ {showMessage&&<OperationsNotice id={'message:'+localized.id} text={message} tone={genericError?'error':message===w.local?'pending':'neutral'} w={w}/>}
  {showSummary&&<OperationsNotice id={'summary:'+syncState+':'+syncConflict} text={summary} tone={summaryTone} w={w}/>}
  {syncState==='partial'&&syncConflict&&summary!==w.syncConflict&&message!==w.syncConflict&&!operationError&&<OperationsNotice id="conflict-summary" text={w.syncConflict} tone="error" w={w}/>}
  {(busy||feedback.processing)&&!entries.some(e=>!e.closed&&(e.stage==='sending'||e.stage==='retrying'))&&<p role="status" aria-busy="true">{w.feedbackProcessing}</p>}

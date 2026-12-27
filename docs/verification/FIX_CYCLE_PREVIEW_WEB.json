@@ -1,0 +1,236 @@
+{
+  "environment": "Preview",
+  "project": "mujwsfhkocsuuahlrssn",
+  "organization": "Test Limite Org",
+  "source_commit": "21173fe40f697b6e4a9c9642c7b03a556da99602",
+  "date": "2026-12-27",
+  "historical_unchanged": [
+    {
+      "operation": "9a8a4bd4-b7df-42da-86e4-50ec2de9a718",
+      "code": "kg",
+      "revision": "f56a33f7-90ac-4266-aa9b-61fc5d268660",
+      "hash": "90ecf1785c6d3c4dbd8177b311f65523cb82cf2dba7ee3b469410eb43bb95bfc"
+    },
+    {
+      "operation": "728e299d-8b05-4a4a-be07-8b03b69602da",
+      "code": "tm",
+      "revision": "c4493738-73d5-4acf-b9c0-d7f308511874",
+      "hash": "074b5240678e06393ab6613c6362f325fb34574bb76fbbda0fa9929bfdf5e943"
+    }
+  ],
+  "worker_transition": {
+    "before": "geofield-operations-shell-v4",
+    "after": "geofield-operations-shell-v5-48de20e7cc67555d87048617d02f904337a621f8c0bd4d7e1d04eec729e2dcf1",
+    "activation": "natural after explicitly closing both test tabs",
+    "old_waiting_observed": true,
+    "new_ready": true,
+    "new_waiting": false,
+    "other_idb_stores_unchanged": 28,
+    "other_stored_records": 18,
+    "pending_record_unchanged": true
+  },
+  "pilot": {
+    "unit_operation": "dfd4bd7c-0219-476a-8982-5eb890387557",
+    "unit_id": "95f39c6e-ca3c-4db8-ac45-93ca9277fed5",
+    "unit_http": 200,
+    "unit_code": "piloto_cierre_20261227",
+    "archive_operation": "46ebaa40-35a3-45a5-ac9c-ac635f9b9b5d",
+    "archive_http_before_decision": 409,
+    "public_error": "request_failed",
+    "original_revision": "b839f1ca-c438-4b12-a538-acc588537faf",
+    "archive_revision": "ee65e6ac-a4eb-479c-abb5-ff00329afea4",
+    "decision": "a7fffda3-529e-474f-aa97-8693e9e11ee1",
+    "at": "2026-12-27T14:44:07.762Z",
+    "body_sha256": "a1eea808f191d1a3916fc86e9cbd4b83295bb82a3df85c54cf249724132a6e50",
+    "export_bytes": 4894,
+    "export_sha256": "229a8187af58960dfd4892500ed2a02350be96f5d4fef515f2f3856840824619",
+    "export_read_reversibly": true,
+    "original_retained": true,
+    "confirms_server": false,
+    "can_dispatch": false,
+    "dependent_prerequisites": 0,
+    "related_operations": 0,
+    "local_photos": 0
+  },
+  "dates": {
+    "es": "27/12/2026, 09:44:07 (GMT-5) · America/Guayaquil",
+    "en": "12/27/2026, 09:44:07 GMT-5 · America/Guayaquil",
+    "fr": "27/12/2026 09:44:07 UTC−5 · America/Guayaquil",
+    "device_override": "America/New_York",
+    "configured_zone_unchanged": true,
+    "override_restored": true
+  },
+  "status": "Full suite and build exit 0; pending deployed corrective Chrome validation",
+  "unchanged_other_stores": [
+    {
+      "store": "geofield-external-csv-imports-v1:archive",
+      "count_before_and_after": 1,
+      "sha256_before_and_after": "96ff42c63a77d89fd4fc68f2d3cdb590c2769de97ca9b1e93943b560c98f5621"
+    },
+    {
+      "store": "geofield-external-csv-imports-v1:pending",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-forms-v2:records",
+      "count_before_and_after": 4,
+      "sha256_before_and_after": "085e4298805ee0877015c064e126521a5610f99427a2e02e46c06e4cd2e15fa3"
+    },
+    {
+      "store": "geofield-incident-actions-v1:archive",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-incident-actions-v1:pending",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-incident-catalog-web-v1:archive",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-incident-catalog-web-v1:pending",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-incident-forms-web-v1:archive",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-incident-forms-web-v1:pending",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-incident-response-captures-v1:captures",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-incident-responses-web-v1:archive",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-incident-responses-web-v1:pending",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-incident-triage-v1:archive",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-incident-triage-v1:pending",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-incidents-v1:records",
+      "count_before_and_after": 4,
+      "sha256_before_and_after": "9244fbbd23b3d37bc8b4a4983aeb0239f72385944af1d99f190f0d30b197e480"
+    },
+    {
+      "store": "geofield-internal-report-deliveries-v1:archive",
+      "count_before_and_after": 2,
+      "sha256_before_and_after": "b31824e466a8cdb8b44e8a693b935417d7a8576af60c55ed5b7a3910f10bf444"
+    },
+    {
+      "store": "geofield-internal-report-deliveries-v1:pending",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-productivity-presets-v1:presets",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-productivity-template-commands-v1:archive",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-productivity-template-commands-v1:pending",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-shift-captures-v1:plans",
+      "count_before_and_after": 2,
+      "sha256_before_and_after": "bad0efd568f6e1f09532e2b209c8f18888967f90c2f683501ee154a3f362fd9e"
+    },
+    {
+      "store": "geofield-shift-captures-v1:records",
+      "count_before_and_after": 2,
+      "sha256_before_and_after": "c0be8160844a118ab6fda9242af448c941315a22475b351c60d3d130e39826e5"
+    },
+    {
+      "store": "geofield-shift-reviews-web-v1:records",
+      "count_before_and_after": 2,
+      "sha256_before_and_after": "09cc3ee4696402d9d5500f52997709ea580b86bd082fe731f6c6018799027a8e"
+    },
+    {
+      "store": "geofield-shifts-web-v1:archive",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-shifts-web-v1:pending",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-template-report-requests-v1:archive",
+      "count_before_and_after": 1,
+      "sha256_before_and_after": "e08a7f3e82eb08b627a281e968de564482e278838cb69dd3ceb60d5302323a6e"
+    },
+    {
+      "store": "geofield-template-report-requests-v1:pending",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "store": "geofield-visit-drafts-v1:drafts",
+      "count_before_and_after": 0,
+      "sha256_before_and_after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "snapshot_method": "Read-only getAll; recursively sorted object keys; arrays in order; explicit kind tags for undefined, Date, ArrayBuffer, typed views and Blob bytes/type; JSON UTF-8 SHA-256. Cache rows in Operations are excluded because normal reads refresh them. No data values from other stores are published.",
+  "tests": {
+    "first_full": {
+      "passed": 6999,
+      "failed": 1,
+      "files": 284,
+      "exit": 1,
+      "seconds": 1694.09,
+      "failure": "FormsPanel web tracker timeout 5000ms"
+    },
+    "focused_final": {
+      "passed": 63,
+      "files": 3,
+      "exit": 0,
+      "seconds": 18.73
+    },
+    "full_final": {
+      "passed": 7015,
+      "files": 285,
+      "exit": 0,
+      "seconds": 696.46,
+      "workers": 2,
+      "exclusions": false,
+      "timeouts_changed": false
+    },
+    "build": {
+      "exit": 0,
+      "seconds": 13.52
+    }
+  }
+}
