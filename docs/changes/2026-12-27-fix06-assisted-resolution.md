@@ -69,4 +69,11 @@ kg/tm reales permanecen inconclusos segun el corte G.6: no se accede a IndexedDB
 
 No se entrega importacion a la cola, correccion automatica, aplicacion de recibos, reenvio asistido ni cambios de la entidad remota. Cualquier ampliacion de ese alcance necesita su diseno/autorizacion separados. No se certifica Android fisico o Produccion. FIX-07/FIX-08 siguen pendientes.
 
-**GO tecnico FIX-06 en Preview web, en su alcance de resolucion local asistida.** Pruebas afectadas y build aprobados. Commit y Vercel Ready se registran al finalizar la publicacion exclusivamente origin/preview.
+**GO FIX-06 en Preview web, en su alcance de resolucion local asistida.** Pruebas afectadas y build aprobados. Publicacion exclusivamente origin/preview:
+
+- Commit funcional: df1a142718ae3a47743d1d22b29b94fc172db2aa.
+- Deployment dpl_6c6x1Hza1LLPCsvxSTZs5HBKZHCe, READY; ref preview y SHA exacto verificados por lectura de Vercel.
+- URL: https://geocercas-app-v3-ccytzkz8d-pietros-projects-338208c7.vercel.app.
+- Esta evidencia se publica en un segundo commit documental sin cambiar el codigo probado.
+
+Sin SQL, nueva arquitectura, IndexedDB real ni promocion. main y Produccion intactos. FIX-07/FIX-08 siguen pendientes.
