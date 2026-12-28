@@ -56,7 +56,7 @@ function rangesOverlapInclusive(startA, endA, startB, endB) {
   return startA <= endB && endA >= startB;
 }
 
-function buildWritableFields(incoming) {
+export function buildWritableFields(incoming) {
   const allowed = [
     "org_id",
     "personal_id",
@@ -79,13 +79,21 @@ function buildWritableFields(incoming) {
       fields[key] = incoming[key];
     }
   }
+  // Align aliases only on an explicit state write; never rewrite untouched rows.
+  const submitted = Object.hasOwn(fields, "status") ? fields.status : fields.estado;
+  const state = String(submitted ?? "").toLowerCase();
+  if (["active", "activa", "inactive", "inactiva"].includes(state)) {
+    const active = state === "active" || state === "activa";
+    fields.status = active ? "active" : "inactive";
+    fields.estado = active ? "activa" : "inactiva";
+  }
   return fields;
 }
 
-function normalizeActiveStatus(row) {
-  const s1 = String(row?.status || "").toLowerCase();
-  const s2 = String(row?.estado || "").toLowerCase();
-  return s1 === "active" || s1 === "activa" || s2 === "active" || s2 === "activa";
+export function normalizeActiveStatus(row) {
+  // A canonical rejection/inactivation cannot be overridden by a stale legacy alias.
+  const state = String(row?.status || row?.estado || "").toLowerCase();
+  return state === "active" || state === "activa";
 }
 
 function normalizeFrequencyMinutes(row) {
