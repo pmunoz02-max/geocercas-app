@@ -110,3 +110,16 @@ Desde 2026-05, el endpoint `/api/auth/ensure-context` **ya no crea organización
 - Solo si el usuario ya tiene al menos una membresía, se resuelve contexto normal y se expone la organización activa.
 
 Esto evita crear organizaciones basura y permite flujos de onboarding controlados para testers y usuarios invitados.
+
+
+## Evolution 2B.2 - Frontera local del dominio geocercas
+
+Las dos API de geocercas comparten el resolver acotado server/api-lib/geofence-authorization.js: JWT verificado, org exacta, org_members y memberships vigentes/coherentes, rol por org. No se elige rol maximo entre organizaciones ni se reparan proyecciones. Lecturas con JWT del usuario, sin fallback service_role; mutaciones cerradas hasta 2B.3. No cambia el resolver global de sesion/invitaciones ni el de reconciliacion FIX-02. Ver [contrato](EVOLUTION_GEOFENCE_AUTHORIZATION_CONTRACT.md). Implementacion local, no publicada; no certifica RLS remota ni revocacion atomica de escrituras.
+
+## Evolution 2B.4 - Paquete SQL local, no instalado
+
+RLS de geofences/geocercas/mapa exige identidad propia y rol vigente coherente por org; no se suman permisos de roles en otras organizaciones. Tracker limitado a canonicos activos default/asignados vigentes y fuentes legacy explicitas. El writer mantiene coordinacion memberships -> org_members y capacidad privada transaccional para impedir bypass por DML/helpers antiguos. Helpers de autorizacion compartidos de otros dominios no se reescriben. API sigue bloqueada. [Resultados y limites](changes/2026-12-28-evolution-2b4-geofence-rls-helpers.md).
+
+## Evolution 2B.5A - Integracion local, sin deploy
+
+Las dos API aplican el mismo contexto de actor/org/rol antes de llamar al writer de backend. La credencial service_role no resuelve identidad ni lee catalogos del usuario; solo invoca readiness y el contrato de escritura. El gate queda OFF hasta instalacion/verificacion y activacion Preview autorizadas. No cambia la autoridad de org_members/memberships ni se amplian roles/runtime. [Informe 2B.5A](changes/2026-12-28-evolution-2b5a-api-integration.md).

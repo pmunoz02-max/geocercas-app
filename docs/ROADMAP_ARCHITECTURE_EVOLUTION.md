@@ -1,5 +1,25 @@
 ROADMAP_ARCHITECTURE_EVOLUTION.md
 
+## Evolution 2B.5B - Preflight real, detenido (2026-12-28)
+
+**NO-GO para activacion/piloto**. Rama preview y proyecto mujwsfhkocsuuahlrssn verificados; READ ONLY en Test Limite Org: 2 canonicas, 1 activa, 2 versiones geometricas y 2 de referencias; cero discrepancias detectadas. No hubo commit, push, deploy, DDL, reparacion ni piloto. Bloqueos: autorizacion limitada a 2B.3/2B.4 omite la disponibilidad obligatoria 2B.5A, y Vercel requiere verificacion de identidad para completar el preflight de entorno. [Resultados reales y huellas](changes/2026-12-28-evolution-2b5b-preflight.md). Las pruebas locales GO de 2B.5A no acreditan un rollout remoto.
+
+## Evolution 2B.5A - API transaccional local (2026-12-28)
+
+**GO para 2B.5B**: ambas API usan solo readiness + write_geofence_authorized, sin DML/fallback de escritura antiguo. Gate de despliegue OFF por defecto; actor/org del contexto autenticado y autorizacion SQL transaccional. Compatibilidad de item/alias legacy, desactivacion, cuotas/asignaciones/historia verificada localmente. **7184/7184 tests completos (287 archivos), build exit 0; 124/124 SQL conjuntas y 20/20 HTTP locales**. Datos/Auth/wire sinteticos; pendiente piloto real Preview. Sin SQL remoto, reparacion, commit, push, deploy o Produccion. [Informe](changes/2026-12-28-evolution-2b5a-api-integration.md) y [secuencia exacta 2B.5B](EVOLUTION_GEOFENCE_PREVIEW_2B5B_RUNBOOK.md).
+
+## Evolution 2B.4 - Cierre local RLS/helpers y mapa (2026-12-28)
+
+**GO local**, migracion/verificacion/parada preparadas. Politicas permisivas sustituidas en el paquete, mapa por org/rol/asignacion, helpers restringidos y guard transaccional contra escrituras directas/definers antiguos; quotas, puente legacy, tenant e historia conservados. **107/107 SQL conjuntas 2B.3+2B.4**, **95/95 SQL originales intactas**, **95/95 HTTP afectadas** y build exit 0. No instalado remotamente: API sigue bloqueada; sin reparacion de datos, commit, push, deploy o Produccion. [Informe](changes/2026-12-28-evolution-2b4-geofence-rls-helpers.md) y [procedimiento futuro](EVOLUTION_GEOFENCE_RLS_INSTALL_ROLLBACK.md). Pendiente instalacion autorizada y posterior integracion API; no es cierre de la Fase 2 completa.
+
+## Evolution 2B.3 - Contrato SQL transaccional local (2026-12-27)
+
+Migracion aditiva, verificacion READ ONLY y rollback seguro preparados y probados con datos sinteticos: 95/95 comprobaciones nativas PostgreSQL/PostGIS y 95/95 pruebas HTTP de bloqueo, exit 0. API no habilitada; cuotas, puentes e historia anteriores conservados. Sin SQL remoto, reparacion de datos, commit, push o deploy. [Informe y limites](changes/2026-12-27-evolution-2b3-geofence-write-contract.md). Cierre global RLS/helpers y autorizacion de escrituras directas pendientes de 2B.4.
+
+## Evolution 2B.2 - Local Preview boundary (2026-12-27)
+
+Shared geofences/geocercas identity, organization, coherent membership and role checks implemented locally. User-JWT reads only; no service-role fallback. Tracker catalogs scoped by active assignment/default and explicit legacy source. Administrative writes remain unconditionally unavailable until the transactional SQL contract exists. No remote SQL, data repair or publication. [Contract](EVOLUTION_GEOFENCE_AUTHORIZATION_CONTRACT.md) and [results](changes/2026-12-27-evolution-2b2-geofence-authorization.md). Affected tests 503/503, additional Node regressions 18/18 and build exit 0: local GO. RLS/helpers hardening and transactional revocation remain pending; this is not a Phase 2 completion.
+
 ## Preview correction gate - 2026-12-27
 
 FIX-01 through FIX-08 closed for Preview web: full tests 7015/7015 and build exit 0, real Chrome update and data preservation verified. [Closure and residual limits](changes/2026-12-27-fix01-fix08-cycle-close.md). This does not certify the entire architecture Phase 1 or Android hardware. Next functional scope: Phase 2 canonical geofence consolidation, first mapping consumers and compatibility for one screen; no structural SQL or legacy removal authorized by this closure.

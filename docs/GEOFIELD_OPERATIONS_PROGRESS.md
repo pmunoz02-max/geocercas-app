@@ -1,5 +1,25 @@
 # Registro de avances de GeoField Operations
 
+## Evolution 2B.5B - Preflight real, detenido (2026-12-28)
+
+**NO-GO para activacion/piloto**. Rama preview y proyecto mujwsfhkocsuuahlrssn verificados; READ ONLY en Test Limite Org: 2 canonicas, 1 activa, 2 versiones geometricas y 2 de referencias; cero discrepancias detectadas. No hubo commit, push, deploy, DDL, reparacion ni piloto. Bloqueos: autorizacion limitada a 2B.3/2B.4 omite la disponibilidad obligatoria 2B.5A, y Vercel requiere verificacion de identidad para completar el preflight de entorno. [Resultados reales y huellas](changes/2026-12-28-evolution-2b5b-preflight.md). Las pruebas locales GO de 2B.5A no acreditan un rollout remoto.
+
+## Evolution 2B.5A - API transaccional local (2026-12-28)
+
+**GO para 2B.5B**: ambas API usan solo readiness + write_geofence_authorized, sin DML/fallback de escritura antiguo. Gate de despliegue OFF por defecto; actor/org del contexto autenticado y autorizacion SQL transaccional. Compatibilidad de item/alias legacy, desactivacion, cuotas/asignaciones/historia verificada localmente. **7184/7184 tests completos (287 archivos), build exit 0; 124/124 SQL conjuntas y 20/20 HTTP locales**. Datos/Auth/wire sinteticos; pendiente piloto real Preview. Sin SQL remoto, reparacion, commit, push, deploy o Produccion. [Informe](changes/2026-12-28-evolution-2b5a-api-integration.md) y [secuencia exacta 2B.5B](EVOLUTION_GEOFENCE_PREVIEW_2B5B_RUNBOOK.md).
+
+## Evolution 2B.4 - Cierre local RLS/helpers y mapa (2026-12-28)
+
+**GO local**, migracion/verificacion/parada preparadas. Politicas permisivas sustituidas en el paquete, mapa por org/rol/asignacion, helpers restringidos y guard transaccional contra escrituras directas/definers antiguos; quotas, puente legacy, tenant e historia conservados. **107/107 SQL conjuntas 2B.3+2B.4**, **95/95 SQL originales intactas**, **95/95 HTTP afectadas** y build exit 0. No instalado remotamente: API sigue bloqueada; sin reparacion de datos, commit, push, deploy o Produccion. [Informe](changes/2026-12-28-evolution-2b4-geofence-rls-helpers.md) y [procedimiento futuro](EVOLUTION_GEOFENCE_RLS_INSTALL_ROLLBACK.md). Pendiente instalacion autorizada y posterior integracion API; no es cierre de la Fase 2 completa.
+
+## Evolution 2B.3 - Contrato SQL transaccional local (2026-12-27)
+
+Migracion aditiva, verificacion READ ONLY y rollback seguro preparados y probados con datos sinteticos: 95/95 comprobaciones nativas PostgreSQL/PostGIS y 95/95 pruebas HTTP de bloqueo, exit 0. API no habilitada; cuotas, puentes e historia anteriores conservados. Sin SQL remoto, reparacion de datos, commit, push o deploy. [Informe y limites](changes/2026-12-27-evolution-2b3-geofence-write-contract.md). Cierre global RLS/helpers y autorizacion de escrituras directas pendientes de 2B.4.
+
+## Evolution 2B.2 - Autorizacion de geocercas, local (2026-12-27)
+
+Frontera comun de actor/org/rol y lecturas autorizadas implementada sin cambios de Operations/reconciliacion. Escrituras de geocercas bloqueadas expresamente hasta contrato SQL transaccional. [Informe y pruebas](changes/2026-12-27-evolution-2b2-geofence-authorization.md). Sin SQL remoto, datos reparados, commit, push o deploy. 503/503 pruebas afectadas, 18/18 regresiones Node y build exit 0. GO local; 2B.3 y cierre RLS/helpers pendientes.
+
 ## Cierre integral FIX-01 a FIX-08 - Preview web (2026-12-27)
 
 **GO para cerrar el ciclo de correcciones y retomar Evolution.** 7015/7015 pruebas completas (285 archivos), npm test exit 0; npm run build exit 0. Chrome acredita avisos ES/EN/FR sin duplicados, verde con recibo durante 5024 ms, archivo asistido de un UUID nuevo, fechas configuradas y actualizacion real entre versiones sin recarga forzada ni perdida de registros. kg y tm permanecen intactos e inconclusos. Correctivo material acotado a traduccion/deduplicacion de avisos, commit f14fbc63, Vercel Preview READY. [Informe, evidencias y limitaciones](changes/2026-12-27-fix01-fix08-cycle-close.md).

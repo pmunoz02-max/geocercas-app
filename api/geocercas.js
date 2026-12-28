@@ -1,20 +1,13 @@
+import { readGeofenceBody, writeGeofenceRequest } from '../server/api-lib/geofence-write.js';
+import { authorizeGeofenceRequest, filterGeofenceRows } from '../server/api-lib/geofence-authorization.js';
 // api/geocercas.js
 import { createClient } from "@supabase/supabase-js";
 
-const VERSION = "geocercas-api-v11-memberships-canonical-userjwt-fallback";
+const VERSION = "geocercas-api-evolution-2b5a";
 
 /* =========================
    Cookies + Headers
 ========================= */
-
-function getCookie(req, name) {
-  const raw = req.headers.cookie || "";
-  const parts = raw.split(";").map((s) => s.trim());
-  for (const p of parts) {
-    if (p.startsWith(name + "=")) return decodeURIComponent(p.slice(name.length + 1));
-  }
-  return null;
-}
 
 function setHeaders(res) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -47,11 +40,6 @@ function getEnv(nameList) {
   return null;
 }
 
-function requireWriteRole(role) {
-  const r = String(role || "").toLowerCase();
-  return r === "owner" || r === "admin";
-}
-
 function getQuery(req) {
   try {
     const url = new URL(req.url, "http://localhost");
@@ -71,237 +59,10 @@ function normalizeBoolFlag(v, defaultValue) {
   return defaultValue;
 }
 
-async function readBody(req) {
-  if (req.body && typeof req.body === "object") return req.body;
-  if (typeof req.body === "string") {
-    try {
-      return JSON.parse(req.body);
-    } catch {
-      return {};
-    }
-  }
-  const chunks = [];
-  for await (const c of req) chunks.push(c);
-  const raw = Buffer.concat(chunks).toString("utf8");
-  if (!raw) return {};
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return {};
-  }
-}
-
-/* =========================
-   Sanitizers (server-owned)
-========================= */
-
-function stripServerOwned(payload) {
-  const p = payload && typeof payload === "object" ? payload : {};
-  const out = { ...p };
-
-  // server-owned / generated / audit
-  delete out.nombre_ci;
-  delete out.created_at;
-  delete out.updated_at;
-  delete out.deleted_at;
-  delete out.revoked_at;
-  delete out.created_by;
-  delete out.updated_by;
-
-  // multi-tenant / ownership (siempre desde ctx)
-  delete out.org_id;
-  delete out.tenant_id;
-  delete out.user_id;
-  delete out.owner_id;
-  delete out.usuario_id;
-
-  // compat: NO permitir orgId enviado
-  delete out.orgId;
-
-  return out;
-}
-
-/* =========================
-   Context Resolver (CANÓNICO)
-   Objetivo:
-   - Validar usuario con cookie tg_at
-   - Resolver org/role por memberships
-   - NO depender obligatoriamente de Service Role (evita mismatch prod/preview)
-
-   Estrategia:
-   - sbUser: anon key + Authorization: Bearer tg_at
-   - sbSrv: (opcional) service role key
-   - Resolver memberships intentando primero con sbSrv; si falla, caer a sbUser (RLS)
-========================= */
-
-async function resolveContext(req, { requestedOrgId = null } = {}) {
-  const SUPABASE_URL = getEnv(["SUPABASE_URL", "VITE_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_URL"]);
-  const SUPABASE_ANON_KEY = getEnv([
-    "SUPABASE_ANON_KEY",
-    "VITE_SUPABASE_ANON_KEY",
-    "NEXT_PUBLIC_SUPABASE_ANON_KEY",
-  ]);
-
-  // OJO: Service role es útil, pero NO obligatorio
-  const SUPABASE_SERVICE_ROLE_KEY = getEnv(["SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SERVICE_KEY"]);
-
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-    return {
-      ok: false,
-      status: 500,
-      error: "Server misconfigured",
-      details: {
-        has: {
-          SUPABASE_URL: Boolean(SUPABASE_URL),
-          SUPABASE_ANON_KEY: Boolean(SUPABASE_ANON_KEY),
-          SUPABASE_SERVICE_ROLE_KEY: Boolean(SUPABASE_SERVICE_ROLE_KEY),
-        },
-      },
-    };
-  }
-
-  const accessToken = getCookie(req, "tg_at");
-  if (!accessToken) {
-    return { ok: false, status: 401, error: "Not authenticated", details: "Missing tg_at cookie" };
-  }
-
-  // Cliente usuario (anon + bearer)
-  const sbUser = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    global: { headers: { Authorization: `Bearer ${accessToken}` } },
-    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-  });
-
-  const { data: u1, error: uerr } = await sbUser.auth.getUser();
-  const user = u1?.user ? { id: u1.user.id, email: u1.user.email } : null;
-  if (!user || uerr) {
-    return { ok: false, status: 401, error: "Invalid session", details: uerr?.message || "No user" };
-  }
-
-  // Cliente service role (opcional)
-  const sbSrv = SUPABASE_SERVICE_ROLE_KEY
-    ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
-        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-      })
-    : null;
-
-  // Helper: intenta consultar con client y si falla retorna null
-  async function tryMaybeSingle(client, builderFn) {
-    try {
-      const { data, error } = await builderFn(client);
-      if (error) return { ok: false, error };
-      return { ok: true, data };
-    } catch (e) {
-      return { ok: false, error: { message: String(e?.message || e) } };
-    }
-  }
-
-  // 1) Intentar org activa persistida (si existe tabla user_current_org)
-  let currentOrgId = null;
-  const ucoQuery = (c) => c.from("user_current_org").select("org_id").eq("user_id", user.id).maybeSingle();
-
-  // Preferimos service role si existe, pero si falla, intentamos con user JWT
-  if (sbSrv) {
-    const r1 = await tryMaybeSingle(sbSrv, ucoQuery);
-    if (r1.ok && r1.data?.org_id) currentOrgId = String(r1.data.org_id);
-  }
-  if (!currentOrgId) {
-    const r2 = await tryMaybeSingle(sbUser, ucoQuery);
-    if (r2.ok && r2.data?.org_id) currentOrgId = String(r2.data.org_id);
-  }
-
-  // 2) Resolver membership según regla universal
-  // Si requestedOrgId está presente, solo se permite continuar si hay membership válida en esa org
-  // Si no, se permite fallback a org activa o default
-  let mRow = null;
-  const membershipForOrg = (orgId) => (c) =>
-    c
-      .from("memberships")
-      .select("org_id, role, is_default, revoked_at")
-      .eq("user_id", user.id)
-      .eq("org_id", orgId)
-      .is("revoked_at", null)
-      .maybeSingle();
-  const membershipDefault = (c) =>
-    c
-      .from("memberships")
-      .select("org_id, role, is_default, revoked_at")
-      .eq("user_id", user.id)
-      .is("revoked_at", null)
-      .order("is_default", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-  if (requestedOrgId) {
-    // Regla: si se pidió org explícita y no hay membership válida, 403 sin fallback
-    let m = null;
-    if (sbSrv) {
-      const r = await tryMaybeSingle(sbSrv, membershipForOrg(requestedOrgId));
-      if (r.ok && r.data?.org_id) m = r.data;
-    }
-    if (!m) {
-      const r2 = await tryMaybeSingle(sbUser, membershipForOrg(requestedOrgId));
-      if (r2.ok && r2.data?.org_id) m = r2.data;
-    }
-    if (!m) {
-      return {
-        ok: false,
-        status: 403,
-        error: "Requested org is not available for current user",
-        details: "No valid membership for requestedOrgId; fallback is forbidden by security policy."
-      };
-    }
-    mRow = m;
-  } else {
-    // Sin org explícita: permitir fallback a org activa o default
-    async function resolveMembership() {
-      // A) org activa
-      if (currentOrgId) {
-        if (sbSrv) {
-          const r = await tryMaybeSingle(sbSrv, membershipForOrg(currentOrgId));
-          if (r.ok && r.data?.org_id) return r.data;
-        }
-        const r2 = await tryMaybeSingle(sbUser, membershipForOrg(currentOrgId));
-        if (r2.ok && r2.data?.org_id) return r2.data;
-      }
-      // B) default
-      if (sbSrv) {
-        const r = await tryMaybeSingle(sbSrv, membershipDefault);
-        if (r.ok && r.data?.org_id) return r.data;
-      }
-      const r2 = await tryMaybeSingle(sbUser, membershipDefault);
-      if (r2.ok && r2.data?.org_id) return r2.data;
-      return null;
-    }
-    mRow = await resolveMembership();
-    if (!mRow?.org_id) {
-      return {
-        ok: false,
-        status: 403,
-        error: "No membership",
-        details: "User has no active membership",
-      };
-    }
-  }
-
-  const ctx = {
-    org_id: String(mRow.org_id),
-    tenant_id: String(mRow.org_id), // tenant = org (modelo actual)
-    role: String(mRow.role || "member"),
-  };
-
-  // sbDb: preferimos service role para operaciones internas si existe, si no user
-  const sbDb = sbSrv || sbUser;
-
-  return {
-    ok: true,
-    ctx,
-    user,
-    sbDb,
-    env: {
-      supabase_url: SUPABASE_URL,
-      has_service_role: Boolean(SUPABASE_SERVICE_ROLE_KEY),
-    },
-  };
+async function resolveContext(req, {payload} = {}) {
+  return authorizeGeofenceRequest({req,payload,createClient,
+    url:getEnv(['SUPABASE_URL','VITE_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_URL']),
+    anonKey:getEnv(['SUPABASE_ANON_KEY','VITE_SUPABASE_ANON_KEY','NEXT_PUBLIC_SUPABASE_ANON_KEY'])});
 }
 
 /* =========================
@@ -322,21 +83,20 @@ export default async function handler(req, res) {
       return res.end();
     }
 
-    // Multi-tenant hardening: extraer requestedOrgId universal
-    const query = getQuery(req);
-    const payload = req.method === "POST" ? (await readBody(req)) || {} : null;
-    // Import dinámico para evitar circularidad si aplica
-    const { extractRequestedOrgId } = await import("../server/api-lib/extractRequestedOrgId.js");
-    const requestedOrgId = extractRequestedOrgId({ payload, query });
-    const ctxRes = await resolveContext(req, { requestedOrgId });
+    const payload = req.method === "POST" ? (await readGeofenceBody(req)) || {} : null;
+    const ctxRes = await resolveContext(req, { payload });
     if (!ctxRes.ok) {
-      return send(res, ctxRes.status, { ok: false, error: ctxRes.error, details: ctxRes.details });
+      return send(res, ctxRes.status, { ok: false, error: ctxRes.error });
     }
 
     const { ctx, sbDb, user, env } = ctxRes;
     const org_id = String(ctx.org_id);
     const tenant_id = String(ctx.tenant_id || ctx.org_id);
     const user_id = String(user.id);
+    if (req.method === "POST") {
+      const result=await writeGeofenceRequest({context:ctx,createClient,url:env.supabase_url,serviceKey:process.env.SUPABASE_SERVICE_ROLE_KEY||process.env.SUPABASE_SERVICE_KEY,raw:payload,model:'geocercas'});
+      return send(res,result.status,result.body);
+    }
 
     // GET
     if (req.method === "GET") {
@@ -347,6 +107,7 @@ export default async function handler(req, res) {
       // ENV CHECK (SAFE) - Preview only
       // =========================
       if (action === "env") {
+        if(!ctx.manager)return send(res,403,{ok:false,error:'forbidden'});
         const token = String(req.headers["x-envcheck-token"] || "");
         const expected = getEnv(["ENVCHECK_TOKEN"]);
         if (!expected || token !== expected) {
@@ -392,7 +153,7 @@ export default async function handler(req, res) {
 
         let query = sbDb
           .from("geocercas")
-          .select("id,nombre,name,nombre_ci,org_id,tenant_id,activo,updated_at")
+          .select("id,nombre,name,nombre_ci,org_id,tenant_id,activo,updated_at,is_deleted")
           .eq("org_id", org_id)
           .order("nombre", { ascending: true })
           .limit(limit);
@@ -401,10 +162,12 @@ export default async function handler(req, res) {
 
         const { data, error } = await query;
         if (error) {
-          return ok(res, { ok: false, items: [], error: "Supabase error", details: error.message });
+          return ok(res, { ok: false, items: [], error: "Supabase error" });
         }
 
-        return ok(res, { ok: true, items: Array.isArray(data) ? data : [] });
+        const visible=await filterGeofenceRows({db:sbDb,context:ctx,rows:data||[],legacy:true});
+        if(!visible.ok)return send(res,visible.status,{ok:false,error:visible.error});
+        return ok(res,{ok:true,items:visible.items});
       }
 
       if (action === "get") {
@@ -418,58 +181,11 @@ export default async function handler(req, res) {
           .eq("id", id)
           .maybeSingle();
 
-        if (error) return send(res, 500, { ok: false, error: "Supabase error", details: error.message });
+        if (error) return send(res, 500, { ok: false, error: "Supabase error" });
 
-        return ok(res, { ok: true, item: data || null });
-      }
-
-      return send(res, 400, { ok: false, error: "Unsupported action", action });
-    }
-
-    // POST
-    if (req.method === "POST") {
-      const rawPayload = await readBody(req);
-      const payload = stripServerOwned(rawPayload);
-      const action = String(payload?.action || "upsert").toLowerCase();
-
-      // ==========
-      // Writes require role
-      // ==========
-      if (!requireWriteRole(ctx.role)) {
-        return send(res, 403, { ok: false, error: "Forbidden", details: "Requires owner/admin role" });
-      }
-
-      if (action === "upsert") {
-        const item = payload?.item && typeof payload.item === "object" ? payload.item : payload;
-
-        const row = {
-          ...item,
-          org_id,
-          tenant_id,
-          updated_at: new Date().toISOString(),
-          updated_by: user_id,
-        };
-
-        // IMPORTANT: nombre_ci is server-owned (if you use it)
-        if (row.nombre) row.nombre_ci = String(row.nombre).toLowerCase().trim();
-
-        const { data, error } = await sbDb.from("geocercas").upsert(row).select("*");
-        if (error) return send(res, 500, { ok: false, error: "Supabase error", details: error.message });
-
-        const arr = Array.isArray(data) ? data : data ? [data] : [];
-        return ok(res, { ok: true, saved: arr.length, items: arr });
-      }
-
-      if (action === "delete") {
-        const id = payload?.id ? String(payload.id) : null;
-        if (!id) return send(res, 400, { ok: false, error: "id is required" });
-
-        const { data, error } = await sbDb.from("geocercas").delete().eq("org_id", org_id).eq("id", id).select("*");
-
-        if (error) return send(res, 500, { ok: false, error: "Supabase error", details: error.message });
-
-        const arr = Array.isArray(data) ? data : data ? [data] : [];
-        return ok(res, { ok: true, deleted: arr.length, items: arr });
+        const visible=await filterGeofenceRows({db:sbDb,context:ctx,rows:data?[data]:[],legacy:true});
+        if(!visible.ok)return send(res,visible.status,{ok:false,error:visible.error});
+        return ok(res,{ok:true,item:visible.items[0]||null});
       }
 
       return send(res, 400, { ok: false, error: "Unsupported action", action });
@@ -478,6 +194,6 @@ export default async function handler(req, res) {
     res.setHeader("Allow", "GET,POST,OPTIONS,HEAD");
     return send(res, 405, { ok: false, error: "Method not allowed" });
   } catch (e) {
-    return send(res, 500, { ok: false, error: "Server error", details: String(e?.message || e) });
+    return send(res, e?.publicStatus || 500, { ok: false, error: e?.publicCode || "Server error" });
   }
 }
