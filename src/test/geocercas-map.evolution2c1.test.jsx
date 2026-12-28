@@ -16,3 +16,10 @@ it('draws an immediately available catalog on initial React-Leaflet mount',async
  try { await waitFor(()=>expect(screen.container.querySelector('.leaflet-interactive')).not.toBeNull()); }
  finally { cleanup(); }
 });
+
+it('draws the historical FeatureCollection circle as a circle with its original radius',()=>{
+ const group=L.featureGroup();
+ drawGeocercaOnGroup(group,{id:'historical-circle',geojson:{type:'FeatureCollection',features:[{type:'Feature',properties:{shape:'circle',center:{lat:0,lng:0},radius_m:1500},geometry:{type:'Polygon',coordinates:[outer]}}]}},false,true);
+ expect(group.getLayers()[0]).toBeInstanceOf(L.Circle);
+ expect(group.getLayers()[0].getRadius()).toBe(1500);
+});

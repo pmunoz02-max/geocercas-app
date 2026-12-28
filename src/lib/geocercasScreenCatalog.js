@@ -67,6 +67,11 @@ export function catalogMapShape(row) {
   let point = null;
   for (let geometry of [row.geojson, row.polygon_geojson, row.geom, row.geometry, row.polygon]) {
     if (typeof geometry === 'string') { try { geometry = JSON.parse(geometry); } catch { continue; } }
+    // Historical circles may store a polygon approximation plus explicit circle metadata.
+    // Only a single explicitly tagged feature is a circle; never collapse mixed collections.
+    const feature = geometry?.type === 'Feature' ? geometry : geometry?.type === 'FeatureCollection' && geometry.features?.length === 1 ? geometry.features[0] : null;
+    const props = feature?.properties;
+    if (props?.shape === 'circle' && [props.center?.lat,props.center?.lng,props.radius_m].every(n => typeof n === 'number' && Number.isFinite(n)) && props.radius_m > 0) return { type:'circle', center:[props.center.lat,props.center.lng], radius:props.radius_m };
     const inner = geometry?.type === 'Feature' ? geometry.geometry : geometry;
     if (['Polygon','MultiPolygon','FeatureCollection'].includes(inner?.type)) return { type:'geojson', geometry };
     if (inner?.type === 'Point') point = inner.coordinates;

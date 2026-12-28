@@ -1,0 +1,18 @@
+# Evolution 2D - Diagnostico inicial propuesto
+
+Sin implementacion ni SQL. Continuacion acotada de consolidacion canonica; el GO depende del cierre funcional2C, no de este documento.
+
+## Siguiente consumidor: detalle y navegacion por identidad
+
+src/App.jsx dirige /geocercas/:id y /geofences/:id a src/pages/VerGeocerca.jsx. Ambas rutas llaman getGeofence({id}) sin org explicita; la carga depende de id/traduccion y no de org/actor. No distingue UUID legacy de UUID canonico por origen de la ruta. El contrato backend aplica autorizacion, pero esto no define una navegacion legacy compatible. No se ha ejecutado una escritura ni se declara fuga de datos por este diagnostico.
+
+El detalle dibuja GeoJSON directamente y no interpreta el circulo historico con properties.shape/center/radius_m. El catalogo2C ya dispone de una interpretacion de lectura preservadora que podra reutilizarse. No migrar silenciosamente toda pantalla ni modificar contratos de escritura para resolver lectura.
+
+## Diseno siguiente
+
+1. Contrato explicito de ruta/origen, UUID y org/actor actual. /geofences/:id identifica canonica; mantener compatibilidad de las URLs /geocercas/:id sin adoptar por nombre o UUID accidental entre modelos. Resolver solo vinculos explicitos autorizados; si no hay vinculo, mostrar detalle legacy autorizado, sin reparacion ni fallback privilegiado.
+2. Cancelar lecturas y limpiar datos al cambiar actor/org/id; no publicar respuestas tardias de otro scope. Mantener errores publicos seguros y no ampliar permisos tracker.
+3. Reutilizar geometria completa y circulos, preservar UUID/estados/metadatos. Una geometria incompleta debe advertirse sin ocultar el registro autorizado.
+4. Pruebas focalizadas de identidad canonica/legacy, vinculadas/huerfanas, cambio de scope y circulos. Publicacion/piloto solo tras autorizacion de esa fase.
+
+Planificacion/Asignaciones/reportes y otras pantallas quedan para entregas posteriores. Producion/main/DEMO, permisos y datos historicos intocables.

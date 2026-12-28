@@ -57,3 +57,19 @@ it('bounds concurrent legacy detail requests',async()=>{
  vi.stubGlobal('fetch',vi.fn(async url=>{const u=new URL(url,'https://local');if(u.pathname==='/api/geofences')return response({ok:true,items:[]});if(u.searchParams.get('action')==='list')return response({ok:true,items:legacy});running++;max=Math.max(max,running);await new Promise(resolve=>setTimeout(resolve,0));running--;return response({ok:true,item:row(u.searchParams.get('id'))});}));
  expect(await read()).toHaveLength(9);expect(max).toBeLessThanOrEqual(4);
 });
+
+it.each(['Feature','FeatureCollection'])('renders explicitly tagged historical circle metadata from %s without changing the payload',type=>{
+ const feature={type:'Feature',properties:{shape:'circle',center:{lat:0,lng:1},radius_m:1500},geometry:polygon};
+ const row={geojson:type==='Feature'?feature:{type:'FeatureCollection',features:[feature]}};
+ const before=structuredClone(row);
+ expect(catalogMapShape(row)).toEqual({type:'circle',center:[0,1],radius:1500});
+ expect(row).toEqual(before);
+});
+it('never collapses a mixed collection into its first circle',()=>{
+ const geometry={type:'FeatureCollection',features:[{type:'Feature',properties:{shape:'circle',center:{lat:0,lng:0},radius_m:10},geometry:polygon},{type:'Feature',properties:{},geometry:polygon}]};
+ expect(catalogMapShape({geojson:geometry})).toEqual({type:'geojson',geometry});
+});
+it('retains original polygon when circle metadata is incomplete',()=>{
+ const geometry={type:'Feature',properties:{shape:'circle',radius_m:10},geometry:polygon};
+ expect(catalogMapShape({geojson:geometry})).toEqual({type:'geojson',geometry});
+});
