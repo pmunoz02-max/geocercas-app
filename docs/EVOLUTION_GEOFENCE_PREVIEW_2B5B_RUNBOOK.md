@@ -1,5 +1,11 @@
 # Evolution 2B.5B - Secuencia preparada, NO ejecutada
 
+## Estado vigente: GO Preview web con FIX02
+
+[Cierre y evidencias reales](changes/2026-12-28-evolution-2b5b-fix02-rollout.md). Las cuatro migraciones permanecen instaladas: **no reinstalar**. Recuperacion 2B.5A ejecutada y verificada; escrituras geocercas habilitadas exclusivamente Preview/preview. Rechazo cuota409 y creacion200 con recibo/persistencia acreditados en organizaciones separadas y capacidad previamente comprobada. No hubo alteracion de planes, cuotas o historicos. Los estados NO-GO siguientes son evidencia historica, no el estado vigente.
+
+Para una incidencia material nueva: parada evolution_2b5a_stop.sql, comprobar scopes/resultado por UUID y poner gate OFF; conservar RLS, datos y recibos. No reenviar unknown ni recuperar automaticamente. Una siguiente recuperacion debe verificar el contrato instalado y el commit desplegado; nunca repetir instalaciones. No Promote a Production ni activacion de automatizacion permanente.
+
 ## FIX02 preparado localmente - No ejecutar aun
 
 [Informe de errores y resultados](changes/2026-12-28-evolution-2b5b-fix02.md). No hay migracion adicional. Las cuatro migraciones anteriores ya estan instaladas; writer/readiness siguen revocados y gate false. No SQL remoto ni publicacion en esta entrega.

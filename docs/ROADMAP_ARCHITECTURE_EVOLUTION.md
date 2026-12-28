@@ -1,5 +1,9 @@
 ROADMAP_ARCHITECTURE_EVOLUTION.md
 
+## Evolution 2B.5B con FIX02 - GO Preview web (2026-12-28)
+
+24304eea publicado solo preview, Vercel Ready/SHA verificado OFF y activo. Sin reinstalar migraciones; recuperacion auditada y cuatro verificadores correctos. Rechazo real409 de cuota en Test Limite Org y unica creacion200 con recibo valido en pruebatugeo (4/250 ->5/250). Una version geometrica y una de referencias nuevas; todas las huellas previas intactas, cuota org sin cambios. Permisos/aislamiento correctos; Preview habilitado, automatizacion permanente/Produccion intactas. [Cierre funcional](changes/2026-12-28-evolution-2b5b-fix02-rollout.md).
+
 ## Evolution 2B.5B-FIX02 - Errores de cuota corregidos localmente (2026-12-28)
 
 GO local: ambas API comparten reconocimiento del P0001 real de cuota ->409 plan_limit_exceeded/rejected sin reintento; errores SQL definitivos se separan de transporte/recibos inciertos. Avisos ES/EN/FR y propagacion de metadata en clientes. 307/307 pruebas afectadas y build exit0; limites de los cuatro planes intactos. Sin SQL remoto, commit/push/deploy ni activacion; parada anterior conservada. [Informe FIX02](changes/2026-12-28-evolution-2b5b-fix02.md).
