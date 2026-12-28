@@ -21,7 +21,8 @@ globalThis.fetch=async(input,init={})=>{
  let sql;
  if(u.pathname.startsWith('/rest/v1/rpc/')){
   const name=u.pathname.slice('/rest/v1/rpc/'.length),a=JSON.parse(init.body||'{}');calls.push(name);
-  if(name==='read_geofence_write_contract')sql='SELECT public.read_geofence_write_contract();';
+  if(name==='read_geofence_organization_role')sql='SELECT to_jsonb(public.read_geofence_organization_role('+lit(a.p_org)+'));';
+  else if(name==='read_geofence_write_contract')sql='SELECT public.read_geofence_write_contract();';
   else if(name==='write_geofence_authorized')sql='SELECT public.write_geofence_authorized('+[lit(a.p_org),lit(a.p_actor),lit(a.p_model),lit(a.p_action),a.p_id?lit(a.p_id):'NULL',lit(JSON.stringify(a.p_data))+'::jsonb'].join(',')+');';
   else if(name==='list_geofences_with_area_preview')sql='SELECT coalesce(jsonb_agg(to_jsonb(g)),\'[]\'::jsonb) FROM public.geofences g WHERE org_id='+lit(a.p_org_id)+(a.p_only_active?' AND active IS TRUE':'')+';';
   else {forbidden++;throw Error('unexpected RPC');}

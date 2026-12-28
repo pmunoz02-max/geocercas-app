@@ -4,6 +4,20 @@
 
 Exclusivamente Supabase Preview `mujwsfhkocsuuahlrssn` y Vercel Preview de la rama `preview`. Esta preparacion NO autoriza SQL remoto, commit/push/deploy ni cambios de datos. Produccion y main intocables. Obtener autorizacion para ejecutar los archivos concretos y el piloto antes de esa fase.
 
+## FIX01 local: secuencia revisada, aun no autorizada para ejecutar
+
+La lectura directa de organizations no debe resolverse con grants SELECT/politicas mas amplias ni service_role. FIX01 usa public.read_geofence_organization_role(uuid), SECURITY INVOKER, con JWT de usuario y el predicado self-only de 2B.4 sin modificar su cuerpo. Devuelve solo owner/admin/tracker o null; no acepta actor. Las consultas existentes de membresias permanecen y el resultado debe coincidir con su rol. No se cambian otros consumidores de organizations.
+
+Esta secuencia FIX01 sustituye el orden de los pasos 1 a 3 historicos siguientes. La precondicion antigua de GET exitoso antes de instalar 2B.4 ya no es ejecutable: el predicado depende de 2B.4. En un nuevo rollout autorizado:
+1. Mantener el deployment seguro actual OFF; registrar el 403 conocido como mantenimiento, no como autorizacion de activar. Verificar Preview exacto y flag false.
+2. Revisar y autorizar expresamente el cuarto archivo `supabase/migrations/20261228141844_evolution_2b5b_fix01_organization_status_preview.sql`, ademas de 2B.3/2B.4/2B.5A. No inferir autorizacion remota de esta preparacion local.
+3. Instalar 2B.3 -> 2B.4 -> 2B.5A -> FIX01, cada transaccion completa. Ningun despliegue anterior conoce esta RPC; mantener gate OFF durante toda la secuencia. Sin reparaciones.
+4. Ejecutar los tres verificadores existentes y `supabase/verification/evolution_2b5b_fix01_verify.sql`. Revisar tambien que organizations conserve RLS, cero politicas y grants previos. Verificar matriz de actor/org y rechazo de tracker para POST.
+5. Publicar exclusivamente el commit revisado FIX01 en Preview con gate OFF; acreditar Ready/SHA, GET administrativo exitoso, lecturas tracker solo asignadas/default y POST administrativo 503 por gate (no 403 de organizations). Si falta RPC: 503 seguro, sin fallback.
+6. Solo entonces considerar activacion y piloto conforme a los pasos 4/5 siguientes y autorizacion vigente. Esta entrega mantiene todo OFF.
+
+Parada FIX01: `supabase/verification/evolution_2b5b_fix01_rollback.sql` revoca ambas capacidades de lectura directa, sin DROP ni CASCADE, sin afectar el uso interno del predicado por las politicas definer. Es un rollback logico: conserva funciones, tablas y dependencias indirectas, cierra esta frontera API. Si el writer se activo en una fase posterior, ejecutar primero la parada 2B.5A; revocar la lectura no cancela una escritura iniciada. No volver a APIs antiguas inseguras. Para recuperar ejecutar `supabase/verification/evolution_2b5b_fix01_recover.sql`, que concede las dos capacidades y verifica definiciones/ACL en la misma transaccion; volver a ejecutar los cuatro verificadores; nunca reenviar una solicitud perdida. No reejecutar la migracion a ciegas: aborta si ya existe.
+
 ## 0. Identidad y parada previa
 
 1. Verificar proyecto conectado mediante identificador/host Supabase exacto; current_database(), un nombre de org o un GUC no acreditan el proyecto. Comprobar rama local y destino remoto preview, diff y commits que se publicaran. No desplegar automaticamente todo el workspace si hay cambios ajenos.

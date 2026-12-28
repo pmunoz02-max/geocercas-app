@@ -1,5 +1,9 @@
 ROADMAP_ARCHITECTURE_EVOLUTION.md
 
+## Evolution 2B.5B-FIX01 - Consulta self-only local (2026-12-28)
+
+GO local: API reutiliza el predicado de organizacion/rol de 2B.4 mediante RPC SECURITY INVOKER con JWT del usuario, sin SELECT adicional a organizations, sin fallback privilegiado ni cambios RLS. 183/183 pruebas afectadas, 141/141 PostgreSQL y 20/20 HTTP sintetico local; build exit 0. Cuarta migracion, verificacion y rollback logico preparados; runbook ajustado por dependencia de 2B.4. Sin instalacion remota, commit/push/deploy ni activacion; rollout/piloto siguen pendientes. [Informe](changes/2026-12-28-evolution-2b5b-fix01.md).
+
 ## Evolution 2B.5B - Despliegue OFF, NO-GO por lectura de organizacion (2026-12-28)
 
 Autorizacion de las tres migraciones y verificacion Vercel completadas. Commit funcional b6b1e23b publicado solo en preview y Vercel Ready con SHA acreditado; gate false exclusivo Preview/preview. Fallo material: ambas API devuelven 403 a owner vigente porque organizations tiene RLS activa sin politicas SELECT (membresias visibles 1/1, org visible 0). **Se detiene antes de SQL y piloto**: ninguna de las tres migraciones instalada, sin activacion, reparaciones ni datos de prueba. Contadores/huellas de Test Limite Org identicos. [Informe real y causa](changes/2026-12-28-evolution-2b5b-execution.md). Siguiente paso: corregir lectura autorizada de organizacion con la RLS real antes de reintentar; no es un fallo de roles que deba repararse ni un GO de rollout.

@@ -30,6 +30,13 @@ export function fixture(role='owner') {
   return chain;
  },rpc:vi.fn(async(name,args)=>{
   state.calls.push({rpc:name,args});
+  if(name==='read_geofence_organization_role'){
+   if(state.failures.organizations)return {data:null,error:state.failures.organizations};
+   const o=state.tables.organizations.find(x=>equal(x.id,args.p_org));
+   const m=[...new Set(state.tables.memberships.filter(x=>equal(x.org_id,args.p_org)&&equal(x.user_id,USER)&&x.revoked_at===null).map(x=>x.role))];
+   const c=[...new Set(state.tables.org_members.filter(x=>equal(x.org_id,args.p_org)&&equal(x.user_id,USER)&&x.is_active===true).map(x=>x.role))];
+   return {data:o?.active===true&&o.suspended===false&&m.length===1&&c.length===1&&m[0]===c[0]&&['owner','admin','tracker'].includes(c[0])?c[0]:null,error:null};
+  }
   if(name!=='list_geofences_with_area_preview'){state.writes.push({rpc:name});throw Error('unexpected RPC');}
   if(state.failures.rpc)return {error:state.failures.rpc};
   return {data:state.tables.geofences.filter(x=>equal(x.org_id,args.p_org_id)&&(!args.p_only_active||x.active===true)),error:null};

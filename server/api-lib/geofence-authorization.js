@@ -88,10 +88,12 @@ export async function authorizeGeofenceRequest({req,payload=null,createClient,ur
   const cr=new Set(current.map(x=>x.role)),pr=new Set(projected.map(x=>x.role));
   if(cr.size!==1 || pr.size!==1)return failure(403,'forbidden');
   const role=[...cr][0];if(!roles.has(role)||!pr.has(role))return failure(403,'forbidden');
-  const organization=await db.from('organizations').select('id,active,suspended').eq('id',org).maybeSingle();
+  // Single authorized self-scope predicate from 2B.4: active org + coherent live memberships.
+  // No organization table access, actor parameter, privileged fallback or cached permission.
+  const organization=await db.rpc('read_geofence_organization_role',{p_org:org});
   if(organization?.error)return dependency(organization.error);
   if(!organization)return failure(503,'authorization_unavailable');
-  if(!same(organization.data?.id,org)||organization.data.active!==true||organization.data.suspended!==false)return failure(403,'forbidden');
+  if(organization.data!==role)return failure(403,'forbidden');
   const manager=role==='owner'||role==='admin';
   if(req.method==='POST'&&!manager)return failure(403,'forbidden');
   return {ok:true,ctx:Object.freeze({org_id:org,tenant_id:org,user_id:user.id,role,manager}),user,sbDb:db,env:{supabase_url:url,has_service_role:Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY||process.env.SUPABASE_SERVICE_KEY)}};

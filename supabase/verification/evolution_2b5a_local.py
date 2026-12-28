@@ -106,11 +106,34 @@ try:
  sql("ALTER FUNCTION geofence_write_private.require_writer(uuid,uuid) RENAME TO local_original_guard;CREATE FUNCTION geofence_write_private.require_writer(uuid,uuid) RETURNS void LANGUAGE plpgsql AS $$ BEGIN RETURN;END $$;")
  bad('installation rejects drifted guard',MIG4.read_text(),'55000');ok('failed install does not leave scope table',sql("SELECT to_regclass('geofence_write_private.write_scope') IS NULL;")=='t')
  sql('DROP FUNCTION geofence_write_private.require_writer(uuid,uuid);ALTER FUNCTION geofence_write_private.local_original_guard(uuid,uuid) RENAME TO require_writer;')
- sql(MIG4.read_text());sql(MIG5.read_text());sql((BASE/'evolution_2b5a_verify.sql').read_text());ok('joint installation preserves all source and history bytes',snapshot()==before)
+ sql(MIG4.read_text());sql(MIG5.read_text());sql(source('_evolution_2b5b_fix01_organization_status_preview.sql'));sql((BASE/'evolution_2b5a_verify.sql').read_text());ok('joint installation preserves all source and history bytes',snapshot()==before)
  sql((BASE/'evolution_2b3_verify.sql').read_text());sql((BASE/'evolution_2b4_verify.sql').read_text());ok('both metadata verifiers pass',True)
  bad('repeat install aborts atomically',MIG4.read_text(),'55000');ok('failed repeat retains rows',snapshot()==before)
  def auth(user=OWNER,claims=None):return prefix('authenticated',{'role':'authenticated','sub':user} if claims is None else claims)
  def count(t,user=OWNER,where='true'):return int(sql(auth(user)+f'SELECT count(*) FROM {t} WHERE '+where+';'))
+ # Reproduce deployed organizations RLS with zero policies; do not grant table access.
+ sql("ALTER TABLE organizations ENABLE ROW LEVEL SECURITY;ALTER TABLE memberships ENABLE ROW LEVEL SECURITY;ALTER TABLE org_members ENABLE ROW LEVEL SECURITY;CREATE POLICY self ON memberships FOR SELECT TO authenticated USING(user_id=auth.uid());CREATE POLICY self ON org_members FOR SELECT TO authenticated USING(user_id=auth.uid());")
+ sql((BASE/'evolution_2b5b_fix01_verify.sql').read_text())
+ def orgrole(user=OWNER,org=ORG):return sql(auth(user)+f"SELECT coalesce(public.read_geofence_organization_role('{org}'),'DENIED');")
+ ok('FIX01 reproduces hidden organizations',sql(auth()+"SELECT count(*) FROM organizations;")=='0')
+ ok('FIX01 owner uses authorized predicate without table access',orgrole()=='owner')
+ ok('FIX01 admin authorized in own org',orgrole(SECOND,OTHER)=='admin')
+ ok('FIX01 tracker role retained without write elevation',orgrole(TRACKER)=='tracker')
+ ok('FIX01 roles do not cross orgs',orgrole(OWNER,OTHER)=='tracker')
+ ok('FIX01 external and missing org indistinguishable',orgrole(OUTSIDER)==orgrole(OUTSIDER,str(uuid.uuid4()))=='DENIED')
+ for q,reset,label in [
+  (f"UPDATE organizations SET suspended=true WHERE id='{ORG}';",f"UPDATE organizations SET suspended=false WHERE id='{ORG}';",'suspended'),
+  (f"UPDATE organizations SET active=false WHERE id='{ORG}';",f"UPDATE organizations SET active=true WHERE id='{ORG}';",'inactive'),
+  (f"UPDATE memberships SET revoked_at=now() WHERE org_id='{ORG}' AND user_id='{OWNER}';",f"UPDATE memberships SET revoked_at=null WHERE org_id='{ORG}' AND user_id='{OWNER}';",'revoked'),
+  (f"UPDATE org_members SET is_active=false WHERE org_id='{ORG}' AND user_id='{OWNER}';",f"UPDATE org_members SET is_active=true WHERE org_id='{ORG}' AND user_id='{OWNER}';",'canonical revoked'),
+  (f"UPDATE org_members SET role='unknown' WHERE org_id='{ORG}' AND user_id='{OWNER}';",f"UPDATE org_members SET role='owner' WHERE org_id='{ORG}' AND user_id='{OWNER}';",'unknown role')]:
+  sql(q);ok('FIX01 '+label+' denied immediately',orgrole()=='DENIED');sql(reset)
+ ok('FIX01 forged runtime claim denied',sql(auth(OWNER,{'role':'service_role','sub':OWNER})+f"SELECT public.read_geofence_organization_role('{ORG}') IS NULL;")=='t')
+ for role in ['anon','service_role']:bad('FIX01 no execute '+role,prefix(role,{'role':role,'sub':OWNER})+f"SELECT public.read_geofence_organization_role('{ORG}');")
+ before_fix=snapshot();sql((BASE/'evolution_2b5b_fix01_rollback.sql').read_text());bad('FIX01 logical rollback closed',auth()+f"SELECT public.read_geofence_organization_role('{ORG}');")
+ ok('FIX01 rollback preserves rows',snapshot()==before_fix)
+ sql((BASE/'evolution_2b5b_fix01_recover.sql').read_text())
+ sql((BASE/'evolution_2b5b_fix01_verify.sql').read_text());ok('FIX01 recovery exact predicate works',orgrole()=='owner')
  ok('manager sees only own organization catalog',count('geofences',where=f"org_id='{OTHER}'")==1 and count('geofences',where=f"org_id='{ORG}'")==4)
  ok('owner A is only tracker in B (default only)',count('geofences',where=f"org_id='{OTHER}' AND id<>'{FOREIGN}'")==0)
  ok('admin B sees its full catalog',count('geofences',SECOND)==2)
@@ -195,7 +218,7 @@ try:
  sql((BASE/'evolution_2b5a_recover.sql').read_text());ok('safe recovery returns ready without replay',ready() is True);ok('recovery changes no business/history rows',snapshot()==before)
  before=snapshot();sql((BASE/'evolution_2b4_rollback.sql').read_text());bad('safe rollback stops backend writer',prefix()+call(id=new));ok('rollback preserves all sources/history',snapshot()==before);sql((BASE/'evolution_2b4_verify.sql').read_text());ok('rollback retains RLS and guards',True)
  bad('2B3 physical removal aborts with 2B4 consumers',"SET geofield.rollback_inventory_verified='yes';"+(BASE/'evolution_2b3_remove_reviewed.sql').read_text(),'P0001')
- result={'status':'GO_LOCAL','passed':len(checks),'failed':0,'checks':checks,'postgres':sql('SHOW server_version;'),'postgis':sql("SELECT extversion FROM pg_extension WHERE extname='postgis';"),'network':'none','ports':[],'remote_sql':False,'api_writes_enabled':False,'http':http,'migration_2b5a_sha256':hashlib.sha256(MIG5.read_bytes()).hexdigest(),'migration_2b3_sha256':hashlib.sha256(MIG.read_bytes()).hexdigest(),'migration_2b4_sha256':hashlib.sha256(MIG4.read_bytes()).hexdigest()}
- out=ROOT/'outputs/EVOLUTION_2B5A_LOCAL_RESULTS.json';out.write_text(json.dumps(result,indent=2),encoding='utf-8');print(json.dumps({k:v for k,v in result.items() if k!='checks'},indent=2))
+ result={'status':'GO_LOCAL','passed':len(checks),'failed':0,'checks':checks,'postgres':sql('SHOW server_version;'),'postgis':sql("SELECT extversion FROM pg_extension WHERE extname='postgis';"),'network':'none','ports':[],'remote_sql':False,'api_writes_enabled':False,'http':http,'migration_fix01_sha256':hashlib.sha256(next((ROOT/'supabase/migrations').glob('*_evolution_2b5b_fix01_organization_status_preview.sql')).read_bytes()).hexdigest(),'migration_2b5a_sha256':hashlib.sha256(MIG5.read_bytes()).hexdigest(),'migration_2b3_sha256':hashlib.sha256(MIG.read_bytes()).hexdigest(),'migration_2b4_sha256':hashlib.sha256(MIG4.read_bytes()).hexdigest()}
+ out=ROOT/'outputs/EVOLUTION_2B5B_FIX01_LOCAL_RESULTS.json';out.write_text(json.dumps(result,indent=2),encoding='utf-8');print(json.dumps({k:v for k,v in result.items() if k!='checks'},indent=2))
 finally:
  if created:subprocess.run(['docker','rm','-f',CONTAINER],capture_output=True,timeout=30,check=False)
