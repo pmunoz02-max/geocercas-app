@@ -1,0 +1,6 @@
+const words = {
+ es:{canonical:'Catálogo canónico',legacy:'Legacy sin correspondencia única',active:'Activa',inactive:'Inactiva',deleted:'Retirada',discrepant:'Estados discrepantes',unknown:'Estado desconocido',empty:'No hay geocercas autorizadas.',error:'No se pudo cargar el catálogo completo. No se muestran resultados parciales.',geometry:'Geometría no disponible en el mapa',title:'Catálogo de geocercas'},
+ en:{canonical:'Canonical catalog',legacy:'Legacy without a unique link',active:'Active',inactive:'Inactive',deleted:'Retired',discrepant:'Conflicting states',unknown:'Unknown state',empty:'No authorized geofences.',error:'The complete catalog could not be loaded. Partial results are not displayed.',geometry:'Geometry unavailable on the map',title:'Geofence catalog'},
+ fr:{canonical:'Catalogue canonique',legacy:'Ancienne donnée sans lien unique',active:'Active',inactive:'Inactive',deleted:'Retirée',discrepant:'États contradictoires',unknown:'État inconnu',empty:'Aucune zone autorisée.',error:'Le catalogue complet ne peut pas être chargé. Les résultats partiels ne sont pas affichés.',geometry:'Géométrie indisponible sur la carte',title:'Catalogue des zones'},
+};
+export const geocercasCatalogWords = language => words[String(language || 'es').split('-')[0]] || words.es;

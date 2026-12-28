@@ -5,17 +5,21 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "@/context/auth.js";
 import GeoMap from "@/components/GeoMap";
 import OrgSelector from "@/components/OrgSelector";
-import { listGeocercas } from "@/lib/geocercasApi";
+import { readGeocercasCatalog, catalogState, catalogMapShape } from "@/lib/geocercasScreenCatalog";
+import { geocercasCatalogWords } from "@/lib/geocercasCatalogWords";
 
 export default function GeocercasPage() {
   const { user, role, currentOrg, activeOrgId, organizations, loading } = useAuth();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const words = geocercasCatalogWords(i18n.language);
 
   const canEdit = role === "owner" || role === "admin";
   const orgId = useMemo(() => activeOrgId || null, [activeOrgId]);
 
   const [geocercas, setGeocercas] = useState([]);
+  const [catalogError, setCatalogError] = useState(false);
+  const [catalogScope, setCatalogScope] = useState(null);
   const [loadingGeocercas, setLoadingGeocercas] = useState(false);
   const [selectedGeocercaIdsUI, setSelectedGeocercaIdsUI] = useState([]);
   const [selectedGeocercaIdsApplied, setSelectedGeocercaIdsApplied] = useState([]);
@@ -23,9 +27,13 @@ export default function GeocercasPage() {
 
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
 
     const load = async () => {
       setGeocercas([]);
+      setCatalogError(false);
+      setCatalogScope(null);
+      setLoadingGeocercas(false);
       setSelectedGeocercaIdsUI([]);
       setSelectedGeocercaIdsApplied([]);
 
@@ -34,20 +42,17 @@ export default function GeocercasPage() {
       try {
         setLoadingGeocercas(true);
 
-        const rows = await listGeocercas({ orgId, onlyActive: true, limit: 2000 });
+        const rows = await readGeocercasCatalog({ orgId, actorId:user.id, signal:controller.signal });
 
         if (cancelled) return;
 
         const safeRows = Array.isArray(rows) ? rows : [];
         setGeocercas(safeRows);
+        setCatalogScope(`${orgId}:${user.id}:${role}`);
       } catch (err) {
         console.error("[GeocercasPage] load error:", err);
         if (!cancelled) {
-          alert(
-            t("geocercas.manage.loadError", {
-              defaultValue: "No se pudieron cargar las geocercas.",
-            })
-          );
+          setCatalogError(true);
         }
       } finally {
         if (!cancelled) setLoadingGeocercas(false);
@@ -58,9 +63,10 @@ export default function GeocercasPage() {
 
     return () => {
       cancelled = true;
+      controller.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [orgId, user?.id, loading]);
+  }, [orgId, user?.id, role, loading]);
 
   const handleMostrar = () => {
     setSelectedGeocercaIdsApplied(selectedGeocercaIdsUI.map(String));
@@ -98,10 +104,11 @@ export default function GeocercasPage() {
     organizations?.find((o) => o.id === orgId)?.name ||
     "Sin nombre";
 
+  const visibleRows = catalogScope === `${orgId}:${user.id}:${role}` ? geocercas : [];
   const geocercasForMap =
     selectedGeocercaIdsApplied.length === 0
-      ? geocercas
-      : geocercas.filter((g) => selectedGeocercaIdsApplied.includes(String(g.id)));
+      ? visibleRows
+      : visibleRows.filter((g) => selectedGeocercaIdsApplied.includes(String(g.catalog_key)));
 
   const geocercasForMapSafe = Array.isArray(geocercasForMap) ? geocercasForMap : [];
 
@@ -140,7 +147,19 @@ export default function GeocercasPage() {
         </button>
       </div>
 
+      {catalogError && <p role="alert">{words.error}</p>}
+      {!loadingGeocercas && !catalogError && visibleRows.length === 0 && <p>{words.empty}</p>}
+      <section aria-label={words.title} className="grid gap-2 md:grid-cols-2">
+        {visibleRows.map(row => <label key={row.catalog_key} className="rounded border p-3">
+          <input type="checkbox" checked={selectedGeocercaIdsUI.includes(row.catalog_key)} onChange={event => setSelectedGeocercaIdsUI(ids => event.target.checked ? [...ids,row.catalog_key] : ids.filter(id => id !== row.catalog_key))} />
+          <span className="ml-2">{row.name || row.nombre || row.id}</span>
+          <small className="block">{row.catalog_unmapped ? words.legacy : words.canonical} · {words[catalogState(row)]}</small>
+          <small className="block">{row.id}</small>
+          {!catalogMapShape(row) && <small className="block">{words.geometry}</small>}
+        </label>)}
+      </section>
       <GeoMap
+        preserveCatalogGeometry
         canEdit={canEdit}
         orgId={orgId}
         geocercas={geocercasForMapSafe}

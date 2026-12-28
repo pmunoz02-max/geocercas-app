@@ -25,3 +25,7 @@ La certificacion2B.5C reutiliza seguridad/cuotas2B.5B y acredita tracker real y 
 Selector org de Inicio tracker volvio al anterior durante2B.5C; HTTP con org explicito autorizo correctamente pruebatugeo. Diagnosticar persistencia/race del selector por separado; no inferir cruce de datos ni declarar solucionado. La proyeccion tracker usa fechas UTC inclusivas, no precision horaria del formulario; documentar antes de unificar contratos temporales. La sincronizacion delete_insert sustituye UUID derivado, mientras UUID de asignacion canonica permanece: no presentar como historial inmutable de la proyeccion. No reparar filas antiguas.
 
 Siguiente entrega: diseno de lectura canonica para un consumidor activo y su compatibilidad legacy. Produccion/main/DEMO intocables; automatizacion permanente sin activar.
+
+## Avance2C.1 local
+
+Implementada exclusivamente la lectura de /geocercas (ruta distinta del editor /geocerca), con catalogo canonico y compatibilidad legacy explicita. [Informe2C.1](2026-12-28-evolution-2c1-geocercas-canonical-read.md):219/219 pruebas afectadas y build exit0. Sin publicacion, SQL remoto ni reparaciones. Las etapas anteriores siguen siendo el marco para los demas consumidores, todavia no migrados.

@@ -1,5 +1,5 @@
 ﻿// src/components/GeoMap.jsx
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MapContainer, TileLayer } from "react-leaflet";
 import L from "leaflet";
@@ -8,6 +8,7 @@ import "@geoman-io/leaflet-geoman-free";
 import "@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css";
 
 import { useAuth } from "@/context/auth.js";
+import { catalogMapShape } from "@/lib/geocercasScreenCatalog";
 
 /**
  * GeoMap (API-first / multi-tenant safe):
@@ -145,12 +146,12 @@ function getLatLngsFromRow(row) {
   return null;
 }
 
-function drawGeocercaOnGroup(fg, row, canEdit) {
+export function drawGeocercaOnGroup(fg, row, canEdit, preserveCatalogGeometry = false) {
   const id = row.id;
   const nombre = row.nombre || row.name || "Geocerca";
   const color = row.color || "#2563eb";
 
-  const shape = getLatLngsFromRow(row);
+  const shape = preserveCatalogGeometry ? catalogMapShape(row) : getLatLngsFromRow(row);
   if (!shape) {
     console.warn("[GeoMap] geocerca sin geometría usable, id:", id, row);
     return false;
@@ -158,7 +159,9 @@ function drawGeocercaOnGroup(fg, row, canEdit) {
 
   let layer = null;
 
-  if (shape.type === "polygon") {
+  if (shape.type === "geojson") {
+    layer = L.geoJSON(shape.geometry, { style: { color } });
+  } else if (shape.type === "polygon") {
     layer = L.polygon(shape.latlngs, { color });
   } else if (shape.type === "circle") {
     layer = L.circle(shape.center, { radius: shape.radius, color });
@@ -167,7 +170,9 @@ function drawGeocercaOnGroup(fg, row, canEdit) {
   if (!layer) return false;
 
   layer._dbId = id;
-  layer.bindTooltip(nombre, { sticky: true });
+  const tooltip = preserveCatalogGeometry ? document.createElement("span") : nombre;
+  if (preserveCatalogGeometry) tooltip.textContent = nombre;
+  layer.bindTooltip(tooltip, { sticky: true });
 
   if (!canEdit && layer.pm) layer.pm.disable();
   layer.addTo(fg);
@@ -212,6 +217,7 @@ function cleanupLegacyGeocercaCache() {
 
 export default function GeoMap({
   canEdit = false,
+  preserveCatalogGeometry = false,
   orgId: orgIdProp,
   geocercas = [],
   getNewFeatureMeta,
@@ -224,6 +230,11 @@ export default function GeoMap({
   const orgId = orgIdProp ?? currentOrg?.id ?? null;
 
   const mapRef = useRef(null);
+  const [catalogMap, setCatalogMap] = useState(null);
+  const captureCatalogMap = useCallback(map => {
+    mapRef.current = map;
+    setCatalogMap(map);
+  }, []);
   const groupRef = useRef(null);
   const controlsAddedRef = useRef(false);
 
@@ -288,8 +299,13 @@ export default function GeoMap({
     let anyLayer = false;
 
     safeRows.forEach((row) => {
-      const ok = drawGeocercaOnGroup(fg, row, canEdit);
-      if (ok) anyLayer = true;
+      try {
+        const ok = drawGeocercaOnGroup(fg, row, canEdit, preserveCatalogGeometry);
+        if (ok) anyLayer = true;
+      } catch (error) {
+        if (!preserveCatalogGeometry) throw error;
+        console.warn("[GeoMap] catalog geometry unavailable", row.id);
+      }
     });
 
     if (anyLayer) {
@@ -300,7 +316,7 @@ export default function GeoMap({
         console.warn("[GeoMap] error en fitBounds:", e);
       }
     }
-  }, [geocercas, canEdit, orgId]);
+  }, [geocercas, canEdit, orgId, preserveCatalogGeometry, catalogMap]);
 
   // Eventos Geoman: SOLO emiten callbacks
   useEffect(() => {
@@ -499,11 +515,12 @@ export default function GeoMap({
       map.off("pm:edit", onEdit);
       map.off("pm:remove", onRemove);
     };
-  }, [canEdit, orgId, getNewFeatureMeta, onCreateFeature, onEditFeature, onDeleteFeature]);
+  }, [canEdit, orgId, getNewFeatureMeta, onCreateFeature, onEditFeature, onDeleteFeature, catalogMap]);
 
   return (
     <div className="w-full">
       <MapContainer
+        ref={preserveCatalogGeometry ? captureCatalogMap : undefined}
         center={center}
         zoom={zoom}
         style={{ height: "70vh", width: "100%" }}
