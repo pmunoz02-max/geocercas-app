@@ -1,5 +1,9 @@
 ROADMAP_ARCHITECTURE_EVOLUTION.md
 
+## Evolution 2C.2 - Cierre Geocercas Preview web, GO para 2D (2026-12-28)
+
+2C.1 publicado2d64f327 Ready/SHA exacto; piloto administrativo real correcto:5canonicas/3legacy vinculadas sin duplicados, inactivas visibles y mapa por identidad. Correccion material de circulos historicos3dd2e04c Ready/SHA exacto,224/224 pruebas y build exit0; circulos existentes verificados sin cambiar filas. Legacy sin vinculo verificada con fixture temporal de transporte retirado, no fila Supabase. Edicion del piloto200/recibo/UUID/geometria/inactividad conservados. Tracker real: ambos GET200 devuelven solo QuitoA/default y su fuente; /geocercas administrativa rechazada por guard previo, sin ampliar permisos. Seguridad2B reutilizada. Sin SQL remoto, reparaciones, Produccion/main/DEMO ni promocion. [Cierre](changes/2026-12-28-evolution-2c2-preview-pilot.md) y [diagnostico2D](changes/2026-12-28-evolution-2d-initial-diagnosis.md). Cierra esta pantalla, no toda la Fase2.
+
 ## Evolution 2C.1 - Geocercas lee catalogo canonico, GO local (2026-12-28)
 
 /geocercas prioriza geofences y mantiene legacy autorizadas sin correspondencia unica, sin enlaces por nombre o UUID coincidente entre modelos. Estados/UUID/geometrias conservados; mapa completo con circulos/huecos/multipoligonos mediante opcion exclusiva de esta pantalla. Lectura GET autenticada, org/actor y cancelacion; escrituras, otros consumidores y SQL intactos. 219/219 pruebas afectadas (7archivos), build exit0 y diff correcto. Sin SQL remoto, reparacion, commit/push/deploy ni Produccion. [Informe y limites](changes/2026-12-28-evolution-2c1-geocercas-canonical-read.md).

@@ -1,6 +1,6 @@
 # Evolution 2D - Diagnostico inicial propuesto
 
-Sin implementacion ni SQL. Continuacion acotada de consolidacion canonica; el GO depende del cierre funcional2C, no de este documento.
+Sin implementacion ni SQL. Continuacion acotada de consolidacion canonica; GO para iniciar2D tras el cierre funcional2C.2 en Preview web. Ver [cierre y limites](2026-12-28-evolution-2c2-preview-pilot.md).
 
 ## Siguiente consumidor: detalle y navegacion por identidad
 
@@ -15,4 +15,4 @@ El detalle dibuja GeoJSON directamente y no interpreta el circulo historico con 
 3. Reutilizar geometria completa y circulos, preservar UUID/estados/metadatos. Una geometria incompleta debe advertirse sin ocultar el registro autorizado.
 4. Pruebas focalizadas de identidad canonica/legacy, vinculadas/huerfanas, cambio de scope y circulos. Publicacion/piloto solo tras autorizacion de esa fase.
 
-Planificacion/Asignaciones/reportes y otras pantallas quedan para entregas posteriores. Producion/main/DEMO, permisos y datos historicos intocables.
+Planificacion/Asignaciones/reportes y otras pantallas quedan para entregas posteriores. Produccion/main/DEMO, permisos y datos historicos intocables.
