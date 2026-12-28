@@ -1,5 +1,9 @@
 # Registro de avances de GeoField Operations
 
+## Evolution 2B.5B con FIX01 - SQL instalado, piloto detenido (2026-12-28)
+
+NO-GO de cierre: cuatro migraciones instaladas y verificadas; FIX01 elimina el 403 administrativo (GET200), aislamiento 401/403 y gate OFF503 acreditados. b3221520 publicado solo preview, Vercel Ready/SHA verificado antes y despues de activacion. Unico POST sintetico rechazo cuota next=2>limit=1 como HTTP500/unknown. Parada auditada revoca writer/readiness, gate false; 0 filas/historial del piloto, huellas identicas. Sin reparaciones, cambios de plan ni Produccion. [Ejecucion y recuperacion](changes/2026-12-28-evolution-2b5b-fix01-rollout.md).
+
 ## Evolution 2B.5B-FIX01 - Consulta self-only local (2026-12-28)
 
 GO local: API reutiliza el predicado de organizacion/rol de 2B.4 mediante RPC SECURITY INVOKER con JWT del usuario, sin SELECT adicional a organizations, sin fallback privilegiado ni cambios RLS. 183/183 pruebas afectadas, 141/141 PostgreSQL y 20/20 HTTP sintetico local; build exit 0. Cuarta migracion, verificacion y rollback logico preparados; runbook ajustado por dependencia de 2B.4. Sin instalacion remota, commit/push/deploy ni activacion; rollout/piloto siguen pendientes. [Informe](changes/2026-12-28-evolution-2b5b-fix01.md).
