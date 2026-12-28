@@ -1,5 +1,7 @@
 # Evolution 2B.5B - Secuencia preparada, NO ejecutada
 
+> Estado real: ejecutado hasta deployment Preview OFF; NO-GO antes de SQL por 403 en lectura de organizations con RLS sin politicas. Autorizacion adicional 2B.5A ya concedida. [Ejecucion y parada](changes/2026-12-28-evolution-2b5b-execution.md). No continuar este procedimiento sin corregir y verificar esa lectura.
+
 Exclusivamente Supabase Preview `mujwsfhkocsuuahlrssn` y Vercel Preview de la rama `preview`. Esta preparacion NO autoriza SQL remoto, commit/push/deploy ni cambios de datos. Produccion y main intocables. Obtener autorizacion para ejecutar los archivos concretos y el piloto antes de esa fase.
 
 ## 0. Identidad y parada previa

@@ -1,5 +1,9 @@
 # Registro de avances de GeoField Operations
 
+## Evolution 2B.5B - Despliegue OFF, NO-GO por lectura de organizacion (2026-12-28)
+
+Autorizacion de las tres migraciones y verificacion Vercel completadas. Commit funcional b6b1e23b publicado solo en preview y Vercel Ready con SHA acreditado; gate false exclusivo Preview/preview. Fallo material: ambas API devuelven 403 a owner vigente porque organizations tiene RLS activa sin politicas SELECT (membresias visibles 1/1, org visible 0). **Se detiene antes de SQL y piloto**: ninguna de las tres migraciones instalada, sin activacion, reparaciones ni datos de prueba. Contadores/huellas de Test Limite Org identicos. [Informe real y causa](changes/2026-12-28-evolution-2b5b-execution.md). Siguiente paso: corregir lectura autorizada de organizacion con la RLS real antes de reintentar; no es un fallo de roles que deba repararse ni un GO de rollout.
+
 ## Evolution 2B.5B - Preflight real, detenido (2026-12-28)
 
 **NO-GO para activacion/piloto**. Rama preview y proyecto mujwsfhkocsuuahlrssn verificados; READ ONLY en Test Limite Org: 2 canonicas, 1 activa, 2 versiones geometricas y 2 de referencias; cero discrepancias detectadas. No hubo commit, push, deploy, DDL, reparacion ni piloto. Bloqueos: autorizacion limitada a 2B.3/2B.4 omite la disponibilidad obligatoria 2B.5A, y Vercel requiere verificacion de identidad para completar el preflight de entorno. [Resultados reales y huellas](changes/2026-12-28-evolution-2b5b-preflight.md). Las pruebas locales GO de 2B.5A no acreditan un rollout remoto.
