@@ -4,7 +4,7 @@ Objetivo del plan maestro: consolidar geofences como modelo canonico y migrar co
 
 ## Punto de partida
 
-La certificacion2B.5C reutiliza seguridad/cuotas2B.5B y acredita tracker real y consumidores mapa/asignaciones. Su cierre depende del despliegue y comprobacion de la correccion de baja de asignacion. Este diagnostico no autoriza implementacion ni migraciones.
+La certificacion2B.5C reutiliza seguridad/cuotas2B.5B y acredita tracker real y consumidores mapa/asignaciones. 2B quedo cerrado tras desplegar y verificar la correccion de baja de asignacion (e7bd55e6, Ready/SHA exacto, active=false). Este diagnostico no autoriza implementacion ni migraciones.
 
 ## Consumidores identificados localmente
 

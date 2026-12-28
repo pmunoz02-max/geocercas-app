@@ -1,6 +1,6 @@
-# Evolution 2B.5C - Certificacion funcional en curso
+# Evolution 2B.5C - GO, cierre funcional 2B Preview web
 
-Estado vigente: tracker certificado; desactivacion de geocerca persistida. NO-GO de cierre hasta verificar en Preview la correccion material de sincronizacion de la asignacion descrita al final. Rama preview, base d714d9d94782a7a7344a335361a49c2c74db2b45. Solo mujwsfhkocsuuahlrssn / preview.tugeocercas.com.
+Estado vigente: GO para cerrar 2B y avanzar al diseno/implementacion por etapas de 2C en Preview. El fallo material de sincronizacion se corrigio y verifico remotamente. Los estados pendientes/NO-GO del cuerpo describen pasos intermedios, sustituidos por el cierre final al pie. Rama preview, base d714d9d94782a7a7344a335361a49c2c74db2b45. Solo mujwsfhkocsuuahlrssn / preview.tugeocercas.com.
 
 ## Evidencia reutilizada
 
@@ -46,3 +46,19 @@ La geocerca sintetica se desactivo una sola vez desde UI: seleccion exclusiva ->
 Correccion acotada api/asignaciones.js: status explicito prevalece sobre alias legacy para sincronizacion; si no hay status se respeta estado legacy. Una escritura explicita de estado alinea ambos alias; una solicitud sin estado no los reescribe. No migracion ni reparacion masiva. Los datos/roles/contratos de geocercas no cambian. Casos nuevos de regresion y PATCH completo con cliente Supabase simulado: 222/222 pruebas afectadas, exit0 (220 en4archivos mas2integrales). npm run build exit0 (2824modulos). Avisos existentes de tamanos de chunks y Browserslist no bloquean la compilacion.
 
 Huellas READ ONLY finales parciales: canonicas previas23b9f1316915f801a9b7b8176d3cf740; geometria previa2427b7a6fbbfb5410965cfc9ff6e5dc8; referencias previas3f52af418d98023b028dd6bbb5295133; legacy0ef56f8f00f5e40c79f22f7b013e5ec6; mapa0filas. Test Limite Org conserva canonica14ea1893a6fe80821469fa128c939f9c, geometria2c1858f5148cb42da4ef0dab4999b32d, referencias7b7762d183ff38ea6c92b45aa06fa6d8. Las modificaciones permitidas son solo piloto y su nueva asignacion.
+
+## Cierre final - GO 2B Preview web
+
+Correccion publicada exclusivamente origin/preview: e7bd55e6c1bbb0f629be73a2b8e1d5e98431d33b. Vercel inspeccionado por CLI de solo lectura tras bloqueo de su historial UI: dpl_M7W1hD4mfrQNz1vQz4STdERwU7rj, readyState=READY, inspect target=preview, meta.githubCommitRef=preview y meta.githubCommitSha/gitSource.sha exactamente e7bd55e6c1bbb0f629be73a2b8e1d5e98431d33b. Alias preview.tugeocercas.com y URL inmutable geocercas-app-v3-7xh22baa4-pietros-projects-338208c7.vercel.app.
+
+Tras verificar deployment se envio una unica nueva solicitud explicita de cierre del mismo registro sintetico: PATCH /api/asignaciones?v=asig-patch-02, id=bcd1baf9-ce80-4504-8b6b-6b11efc91fe5, org explicita, status=inactive, identidad owner real comprobada. HTTP200, status=inactive, estado=inactiva, tracker_sync_ok=true, tracker_sync_error=null, nueva proyeccion d5278b86-d6a4-4a7a-b366-74866a247a60. No se reenviaron solicitudes unknown ni se reactivaron geocercas para probar.
+
+READ ONLY final confirma proyeccion active=false, mismo org/geofence, asignacion original is_deleted=false y referencias conservadas. La proyeccion anterior se sustituye por el mecanismo delete_insert existente; no se presenta como UUID historico permanente. La geocerca queda active=false, UUID intacto, descripcion/geometria intactas, versiones1activa/2inactiva enlazadas. Quedan5filas canonicas,4activas de250; sin borrado de geocerca, aumento de cuota ni cambio de plan.
+
+Las tres huellas previas canonica/geometria/referencias siguen exactamente iguales a2B.5B; tambien legacy y Test Limite Org acreditados mas arriba. No se afirma una huella previa de asignaciones que no existia: los unicos PATCH se dirigieron al UUID sintetico autorizado. Sin modificaciones de asignaciones reales.
+
+Matriz de cierre: crear(2B.5B)/editar/desactivar GO; lectura owner y tracker asignado GO; no asignada404/org ajena403/POST tracker403 en ambas API GO; mapa editor/dashboard y catalogo/asignacion GO; cuota/historial e integridad previa GO. Consumidores no recorridos exhaustivamente se trasladan al inventario2C, no se atribuye certificacion universal de toda pantalla ni cierre de toda la Fase2.
+
+Limites residuales: respuesta cruda de desactivacion de geocerca no capturada por bloqueo del dialogo, suplida por persistencia/GET200/UI/cuota/encadenamiento de historial; no se inventa recibo. Selector org Inicio tracker y precision temporal por fechas de la proyeccion quedan identificados en2C, sin cruce de datos demostrado. Evidencia web, no Android ni Produccion. Sin migraciones, reparacion masiva, cambios de cuotas/planes, main, DEMO, promocion ni activacion de automatizacion permanente. Pruebas afectadas222/222 y build exit0; suites completas anteriores reutilizadas, no presentadas como reejecutadas.
+
+Diagnostico siguiente: [Evolution2C](2026-12-28-evolution-2c-initial-diagnosis.md). Cierre documentado y publicacion exclusivamente preview.

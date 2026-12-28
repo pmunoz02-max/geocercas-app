@@ -1,5 +1,9 @@
 # Registro de avances de GeoField Operations
 
+## Evolution 2B.5C - Cierre 2B Preview web, GO para 2C (2026-12-28)
+
+Evidencias2B.5B reutilizadas. Chrome real: edicion administrativa200/recibo, mapa/catalogos y nueva asignacion201; tracker asignado200, no asignada404, otra org403 y escrituras403 en ambas API. Geocerca sintetica desactivada con historial1->2 y uso5->4/250. Detectado y corregido fallo material status/estado que mantenia activa la proyeccion tracker: e7bd55e6 publicado solo preview, Vercel Ready/SHA exacto, PATCH200 y proyeccion final active=false. Huellas canonicas/historiales/legacy anteriores intactas. 222/222 pruebas afectadas y build exit0. Sin nuevas migraciones, reparaciones, planes/cuotas, Produccion/main/DEMO ni automatizacion permanente. [Cierre y limites](changes/2026-12-28-evolution-2b5c-functional-certification.md). [Diagnostico inicial2C](changes/2026-12-28-evolution-2c-initial-diagnosis.md): migrar consumidores activos por etapas, sin retirar legacy ni reparar correspondencias implicitamente.
+
 ## Evolution 2B.5B con FIX02 - GO Preview web (2026-12-28)
 
 24304eea publicado solo preview, Vercel Ready/SHA verificado OFF y activo. Sin reinstalar migraciones; recuperacion auditada y cuatro verificadores correctos. Rechazo real409 de cuota en Test Limite Org y unica creacion200 con recibo valido en pruebatugeo (4/250 ->5/250). Una version geometrica y una de referencias nuevas; todas las huellas previas intactas, cuota org sin cambios. Permisos/aislamiento correctos; Preview habilitado, automatizacion permanente/Produccion intactas. [Cierre funcional](changes/2026-12-28-evolution-2b5b-fix02-rollout.md).
