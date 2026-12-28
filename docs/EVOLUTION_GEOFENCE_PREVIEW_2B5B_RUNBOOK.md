@@ -1,5 +1,13 @@
 # Evolution 2B.5B - Secuencia preparada, NO ejecutada
 
+## FIX02 preparado localmente - No ejecutar aun
+
+[Informe de errores y resultados](changes/2026-12-28-evolution-2b5b-fix02.md). No hay migracion adicional. Las cuatro migraciones anteriores ya estan instaladas; writer/readiness siguen revocados y gate false. No SQL remoto ni publicacion en esta entrega.
+
+Para una fase posterior expresamente autorizada: publicar FIX02 con gate OFF; verificar Preview Ready/SHA y lecturas. Si se recupera el contrato, usar el procedimiento auditado 2B.5A y sus verificadores, antes de activar. Distinguir rechazo confirmado 409 plan_limit_exceeded/outcome=rejected/automatic_retry=false de unknown por transporte/recibo perdido. No reenviar ninguno automaticamente. Ante unknown investigar UUID/recibo/persistencia; ante cuota revisar capacidad, sin cambiar planes ni historicos implicitamente.
+
+El piloto anterior NO persistio; conservar su evidencia. Comprobar capacidad antes de otra creacion; si next supera el limite real, la comprobacion correcta es un rechazo 409 sin escritura, no un falso exito. Un piloto positivo requiere capacidad autorizada; no desactivar una geocerca real, elevar limites ni eludir cuotas para obtenerlo. Todo fallo material vuelve a parada SQL auditada + gate OFF. El rollback de FIX02 es de codigo local/publicacion, no necesita reparar ni revertir datos o SQL; no desplegar codigo viejo inseguro.
+
 > Estado actualizado: las cuatro migraciones YA estan instaladas. Piloto unico detenido por cuota con HTTP500; writer/readiness revocados y gate false. No reejecutar migraciones ni activar. [Ejecucion con FIX01 y parada](changes/2026-12-28-evolution-2b5b-fix01-rollout.md). Las secciones siguientes se conservan como procedimiento historico; la recuperacion requiere resolver el fallo y nueva fase autorizada.
 
 > Estado real: ejecutado hasta deployment Preview OFF; NO-GO antes de SQL por 403 en lectura de organizations con RLS sin politicas. Autorizacion adicional 2B.5A ya concedida. [Ejecucion y parada](changes/2026-12-28-evolution-2b5b-execution.md). No continuar este procedimiento sin corregir y verificar esa lectura.

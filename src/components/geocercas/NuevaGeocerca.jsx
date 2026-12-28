@@ -1,3 +1,4 @@
+import { isGeofenceQuotaError, geofenceQuotaMessage } from '../../lib/geofenceErrors.js';
 import {
   AREA_UNIT_OPTIONS,
   getStoredAreaUnit,
@@ -326,18 +327,6 @@ function extractErrorText(err) {
   return parts.join(" | ");
 }
 
-function isPlanLimitError(err) {
-  const text = extractErrorText(err).toLowerCase();
-  return (
-    text.includes("limit_exceeded") ||
-    text.includes("plan limit") ||
-    text.includes("límite") ||
-    text.includes("max_geocercas") ||
-    text.includes("geofence limit") ||
-    text.includes("excede") ||
-    text.includes("p0001")
-  );
-}
 
 export default function NuevaGeocerca() {
   const { t, i18n } = useTranslation();
@@ -663,9 +652,7 @@ export default function NuevaGeocerca() {
 
     if (hasFiniteGeofenceLimit && !canCreateGeofence) {
       showWarn(
-        t("geocercas.plan.limitReached", {
-          defaultValue: "You have reached the geofence limit of your current plan. Upgrade to PRO to continue.",
-        })
+        geofenceQuotaMessage(i18n.language)
       );
       return;
     }
@@ -752,9 +739,7 @@ export default function NuevaGeocerca() {
 
       if (hasFiniteGeofenceLimit && !canCreateGeofence && !editingGeofence) {
         showWarn(
-          t("geocercas.plan.limitReached", {
-            defaultValue: "You have reached the geofence limit of your current plan. Upgrade to PRO to continue.",
-          })
+          geofenceQuotaMessage(i18n.language)
         );
         return;
       }
@@ -828,13 +813,11 @@ export default function NuevaGeocerca() {
 
       scheduleFitToGeo(fc);
     } catch (e) {
-      const isLimit = isPlanLimitError(e);
+      const isLimit = isGeofenceQuotaError(e);
 
       if (isLimit) {
         showWarn(
-          t("geocercas.plan.limitReached", {
-            defaultValue: "You have reached the geofence limit of your current plan. Upgrade to PRO to continue.",
-          })
+          geofenceQuotaMessage(i18n.language)
         );
       } else {
         showErr(

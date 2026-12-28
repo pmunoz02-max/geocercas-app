@@ -5,7 +5,7 @@ const isUuid = x => typeof x === 'string' && UUID.test(x);
 const same = (a,b) => isUuid(a) && isUuid(b) && a.toLowerCase() === b.toLowerCase();
 const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const fail = (status,error,extra={}) => ({status,body:{ok:false,error,...extra}});
-const unavailable = () => fail(503,'geofence_write_contract_unavailable');
+const unavailable = () => fail(503,'geofence_write_contract_unavailable',{outcome:'not_attempted',automatic_retry:false});
 const canonical = new Set(['name','description','geojson','polygon_geojson','lat','lng','radius_m','active','is_default','source_geocerca_id']);
 const legacy = new Set(['name','nombre','descripcion','geojson','polygon','geom','geometry','lat','lng','radius_m','active','activa','activo','visible','is_deleted','personal_ids','asignacion_ids']);
 // Compatibility fields are never forwarded as authority/audit. Org selectors were already checked.
@@ -62,22 +62,29 @@ function prepare(raw,model){
  if(Buffer.byteLength(JSON.stringify(data))>1048576)throw issue(413,'payload_too_large');
  return {id,action,data};
 }
+// Only errors returned by the RPC response enter here; thrown/transport failures stay unknown.
 function sqlError(e,writing){
- const code=String(e?.code || '');
- if(['PGRST202','PGRST205','42883','42P01'].includes(code))return unavailable();
- if(code==='42501')return writing&&e?.message==='forbidden'?fail(403,'forbidden'):unavailable();
- if(['22023','22P02','22003','23502','23514'].includes(code))return fail(400,'invalid_request');
+ const code=typeof e?.code==='string'?e.code:'';
+ const message=typeof e?.message==='string'&&e.message.length<=512?e.message:'';
+ if(!writing || ['PGRST202','PGRST205'].includes(code))return unavailable();
+ const rejected=(status,error,category='business')=>fail(status,error,{code,outcome:'rejected',error_category:category,automatic_retry:false});
+ if(['42883','42P01'].includes(code) || code==='42501'&&message!=='forbidden')return rejected(503,'geofence_write_contract_unavailable','technical');
+ if(code==='42501')return rejected(403,'forbidden');
+ if(['22023','22P02','22003','23502','23514'].includes(code))return rejected(400,'invalid_request');
  if(['PT409','23505','23503'].includes(code)){
-  const message=['geofence_reference_review_required','geofence_reference_immutable','geofence_conflict','geofence_requires_read_committed'].includes(e?.message)?e.message:'geofence_conflict';
-  return fail(409,message);
+  const safe=['geofence_reference_review_required','geofence_reference_immutable','geofence_conflict','geofence_requires_read_committed'].includes(message)?message:'geofence_conflict';
+  return rejected(409,safe);
  }
- // Only allowlisted exception messages receive a business classification.
+ // Anchored, bounded allowlist. Never use details/hint or a bare P0001 as quota proof.
  if(code==='P0001'){
-  if(e?.message==='quota_exceeded' || /^plan_limit_exceeded(?:$|[: ])/.test(e?.message || ''))return fail(409,'plan_limit_exceeded',{code:'P0001'});
-  if(e?.message==='Rate limit geocercas: demasiadas creaciones en 1 hora para esta organización' || e?.message==='Abuse guard geocercas: demasiada rotación create/delete en 24 horas')return fail(429,'geofence_rate_limit');
+  if(message.trim()===message && (message==='quota_exceeded' || /^plan_limit_exceeded(?:$|[: ])/.test(message) || /^Plan limit exceeded for geofences \(next=[0-9]{1,20} > limit=[0-9]{1,20}\)$/.test(message)))return rejected(409,'plan_limit_exceeded');
+  if(message==='Rate limit geocercas: demasiadas creaciones en 1 hora para esta organización' || message==='Abuse guard geocercas: demasiada rotación create/delete en 24 horas')return rejected(429,'geofence_rate_limit');
  }
  const transient=code.startsWith('08') || ['55P03','57014','40P01','40001','53300','57P01','PGRST000','PGRST001','PGRST002','PGRST003'].includes(code) || e?.status===429 || e?.status>=500;
- return fail(transient?503:500,writing?'geofence_write_failed':'geofence_write_contract_unavailable',writing?{outcome:'unknown',automatic_retry:false}:{});
+ // An explicit SQL statement abort in this atomic writer is not a lost acknowledgement.
+ // Connection loss, unrecognized protocol responses and shutdown remain conservative.
+ if(['P0001','XX000','55P03','57014','40P01','40001','53300'].includes(code))return rejected(transient?503:500,'geofence_write_failed','technical');
+ return fail(transient?503:500,'geofence_write_failed',{outcome:'unknown',automatic_retry:false});
 }
 function validReceipt(v,ctx,model,op){
  if(!object(v) || v.contract_version!==1 || v.kind!=='geofence_write_result' || !same(v.org_id,ctx.org_id) || !same(v.actor_id,ctx.user_id) || v.model!==model || v.action!==op.action || !isUuid(v.id) || op.id&&!same(v.id,op.id))return false;

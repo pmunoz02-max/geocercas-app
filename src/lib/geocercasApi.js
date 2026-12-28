@@ -32,6 +32,9 @@ async function requestJson(url, { method = "GET", body = null, headers = {} } = 
   if (!res.ok || (data && data.ok === false)) {
     const err = new Error(data?.error || `HTTP ${res.status}`);
     err.status = res.status;
+    err.code = data?.code ?? data?.error;
+    err.outcome = data?.outcome;
+    err.automatic_retry = false;
     err.payload = data || { ok: false, error: `HTTP ${res.status}`, details: txt };
     throw err;
   }

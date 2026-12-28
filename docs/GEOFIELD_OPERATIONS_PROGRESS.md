@@ -1,5 +1,9 @@
 # Registro de avances de GeoField Operations
 
+## Evolution 2B.5B-FIX02 - Errores de cuota corregidos localmente (2026-12-28)
+
+GO local: ambas API comparten reconocimiento del P0001 real de cuota ->409 plan_limit_exceeded/rejected sin reintento; errores SQL definitivos se separan de transporte/recibos inciertos. Avisos ES/EN/FR y propagacion de metadata en clientes. 307/307 pruebas afectadas y build exit0; limites de los cuatro planes intactos. Sin SQL remoto, commit/push/deploy ni activacion; parada anterior conservada. [Informe FIX02](changes/2026-12-28-evolution-2b5b-fix02.md).
+
 ## Evolution 2B.5B con FIX01 - SQL instalado, piloto detenido (2026-12-28)
 
 NO-GO de cierre: cuatro migraciones instaladas y verificadas; FIX01 elimina el 403 administrativo (GET200), aislamiento 401/403 y gate OFF503 acreditados. b3221520 publicado solo preview, Vercel Ready/SHA verificado antes y despues de activacion. Unico POST sintetico rechazo cuota next=2>limit=1 como HTTP500/unknown. Parada auditada revoca writer/readiness, gate false; 0 filas/historial del piloto, huellas identicas. Sin reparaciones, cambios de plan ni Produccion. [Ejecucion y recuperacion](changes/2026-12-28-evolution-2b5b-fix01-rollout.md).
