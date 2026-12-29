@@ -1,8 +1,11 @@
 import React from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, useLocation, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { getGeofence } from "../lib/geofencesApi";
-import { MapContainer, TileLayer, GeoJSON, useMap } from "react-leaflet";
+import { useAuth } from "@/context/auth.js";
+import { readGeofenceDetail } from "../lib/geofenceDetail";
+import { catalogMapShape } from "../lib/geocercasScreenCatalog";
+import { geocercasCatalogWords } from "../lib/geocercasCatalogWords";
+import { MapContainer, TileLayer, GeoJSON, Circle, Polygon, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -13,25 +16,28 @@ import shadowUrl from "leaflet/dist/images/marker-shadow.png";
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({ iconUrl, iconRetinaUrl: icon2xUrl, shadowUrl });
 
-function FitBounds({ geojson }) {
+function FitBounds({ shape }) {
   const map = useMap();
-
   React.useEffect(() => {
     try {
-      const layer = L.geoJSON(geojson);
-      const bounds = layer.getBounds?.();
-      if (bounds?.isValid?.()) {
-        map.fitBounds(bounds.pad(0.2));
-      }
+      const layer = shape.type==='circle' ? L.circle(shape.center,{radius:shape.radius})
+        : shape.type==='polygon' ? L.polygon(shape.latlngs) : L.geoJSON(shape.geometry);
+      // Circle needs a map projection for bounds: use its geodesic radius around center.
+      const bounds = shape.type==='circle' ? L.latLng(shape.center).toBounds(shape.radius*2) : layer.getBounds();
+      if (bounds?.isValid?.()) map.fitBounds(bounds.pad(0.2));
     } catch {}
-  }, [geojson, map]);
-
+  }, [shape, map]);
   return null;
 }
 
 export default function VerGeocerca() {
   const { id } = useParams();
-  const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const { user, activeOrgId, role, loading:authLoading } = useAuth();
+  const { t, i18n } = useTranslation();
+  const model = pathname.startsWith('/geocercas/') ? 'geocercas' : 'geofences';
+  const scope = `${activeOrgId || ''}:${user?.id || ''}:${role || ''}:${model}:${id}`;
+  const words = geocercasCatalogWords(i18n.language);
 
   const tr = React.useCallback(
     (key, fallback, options = {}) => {
@@ -48,36 +54,27 @@ export default function VerGeocerca() {
     [t]
   );
 
-  const [item, setItem] = React.useState(null);
-  const [loading, setLoading] = React.useState(true);
-  const [errorMsg, setErrorMsg] = React.useState("");
+  const [result, setResult] = React.useState({scope:null,item:null,error:false});
+  const current = result.scope===scope && !authLoading;
+  const item = current ? result.item : null;
+  const loading = authLoading || !current;
+  const errorMsg = current && result.error;
+  const shape = React.useMemo(() => item ? catalogMapShape(item) : null, [item]);
 
   React.useEffect(() => {
+    const controller = new AbortController();
     let cancelled = false;
-
-    (async () => {
-      setLoading(true);
-      setErrorMsg("");
-      try {
-        const data = await getGeofence({ id });
-        if (cancelled) return;
-        setLoading(false);
-        setItem(data || null);
-        if (!data) {
-          setErrorMsg(tr("geocercas.errorLoad", "No se pudo cargar la geocerca."));
-        }
-      } catch {
-        if (cancelled) return;
-        setLoading(false);
-        setItem(null);
-        setErrorMsg(tr("geocercas.errorLoad", "No se pudo cargar la geocerca."));
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [id, tr]);
+    setResult({scope:null,item:null,error:false});
+    if (authLoading) return () => controller.abort();
+    if (!user?.id || !activeOrgId) {
+      setResult({scope,item:null,error:true});
+      return () => controller.abort();
+    }
+    readGeofenceDetail({id,model,orgId:activeOrgId,actorId:user.id,signal:controller.signal})
+      .then(item => { if (!cancelled) setResult({scope,item,error:false}); })
+      .catch(() => { if (!cancelled) setResult({scope,item:null,error:true}); });
+    return () => { cancelled=true;controller.abort(); };
+  }, [id,model,activeOrgId,user?.id,role,authLoading,scope]);
 
   if (loading) {
     return (
@@ -91,7 +88,7 @@ export default function VerGeocerca() {
     return (
       <div className="p-4 space-y-3">
         <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-          {errorMsg}
+          {tr("geocercas.errorLoad", "No se pudo cargar la geocerca.")}
         </div>
         <Link to="/geocercas" className="text-sm text-blue-700 underline">
           {tr("common.actions.back", "Volver")}
@@ -117,7 +114,8 @@ export default function VerGeocerca() {
       className="p-4"
     >
       <section>
-        <h3>{item.name}</h3>
+        <h3>{item.name || item.nombre}</h3>
+        <p>{item.catalog_model==='geofences' ? words.canonical : words.legacy}</p>
         <p>
           <Link to="/geocercas">
             ← {tr("common.actions.back", "Volver")}
@@ -135,11 +133,12 @@ export default function VerGeocerca() {
             overflow: "auto",
           }}
         >
-{JSON.stringify(item.geojson, null, 2)}
+{JSON.stringify(item.geojson || item.polygon_geojson || item.geometry || item.polygon, null, 2)}
         </pre>
       </section>
 
       <section>
+        {!shape && <p role="status">{words.geometry}</p>}
         <MapContainer
           center={[-0.18, -78.47]}
           zoom={14}
@@ -149,8 +148,10 @@ export default function VerGeocerca() {
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          <GeoJSON data={item.geojson} style={{ color: "#16a34a" }} />
-          <FitBounds geojson={item.geojson} />
+          {shape?.type==='geojson' && <GeoJSON key={scope} data={shape.geometry} style={{color:'#16a34a'}} />}
+          {shape?.type==='circle' && <Circle key={scope} center={shape.center} radius={shape.radius} pathOptions={{color:'#16a34a'}} />}
+          {shape?.type==='polygon' && <Polygon key={scope} positions={shape.latlngs} pathOptions={{color:'#16a34a'}} />}
+          {shape && <FitBounds shape={shape} />}
         </MapContainer>
       </section>
     </div>

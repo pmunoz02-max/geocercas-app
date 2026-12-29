@@ -1,0 +1,20 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+const catalog=vi.hoisted(()=>vi.fn());
+vi.mock('../lib/geocercasScreenCatalog',()=>({readGeocercasCatalog:catalog}));
+import { readGeofenceDetail } from '../lib/geofenceDetail';
+const c=(id,extra={})=>({id,org_id:'org-a',catalog_model:'geofences',name:'Same name',...extra});
+const l=(id,extra={})=>({id,org_id:'org-a',catalog_model:'geocercas',name:'Same name',...extra});
+const read=(model,id,extra={})=>readGeofenceDetail({model,id,orgId:'org-a',actorId:'actor-a',...extra});
+beforeEach(()=>{catalog.mockReset();});
+describe('2E model-specific read consumer',()=>{
+ it('canonical route never selects a legacy row with the same primary UUID',async()=>{const row=c('same',{active:false});catalog.mockResolvedValue([l('same'),row]);expect(await read('geofences','same')).toBe(row);});
+ it('legacy route follows only an explicit source and preserves the canonical UUID',async()=>{const row=c('canonical',{source_geocerca_id:'legacy',active:false});catalog.mockResolvedValue([c('other'),row]);expect(await read('geocercas','LEGACY')).toBe(row);});
+ it('keeps an authorized unmatched legacy entity visible',async()=>{const row=l('orphan',{activo:false,geometry:{type:'Polygon'}});catalog.mockResolvedValue([c('unrelated'),row]);expect(await read('geocercas','orphan')).toBe(row);});
+ it('does not use names as identity',async()=>{catalog.mockResolvedValue([c('canonical'),l('legacy')]);await expect(read('geofences','Same name')).rejects.toThrow('detail_identity_unavailable');});
+ it('coincident primary UUIDs across models are not a legacy link',async()=>{catalog.mockResolvedValue([c('legacy')]);await expect(read('geocercas','legacy')).rejects.toThrow('detail_identity_unavailable');});
+ it('rejects ambiguous sources without choosing the first result',async()=>{catalog.mockResolvedValue([c('one',{source_geocerca_id:'legacy'}),c('two',{source_geocerca_id:'legacy'}),l('legacy')]);await expect(read('geocercas','legacy')).rejects.toThrow('detail_identity_unavailable');});
+ it('passes exact authenticated scope and cancellation to certified catalog, without mutation',async()=>{const rows=[c('id',{geojson:{type:'FeatureCollection',features:[]}})];const before=structuredClone(rows);catalog.mockResolvedValue(rows);const controller=new AbortController();await read('geofences','id',{signal:controller.signal});expect(catalog).toHaveBeenCalledWith({orgId:'org-a',actorId:'actor-a',signal:controller.signal});expect(rows).toEqual(before);});
+ it('rejects an aborted result',async()=>{const controller=new AbortController();catalog.mockResolvedValue([c('id')]);controller.abort();await expect(read('geofences','id',{signal:controller.signal})).rejects.toThrow('detail_cancelled');});
+ it('does not read without scope or for unknown model',async()=>{await expect(read('unknown','id')).rejects.toThrow('detail_identity_required');await expect(read('geofences','id',{orgId:null})).rejects.toThrow('detail_identity_required');expect(catalog).not.toHaveBeenCalled();});
+ it('propagates catalog auth and incomplete-response errors without fallback',async()=>{catalog.mockRejectedValue(Error('catalog_identity_required'));await expect(read('geocercas','id')).rejects.toThrow('catalog_identity_required');expect(catalog).toHaveBeenCalledTimes(1);});
+});

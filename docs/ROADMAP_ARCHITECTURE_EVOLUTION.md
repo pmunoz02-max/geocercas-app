@@ -1,5 +1,9 @@
 ROADMAP_ARCHITECTURE_EVOLUTION.md
 
+## Evolution 2E — Consumidores: corrección acotada de detalle, GO local (2026-12-29 UTC)
+
+Revisión integrada con certificaciones2B/2C/2D reutilizadas. Lectores canónicos de planificación/tracker/reportes/costos y referencias explícitas de asignaciones/GPS conservados. Corregido solo detalle: modelo/UUID/org/actor explícitos, descarte de respuestas tardías y círculos2C; legacy sin vínculo no se adopta por nombre.228/228 pruebas y build exit0. Sin SQL, GPS/offline/historia, Producción/main/DEMO ni operación permanente. Ready/SHA y prueba breve pendientes para GO2F. [Informe](changes/2026-12-29-evolution-2e-consumers.md).
+
 ## Evolution 2D.2 — GO Preview web: autoridad SQL canónica publicada y piloto cerrado (2026-12-29 UTC)
 
 Instalada únicamente la nueva migración2D en mujwsfhkocsuuahlrssn (historial20261229020111), sin reinstalar2B. Ready/ACL verificados y siete huellas SHA-256 intactas tras instalar. Commit bcfb8daa607d0e0e9deca4edf0eaa606f742a276 publicado solo preview, Vercel READY/SHA exacto, piloto con gate habilitado solo después de verificarlo. Ocho POST200 con recibos válidos y un rechazo de cuota409. Altas canónica/legacy, proyección y geometría, sin sobrescritura; ambas nuevas geocercas inactivas al terminar, historial1→2→3. Filas originales de siete tablas con hashes idénticos;4/250 activas y seis discrepancias legacy anteriores conservadas. Sin rollback material, reparaciones, Producción/main/DEMO, promoción ni operación permanente. [Evidencias y límites](changes/2026-12-29-evolution-2d2-preview-rollout.md). Detalle/navegación2D sigue pendiente.
