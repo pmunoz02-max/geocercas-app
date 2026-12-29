@@ -1,8 +1,8 @@
 # Registro de avances de GeoField Operations
 
-## Evolution 2E — Consumidores: corrección acotada de detalle, GO local (2026-12-29 UTC)
+## Evolution 2E — Consumidores: corrección acotada de detalle, GO para 2F (2026-12-29 UTC)
 
-Revisión integrada con certificaciones2B/2C/2D reutilizadas. Lectores canónicos de planificación/tracker/reportes/costos y referencias explícitas de asignaciones/GPS conservados. Corregido solo detalle: modelo/UUID/org/actor explícitos, descarte de respuestas tardías y círculos2C; legacy sin vínculo no se adopta por nombre.228/228 pruebas y build exit0. Sin SQL, GPS/offline/historia, Producción/main/DEMO ni operación permanente. Ready/SHA y prueba breve pendientes para GO2F. [Informe](changes/2026-12-29-evolution-2e-consumers.md).
+Revisión integrada con certificaciones2B/2C/2D reutilizadas. Lectores canónicos de planificación/tracker/reportes/costos y referencias explícitas de asignaciones/GPS conservados. Corregido solo detalle: modelo/UUID/org/actor explícitos, descarte de respuestas tardías y círculos2C; legacy sin vínculo no se adopta por nombre.228/228 pruebas y build exit0. Sin SQL, GPS/offline/historia, Producción/main/DEMO ni operación permanente. Commit06b770b3 publicado solo preview, Vercel READY/SHA exacto. Chrome: ruta legacy enlazada, retiro de detalle al cambiar org, círculo histórico real y ruta canónica correctos; sin nuevas filas. GO para2F. [Informe](changes/2026-12-29-evolution-2e-consumers.md).
 
 ## Evolution 2D.2 — GO Preview web: autoridad SQL canónica publicada y piloto cerrado (2026-12-29 UTC)
 
