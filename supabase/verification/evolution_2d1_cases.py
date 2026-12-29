@@ -1,0 +1,126 @@
+# Executed in the certified synthetic harness context. Never target another DB.
+assert CONTAINER.startswith('geofield-evo2b5a-test-') and DB.startswith('evolution_')
+base_count=len(checks)
+sql((BASE/'evolution_2b5a_recover.sql').read_text())
+sql(f"UPDATE local_quota SET capacity=1000 WHERE org_id IN ('{ORG}','{OTHER}');")
+migration=ROOT/'supabase/migrations/20261228220000_evolution_2d1_canonical_authority_preview.sql'
+before_install=snapshot()
+sql(migration.read_text(encoding='utf-8'))
+ok('2D install preserves all historical sources/references/maps',snapshot()==before_install)
+sql((BASE/'evolution_2d1_verify.sql').read_text());ok('2D readiness and private capability ACLs verified',True)
+bad('2D repeated installation fails atomically',migration.read_text(encoding='utf-8'),'55000')
+ok('2D failed reinstall preserves historical snapshot',snapshot()==before_install)
+# The previously reproduced loss must now be impossible.
+write(id=mirror,data={'description':'Canonical authority retained'})
+ok('canonical description projects to linked legacy',sql(f"SELECT descripcion FROM geocercas WHERE id='{LEGACY}';")=='Canonical authority retained')
+history_before=int(sql(f"SELECT count(*) FROM operation_geofence_versions WHERE geofence_id='{mirror}';"))
+write(model='geocercas',id=LEGACY,data={'visible':False})
+ok('legacy visibility cannot overwrite newer canonical description',sql(f"SELECT description FROM geofences WHERE id='{mirror}';")=='Canonical authority retained')
+ok('legacy-only field causes no additional canonical history',int(sql(f"SELECT count(*) FROM operation_geofence_versions WHERE geofence_id='{mirror}';"))==history_before)
+write(model='geocercas',id=LEGACY,data={'descripcion':'Legacy delta'})
+ok('legacy description uses canonical authority',sql(f"SELECT description FROM geofences WHERE id='{mirror}';")=='Legacy delta')
+ok('existing UUIDs tenant references and mapping preserved',sql(f"SELECT g.id='{mirror}' AND z.id='{LEGACY}' AND g.id<>z.id AND z.tenant_id='{tenant}' AND z.personal_ids=ARRAY['{PERSON}']::uuid[] AND EXISTS(SELECT 1 FROM geocerca_geofence_map WHERE geofence_id=g.id AND geocerca_id=z.id AND org_id=g.org_id) FROM geofences g JOIN geocercas z ON z.id=g.source_geocerca_id WHERE g.id='{mirror}';")=='t')
+# Newly created compatibility records obtain separate explicit identities once.
+lid=str(uuid.uuid4());receipt=write(model='geocercas',action='create',id=lid,data={'nombre':'2D legacy create','geojson':POLY,'personal_ids':[PERSON]})
+cid=sql(f"SELECT id FROM geofences WHERE source_geocerca_id='{lid}';")
+ok('legacy receipt keeps legacy UUID model and tenant',receipt['id']==lid and receipt['model']=='geocercas' and receipt['item']['tenant_id']==tenant)
+ok('new canonical UUID differs from legacy',cid!=lid and bool(cid))
+ok('new explicit map inserted exactly once',sql(f"SELECT count(*) FROM geocerca_geofence_map WHERE org_id='{ORG}' AND geocerca_id='{lid}' AND geofence_id='{cid}';")=='1')
+ok('new canonical geometry matches original including holes',sql(f"SELECT extensions.ST_Equals(geom,public.geojson_to_geom_4326_any({js(POLY)})) FROM geofences WHERE id='{cid}';")=='t')
+# Geometry mutation, once, and inverse projection without source recursion.
+shifted={'type':'Polygon','coordinates':[[[6,0],[9,0],[9,3],[6,3],[6,0]]]}
+old_versions=int(sql(f"SELECT count(*) FROM operation_geofence_versions WHERE geofence_id='{cid}';"))
+write(model='geocercas',id=lid,data={'polygon':shifted})
+ok('submitted legacy polygon supersedes old geojson alias',sql(f"SELECT extensions.ST_Equals(geom,public.geojson_to_geom_4326_any({js(shifted)})) FROM geofences WHERE id='{cid}';")=='t')
+ok('geometry history incremented exactly once',int(sql(f"SELECT count(*) FROM operation_geofence_versions WHERE geofence_id='{cid}';"))==old_versions+1)
+write(id=cid,data={'geojson':POLY})
+ok('canonical geometry projects without changing UUID/source',sql(f"SELECT g.source_geocerca_id=z.id AND extensions.ST_Equals(g.geom,public.geojson_to_geom_4326_any(z.geojson)) FROM geofences g JOIN geocercas z ON z.id=g.source_geocerca_id WHERE g.id='{cid}';")=='t')
+write(id=cid,data={'lat':-0.2,'lng':-78.5,'radius_m':150})
+ok('canonical circle center radius and polygon projected',sql(f"SELECT g.lat=z.lat AND g.lng=z.lng AND g.radius_m=z.radius_m AND z.radius_m=150 AND extensions.ST_Equals(g.geom,public.geojson_to_geom_4326_any(z.geojson)) FROM geofences g JOIN geocercas z ON z.id=g.source_geocerca_id WHERE g.id='{cid}';")=='t')
+write(model='geocercas',id=lid,data={'lat':-0.3,'lng':-78.6,'radius_m':200})
+ok('legacy circle uses certified canonical conversion',sql(f"SELECT lat=-0.3 AND lng=-78.6 AND radius_m=200 FROM geofences WHERE id='{cid}';")=='t')
+# Shared state is coherent; soft deletion preserves references and history.
+write(id=cid,action='delete')
+ok('canonical deactivate projects legacy aliases and deleted flag',sql(f"SELECT NOT g.active AND NOT z.active AND NOT z.activa AND NOT z.activo AND z.is_deleted FROM geofences g JOIN geocercas z ON z.id=g.source_geocerca_id WHERE g.id='{cid}';")=='t')
+write(model='geocercas',id=lid,data={'activo':True})
+ok('legacy alias reactivation is explicit and coherent',sql(f"SELECT g.active AND z.active AND z.activa AND z.activo AND NOT z.is_deleted FROM geofences g JOIN geocercas z ON z.id=g.source_geocerca_id WHERE g.id='{cid}';")=='t')
+write(model='geocercas',id=lid,action='delete')
+ok('legacy deactivate preserves canonical identity and map',sql(f"SELECT NOT active AND source_geocerca_id='{lid}' AND EXISTS(SELECT 1 FROM geocerca_geofence_map WHERE geofence_id='{cid}') FROM geofences WHERE id='{cid}';")=='t')
+write(id=cid,data={'active':True})
+# Never repair historical discrepancies as a side effect.
+sql(f"ALTER TABLE geocercas DISABLE TRIGGER USER;UPDATE geocercas SET descripcion='Synthetic old discrepancy' WHERE id='{lid}';ALTER TABLE geocercas ENABLE TRIGGER USER;")
+write(model='geocercas',id=lid,data={'visible':False})
+ok('unrelated legacy edit preserves old description discrepancy',sql(f"SELECT z.descripcion='Synthetic old discrepancy' AND g.description IS NULL FROM geocercas z JOIN geofences g ON g.source_geocerca_id=z.id WHERE z.id='{lid}';")=='t')
+# Simulated inconsistency in old state must fail closed without regularizing it.
+sql(f"ALTER TABLE geocercas DISABLE TRIGGER USER;UPDATE geocercas SET activa=false WHERE id='{lid}';ALTER TABLE geocercas ENABLE TRIGGER USER;")
+before_bad=snapshot();bad('contradictory old state cannot be silently repaired',prefix()+call(id=cid,data={'active':False}),'PT409');ok('old state rejected without any changes',snapshot()==before_bad)
+# Name collisions never select an existing row as a mirror.
+before_bad=snapshot();bad('duplicate name cannot adopt existing canonical identity',prefix()+call(model='geocercas',action='create',id=str(uuid.uuid4()),data={'nombre':'Assigned legacy','geojson':POLY}),'PT409');ok('name collision rollback includes compatibility seed',snapshot()==before_bad)
+# Independent canonical create remains a single unlinked entity.
+solo=str(uuid.uuid4());write(action='create',id=solo,data={'name':'2D independent','geojson':POLY})
+ok('canonical-only create does not fabricate legacy/map',sql(f"SELECT source_geocerca_id IS NULL AND NOT EXISTS(SELECT 1 FROM geocerca_geofence_map WHERE geofence_id='{solo}') FROM geofences WHERE id='{solo}';")=='t')
+# Existing absent map stays absent; explicit source remains sufficient if unique.
+sql(f"ALTER TABLE geocerca_geofence_map DISABLE TRIGGER USER;DELETE FROM geocerca_geofence_map WHERE geofence_id='{mirror}';ALTER TABLE geocerca_geofence_map ENABLE TRIGGER USER;")
+write(id=mirror,data={'description':'No map repair'})
+ok('missing historical map not backfilled',sql(f"SELECT count(*) FROM geocerca_geofence_map WHERE geofence_id='{mirror}';")=='0')
+# Wrong map rejected rather than changed. Trusted synthetic setup, not a runtime mutation.
+sql(f"ALTER TABLE geocerca_geofence_map DISABLE TRIGGER USER;INSERT INTO geocerca_geofence_map VALUES('{ORG}','{LEGACY}','{solo}');ALTER TABLE geocerca_geofence_map ENABLE TRIGGER USER;")
+before_bad=snapshot();bad('contradictory explicit map rejects canonical writes',prefix()+call(id=mirror,data={'description':'Must not change'}),'PT409');bad('contradictory explicit map rejects legacy writes',prefix()+call(model='geocercas',id=LEGACY,data={'visible':True}),'PT409');ok('bad map is preserved not repaired',snapshot()==before_bad)
+# Synthetic historical orphan, never auto-linked by its name or UUID.
+orphan=str(uuid.uuid4())
+sql(f"ALTER TABLE geocercas DISABLE TRIGGER USER;INSERT INTO geocercas(id,org_id,tenant_id,name,nombre,geojson,updated_by) VALUES('{orphan}','{ORG}','{tenant}','2D orphan','2D orphan',{js(POLY)},'{OWNER}');ALTER TABLE geocercas ENABLE TRIGGER USER;")
+before_bad=snapshot();bad('orphan legacy update requests review instead of linking',prefix()+call(model='geocercas',id=orphan,data={'descripcion':'No adoption'}),'PT409');ok('orphan preserved without canonical entity',snapshot()==before_bad and sql(f"SELECT count(*) FROM geofences WHERE source_geocerca_id='{orphan}';")=='0')
+# Independent writes stay available even in presence of unrelated inconsistent links.
+write(id=solo,data={'description':'Independent still works'});ok('unrelated inconsistency does not block independent entity',sql(f"SELECT description FROM geofences WHERE id='{solo}';")=='Independent still works')
+# Security and transactional error rollback.
+before_bad=snapshot()
+for actor in [TRACKER,OUTSIDER]:bad('2D tracker/external rejected '+actor,prefix()+call(id=solo,actor=actor))
+bad('2D cross-org canonical identity rejected',prefix()+call(id=FOREIGN))
+bad('2D personal reference from another org rejected',prefix()+call(model='geocercas',id=lid,data={'personal_ids':[FOREIGN_PERSON]}))
+bad('2D unsupported input rejected',prefix()+call(id=solo,data={'org_id':OTHER}),'22023')
+bad('2D arbitrary geometry rejected',prefix()+call(id=solo,data={'geojson':{'type':'Polygon','coordinates':[]}}),'22023')
+bad('2D null linked active rejected',prefix()+call(id=cid,data={'active':None}),'22023')
+bad('2D conflicting geometry aliases rejected',prefix()+call(model='geocercas',id=lid,data={'geojson':POLY,'polygon':shifted}),'22023')
+bad('2D state aliases contradiction rejected',prefix()+call(model='geocercas',id=lid,data={'active':True,'activa':False}),'22023')
+bad('2D client cannot forge canonical capability',prefix()+f"INSERT INTO geofence_write_private.canonical_scope VALUES(pg_current_xact_id(),pg_backend_pid(),'{ORG}','{OWNER}','{solo}',NULL,'canonical');")
+bad('2D client cannot invoke private writer',prefix()+f"SELECT geofence_write_private.write_canonical('{ORG}','{OWNER}','geofences','update','{solo}','{{}}',NULL);")
+bad('2D client cannot invoke sync helper',prefix()+f"SELECT public.sync_geocerca_to_geofence('{lid}');")
+bad('2D direct canonical DML forbidden',prefix()+f"UPDATE geofences SET description='bypass' WHERE id='{solo}';")
+ok('all 2D rejected attempts preserve full source/history snapshot',snapshot()==before_bad)
+# A failed projection must roll back its already executed canonical mutation.
+sql("CREATE FUNCTION local_2d_projection_fail() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'synthetic_projection_failure';END $$;CREATE TRIGGER zz_2d_projection_fail BEFORE UPDATE ON geocercas FOR EACH ROW EXECUTE FUNCTION local_2d_projection_fail();")
+# Use a fresh consistent pair so this failure reaches the projection rather than a link guard.
+sql('DROP TRIGGER zz_2d_projection_fail ON geocercas;')
+fresh_lid=str(uuid.uuid4());write(model='geocercas',action='create',id=fresh_lid,data={'nombre':'2D atomic','geojson':POLY});fresh_cid=sql(f"SELECT id FROM geofences WHERE source_geocerca_id='{fresh_lid}';")
+sql('CREATE TRIGGER zz_2d_projection_fail BEFORE UPDATE ON geocercas FOR EACH ROW EXECUTE FUNCTION local_2d_projection_fail();')
+before_bad=snapshot();bad('failed compatibility projection rolls back canonical mutation',prefix()+call(id=fresh_cid,data={'description':'Rollback me'}),'P0001');ok('failed projection retains exact rows and history',snapshot()==before_bad)
+sql('DROP TRIGGER zz_2d_projection_fail ON geocercas;DROP FUNCTION local_2d_projection_fail();')
+ok('all capabilities cleaned on success and errors',sql('SELECT (SELECT count(*) FROM geofence_write_private.write_scope)+(SELECT count(*) FROM geofence_write_private.canonical_scope);')=='0')
+# Empty legitimate updates still return a receipt attributed to the actual writer.
+sql(f"INSERT INTO memberships(org_id,user_id,role) VALUES('{ORG}','{SECOND}','admin');INSERT INTO org_members VALUES('{ORG}','{SECOND}',true,'admin');")
+prior_history=sql(f"SELECT count(*) FROM operation_geofence_versions WHERE geofence_id='{fresh_cid}';")
+r=write(model='geocercas',id=fresh_lid,actor=SECOND,data={});ok('empty legacy update receipt identifies current authorized admin',r['item']['updated_by']==SECOND and r['actor_id']==SECOND)
+ok('empty legacy update does not fabricate canonical history',sql(f"SELECT count(*) FROM operation_geofence_versions WHERE geofence_id='{fresh_cid}';")==prior_history)
+r=write(id=solo,actor=SECOND,data={});ok('empty canonical update preserves certified actor receipt',r['item']['updated_by']==SECOND and r['actor_id']==SECOND)
+sql(f"DELETE FROM memberships WHERE org_id='{ORG}' AND user_id='{SECOND}';DELETE FROM org_members WHERE org_id='{ORG}' AND user_id='{SECOND}';")
+# Native two-session writes serialize on the original org lock without stale copies.
+p=start('BEGIN;'+prefix()+call(id=fresh_cid,data={'description':'Concurrent canonical retained'})+'SELECT pg_sleep(1.2);COMMIT;','evo2d_canonical');wait_sleep('evo2d_canonical');write(model='geocercas',id=fresh_lid,data={'visible':False});p.communicate(timeout=10)
+ok('concurrent canonical then legacy edit cannot lose shared value',p.returncode==0 and sql(f"SELECT description FROM geofences WHERE id='{fresh_cid}';")=='Concurrent canonical retained')
+p=start(f"BEGIN;UPDATE memberships SET revoked_at=now() WHERE org_id='{ORG}' AND user_id='{OWNER}';SELECT pg_sleep(1.2);COMMIT;",'evo2d_revoke');wait_sleep('evo2d_revoke');bad('2D concurrent revocation rejects writer',prefix()+call(id=solo));p.communicate(timeout=10);ok('2D revocation commits',p.returncode==0);sql(f"UPDATE memberships SET revoked_at=null WHERE org_id='{ORG}' AND user_id='{OWNER}';")
+# Last canonical slot with a legacy create must not bypass quota or charge two entities.
+active=int(sql(f"SELECT count(*) FROM geofences WHERE org_id='{ORG}' AND active;"));sql(f"UPDATE local_quota SET capacity={active+1} WHERE org_id='{ORG}';")
+last_lid=str(uuid.uuid4());write(model='geocercas',action='create',id=last_lid,data={'nombre':'2D last slot','geojson':POLY})
+ok('one legacy creation consumes exactly one canonical slot',int(sql(f"SELECT count(*) FROM geofences WHERE org_id='{ORG}' AND active;"))==active+1)
+before_bad=snapshot();bad('2D excess canonical capacity rejects legacy create',prefix()+call(model='geocercas',action='create',id=str(uuid.uuid4()),data={'nombre':'2D over quota','geojson':POLY}),'P0001');ok('quota rejection preserves no partial seed/map/history',snapshot()==before_bad);sql(f"UPDATE local_quota SET capacity=1000 WHERE org_id='{ORG}';")
+# Re-run the certified public API contracts against the new SQL, using distinct names.
+node=Path('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1218-836-0_26.1218.836.0_x64__3k8sg7r9htsxt/dependencies/node/bin/node.exe')
+wire_2d=subprocess.run([str(node),str(BASE/'evolution_2d1_http_local.mjs'),CONTAINER,DB,ORG,OWNER,TRACKER,OTHER],capture_output=True,text=True,encoding='utf-8',timeout=180)
+if wire_2d.returncode:raise RuntimeError(wire_2d.stderr+'\n'+wire_2d.stdout)
+http_2d=json.loads(wire_2d.stdout.strip().splitlines()[-1]);ok('2D real loopback HTTP public API contracts preserve receipts errors and quotas',http_2d['passed']==20 and http_2d['forbidden_routes']==0 and http_2d['remote_connections']==0)
+# Operational rollback and fail-closed recovery.
+before_stop=snapshot();sql((BASE/'evolution_2d1_rollback.sql').read_text());bad('2D rollback stops public writer',prefix()+call(id=solo));ok('2D rollback readiness false',json.loads(sql('SELECT public.read_geofence_write_contract();'))['ready'] is False);ok('2D stop preserves business data/history',snapshot()==before_stop)
+sql('ALTER TABLE geocercas DISABLE TRIGGER aaa_evolution_canonical_projection;')
+bad('2D recovery aborts with missing protection',(BASE/'evolution_2d1_recover.sql').read_text(),'55000');ok('failed recovery retains revoked EXECUTE',sql("SELECT has_function_privilege('service_role','public.write_geofence_authorized(uuid,uuid,text,text,uuid,jsonb)','EXECUTE');")=='f');sql('ALTER TABLE geocercas ENABLE TRIGGER aaa_evolution_canonical_projection;')
+sql((BASE/'evolution_2d1_recover.sql').read_text());sql((BASE/'evolution_2d1_verify.sql').read_text());ok('2D recovery verified with no replay or data repair',snapshot()==before_stop)
+result_2d={'status':'GO_LOCAL','new_checks':len(checks)-base_count,'passed':len(checks),'failed':0,'postgres':sql('SHOW server_version;'),'postgis':sql("SELECT extversion FROM pg_extension WHERE extname='postgis';"),'checks':checks[base_count:],'http_2d':http_2d,'migration_sha256':hashlib.sha256(migration.read_bytes()).hexdigest(),'network':'none','remote_sql':False}
+(ROOT/'outputs/EVOLUTION_2D1_SQL_LOCAL_RESULTS.json').write_text(json.dumps(result_2d,indent=2),encoding='utf-8');print(json.dumps({k:v for k,v in result_2d.items() if k!='checks'},indent=2),flush=True)

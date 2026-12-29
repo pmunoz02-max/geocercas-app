@@ -16,3 +16,9 @@ El detalle dibuja GeoJSON directamente y no interpreta el circulo historico con 
 4. Pruebas focalizadas de identidad canonica/legacy, vinculadas/huerfanas, cambio de scope y circulos. Publicacion/piloto solo tras autorizacion de esa fase.
 
 Planificacion/Asignaciones/reportes y otras pantallas quedan para entregas posteriores. Produccion/main/DEMO, permisos y datos historicos intocables.
+
+## Actualización de alcance 2D.1
+
+La solicitud posterior prioriza consolidar escrituras, antes del consumidor de detalle. [Estructura y propuesta SQL](2026-12-28-evolution-2d1-canonical-write-design.md): la entrada transaccional 2B es común, pero la autoridad de datos sigue bifurcada. Se presenta el cambio requerido antes de implementarlo. El detalle/navegación anterior continúa pendiente; no se declara completado con 2D.1.
+
+La implementación SQL local autorizada de la autoridad de escritura obtuvo GO local: [resultados y límites](2026-12-28-evolution-2d1-canonical-authority-local.md). No modifica el pendiente de detalle/navegación ni certifica un rollout remoto.
