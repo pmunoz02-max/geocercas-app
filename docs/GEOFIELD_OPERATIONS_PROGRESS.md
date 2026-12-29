@@ -1,3 +1,19 @@
+## Evolution 3A — Asignación vigente, recepción confirmada, exclusión espacial (2026-12-29)
+
+Actualización real: QuitoA vigente hasta 2027-02-07, frecuencia5min y proyección tracker activa. Vercel Preview acredita POST autenticado HTTP200 con outside_assigned_geofence; una asignación y una geocerca comprobadas. Consulta final15:47:21Z: cero posiciones persistidas. El bloqueo por vencimiento anterior queda sustituido; no se confunde recepción con almacenamiento. **Certificación3A pendiente** de captura dentro de la geocerca y reintento exacto; no se inventa muestra ni se modifican datos. 3B continúa solo local. [Evidencia actualizada](changes/2026-12-29-evolution-phase3a-android-active-check.md).
+
+## Evolution 3A — Android activo, sin persistencia por asignación vencida (2026-12-29)
+
+READ ONLY en Preview: runtime activo y membresía tracker vigente; cero posiciones recientes en pruebatugeo. QuitoA tiene asignación vencida desde2026-03-07; piloto alternativo inactivo/eliminado. Fuentes alternativas sin posiciones recientes. No se ejecuta reintento sin captura/UUID verificable ni se modifica historia. **NO-GO para certificar3A**; necesita nueva asignación de prueba autorizada y captura real. 3B permanece local, sin instalación. [Evidencia](changes/2026-12-29-evolution-phase3a-android-active-check.md).
+
+## Evolution 3B — GO local, sin publicación (2026-12-29)
+
+Diagnóstico operativo de la sesión GPS documentado; por autorización posterior, 3B continúa localmente manteniendo pendiente la certificación 3A. Bloque conjunto full_route/inside_only, idempotencia UUID/legacy con evidencia, eventos transaccionales/contextuales y parada segura. 54/54 SQL aisladas, 194/194 pruebas de aplicación y build exit 0. Gates apagados; sin SQL remoto, commit/push/deploy ni credenciales operativas nuevas. [Resultados](changes/2026-12-29-evolution-phase3b-local.md), [activación tracker](changes/2026-12-29-gps-runtime-operational-diagnosis.md), [SQL/impacto/rollback](EVOLUTION_GPS_PHASE3B_LOCAL_RUNBOOK.md). NO-GO remoto hasta preflight autorizado y aprobación.
+
+## Evolution Fase 3A — Publicada Preview, captura positiva pendiente
+
+b864286e publicado exclusivamente preview, Vercel Ready/SHA verificados en Chrome. Panel GPS y rechazo real401 correctos. Captura/reintento autenticados pendientes: sesión administrativa sin token runtime. No se declara GO del piloto positivo ni se implementa 3B antes de su gate. [Evidencia](changes/2026-12-29-evolution-phase3a-preview-rollout.md). Sin SQL remoto ni publicación de 3B.
+
 ## Evolution Fase 3A — GPS, bloque local (2026-12-29)
 
 GO local: validación de captura/precisión, timestamp original, círculos históricos, respuestas seguras y última posición por org/tiempo. 159/159 pruebas afectadas y build exit 0. Sin filtros universales, SQL remoto, commit/push/deploy ni cambios en posiciones/historial. [Informe y pendientes](changes/2026-12-29-evolution-phase3a-gps-local.md). [Propuesta SQL previa](sql-proposals/EVOLUTION_PHASE3_GPS_EVENTS_PROPOSAL.md), sin implementar. No cierra Fase 3.

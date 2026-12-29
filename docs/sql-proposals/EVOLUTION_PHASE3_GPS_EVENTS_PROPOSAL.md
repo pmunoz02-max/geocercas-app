@@ -21,3 +21,7 @@ Solo cambios aditivos que se demuestren necesarios tras inspección de columnas,
 
 ## Siguiente inspección mínima propuesta
 Solo metadatos de las tablas/RPC involucradas en Preview READ ONLY, sin consultar posiciones ni secretos. No ejecutada en este bloque. Después presentar SQL exacto, validación y rollback antes de instalar. No repetir autorización de geofences de Fase 2 ni pruebas ya acreditadas.
+
+
+## Implementación local posterior autorizada
+El bloque está implementado y probado solo en local. Véanse [resultados](../changes/2026-12-29-evolution-phase3b-local.md) y [SQL definitivo, impacto y rollback](../EVOLUTION_GPS_PHASE3B_LOCAL_RUNBOOK.md). Ninguna instalación ni activación remota. La certificación 3A continúa pendiente.

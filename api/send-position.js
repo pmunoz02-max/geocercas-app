@@ -1,6 +1,7 @@
 export const config = { runtime: "nodejs" };
 
 import crypto from "node:crypto";
+import { ingestGps3B } from "../server/api-lib/gps-ingestion.js";
 import { gpsNumber, readGpsSample } from "../lib/gps-sample.js";
 import { isActiveAssignment } from "../server/api-lib/assignment-eligibility.js";
 
@@ -467,6 +468,10 @@ export default async function handler(req, res) {
          !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(clientPositionId))) {
       return res.status(400).json({ ok: false, error: "invalid_client_position_id" });
     }
+
+    // Additive, disabled-by-default local 3B integration. No fallback after activation.
+    const transactional = await ingestGps3B({body,orgId,userId,runtimeToken});
+    if (transactional) return res.status(transactional.status).json(transactional.body);
 
     // Lookup is identity-scoped and occurs before the geofence gate so an
     // already committed sample is acknowledged even if assignments changed.
