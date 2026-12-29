@@ -1,4 +1,12 @@
+## Evolution 2F y Fase 2 — Cierre GO Preview web (2026-12-29 UTC)
+
+Cinco proyecciones de prueba regularizadas en una sola transacción aprobada; cero bloqueos de discrepancia en esos pares. Canónicas, geometrías, UUID, asignaciones, cuotas e historial conservados. Sin migraciones. Certificaciones 2B–2E reutilizadas; compatibilidad legacy conservada. [Cierre real](changes/2026-12-29-evolution-2f-phase2-close.md). [Fase 3 preparada](changes/2026-12-29-evolution-phase3-initial-scope.md), sin iniciar implementación. Este cierre sustituye el NO-GO anterior de 2F; no altera sus evidencias históricas.
+
 # Registro de avances de GeoField Operations
+
+## Evolution 2F — Diagnóstico acotado: cinco inconsistencias materiales, propuesta sin ejecutar (2026-12-29 UTC)
+
+Solo READ ONLY en Preview. Persisten8 pares sin mapa,6 legacy sin source y6 discrepancias de aliases;0 fuentes duplicadas/ajenas, mapas inválidos o diferencias geométricas entre pares. Mapas ausentes y huérfanos se conservan sin reparación. Cinco pares tienen impacto: uno canónicamente inactivo bloquea toda escritura; otros cuatro activos bloquean cambios de estado. Propuesta mínima: regularizar únicamente la proyección del par inactivo hacia false, con source demostrado, hashes, autorización2B, capacidad2D y acta externa de mantenimiento; sin reactivar nada ni tocar historia. Cuatro pares requieren decisión administrativa explícita. **NO-GO para cerrar Fase2 todavía**; SQL puntual con capacidades2B/2D preparado, sin nueva migración y pendiente de aprobación/actor; cuatro decisiones administrativas pendientes. Sin cambios remotos, código funcional, commit/push/deploy, Producción/main/DEMO. [Informe](changes/2026-12-29-evolution-2f-discrepancies.md) y [propuesta](sql-proposals/EVOLUTION_2F_PROJECTION_REGULARIZATION_PROPOSAL.md).
 
 ## Evolution 2E — Consumidores: corrección acotada de detalle, GO para 2F (2026-12-29 UTC)
 
