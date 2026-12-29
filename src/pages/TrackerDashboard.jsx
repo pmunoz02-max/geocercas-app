@@ -19,6 +19,7 @@ import React, { useEffect, useMemo, useState, useCallback, useRef } from "react"
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/context/auth.js";
 import { supabase } from "../lib/supabaseClient";
+import { readLatestGpsRows } from "../lib/trackerApi.js";
 import useOrgEntitlements from "@/hooks/useOrgEntitlements.js";
 import UpgradeToProButton from "@/components/Billing/UpgradeToProButton";
 import {
@@ -1147,14 +1148,10 @@ export default function TrackerDashboard() {
     }
 
     // 1. Intentar tracker_positions como fuente canónica
-    const { data: trackerData, error: trackerError } = await supabase
-      .from("tracker_positions")
-      .select("user_id,org_id,lat,lng,accuracy,recorded_at,created_at,personal_id")
-      .eq("org_id", safeOrgId)
-      .not("lat", "is", null)
-      .not("lng", "is", null)
-      .order("recorded_at", { ascending: false, nullsFirst: false })
-      .limit(1000);
+    let trackerData = null, trackerError = null;
+    try { trackerData = await readLatestGpsRows(safeOrgId, {limit: 1000, coordinatesRequired: true}); }
+    catch (error) { trackerError = error; }
+
 
     if (!trackerError && Array.isArray(trackerData) && trackerData.length > 0) {
       // Asociar por personal.user_id o assignment.tracker_user_id
@@ -1317,6 +1314,11 @@ export default function TrackerDashboard() {
     };
 
     async function queryTable(table, useTimeWindow) {
+      // Share the identical historical fallback with the latest snapshot, never recent windows.
+      if (table === "tracker_positions" && !useTimeWindow) {
+        try { return {data: await readLatestGpsRows(safeOrgId, {limit: 1000, coordinatesRequired: true}), error: null}; }
+        catch (error) { return {data: null, error}; }
+      }
       let query = supabase
         .from(table)
         .select("id,org_id,user_id,lat,lng,accuracy,recorded_at,created_at")

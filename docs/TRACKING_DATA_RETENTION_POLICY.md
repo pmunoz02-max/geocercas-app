@@ -1,3 +1,5 @@
+> Actualización Evolution Fase4: este texto es un antecedente de diseño; sus tablas, nombres de plan y plazos de ejemplo no constituyen una política instalada. La fuente certificada 3A/3B es tracker_positions y deben preservarse recibos/eventos vinculados. Ver la [propuesta vigente](sql-proposals/EVOLUTION_PHASE4_LIFECYCLE_PROPOSAL.md). No se habilitan retención, archivo ni eliminación automática.
+
 TRACKING_DATA_RETENTION_POLICY.md
 1. Purpose
 

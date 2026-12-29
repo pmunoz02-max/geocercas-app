@@ -1,3 +1,5 @@
+> Estado actualizado: Fase4 iniciada en local; ver [bloque4A](2026-12-29-evolution-phase4a-local.md). El alcance inferior se conserva como referencia. Sin SQL remoto ni archivo/retención activos.
+
 # Evolution Fase 4 — Preparación inicial del ciclo de vida de datos
 
 ## Estado y objetivo

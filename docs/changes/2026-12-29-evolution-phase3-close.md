@@ -1,3 +1,5 @@
+> Condición posterior obligatoria: [privacidad personas/flotas](../GPS_PRIVACY_PERSONS_FLEETS.md). Se conserva el cierre técnico3A/3B como evidencia; no equivale a garantía universal de privacidad ni autorización de reactivación3B. La vía directa RLS requiere corrección antes de esa reactivación.
+
 # Evolution — Cierre de la Fase 3 en Preview
 
 ## Decisión

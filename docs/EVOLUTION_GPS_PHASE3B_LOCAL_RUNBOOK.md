@@ -1,3 +1,7 @@
+## BLOQUEO VIGENTE — Privacidad personas/flotas
+
+[Regla permanente](GPS_PRIVACY_PERSONS_FLEETS.md):personas solo dentro de geocercas activas/asignadas/vigentes;exterior solo flotas explícitamente autorizadas,por defecto restringido y con guard en servidor. Mantener3B OFF. Los GO técnicos y pilotos anteriores no autorizan su reactivación sin cerrar la vía de inserción directa y el guard común. El modo full_route del org piloto deshabilitado no es autorización permanente.
+
 ## Resultado del rollout autorizado
 
 GO piloto conjunto3A/3B: ver [evidencia real](changes/2026-12-29-evolution-phase3ab-preview-certification.md). Instalación y Ready/SHA comprobados;17 posiciones/recibos reales,cero duplicados,historia intacta. Política cerrada y flagOFF guardado para deployment de cierre. Las secciones de propuesta local inferiores se conservan como antecedente; su estado no instalado queda sustituido por este resultado. No reinstalar migración.

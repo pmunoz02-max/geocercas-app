@@ -8,10 +8,12 @@
 
 import { readGpsSample } from "../../lib/gps-sample.js";
 import { readPositionResponse } from "./trackerPositionResponse.js";
+import { createGpsLatestReader } from "./gpsLatestReader.js";
 import { supabase, getMemoryAccessToken } from "../lib/supabaseClient";
 
 // ✅ Tabla canónica única
 const POSITIONS_TABLE = "tracker_positions";
+export const readLatestGpsRows = createGpsLatestReader({db: supabase, getIdentity: getMemoryAccessToken});
 const TRACKER_ACTIVE_PING_WINDOW_MS = 5 * 60 * 1000;
 const SEND_POSITION_PROXY_URL = "/api/send-position";
 
@@ -352,17 +354,7 @@ export function suscribirsePosiciones(callback, options = {}) {
 export async function fetchLatest(orgId, { limit = 500 } = {}) {
   if (!orgId) return [];
 
-  const { data, error } = await supabase
-    .from(POSITIONS_TABLE)
-    .select("id, org_id, user_id, personal_id, lat, lng, accuracy, speed, heading, battery, source, recorded_at, created_at")
-    .eq("org_id", orgId)
-    .order("recorded_at", { ascending: false })
-    .limit(limit);
-
-  if (error) {
-    console.error("[trackerApi] fetchLatest error:", error);
-    throw error;
-  }
+  const data = await readLatestGpsRows(orgId, {limit});
 
   // last by user_id
   const map = new Map();
