@@ -1,6 +1,6 @@
-## Guard GPS y 4B instalados en Preview — 2026-12-29
+## Cierre de instalación GPS y 4B — GO Preview (2026-12-29)
 
-Guard: registro remoto 20261229213038, ocho stores más recibos protegidos; 8/8 comprobaciones reales con rollback, 56/56 SQL locales. 4B: registro 20261229213254, 8/8 controles remotos y 28/28 de compatibilidad local. 74/74 pruebas afectadas y build exit 0. Huellas históricas idénticas. **3B OFF; retención/archivo deshabilitados; piloto conservado.** [Informe real](changes/2026-12-29-gps-privacy-4b-preview-install.md). Publicación Preview en curso; no se declara todavía Vercel Ready del nuevo commit.
+Protección instalada: ocho stores y recibos, 8/8 comprobaciones remotas del guard y 8/8 de 4B. 56/56 SQL del guard, 28/28 compatibilidad local, 74/74 pruebas afectadas y build exit 0. Conteos/huellas históricos idénticos. Código e8bc451eff23648de8a5ee107eeb9c58b4a9db0e publicado solo preview; Vercel dpl_4hqWkZ7BUv6h5d6sP64DGZfSJag6 Ready y alias/SHA verificados. Edge send_position v186 activo, sin escritor privilegiado independiente. **3B OFF, retención y archivo sin activar, piloto conservado.** [Informe](changes/2026-12-29-gps-privacy-4b-preview-install.md). La siguiente integración consumidora de 4B queda fuera de este cierre.
 
 ## Protección GPS implementada en local — 2026-12-29
 

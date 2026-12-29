@@ -32,4 +32,8 @@ No fue necesaria parada ni rollback. Se conserva el procedimiento conservador de
 Personas offline requieren vigencia al capturar y al recibir; pendientes rechazados permanecen locales. No se autoriza exterior por perfil fleet o plan. Hardware ambiguo falla de forma segura. El propietario DB puede alterar sus controles; no se promete impedir a un superusuario malicioso. No se retiraron puntos del piloto, no se modificaron plazos comerciales ni se añadieron servicios.
 
 ## Publicación
-Código y docs aprobados para push solo preview; comprobación Vercel Ready/SHA y adaptador Edge pendientes al escribir este informe. Se registrarán en el cierre de despliegue, sin afirmar evidencia todavía no obtenida.
+Commit funcional e8bc451eff23648de8a5ee107eeb9c58b4a9db0e publicado solo origin/preview. Vercel dpl_4hqWkZ7BUv6h5d6sP64DGZfSJag6 Ready, rama preview, target no production, alias preview.tugeocercas.com y SHA exacto comprobados. [Deployment](https://geocercas-app-v3-cggkum7kv-pietros-projects-338208c7.vercel.app).
+
+Adaptador Edge send_position empaquetado con los dos archivos y desplegado exclusivamente en mujwsfhkocsuuahlrssn como versión 186, ACTIVE, digest 5b5b49d9cb84d8bf945f56dcd2e0621e6174493f4ba0a90e878b89b33fb1cd84. verify_jwt=false preservado para su contrato runtime; no se elimina la autenticación del receptor. Pruebas HTTP reales sin coordenadas ni credenciales: receptor web 401 missing_bearer_token; Edge 401 missing_runtime_token. No se usó una credencial artificial ni se reenvió una captura histórica.
+
+GO del bloque solicitado: protección y contratos 4B instalados, con operación GPS 3B y ejecución de retención/archivo apagadas. No fue necesario rollback. El cierre documental posterior no modifica el código certificado. Siguiente pendiente: integrar los lectores 4B mediante contexto autenticado en sus consumidores, sin habilitar retención.

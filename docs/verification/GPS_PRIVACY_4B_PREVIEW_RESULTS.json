@@ -37,5 +37,21 @@
     }
   },
   "integrity_unchanged": true,
-  "deployment": "pending"
+  "deployment": {
+    "id": "dpl_4hqWkZ7BUv6h5d6sP64DGZfSJag6",
+    "state": "READY",
+    "functional_sha": "e8bc451eff23648de8a5ee107eeb9c58b4a9db0e",
+    "branch": "preview",
+    "alias_verified": true
+  },
+  "edge": {
+    "slug": "send_position",
+    "version": 186,
+    "state": "ACTIVE"
+  },
+  "unauthenticated_http": {
+    "web": 401,
+    "edge": 401
+  },
+  "conclusion": "GO_PREVIEW"
 }
