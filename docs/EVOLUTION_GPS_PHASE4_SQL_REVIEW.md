@@ -1,3 +1,7 @@
+## Guard GPS y 4B instalados en Preview — 2026-12-29
+
+Guard: registro remoto 20261229213038, ocho stores más recibos protegidos; 8/8 comprobaciones reales con rollback, 56/56 SQL locales. 4B: registro 20261229213254, 8/8 controles remotos y 28/28 de compatibilidad local. 74/74 pruebas afectadas y build exit 0. Huellas históricas idénticas. **3B OFF; retención/archivo deshabilitados; piloto conservado.** [Informe real](changes/2026-12-29-gps-privacy-4b-preview-install.md). Publicación Preview en curso; no se declara todavía Vercel Ready del nuevo commit.
+
 # Evolution Fase 4 — SQL definitivo local, impacto y rollback
 
 ## Estado

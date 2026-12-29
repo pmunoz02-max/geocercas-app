@@ -1,3 +1,11 @@
+## Guard GPS y 4B instalados en Preview — 2026-12-29
+
+Guard: registro remoto 20261229213038, ocho stores más recibos protegidos; 8/8 comprobaciones reales con rollback, 56/56 SQL locales. 4B: registro 20261229213254, 8/8 controles remotos y 28/28 de compatibilidad local. 74/74 pruebas afectadas y build exit 0. Huellas históricas idénticas. **3B OFF; retención/archivo deshabilitados; piloto conservado.** [Informe real](changes/2026-12-29-gps-privacy-4b-preview-install.md). Publicación Preview en curso; no se declara todavía Vercel Ready del nuevo commit.
+
+## Protección GPS implementada en local — 2026-12-29
+
+Guard transaccional común y permisos preparados para todas las vías inventariadas, con personas restringidas y flotas bajo autorización explícita de servidor. **53/53 SQL locales, 74/74 pruebas afectadas y build exit 0. No instalado ni publicado. 3B permanece OFF; NO-GO de reactivación.** Sin SQL remoto ni borrados. [Informe](changes/2026-12-29-gps-privacy-guard-local.md), [SQL/impacto/recuperación](GPS_PRIVACY_GUARD_INSTALL_ROLLBACK.md), [retirada propuesta del piloto](GPS_PILOT_EXTERIOR_RETIREMENT_PROPOSAL.md).
+
 ## Privacidad GPS permanente y publicación independiente4A (2026-12-29)
 
 PERSONAS:solo persistencia dentro de geocercas activas/asignadas/vigentes.FLOTAS:exterior solo con autorización explícita de servidor;por defecto restringido.3B permanece OFF(enabled_orgs=0 verificado READ ONLY).Marcador29/12/2026,11:02:17 corresponde a una posición conservada del piloto3B,no se borra. RLS tp_insert_own requiere guard común antes de afirmar privacidad universal o reactivar3B. **GO publicación4A de solo lectura;NO-GO reactivación3B.** [Regla](GPS_PRIVACY_PERSONS_FLEETS.md),[informe](changes/2026-12-29-evolution-phase4a-privacy-release.md),[SQL4 definitivo local/impacto/rollback](EVOLUTION_GPS_PHASE4_SQL_REVIEW.md).54/54 pruebas4A/build acreditados;27/27 SQL4 locales,nunca remotos.

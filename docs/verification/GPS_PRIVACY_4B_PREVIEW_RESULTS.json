@@ -1,0 +1,41 @@
+{
+  "project": "mujwsfhkocsuuahlrssn",
+  "date": "2026-12-29",
+  "guard_migration": "20261229213038",
+  "guard_sha256": "52ef0ec5e20e0528a3885e4e6001bc41a3a7ff303f6f7747a0ca5e7ce974c528",
+  "lifecycle_migration": "20261229213254",
+  "lifecycle_sha256": "fa8303afe28e46065f7713cca4a79ac9ad3e5611150be6f74cccf83d0a9fa8a4",
+  "gps_remote_checks": 8,
+  "lifecycle_remote_checks": 8,
+  "gps_local_checks": 56,
+  "lifecycle_compat_local_checks": 28,
+  "http_tests": 74,
+  "build_exit": 0,
+  "gps_3b_enabled": false,
+  "lifecycle_execution_enabled": false,
+  "pilot_removed": false,
+  "integrity": {
+    "tracker_positions": {
+      "count": 32435,
+      "md5": "fe3500b0314e71aa4ce8e27bc84f122a"
+    },
+    "positions": {
+      "count": 30411,
+      "md5": "3e103d67fabe2a86b7a80bc0a55a1621"
+    },
+    "receipts": {
+      "count": 17,
+      "md5": "13038254a85f0ec850b7f8daa7301e4b"
+    },
+    "events": {
+      "count": 0,
+      "md5": "d751713988987e9331980363e24189ce"
+    },
+    "assignments": {
+      "count": 48,
+      "md5": "16bedd1ac46b66685903c9f8af3443ef"
+    }
+  },
+  "integrity_unchanged": true,
+  "deployment": "pending"
+}

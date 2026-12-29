@@ -581,6 +581,14 @@ export default async function handler(req, res) {
       }
     }
 
+    // Privacy rejection is not an authentication failure; preserve the pending sample/session.
+    if (responseJson?.code === "PT422") {
+      return res.status(422).json({ok: false, stored: false, error: "gps_privacy_restricted"});
+    }
+    if (responseJson?.code === "PT503") {
+      return res.status(503).json({ok: false, stored: false, error: "gps_privacy_unavailable"});
+    }
+
     // Log seguro de error
     console.error("[api/send-position] tracker_position_insert_failed", {
       insert_table: "tracker_positions",

@@ -1,3 +1,7 @@
+> Guard instalado en Preview (2026-12-29); 3B continúa OFF. Esta instalación no autoriza reactivación. [Resultados](changes/2026-12-29-gps-privacy-4b-preview-install.md).
+
+> Prioridad de privacidad (2026-12-29): 3B sigue OFF. Guard permanente implementado y probado solo en local; no reactivar ni declarar protección remota instalada. Seguir primero [el procedimiento del guard](GPS_PRIVACY_GUARD_INSTALL_ROLLBACK.md). Este aviso prevalece sobre instrucciones históricas de activación del piloto.
+
 ## BLOQUEO VIGENTE — Privacidad personas/flotas
 
 [Regla permanente](GPS_PRIVACY_PERSONS_FLEETS.md):personas solo dentro de geocercas activas/asignadas/vigentes;exterior solo flotas explícitamente autorizadas,por defecto restringido y con guard en servidor. Mantener3B OFF. Los GO técnicos y pilotos anteriores no autorizan su reactivación sin cerrar la vía de inserción directa y el guard común. El modo full_route del org piloto deshabilitado no es autorización permanente.

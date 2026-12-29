@@ -1,3 +1,11 @@
+## Guard GPS y 4B instalados en Preview — 2026-12-29
+
+Guard: registro remoto 20261229213038, ocho stores más recibos protegidos; 8/8 comprobaciones reales con rollback, 56/56 SQL locales. 4B: registro 20261229213254, 8/8 controles remotos y 28/28 de compatibilidad local. 74/74 pruebas afectadas y build exit 0. Huellas históricas idénticas. **3B OFF; retención/archivo deshabilitados; piloto conservado.** [Informe real](changes/2026-12-29-gps-privacy-4b-preview-install.md). Publicación Preview en curso; no se declara todavía Vercel Ready del nuevo commit.
+
+## Protección GPS implementada en local — 2026-12-29
+
+Guard transaccional común y permisos preparados para todas las vías inventariadas, con personas restringidas y flotas bajo autorización explícita de servidor. **53/53 SQL locales, 74/74 pruebas afectadas y build exit 0. No instalado ni publicado. 3B permanece OFF; NO-GO de reactivación.** Sin SQL remoto ni borrados. [Informe](changes/2026-12-29-gps-privacy-guard-local.md), [SQL/impacto/recuperación](GPS_PRIVACY_GUARD_INSTALL_ROLLBACK.md), [retirada propuesta del piloto](GPS_PILOT_EXTERIOR_RETIREMENT_PROPOSAL.md).
+
 # Regla permanente de privacidad GPS — Personas y flotas
 
 ## Regla obligatoria
