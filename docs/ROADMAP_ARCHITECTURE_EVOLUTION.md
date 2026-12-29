@@ -1,3 +1,7 @@
+## Evolution 3A/3B — GO piloto conjunto Preview (2026-12-29)
+
+Migración3B instalada una sola vez y código5a760258 en Vercel Ready/SHA exacto. Android real:HTTP200,posición fuera de QuitoA guardada con recibo y UUID. Reintento RPC con payload exacto/sesión vigente:mismo recibo/posición,duplicate=true;una sola fila por UUID. Piloto17 posiciones/17 recibos,cero duplicados;cero eventos sin transición física. Las32418 posiciones históricas conservan conteo/huella. Política piloto cerrada;flagOFF solo Preview para despliegue documental. **GO de certificación conjunta**,sin operación permanente ni Producción. Evidencia distingue recepción,servicio activo,persistencia y reintento RPC,no un reenvío forzado desde Android. [Informe](changes/2026-12-29-evolution-phase3ab-preview-certification.md).
+
 ## Evolution 3A — Asignación vigente, recepción confirmada, exclusión espacial (2026-12-29)
 
 Actualización real: QuitoA vigente hasta 2027-02-07, frecuencia5min y proyección tracker activa. Vercel Preview acredita POST autenticado HTTP200 con outside_assigned_geofence; una asignación y una geocerca comprobadas. Consulta final15:47:21Z: cero posiciones persistidas. El bloqueo por vencimiento anterior queda sustituido; no se confunde recepción con almacenamiento. **Certificación3A pendiente** de captura dentro de la geocerca y reintento exacto; no se inventa muestra ni se modifican datos. 3B continúa solo local. [Evidencia actualizada](changes/2026-12-29-evolution-phase3a-android-active-check.md).
