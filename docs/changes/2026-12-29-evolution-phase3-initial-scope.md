@@ -1,3 +1,5 @@
+> Estado actualizado: Fase 3 cerrada GO en Preview según la [matriz de cierre](2026-12-29-evolution-phase3-close.md). El alcance inicial inferior se conserva como antecedente. Fase 4 únicamente preparada, sin activación.
+
 # Evolution Fase 3 — Preparación inicial
 
 Estado: preparado para iniciar; sin implementación ni cambios de SQL/GPS. Prerrequisito: [cierre Fase 2](2026-12-29-evolution-2f-phase2-close.md), GO Preview web.
