@@ -1,3 +1,7 @@
+## Evolution Fase 3A — GPS, bloque local (2026-12-29)
+
+GO local: validación de captura/precisión, timestamp original, círculos históricos, respuestas seguras y última posición por org/tiempo. 159/159 pruebas afectadas y build exit 0. Sin filtros universales, SQL remoto, commit/push/deploy ni cambios en posiciones/historial. [Informe y pendientes](changes/2026-12-29-evolution-phase3a-gps-local.md). [Propuesta SQL previa](sql-proposals/EVOLUTION_PHASE3_GPS_EVENTS_PROPOSAL.md), sin implementar. No cierra Fase 3.
+
 ## Evolution 2F y Fase 2 — Cierre GO Preview web (2026-12-29 UTC)
 
 Cinco proyecciones de prueba regularizadas en una sola transacción aprobada; cero bloqueos de discrepancia en esos pares. Canónicas, geometrías, UUID, asignaciones, cuotas e historial conservados. Sin migraciones. Certificaciones 2B–2E reutilizadas; compatibilidad legacy conservada. [Cierre real](changes/2026-12-29-evolution-2f-phase2-close.md). [Fase 3 preparada](changes/2026-12-29-evolution-phase3-initial-scope.md), sin iniciar implementación. Este cierre sustituye el NO-GO anterior de 2F; no altera sus evidencias históricas.

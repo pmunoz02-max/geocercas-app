@@ -1,54 +1,30 @@
-// src/hooks/useRealtimePositions.js
-import { useEffect, useRef, useState } from "react";
-import { fetchLatest, subscribeLatest } from "../lib/trackerApi";
-
-export default function useRealtimePositions(orgId, { initialLimit = 500 } = {}) {
-  const [rows, setRows] = useState([]);
-  const rowsRef = useRef([]);
-
-  useEffect(() => {
-    let unsub = null;
-
-    async function boot() {
-      if (!orgId) {
-        rowsRef.current = [];
-        setRows([]);
-        return;
-      }
-
-      const latest = await fetchLatest(orgId, { limit: initialLimit });
-      rowsRef.current = latest;
-      setRows(latest);
-
-      const { unsubscribe } = subscribeLatest({
-        orgId,
-        onInsertOrUpdate: (payload) => {
-          const newRow = payload.new ?? payload.old;
-          if (!newRow) return;
-
-          const idx = rowsRef.current.findIndex((r) => r.user_id === newRow.user_id);
-          if (idx >= 0) {
-            const next = [...rowsRef.current];
-            next[idx] = { ...rowsRef.current[idx], ...newRow };
-            rowsRef.current = next;
-            setRows(next);
-          } else {
-            const next = [newRow, ...rowsRef.current];
-            rowsRef.current = next;
-            setRows(next);
-          }
-        },
-      });
-
-      unsub = unsubscribe;
-    }
-
-    boot().catch((e) => console.error("[useRealtimePositions] boot error:", e));
-
-    return () => {
-      if (typeof unsub === "function") unsub();
+// Read-only latest projection. Originals and late observations remain in storage.
+import {useEffect,useState} from 'react';
+import {fetchLatest,subscribeLatest} from '../lib/trackerApi';
+import {mergeLatestGpsRows} from '../lib/gpsLatest';
+export default function useRealtimePositions(orgId,{initialLimit=500}={}) {
+  const [view,setView]=useState({org:null,rows:[]});
+  useEffect(()=>{
+    let stopped=false, unsubscribe=null, current=[];
+    const publish=row=>{
+      if(stopped)return;
+      const next=mergeLatestGpsRows(current,row,orgId);
+      if(next!==current){current=next;setView({org:orgId,rows:current});}
     };
-  }, [orgId, initialLimit]);
-
-  return rows;
+    setView({org:orgId,rows:[]});
+    if(orgId){
+      // Subscribe first so a newer live row cannot be overwritten by a late snapshot.
+      try {unsubscribe=subscribeLatest({orgId,onInsertOrUpdate:payload=>{
+        if(payload?.eventType==='DELETE')return;
+        publish(payload?.new);
+      }}).unsubscribe;} catch { /* Snapshot remains available; no invented positions. */ }
+      fetchLatest(orgId,{limit:initialLimit}).then(rows=>{
+        if(stopped)return;
+        for(const row of rows)publish(row);
+      }).catch(()=>{ /* Keep authorized live data; no raw dependency error in UI. */ });
+    }
+    return ()=>{stopped=true;if(typeof unsubscribe==='function')unsubscribe();};
+  },[orgId,initialLimit]);
+  // Never render the previous organization's data before the new effect runs.
+  return view.org===orgId ? view.rows : [];
 }

@@ -6,6 +6,8 @@
 // - suscribirsePosiciones: snapshot + realtime + polling sobre tracker_positions
 // - fetchLatest / subscribeLatest: helpers usados por useRealtimePositions
 
+import { readGpsSample } from "../../lib/gps-sample.js";
+import { readPositionResponse } from "./trackerPositionResponse.js";
 import { supabase, getMemoryAccessToken } from "../lib/supabaseClient";
 
 // ✅ Tabla canónica única
@@ -134,12 +136,15 @@ export async function upsertPositionCompat(payload) {
     heading = null,
     battery = null,
     at = new Date(),
+    client_position_id = null,
   } = payload || {};
 
   if (typeof lat !== "number" || typeof lng !== "number") {
     throw new Error("Lat/Lng inválidos en upsertPositionCompat");
   }
 
+  const sample = readGpsSample({lat,lng,accuracy,at:at instanceof Date ? at.toISOString() : at});
+  if (sample.error) throw new Error(sample.error);
   const token = await getSessionAccessToken();
 
   const body = {
@@ -152,7 +157,8 @@ export async function upsertPositionCompat(payload) {
     speed,
     heading,
     battery,
-    at: at instanceof Date ? at.toISOString() : at || new Date().toISOString(),
+    recorded_at: sample.recorded_at,
+    ...(client_position_id ? {client_position_id} : {}),
   };
 
   const headers = {
@@ -164,73 +170,15 @@ export async function upsertPositionCompat(payload) {
     headers.apikey = import.meta.env.VITE_SUPABASE_ANON_KEY || "";
   }
 
-  // LOG DETALLADO antes de enviar
-  console.log("[TRACKER_SEND_POSITION] about to send position", {
-    url: targetUrl,
-    orgId,
-    userId,
-    personalId,
-    lat,
-    lng,
-    accuracy,
-    speed,
-    heading,
-    battery,
-    at,
-    tokenPresent: !!token,
-    headers,
-    body,
-  });
-
   const res = await fetch(targetUrl, {
     method: "POST",
     headers,
     body: JSON.stringify(body),
   });
 
-  if (!res.ok) {
-    const text = await res.text().catch(() => "");
-    const err = new Error(
-      `send_position failed: ${res.status} ${text || res.statusText}`
-    );
-    // @ts-ignore
-    err.status = res.status;
-    try {
-      // @ts-ignore
-      err.details = text ? JSON.parse(text) : null;
-    } catch {
-      // ignore
-    }
-    console.error("[TRACKER_SEND_POSITION] error:", err, {
-      url: targetUrl,
-      orgId,
-      userId,
-      personalId,
-      lat,
-      lng,
-      accuracy,
-      speed,
-      heading,
-      battery,
-      at,
-      tokenPresent: !!token,
-      headers,
-      body,
-      responseText: text,
-    });
-    throw err;
-  }
-
-  try {
-    const data = await res.json();
-    console.log("[TRACKER_SEND_POSITION] success", { data });
-    emitTrackerActivePing({ orgId, userId, lat, lng });
-    return data;
-  } catch (e) {
-    console.error("[TRACKER_SEND_POSITION] response parse error", e);
-    emitTrackerActivePing({ orgId, userId, lat, lng });
-    return null;
-  }
+  const data = await readPositionResponse(res);
+  emitTrackerActivePing({ orgId, userId, lat, lng });
+  return data;
 }
 
 // ===================== Listar trackers =====================

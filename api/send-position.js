@@ -1,6 +1,7 @@
 export const config = { runtime: "nodejs" };
 
 import crypto from "node:crypto";
+import { gpsNumber, readGpsSample } from "../lib/gps-sample.js";
 import { isActiveAssignment } from "../server/api-lib/assignment-eligibility.js";
 
 const SUPABASE_URL =
@@ -9,7 +10,7 @@ const SUPABASE_URL =
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 function isFiniteNumber(value) {
-  return Number.isFinite(Number(value));
+  return gpsNumber(value);
 }
 
 function getHeader(req, name) {
@@ -212,7 +213,7 @@ function haversineDistanceMeters(lat1, lng1, lat2, lng2) {
     Math.cos(toRad(lat1)) *
       Math.cos(toRad(lat2)) *
       Math.sin(dLng / 2) ** 2;
-  return 2 * earthRadiusM * Math.asin(Math.sqrt(a));
+  return 2 * earthRadiusM * Math.asin(Math.sqrt(Math.min(1, Math.max(0, a))));
 }
 
 function isPointInsideCircle({ lat, lng, geofence }) {
@@ -299,6 +300,12 @@ function collectGeoJsonGeometries(value, geometries = []) {
     return geometries;
   }
 
+  if (parsed.type === "Feature" && parsed.properties?.shape === "circle") {
+    const props = parsed.properties;
+    // Same explicit historical circle metadata used by the certified catalog.
+    geometries.push({type:"Circle",lat:props.center?.lat,lng:props.center?.lng,radius_m:props.radius_m});
+    return geometries;
+  }
   if (parsed.type === "Feature" && parsed.geometry) {
     collectGeoJsonGeometries(parsed.geometry, geometries);
     return geometries;
@@ -323,6 +330,7 @@ function isPointInsideGeoJson({ lat, lng, geojson }) {
 
   const geometries = collectGeoJsonGeometries(geojson);
   for (const geometry of geometries) {
+    if (geometry.type === "Circle" && isPointInsideCircle({lat,lng,geofence:geometry})) return true;
     if (geometry.type === "Polygon") {
       if (
         pointInPolygonCoordinates({
@@ -438,12 +446,9 @@ export default async function handler(req, res) {
       return res.status(409).json({ ok: false, error: "session_identity_mismatch" });
     }
 
-    const lat = body.lat ?? body.latitude;
-    const lng = body.lng ?? body.longitude;
-
-    if (!isFiniteNumber(lat) || !isFiniteNumber(lng)) {
-      return res.status(400).json({ ok: false, error: "invalid_coordinates" });
-    }
+    const sample = readGpsSample(body);
+    if (sample.error) return res.status(400).json({ ok: false, error: sample.error });
+    const { lat, lng } = sample;
 
     // Optional telemetry: preserve absence, including explicit null, as SQL NULL.
     const speed = body.speed ?? null;
@@ -510,14 +515,10 @@ export default async function handler(req, res) {
       user_id: userId,
       lat: Number(lat),
       lng: Number(lng),
-      accuracy: body.accuracy == null ? null : Number(body.accuracy),
+      accuracy: sample.accuracy,
       speed,
       heading,
-      recorded_at:
-        body.recorded_at ||
-        body.recordedAt ||
-        body.timestamp ||
-        new Date().toISOString(),
+      recorded_at: sample.recorded_at,
       source: body.source || "tracker-native-android",
       created_at: new Date().toISOString(),
       ...(clientPositionId ? { client_position_id: clientPositionId } : {}),
@@ -587,7 +588,6 @@ export default async function handler(req, res) {
     return res.status(500).json({
       ok: false,
       error: "send_position_proxy_failed",
-      detail: String(error?.message || error),
     });
   }
 }

@@ -103,3 +103,7 @@ Las siguientes afirmaciones pertenecen a una implementación **anterior** y **no
 - La respuesta exitosa se documentaba como `{ ok: true, build_tag, tracker_latest_updated, tracker_latest_reason }`.
 
 Estas características se conservan únicamente como contexto histórico; no deben usarse para interpretar ni cambiar el contrato actual de `/api/send-position`.
+
+
+## Evolution Fase 3A: revisión local posterior
+Ver [diagnóstico y cambios](changes/2026-12-29-evolution-phase3a-gps-local.md). Incorpora rangos/precisión, alias at y timestamp con microsegundos y círculos históricos explícitos. No desplegada. No cambia inside-only, tablas, índice idempotente ni recibos históricos.
