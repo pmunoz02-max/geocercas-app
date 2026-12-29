@@ -1,5 +1,9 @@
 ROADMAP_ARCHITECTURE_EVOLUTION.md
 
+## Evolution 2D.2 — GO Preview web: autoridad SQL canónica publicada y piloto cerrado (2026-12-29 UTC)
+
+Instalada únicamente la nueva migración2D en mujwsfhkocsuuahlrssn (historial20261229020111), sin reinstalar2B. Ready/ACL verificados y siete huellas SHA-256 intactas tras instalar. Commit bcfb8daa607d0e0e9deca4edf0eaa606f742a276 publicado solo preview, Vercel READY/SHA exacto, piloto con gate habilitado solo después de verificarlo. Ocho POST200 con recibos válidos y un rechazo de cuota409. Altas canónica/legacy, proyección y geometría, sin sobrescritura; ambas nuevas geocercas inactivas al terminar, historial1→2→3. Filas originales de siete tablas con hashes idénticos;4/250 activas y seis discrepancias legacy anteriores conservadas. Sin rollback material, reparaciones, Producción/main/DEMO, promoción ni operación permanente. [Evidencias y límites](changes/2026-12-29-evolution-2d2-preview-rollout.md). Detalle/navegación2D sigue pendiente.
+
 ## Evolution 2D.1 — Autoridad canónica SQL implementada localmente (2026-12-28)
 
 Nueva migración independiente sobre 2B: única mutación canónica, adaptador/proyección legacy dentro de la transacción y capacidad privada por actor/org/UUID/fase. Puente antiguo sin copia por nombre; sin reparar vínculos ni discrepancias históricos. Recibos, tenant, UUID, geometrías/círculos, cuotas, referencias e historial conservados. **208/208** comprobaciones conjuntas (141 anteriores +67 nuevas), **20/20 HTTP** contra 2D dentro de un agregado del arnés, **286/286** Vitest y build exit 0. Rollback operativo y recuperación fallida/segura acreditados. **GO local; sin instalación remota ni activación**, commit/push/deploy, Producción/main/DEMO. [Informe](changes/2026-12-28-evolution-2d1-canonical-authority-local.md) y [procedimiento](EVOLUTION_GEOFENCE_CANONICAL_AUTHORITY_LOCAL.md). Detalle/navegación 2D sigue pendiente.
