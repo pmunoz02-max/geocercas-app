@@ -1,3 +1,5 @@
+> Ejecutado en Preview el 2026-12-30: contrato instalado y lote aprobado retirado. [Resultados y recuperaci�n posterior al uso](changes/2026-12-30-gps-retirement-preview-rollout.md). No ejecutar rollback f�sico de un contrato con 17 marcas; conservar protecci�n permanente.
+
 # GPS retirado — instalación, impacto y recuperación
 
 Estado: paquete definitivo local. No instalado ni publicado; piloto no ejecutado. Solo Preview mujwsfhkocsuuahlrssn. No autoriza Producción/main/DEMO ni reactivación de 3B, retención o archivo.

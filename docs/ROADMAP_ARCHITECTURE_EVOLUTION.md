@@ -1,3 +1,7 @@
+## Fase 4 — cierre del bloque autorizado en Preview (2026-12-30)
+
+GO: contrato antirreintentos instalado, 17 posiciones exteriores y sus 17 recibos retirados atómicamente; 32418 posiciones previas y cinco legacy con huellas intactas. HTTP RPC real 410 y recreación directa rechazada; proyecciones reconciliadas sin eventos ficticios. 3B, retención y archivo OFF. [Evidencia y límites](changes/2026-12-30-gps-retirement-preview-rollout.md). Fase 5 preparada: medición/derechos/límites por plan, sin cambios comerciales. Integración de consumidores al lector paginado 4B y archivo real siguen fuera del bloque cerrado; no se declaran realizados.
+
 ## Antirreintentos GPS â€” GO local, no instalado (2026-12-29)
 
 Contrato permanente sin coordenadas ni custodia: marcas mÃ­nimas, rechazo de UUID y legacy retirados, HTTP 410 sin confirmaciÃ³n, retirada atÃ³mica y proyecciones por huella. Borrado directo canÃ³nico bloqueado sin marca. **59/59 SQL locales, 97/97 pruebas afectadas y build exit 0.** SQL del piloto preparado, no ejecutado; 17 pares intactos. 3B/retenciÃ³n/archivo sin cambios ni activaciÃ³n. Sin SQL remoto, commit, push o deploy. [Informe](changes/2026-12-29-gps-retirement-contract-local.md), [SQL e instalaciÃ³n/recuperaciÃ³n](GPS_RETIREMENT_INSTALL_ROLLBACK.md).
