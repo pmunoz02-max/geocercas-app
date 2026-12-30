@@ -18,7 +18,8 @@ function getFriendlyTrackerName(tracker) {
 import React, { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/context/auth.js";
-import { supabase } from "../lib/supabaseClient";
+import { supabase, getMemoryAccessToken } from "../lib/supabaseClient";
+import {createGpsAdminLatestReader} from "../lib/gpsAdminLatestReader";
 import { readLatestGpsRows } from "../lib/trackerApi.js";
 import useOrgEntitlements from "@/hooks/useOrgEntitlements.js";
 import UpgradeToProButton from "@/components/Billing/UpgradeToProButton";
@@ -756,7 +757,12 @@ const TrackerLayers = React.memo(function TrackerLayers({
 
 export default function TrackerDashboard() {
   const { t } = useTranslation();
-  const { activeOrgId, refreshSession } = useAuth();
+  const { activeOrgId, refreshSession, currentRole, currentOrgId, user } = useAuth();
+  const gpsContext = useRef(null);
+  gpsContext.current = {orgId: currentOrgId || activeOrgId, userId: user?.id, role: currentRole};
+  const adminGpsReader = useMemo(()=>createGpsAdminLatestReader({request:fetch,getContext:()=>({...gpsContext.current,token:getMemoryAccessToken()})}),[]);
+  const administrativeGps = () => (import.meta.env.DEV || window.location.hostname==='preview.tugeocercas.com') && ['owner','admin'].includes(String(gpsContext.current?.role||'').toLowerCase());
+  const readScopedLatest = (org,options)=>administrativeGps() ? adminGpsReader(org) : readLatestGpsRows(org,options);
   const tOr = useCallback((key, fallback) => t(key, { defaultValue: fallback }), [t]);
   const getStatusLabel = (status) => {
     try {
@@ -1141,6 +1147,7 @@ export default function TrackerDashboard() {
   }, []);
 
   async function loadLatestPositions(currentOrgId, assignmentTrackers = []) {
+    const administrativeRead = administrativeGps();
     const safeOrgId = normalizeUuid(currentOrgId);
     if (!safeOrgId) {
       console.warn("[tracker-dashboard] org_id missing, skip tracker_positions/tracker_latest query", currentOrgId);
@@ -1149,8 +1156,9 @@ export default function TrackerDashboard() {
 
     // 1. Intentar tracker_positions como fuente canónica
     let trackerData = null, trackerError = null;
-    try { trackerData = await readLatestGpsRows(safeOrgId, {limit: 1000, coordinatesRequired: true}); }
+    try { trackerData = await readScopedLatest(safeOrgId, {limit: 1000, coordinatesRequired: true}); }
     catch (error) { trackerError = error; }
+    if (administrativeRead && trackerError) return {rows:[],error:trackerError};
 
 
     if (!trackerError && Array.isArray(trackerData) && trackerData.length > 0) {
@@ -1314,10 +1322,11 @@ export default function TrackerDashboard() {
     };
 
     async function queryTable(table, useTimeWindow) {
+      const administrativeRead = administrativeGps();
       // Share the identical historical fallback with the latest snapshot, never recent windows.
-      if (table === "tracker_positions" && !useTimeWindow) {
-        try { return {data: await readLatestGpsRows(safeOrgId, {limit: 1000, coordinatesRequired: true}), error: null}; }
-        catch (error) { return {data: null, error}; }
+      if (table === "tracker_positions" && (administrativeRead || !useTimeWindow)) {
+        try { const rows=await readScopedLatest(safeOrgId, {limit: 1000, coordinatesRequired: true}); return {data:useTimeWindow?rows.filter(r=>Date.parse(r.recorded_at)>=Date.parse(fromIso)):rows,error:null}; }
+        catch (error) { if(administrativeRead)throw error; return {data: null, error}; }
       }
       let query = supabase
         .from(table)

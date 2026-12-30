@@ -1,3 +1,7 @@
+## Fase 5 - primer bloque local (2026-12-30)
+
+GO local: lector administrativo 4B paginado con ultima posicion por tracker, aislamiento por usuario/org/rol y sin fallback tras denegacion. Derechos efectivos servidor separados de referencias; consumo/CSV v2 distinguen medido, desconocido y parcial. 104/104 pruebas focalizadas, build exit 0. Dodo/Paddle y privacidad intactos; 3B, retencion y archivo OFF. Sin SQL remoto, commit, push o deploy. [Alcance, archivos y limites](changes/2026-12-30-evolution-phase5-first-block-local.md).
+
 ## Fase 4 - cierre del bloque autorizado en Preview (2026-12-30)
 
 GO: contrato antirreintentos instalado; 17 posiciones exteriores y 17 recibos retirados en una transaccion. Las 32418 posiciones anteriores y cinco legacy conservan sus huellas. HTTP RPC 410 y recreacion directa rechazada; proyecciones reconciliadas. 3B, retencion y archivo OFF. [Resultados y limites](changes/2026-12-30-gps-retirement-preview-rollout.md). Fase 5 preparada: uso y derechos por plan, sin cambios comerciales. Integracion consumidora del lector paginado 4B y archivo real siguen fuera del bloque cerrado.

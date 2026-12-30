@@ -31,3 +31,11 @@ it('exports exact storage bytes and the independent observation timestamp',()=>{
  data.metrics.storageBytes.status='not_measured';data.metrics.storageBytes.value=null;
  const unknown=rows(planUsageCsv(data,org,user,'team','es','UTC')).find(r=>r[0]==='storageBytes');expect(unknown[3]).toBe('');expect(unknown[9]).toBe('2026-12-19T15:00:01Z');
 });
+
+it('exports scope and verified rights separately from reference limits without inventing GPS',()=>{
+ const rights={__source:'org_entitlements',org_id:org,plan_code:'enterprise_100',max_trackers:87,max_geocercas:250};
+ const data=rows(planUsageCsv(source(),org,user,'team','en','UTC',rights));const metric=k=>data.find(r=>r[0]===k);
+ expect(metric('effective_plan_code')[1]).toBe('enterprise_100');expect(metric('effective_max_trackers')[1]).toBe('87');expect(metric('proposed_plan_id')[1]).toBe('team');
+ expect(metric('gpsPoints')[3]).toBe('');expect(metric('transferBytes')[3]).toBe('');expect(metric('records').slice(-2)).toEqual(['partial','six_confirmed_record_sources']);
+ expect(rows(planUsageCsv(source(),org,user,'team','en','UTC',{...rights,org_id:user})).find(r=>r[0]==='effective_plan_status')[1]).toBe('unknown');
+});
