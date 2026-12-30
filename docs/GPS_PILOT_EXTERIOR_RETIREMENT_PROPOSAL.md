@@ -1,7 +1,11 @@
+> Sustituido el diseño de custodia por instrucción expresa posterior: contrato implementado localmente sin coordenadas, cuerpos ni copia de reversión. [SQL definitivo y recuperación](GPS_RETIREMENT_INSTALL_ROLLBACK.md). No se ejecutó la retirada. El texto inferior es antecedente, no autorización ni contrato vigente.
+
+> Actualización 2026-12-29: inventario exacto READ ONLY completado. Los 17 pares son exteriores según geometría/asignación históricas verificadas. [Resultado y SQL bloqueado](changes/2026-12-29-phase4-pilot-retirement-review.md). Este documento conserva el diseño inicial; no se ejecutó retirada.
+
 # Propuesta de retirada de posiciones exteriores del piloto3B
 
 ## Estado y autorización
-**Solo propuesta. No se retira, oculta, archiva, copia ni elimina ningún dato en esta tarea.** La implementación del guard actúa sobre nuevas escrituras y conserva originales/recibos/historial existentes. La lectura remota de este bloque también está prohibida:se reutilizan las evidencias del piloto ya guardadas.
+**Solo propuesta. No se retira, oculta, archiva, copia ni elimina ningún dato en esta tarea.** La implementación del guard actúa sobre nuevas escrituras y conserva originales/recibos/historial existentes. En la propuesta inicial no se autorizaba lectura remota. La solicitud posterior de preparar el cierre autorizó la identificación READ ONLY que se documenta en la actualización enlazada; no autoriza borrados.
 
 Ámbito candidato:org pruebatugeo ea4f7ebc-651a-48b9-9ac3-b0bdbee1db9a,actor49715346-0f7b-4f81-9286-c27000263c0b,recibos3B creados durante el piloto2026-12-29T15:56:59Z–16:03:21Z. El cierre acreditó17 posiciones/17 recibos; **no basta ese número o intervalo para autorizar retirar todas**. Un punto legítimo dentro de otra zona asignada debe quedar fuera del conjunto de retirada.
 

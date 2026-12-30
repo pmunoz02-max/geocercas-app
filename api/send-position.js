@@ -1,6 +1,7 @@
 export const config = { runtime: "nodejs" };
 
 import crypto from "node:crypto";
+import { checkGpsWithdrawal } from "../server/api-lib/gps-retirement.js";
 import { ingestGps3B } from "../server/api-lib/gps-ingestion.js";
 import { gpsNumber, readGpsSample } from "../lib/gps-sample.js";
 import { isActiveAssignment } from "../server/api-lib/assignment-eligibility.js";
@@ -447,6 +448,14 @@ export default async function handler(req, res) {
       return res.status(409).json({ ok: false, error: "session_identity_mismatch" });
     }
 
+    // An old client must not turn an unidentified replay into a new capture
+    // by relying on the server's clock, even while HTTP rollout is disabled.
+    const stableAt = body.recorded_at ?? body.recordedAt ?? body.timestamp ?? body.at;
+    if (SUPABASE_URL?.replace(/\/$/, "") === "https://mujwsfhkocsuuahlrssn.supabase.co" &&
+        stableAt == null && body.client_position_id == null) {
+      return res.status(400).json({ok:false,stored:false,error:"stable_capture_time_required"});
+    }
+
     const sample = readGpsSample(body);
     if (sample.error) return res.status(400).json({ ok: false, error: sample.error });
     const { lat, lng } = sample;
@@ -468,6 +477,10 @@ export default async function handler(req, res) {
          !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(clientPositionId))) {
       return res.status(400).json({ ok: false, error: "invalid_client_position_id" });
     }
+
+    // Read-only authenticated withdrawal check precedes all historical replay.
+    const withdrawal = await checkGpsWithdrawal({body,orgId,userId,runtimeToken});
+    if (withdrawal) return res.status(withdrawal.status).json(withdrawal.body);
 
     // Additive, disabled-by-default local 3B integration. No fallback after activation.
     const transactional = await ingestGps3B({body,orgId,userId,runtimeToken});
@@ -579,6 +592,10 @@ export default async function handler(req, res) {
       if (existingId) {
         return res.status(200).json({ ok: true, stored: true, duplicate: true });
       }
+    }
+
+    if (responseJson?.code === "PT410" && responseJson.message === "gps_position_withdrawn") {
+      return res.status(410).json({ok:false,stored:false,error:"gps_position_withdrawn",retryable:false});
     }
 
     // Privacy rejection is not an authentication failure; preserve the pending sample/session.

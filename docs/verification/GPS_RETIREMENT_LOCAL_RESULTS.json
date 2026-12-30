@@ -1,0 +1,254 @@
+{
+  "status": "GO_LOCAL",
+  "checks": [
+    {
+      "name": "target project interlock",
+      "passed": true
+    },
+    {
+      "name": "installation never copies or retires a coordinate",
+      "passed": true
+    },
+    {
+      "name": "withdrawal lookup is not a persistence receipt",
+      "passed": true
+    },
+    {
+      "name": "anon cannot query withdrawal identities",
+      "passed": true
+    },
+    {
+      "name": "authenticated cannot query withdrawal identities",
+      "passed": true
+    },
+    {
+      "name": "service cannot read tombstone table",
+      "passed": true
+    },
+    {
+      "name": "service cannot retire points",
+      "passed": true
+    },
+    {
+      "name": "runtime authentication precedes withdrawal lookup",
+      "passed": true
+    },
+    {
+      "name": "revocation blocks withdrawal lookup",
+      "passed": true
+    },
+    {
+      "name": "tracker cannot approve a retirement",
+      "passed": true
+    },
+    {
+      "name": "other organization is not authorized",
+      "passed": true
+    },
+    {
+      "name": "changed source aborts without deletion",
+      "passed": true
+    },
+    {
+      "name": "explicit projection reconciliation is required",
+      "passed": true
+    },
+    {
+      "name": "failed attempts leave position and receipt intact",
+      "passed": true
+    },
+    {
+      "name": "canonical delete cannot bypass permanent retirement",
+      "passed": true
+    },
+    {
+      "name": "raw receipt delete cannot bypass permanent retirement",
+      "passed": true
+    },
+    {
+      "name": "rollback requires consumer removal",
+      "passed": true
+    },
+    {
+      "name": "empty rollback keeps source GPS intact",
+      "passed": true
+    },
+    {
+      "name": "empty contract can be reinstalled",
+      "passed": true
+    },
+    {
+      "name": "event dependencies abort without inventing or deleting events",
+      "passed": true
+    },
+    {
+      "name": "event-dependency failure is fully rolled back",
+      "passed": true
+    },
+    {
+      "name": "disabled insertion guard prevents destructive execution",
+      "passed": true
+    },
+    {
+      "name": "intermediate FK failure rolls back marks receipts and GPS",
+      "passed": true
+    },
+    {
+      "name": "failed retirement leaves no persistent mark",
+      "passed": true
+    },
+    {
+      "name": "atomic receipt retires GPS without confirming storage",
+      "passed": true
+    },
+    {
+      "name": "only proven cursor and fence state reconciled",
+      "passed": true
+    },
+    {
+      "name": "selected position and original raw receipt no longer exist",
+      "passed": true
+    },
+    {
+      "name": "all unrelated canonical GPS preserved",
+      "passed": true
+    },
+    {
+      "name": "five legitimate legacy samples and marker preserved",
+      "passed": true
+    },
+    {
+      "name": "no orphan receipt or invented event",
+      "passed": true
+    },
+    {
+      "name": "retirement decision is idempotent",
+      "passed": true
+    },
+    {
+      "name": "same decision cannot accept a changed manifest",
+      "passed": true
+    },
+    {
+      "name": "permanent schema stores only minimal identifiers",
+      "passed": true
+    },
+    {
+      "name": "no new custody or payload tables",
+      "passed": true
+    },
+    {
+      "name": "same UUID cannot reappear",
+      "passed": true
+    },
+    {
+      "name": "retired UUID cannot be reused with new body",
+      "passed": true
+    },
+    {
+      "name": "legacy client without UUID is recognized",
+      "passed": true
+    },
+    {
+      "name": "legacy field aliases retain capture identity",
+      "passed": true
+    },
+    {
+      "name": "unidentifiable legacy capture is not given a new time",
+      "passed": true
+    },
+    {
+      "name": "direct service legacy insert cannot bypass tombstone",
+      "passed": true
+    },
+    {
+      "name": "3B historical replay is checked before cursor and receipt",
+      "passed": true
+    },
+    {
+      "name": "failed replay creates neither raw receipt nor derived state",
+      "passed": true
+    },
+    {
+      "name": "new acquisition at same coordinates remains allowed",
+      "passed": true
+    },
+    {
+      "name": "no retirement information leaks across organizations",
+      "passed": true
+    },
+    {
+      "name": "no retirement information leaks across actors",
+      "passed": true
+    },
+    {
+      "name": "another organization is not blocked by a foreign tombstone",
+      "passed": true
+    },
+    {
+      "name": "scoped retirement keys do not block another organization",
+      "passed": true
+    },
+    {
+      "name": "legacy retirement does not invent a historical receipt",
+      "passed": true
+    },
+    {
+      "name": "UUID-less original legacy sample cannot reappear",
+      "passed": true
+    },
+    {
+      "name": "minimal keys cannot be deleted",
+      "passed": true
+    },
+    {
+      "name": "minimal keys cannot be modified",
+      "passed": true
+    },
+    {
+      "name": "identity key cannot be rotated away",
+      "passed": true
+    },
+    {
+      "name": "rollback cannot remove used anti-replay evidence",
+      "passed": true
+    },
+    {
+      "name": "concurrent replay sees retirement and cannot recreate point",
+      "passed": true
+    },
+    {
+      "name": "3B and lifecycle stay off",
+      "passed": true
+    },
+    {
+      "name": "legitimate legacy history still unchanged after all retries",
+      "passed": true
+    },
+    {
+      "name": "no events invented by retirement or recovery",
+      "passed": true
+    },
+    {
+      "name": "safe stop preserves retirement information",
+      "passed": true
+    },
+    {
+      "name": "safe stop blocks new GPS",
+      "passed": true
+    }
+  ],
+  "count": 59,
+  "postgres": "17.6",
+  "remote": false,
+  "synthetic_only": true,
+  "http_tests": 97,
+  "build_exit": 0,
+  "migration_sha256": "f4df321766ac8a69ac24b7848b7f2ef84d899dc475dc6acd3d317e641b03abd8",
+  "remote_sql": false,
+  "real_deletions": false,
+  "commit": false,
+  "push": false,
+  "deploy": false,
+  "pilot_sql_sha256": "c36a6d3c56977f90973f8271b623bfc5b557ee7f270fe071f2183ed5d6e8e67c"
+}

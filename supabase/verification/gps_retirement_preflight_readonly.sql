@@ -1,0 +1,4 @@
+-- Future installation preflight. NOT run remotely in this task.
+BEGIN READ ONLY;
+SELECT jsonb_build_object('operator',current_user,'isolation',current_setting('transaction_isolation'),'crypto_ready',to_regprocedure('extensions.hmac(bytea,bytea,text)') IS NOT NULL AND to_regprocedure('extensions.gen_random_bytes(integer)') IS NOT NULL,'already_installed',to_regnamespace('gps_retirement_private') IS NOT NULL,'ingest_revision',(SELECT md5(replace(prosrc,E'\r\n',E'\n')) FROM pg_proc WHERE oid='public.ingest_tracker_observation_preview(text,jsonb)'::regprocedure),'enabled_orgs',(SELECT count(*) FROM gps_ingestion_private.org_policy WHERE enabled),'lifecycle_enabled',(SELECT count(*) FROM gps_ingestion_private.org_policy WHERE lifecycle_mode<>'disabled'),'privacy_guard_count',(SELECT count(*) FROM pg_trigger WHERE tgname IN('gps_privacy_store','gps_privacy_receipt') AND tgenabled='A'));
+ROLLBACK;

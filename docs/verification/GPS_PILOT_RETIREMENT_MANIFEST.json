@@ -1,0 +1,373 @@
+{
+  "project": "mujwsfhkocsuuahlrssn",
+  "checked_at": "2026-12-29T21:46:42.116778+00:00",
+  "org_id": "ea4f7ebc-651a-48b9-9ac3-b0bdbee1db9a",
+  "user_id": "49715346-0f7b-4f81-9286-c27000263c0b",
+  "counts": {
+    "inside": 0,
+    "outside": 17,
+    "unknown": 0,
+    "candidates": 17
+  },
+  "manifest": [
+    {
+      "receipt_id": "99133a78-f901-4bfd-b48c-9b1af586bc8d",
+      "position_id": "2480d8a6-b837-44b3-8114-6f02de236de8",
+      "receipt_md5": "7c21ad27c9aa7e5afd9bf27ad49cea57",
+      "recorded_at": "2026-12-29T15:57:11.962578+00:00",
+      "request_key": "uuid:9355dd01-b2dc-42bb-86c6-31ab3d79c92b",
+      "position_md5": "9e592357d1c345f1b9c4c408ed4c407d",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "9355dd01-b2dc-42bb-86c6-31ab3d79c92b",
+      "receipt_created_at": "2026-12-29T15:57:14.151931+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "b4ff01d3-4572-444f-b4a3-95a0cf2cf5d6",
+      "position_id": "9425bcfc-b924-4196-b5bd-c7ed361b7f16",
+      "receipt_md5": "7dc2db3c5d59ff754e9ca579e3075c61",
+      "recorded_at": "2026-12-29T15:56:10.82932+00:00",
+      "request_key": "uuid:bbe44ed3-f0a5-477f-9ffc-7dc2e58ac5ab",
+      "position_md5": "a1a10ec851b774bd52bf0cca2d0ce81e",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "bbe44ed3-f0a5-477f-9ffc-7dc2e58ac5ab",
+      "receipt_created_at": "2026-12-29T15:57:19.603751+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "b7a52d41-00e0-4c1d-878c-7577f64ed953",
+      "position_id": "9c7a110d-ffff-4171-a042-9a532f49c90b",
+      "receipt_md5": "5527747a2b0dfd1aa8506b005e2176b3",
+      "recorded_at": "2026-12-29T15:55:09.720169+00:00",
+      "request_key": "uuid:50f1879b-437d-4f5b-8174-619ef72a5d93",
+      "position_md5": "082390eb30dfbb8e111342e57f248b94",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "50f1879b-437d-4f5b-8174-619ef72a5d93",
+      "receipt_created_at": "2026-12-29T15:57:49.541676+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "39a79a0d-d28e-4818-8210-af0580689452",
+      "position_id": "fc54ae76-3208-46e1-97f8-6b01ac26e1c8",
+      "receipt_md5": "93b0041eb62b7c0b5e32ce39f0e944c6",
+      "recorded_at": "2026-12-29T15:58:13.152393+00:00",
+      "request_key": "uuid:1208dfcf-4d88-4b38-921c-201e36f3fcb6",
+      "position_md5": "2e249770fdcbbca45347b76586dfcdab",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "1208dfcf-4d88-4b38-921c-201e36f3fcb6",
+      "receipt_created_at": "2026-12-29T15:58:15.420886+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "e7a0279d-17c5-4453-9025-352f827d7811",
+      "position_id": "4d65684e-5968-462e-8395-fe3bf512eef1",
+      "receipt_md5": "7cdd659e9532078a23fa56ddc1422c33",
+      "recorded_at": "2026-12-29T15:54:08.629357+00:00",
+      "request_key": "uuid:364b1aa9-aded-428d-a45a-7df37181ed42",
+      "position_md5": "35c0733d0155dbe6d75b7d7ac7cbba3b",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "364b1aa9-aded-428d-a45a-7df37181ed42",
+      "receipt_created_at": "2026-12-29T15:58:19.668305+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "66ac58e6-e69e-46da-9714-2498864de39d",
+      "position_id": "13e91dbb-f0c0-42de-b456-d469e35c77b0",
+      "receipt_md5": "1766d6b39bc0f92615310005814d625f",
+      "recorded_at": "2026-12-29T15:53:07.611547+00:00",
+      "request_key": "uuid:365f6936-1f72-48a9-adb4-8b7fbd5ec1f4",
+      "position_md5": "7c1f3c3bcd162aa3ac2e2750c0a8161b",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "365f6936-1f72-48a9-adb4-8b7fbd5ec1f4",
+      "receipt_created_at": "2026-12-29T15:58:49.502972+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "12e6a465-7c24-4557-88d5-854155f9787d",
+      "position_id": "dc634ed8-dafb-446f-89db-758fb0cd4a7b",
+      "receipt_md5": "418ee3fd2fdb21ea9c3108c2a90bbb74",
+      "recorded_at": "2026-12-29T15:59:14.263869+00:00",
+      "request_key": "uuid:b1c55e9d-f608-44af-be27-6c59f7fb9207",
+      "position_md5": "f54aa9b270cbe135899cda480c85bdbc",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "b1c55e9d-f608-44af-be27-6c59f7fb9207",
+      "receipt_created_at": "2026-12-29T15:59:16.859841+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "9b66e20f-94ae-4ba4-98e6-5d56172fb668",
+      "position_id": "9c3e465e-b5d2-44cd-a23c-c14420a22254",
+      "receipt_md5": "4b2db6b3d129b6a1199fefb58ad73188",
+      "recorded_at": "2026-12-29T15:52:06.518846+00:00",
+      "request_key": "uuid:69270415-5c9b-4d9c-9ee3-149ecced30d3",
+      "position_md5": "81124d3b144e1f874e683ea1058c9d4c",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "69270415-5c9b-4d9c-9ee3-149ecced30d3",
+      "receipt_created_at": "2026-12-29T15:59:19.80953+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "f6b01fb8-3e69-4632-aa07-b2b44839da1a",
+      "position_id": "1155f3eb-ad48-4c88-9b27-f9cdc961dc78",
+      "receipt_md5": "165a735405e5fa5b619c6eb9c93c732e",
+      "recorded_at": "2026-12-29T15:51:05.287363+00:00",
+      "request_key": "uuid:9d9451e2-4587-4e38-8fbd-d84dc2c51444",
+      "position_md5": "5a2528d1fb453c7536015a9aefb0138c",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "9d9451e2-4587-4e38-8fbd-d84dc2c51444",
+      "receipt_created_at": "2026-12-29T15:59:49.130927+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "321230d2-d054-4628-b3e5-6e9cb52d6b16",
+      "position_id": "d329f325-2450-4a04-a245-bb70948d7094",
+      "receipt_md5": "369e7dbb1ff0efa7fce74bf85cc7c86e",
+      "recorded_at": "2026-12-29T16:00:15.515938+00:00",
+      "request_key": "uuid:9edb49aa-03a4-4628-ab8c-8deec9b286e3",
+      "position_md5": "8603ae804d554a24f0bda82e07638033",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "9edb49aa-03a4-4628-ab8c-8deec9b286e3",
+      "receipt_created_at": "2026-12-29T16:00:18.000822+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "29cd0dde-1c6e-42a3-b83e-9d58f89891a9",
+      "position_id": "fcd0d1cd-0c10-4e07-910a-a0aa02d544b3",
+      "receipt_md5": "9f7431def36c3ef32318f51fbd016297",
+      "recorded_at": "2026-12-29T15:50:04.21954+00:00",
+      "request_key": "uuid:acc090e1-c5e6-4ca4-9f82-d3bc83d7c3a3",
+      "position_md5": "ae3b274736ce4962d8c3b2052b513858",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "acc090e1-c5e6-4ca4-9f82-d3bc83d7c3a3",
+      "receipt_created_at": "2026-12-29T16:00:19.688143+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "4f542fd0-cee7-4659-8927-85f26cb179ec",
+      "position_id": "edd62f2d-024f-49a3-92d6-d4ab9535cbbd",
+      "receipt_md5": "2cbc72c6de728c472a24161e54996fe9",
+      "recorded_at": "2026-12-29T15:49:03.015854+00:00",
+      "request_key": "uuid:c673200d-b963-4a2a-9a44-3cc3690ae989",
+      "position_md5": "1b666c22487b298139a39314fcbced7b",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "c673200d-b963-4a2a-9a44-3cc3690ae989",
+      "receipt_created_at": "2026-12-29T16:00:49.558486+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "e883b104-8118-4e1d-9168-d19d97842d50",
+      "position_id": "9733ec75-8788-41f8-a22a-ddb95acfd090",
+      "receipt_md5": "0e70e96dcf697c661d7fa45c956e8ada",
+      "recorded_at": "2026-12-29T16:01:16.596051+00:00",
+      "request_key": "uuid:8301443f-a0bd-4d82-a78e-e544fac1527a",
+      "position_md5": "e853d1181c62b9116ae79cfdaf60153b",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "8301443f-a0bd-4d82-a78e-e544fac1527a",
+      "receipt_created_at": "2026-12-29T16:01:19.081073+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "81f677c0-c623-45b6-9383-8e06ad7577d9",
+      "position_id": "4937994e-8f1d-45b9-9f0e-a1e0c0d5306e",
+      "receipt_md5": "db8b28208598fb8924acaa2ea6306f32",
+      "recorded_at": "2026-12-29T15:48:01.933646+00:00",
+      "request_key": "uuid:99730bb4-08bd-4e25-96e9-62fa07c19864",
+      "position_md5": "e892893a333c5d097123cccd5559cccd",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "99730bb4-08bd-4e25-96e9-62fa07c19864",
+      "receipt_created_at": "2026-12-29T16:01:49.270624+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "024e3cdb-6850-444f-93c3-0edf7fa8e735",
+      "position_id": "9ae6daef-b211-475d-bf94-c1f9083580d7",
+      "receipt_md5": "0abd223588d83bf8bf933228892f9b65",
+      "recorded_at": "2026-12-29T15:47:00.843692+00:00",
+      "request_key": "uuid:fa33cb1b-5f74-43f0-99d8-72db8eb59ce3",
+      "position_md5": "3155278a7664b575634229c3cb793fde",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "fa33cb1b-5f74-43f0-99d8-72db8eb59ce3",
+      "receipt_created_at": "2026-12-29T16:02:19.55427+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "efdb42f3-7543-489c-aac1-ee8003bd019c",
+      "position_id": "49b4c1a3-bc6b-497f-9442-33250239c8cb",
+      "receipt_md5": "44c037771f9fbbbae782df0bdd736c55",
+      "recorded_at": "2026-12-29T16:02:17.686548+00:00",
+      "request_key": "uuid:c8097cda-a19a-4321-ad4c-a553c70cddcb",
+      "position_md5": "3948c02c31da5f8863f4bf1bace1a48f",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "c8097cda-a19a-4321-ad4c-a553c70cddcb",
+      "receipt_created_at": "2026-12-29T16:02:49.691954+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    },
+    {
+      "receipt_id": "f687d05c-4d9f-4183-b65f-5f5b524d8dd7",
+      "position_id": "7b37c34c-945d-4f0e-8f43-d4cd2653c955",
+      "receipt_md5": "117411d937f3431c71b153b3dcc86282",
+      "recorded_at": "2026-12-29T15:45:59.806552+00:00",
+      "request_key": "uuid:055bbbc3-bacb-4ffa-bcbf-3a88d9c3ccfe",
+      "position_md5": "9377bb556590dcaca698307bff35abe9",
+      "same_geometry": true,
+      "inside_current": false,
+      "inside_historical": false,
+      "client_position_id": "055bbbc3-bacb-4ffa-bcbf-3a88d9c3ccfe",
+      "receipt_created_at": "2026-12-29T16:03:19.764882+00:00",
+      "geometry_version_id": "a18af68f-dcda-4d7d-8aba-980d10f9c548",
+      "assignment_version_id": "ca834aa5-e6b8-472d-b0e9-619c8bafa480"
+    }
+  ],
+  "latest_retained": null,
+  "retained_actor_points": 0,
+  "state_context_matches": true,
+  "dependencies": {
+    "fence": [
+      {
+        "md5": "8cafa413a42a8668376c4abfcbd6ea35",
+        "row": {
+          "org_id": "ea4f7ebc-651a-48b9-9ac3-b0bdbee1db9a",
+          "last_at": "2026-12-29T16:02:17.686548+00:00",
+          "user_id": "49715346-0f7b-4f81-9286-c27000263c0b",
+          "geofence_id": "0504daca-3d69-4175-985d-179ed71a874b",
+          "context_hash": "335d89bb8501810e23d07bf711d7a2e9be5d6bbdd8f86ef4fbb97dcfec795936",
+          "pending_count": 0,
+          "pending_since": null,
+          "stable_inside": false,
+          "pending_inside": null
+        }
+      }
+    ],
+    "cursor": {
+      "md5": "d237e852361b4883652141c84d51c0a0",
+      "row": {
+        "org_id": "ea4f7ebc-651a-48b9-9ac3-b0bdbee1db9a",
+        "last_at": "2026-12-29T16:02:17.686548+00:00",
+        "user_id": "49715346-0f7b-4f81-9286-c27000263c0b"
+      }
+    },
+    "events": 0,
+    "global": {
+      "receipts": 17,
+      "positions": 32435,
+      "retained_positions": 32418
+    },
+    "coverage": [
+      {
+        "org_id": "ea4f7ebc-651a-48b9-9ac3-b0bdbee1db9a",
+        "user_id": "49715346-0f7b-4f81-9286-c27000263c0b",
+        "work_date": "2026-12-29",
+        "personal_id": null,
+        "points_count": 17,
+        "numero_huecos": 0,
+        "nivel_confianza": "ALTO",
+        "horas_observadas": 0.272,
+        "porcentaje_cobertura": 1,
+        "minutos_sin_cobertura": 0
+      }
+    ],
+    "keep_hash": "332bb598972ee637896181f779700f19",
+    "checked_at": "2026-12-29T21:46:42.116778+00:00",
+    "policy_off": true,
+    "projection_rows_for_actor": {
+      "positions": 5,
+      "tracker_logs": 0,
+      "tracker_latest": 1,
+      "tracker_locations_user_identity": 0
+    }
+  },
+  "retained": {
+    "legacy_latest_preserve": {
+      "ts": "2026-02-28T12:12:28.735+00:00",
+      "md5": "860679bc55a948567f11d5964a33fcff",
+      "org_id": "ea4f7ebc-651a-48b9-9ac3-b0bdbee1db9a",
+      "source": null,
+      "user_id": "49715346-0f7b-4f81-9286-c27000263c0b",
+      "device_recorded_at": null
+    },
+    "legacy_positions_preserve": [
+      {
+        "id": "c33328f0-45f5-4651-bfd3-ac7ed23a5c8c",
+        "source": "tracker-gps-web",
+        "created_at": "2026-02-27T23:40:06.568+00:00",
+        "recorded_at": "2026-02-27T23:40:06.568+00:00"
+      },
+      {
+        "id": "edfbda78-f58b-4d53-987f-44b1ddd30329",
+        "source": "tracker-gps-web",
+        "created_at": "2026-02-28T00:34:47.618+00:00",
+        "recorded_at": "2026-02-28T00:34:47.618+00:00"
+      },
+      {
+        "id": "3ab0d245-d1d1-4874-b093-565b4ef192dc",
+        "source": "tracker-gps-web",
+        "created_at": "2026-02-28T03:50:01.599+00:00",
+        "recorded_at": "2026-02-28T03:50:01.599+00:00"
+      },
+      {
+        "id": "cbbaf071-6f52-4f1d-ac21-09695513c0f6",
+        "source": "tracker-gps-web",
+        "created_at": "2026-02-28T11:32:52.064+00:00",
+        "recorded_at": "2026-02-28T11:32:52.064+00:00"
+      },
+      {
+        "id": "bf690583-9fef-4eb3-95f3-a6f252daacc0",
+        "source": "tracker-gps-web",
+        "created_at": "2026-02-28T12:12:28.735+00:00",
+        "recorded_at": "2026-02-28T12:12:28.735+00:00"
+      }
+    ],
+    "projection_positions_hash": "8d15eece77e3d61ca91ad9400618651c",
+    "retirement_contract_installed": false
+  },
+  "manifest_sha256": "21e79bc5c3681d5ab232b3a6d22e5f64ab494a2b5e1c050ae87e3f6e4eb22039",
+  "batch_id": "632bf86f-f817-56e8-86ad-c4088620d464"
+}

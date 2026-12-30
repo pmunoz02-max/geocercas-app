@@ -1,3 +1,11 @@
+## Antirreintentos GPS — GO local, no instalado (2026-12-29)
+
+Contrato permanente sin coordenadas ni custodia: marcas mínimas, rechazo de UUID y legacy retirados, HTTP 410 sin confirmación, retirada atómica y proyecciones por huella. Borrado directo canónico bloqueado sin marca. **59/59 SQL locales, 97/97 pruebas afectadas y build exit 0.** SQL del piloto preparado, no ejecutado; 17 pares intactos. 3B/retención/archivo sin cambios ni activación. Sin SQL remoto, commit, push o deploy. [Informe](changes/2026-12-29-gps-retirement-contract-local.md), [SQL e instalación/recuperación](GPS_RETIREMENT_INSTALL_ROLLBACK.md).
+
+## Preparación de cierre Fase 4 — piloto delimitado, sin retirada (2026-12-29)
+
+READ ONLY Preview: 17 posiciones exteriores/17 recibos identificados por UUID y versiones históricas, cero eventos y cero copias causales en stores legacy; un cursor y un fence_state derivados. Conservar 32418 puntos canónicos ajenos al lote y cinco positions + un tracker_latest de febrero. SQL exacto preparado con bloqueo previo: **NO-GO para borrar hasta implementar el contrato antirreintentos y obtener aprobación expresa.** 3B/retención/archivo permanecen OFF. [Manifiesto, impacto y recuperación](changes/2026-12-29-phase4-pilot-retirement-review.md). Sin modificación remota, commit, push ni deploy.
+
 ## Cierre de instalación GPS y 4B — GO Preview (2026-12-29)
 
 Protección instalada: ocho stores y recibos, 8/8 comprobaciones remotas del guard y 8/8 de 4B. 56/56 SQL del guard, 28/28 compatibilidad local, 74/74 pruebas afectadas y build exit 0. Conteos/huellas históricos idénticos. Código e8bc451eff23648de8a5ee107eeb9c58b4a9db0e publicado solo preview; Vercel dpl_4hqWkZ7BUv6h5d6sP64DGZfSJag6 Ready y alias/SHA verificados. Edge send_position v186 activo, sin escritor privilegiado independiente. **3B OFF, retención y archivo sin activar, piloto conservado.** [Informe](changes/2026-12-29-gps-privacy-4b-preview-install.md). La siguiente integración consumidora de 4B queda fuera de este cierre.
