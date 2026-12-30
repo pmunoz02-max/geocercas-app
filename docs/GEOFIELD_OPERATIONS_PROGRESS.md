@@ -1,6 +1,6 @@
-## Fase 4 — cierre del bloque autorizado en Preview (2026-12-30)
+## Fase 4 - cierre del bloque autorizado en Preview (2026-12-30)
 
-GO: contrato antirreintentos instalado, 17 posiciones exteriores y sus 17 recibos retirados atómicamente; 32418 posiciones previas y cinco legacy con huellas intactas. HTTP RPC real 410 y recreación directa rechazada; proyecciones reconciliadas sin eventos ficticios. 3B, retención y archivo OFF. [Evidencia y límites](changes/2026-12-30-gps-retirement-preview-rollout.md). Fase 5 preparada: medición/derechos/límites por plan, sin cambios comerciales. Integración de consumidores al lector paginado 4B y archivo real siguen fuera del bloque cerrado; no se declaran realizados.
+GO: contrato antirreintentos instalado; 17 posiciones exteriores y 17 recibos retirados en una transaccion. Las 32418 posiciones anteriores y cinco legacy conservan sus huellas. HTTP RPC 410 y recreacion directa rechazada; proyecciones reconciliadas. 3B, retencion y archivo OFF. [Resultados y limites](changes/2026-12-30-gps-retirement-preview-rollout.md). Fase 5 preparada: uso y derechos por plan, sin cambios comerciales. Integracion consumidora del lector paginado 4B y archivo real siguen fuera del bloque cerrado.
 
 ## Antirreintentos GPS â€” GO local, no instalado (2026-12-29)
 
