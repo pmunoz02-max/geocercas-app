@@ -1,3 +1,7 @@
+## Fase 5 - publicado; validacion administrativa acreditada (2026-12-30)
+
+Commit c51a7312, Vercel Ready/SHA/alias verificados. Mapa/lector 4B HTTP 200 y derechos/consumo aislados en dos organizaciones; CSV v2 descargado y comprobado. GO administrativo; cierre integral pendiente de sesion tracker real. 3B, retencion y archivo OFF. [Evidencias y siguiente bloque](changes/2026-12-30-evolution-phase5-first-block-preview.md).
+
 ## Fase 5 - primer bloque local (2026-12-30)
 
 GO local: lector administrativo 4B paginado con ultima posicion por tracker, aislamiento por usuario/org/rol y sin fallback tras denegacion. Derechos efectivos servidor separados de referencias; consumo/CSV v2 distinguen medido, desconocido y parcial. 104/104 pruebas focalizadas, build exit 0. Dodo/Paddle y privacidad intactos; 3B, retencion y archivo OFF. Sin SQL remoto, commit, push o deploy. [Alcance, archivos y limites](changes/2026-12-30-evolution-phase5-first-block-local.md).
