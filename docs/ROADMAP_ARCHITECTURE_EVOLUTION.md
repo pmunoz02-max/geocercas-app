@@ -1,3 +1,23 @@
+## P5-TRACKER-01 - FIX01 instalado en Preview (2026-12-31 UTC)
+
+Migracion 20261231010244, ocho barreras RLS y cinco vistas invoker; integridad de ocho fuentes conservada. Identidades reales en contexto SQL: tracker 1647 propias + cinco legacy, cero ajenas; propietario 1656 autorizadas, cero en org no autorizada/revocada. 3B/retencion/archivo OFF. GO DB/RPC; HTTP pendiente de reconectar Chrome. [Evidencia y siguiente bloque](changes/2026-12-31-gps-read-isolation-preview-install.md).
+
+## P5-TRACKER-01 - FIX01 del preflight listo para autorizacion (2026-12-30)
+
+Preflight real Preview compatible, pero el detector original confunde v_tracker_user_id con una vista GPS. Sin cambios remotos. FIX01 sustitutivo cambia una linea; 6/6 nuevas regresiones nativas, sin repetir las 89 anteriores. [Archivo exacto, diagnostico y resultados](changes/2026-12-30-gps-read-isolation-preview-preflight.md). La instalacion y cierre siguen pendientes.
+
+## P5-TRACKER-01 - validacion nativa completada (2026-12-30)
+
+GO local: PostgreSQL 17.12/PostGIS nativos en cluster WSL aislado, 9/9 comprobaciones pendientes; migracion funcional intacta. Las 52 SQL embebidas y 28 HTTP/cliente aprobadas no se repiten. Docker no responde al listado; se uso alternativa equivalente sin borrar volumen/datos existentes. [Informe y reproduccion](changes/2026-12-30-gps-read-isolation-native.md). Sin SQL remoto/commit/push/deploy; la correccion de Preview sigue pendiente de instalacion autorizada.
+
+## P5-TRACKER-01 - correccion de lectura preparada en local (2026-12-30)
+
+Barrera RLS restrictiva para ocho fuentes y vistas invoker, sin modificar datos o escritores. Causa en snapshot Preview: tp_select_org_members permisiva autoriza cualquier miembro y se suma por OR a lectura propia. 52/52 SQL en PostgreSQL 17.5 embebido y 28/28 tests cliente/API; Docker nativo pendiente por timeout. Sin SQL remoto, commit/push/deploy; la exposicion en Preview no se declara cerrada. [SQL, impacto, rollback y limites](changes/2026-12-30-gps-read-isolation-local.md).
+
+## Fase 5 - NO-GO de cierre por aislamiento tracker (2026-12-30)
+
+Sesion tracker real: API administrativa 403 (org propia/otra y actor suplantado); cinco legacy propias legibles. Bloqueo P5-TRACKER-01: SELECT directo de tracker_positions en pruebatugeo devuelve filas de otro actor, confirmado con LIMIT 1 y solo identificadores. No se afirma filtracion entre organizaciones ni se consultan coordenadas ajenas. GO administrativo previo conservado, sin certificacion integral. [Evidencia y siguiente bloque acotado](changes/2026-12-30-evolution-phase5-tracker-validation.md). Sin cambios SQL, funcionales o de datos.
+
 ## Fase 5 - publicado; validacion administrativa acreditada (2026-12-30)
 
 Commit c51a7312, Vercel Ready/SHA/alias verificados. Mapa/lector 4B HTTP 200 y derechos/consumo aislados en dos organizaciones; CSV v2 descargado y comprobado. GO administrativo; cierre integral pendiente de sesion tracker real. 3B, retencion y archivo OFF. [Evidencias y siguiente bloque](changes/2026-12-30-evolution-phase5-first-block-preview.md).

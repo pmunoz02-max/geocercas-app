@@ -1,0 +1,51 @@
+{
+  "versions": {
+    "postgres": "PostgreSQL 17.12 (Ubuntu 17.12-1.pgdg24.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit",
+    "major": 17,
+    "postgis": "POSTGIS=\"3.7.1 a70c552\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.15.1-CAPI-1.21.2\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT= USER_WRITABLE_DIRECTORY=/home/pmuno/.local/share/proj\" (compiled against PROJ 9.9.0) LIBXML=\"2.9.14\" LIBJSON=\"0.17\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\""
+  },
+  "checks": [
+    {
+      "name": "native PostgreSQL 17 and real PostGIS available",
+      "passed": true
+    },
+    {
+      "name": "definitive migration compiles atomically with eight mandatory guards",
+      "passed": true
+    },
+    {
+      "name": "native tracker/admin row scope enforced by database",
+      "passed": true
+    },
+    {
+      "name": "native nested view and unchanged 4B RPC preserve legitimate readers",
+      "passed": true
+    },
+    {
+      "name": "native administrative RPC rejects tracker without returning a page",
+      "passed": true
+    },
+    {
+      "name": "revocation visible on a separate native connection",
+      "passed": true
+    },
+    {
+      "name": "PostGIS geometry, legacy access and original data remain intact",
+      "passed": true
+    },
+    {
+      "name": "native safe rollback blocks direct and column reads without dropping data",
+      "passed": true
+    },
+    {
+      "name": "functional migration unchanged",
+      "passed": true
+    }
+  ],
+  "passed": 9,
+  "approved_suites_rerun": false,
+  "remote_sql": false,
+  "migration_sha256": "526a94daf9f29723cecf4f0bd0ea0b510ecef5c3376582d4fcc076537b1f5fb8",
+  "existing_data_or_volumes_removed": false,
+  "cluster": "new synthetic temporary cluster, unix socket only"
+}

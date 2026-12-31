@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "name": "approved guard reproduces false positive on harmless variable",
+      "passed": true
+    },
+    {
+      "name": "failed installation leaves no partial schema",
+      "passed": true
+    },
+    {
+      "name": "corrected guard still rejects an exposed real GPS table reader",
+      "passed": true
+    },
+    {
+      "name": "corrected guard rejects a quoted GPS view reader",
+      "passed": true
+    },
+    {
+      "name": "corrected migration installs all eight restrictive guards",
+      "passed": true
+    },
+    {
+      "name": "approved migration file remains byte-identical",
+      "passed": true
+    }
+  ],
+  "passed": 6,
+  "new_regressions_only": true,
+  "remote_sql": false,
+  "approved_sha256": "526a94daf9f29723cecf4f0bd0ea0b510ecef5c3376582d4fcc076537b1f5fb8",
+  "corrected_sha256": "9885fb1bd4be03021014437675dc66e5ecbec28f45055171e37ea3af34ee644a",
+  "native_postgres": "PostgreSQL 17.12 (Ubuntu 17.12-1.pgdg24.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit",
+  "postgis": "3.7.1"
+}

@@ -1,0 +1,34 @@
+{
+  "project": "mujwsfhkocsuuahlrssn",
+  "migration": "20261231010244",
+  "file": "20261230143000_gps_read_isolation_preview_fix01.sql",
+  "sha256": "9885fb1bd4be03021014437675dc66e5ecbec28f45055171e37ea3af34ee644a",
+  "guards": 8,
+  "views_invoker": 5,
+  "integrity_unchanged": true,
+  "counts": {
+    "tracker_positions": 34065,
+    "positions": 30411,
+    "tracker_latest": 9,
+    "tracker_logs": 0,
+    "tracker_locations": 0,
+    "tracker_positions_legacy": 0,
+    "tracker_geofence_events": 0,
+    "hardware_observations": 0
+  },
+  "tracker_db": {
+    "own_canonical": 1647,
+    "own_legacy": 5,
+    "other_canonical": 0,
+    "other_legacy": 0,
+    "foreign_org": 0
+  },
+  "owner_db": {
+    "authorized_canonical": 1656,
+    "unassigned_org": 0,
+    "revoked_org": 0
+  },
+  "marks": 17,
+  "off": true,
+  "http_pilot": "pending Chrome reconnect"
+}

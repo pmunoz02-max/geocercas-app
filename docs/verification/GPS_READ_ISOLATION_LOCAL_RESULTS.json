@@ -1,0 +1,219 @@
+{
+  "checks": [
+    {
+      "name": "baseline permissive same-org leak reproduced",
+      "passed": true
+    },
+    {
+      "name": "project interlock rejects wrong install",
+      "passed": true
+    },
+    {
+      "name": "exposed privileged reader blocks installation",
+      "passed": true
+    },
+    {
+      "name": "tracker_positions tracker own rows only",
+      "passed": true
+    },
+    {
+      "name": "tracker_positions admin authorized organization only",
+      "passed": true
+    },
+    {
+      "name": "tracker_positions anonymous denied",
+      "passed": true
+    },
+    {
+      "name": "positions tracker own rows only",
+      "passed": true
+    },
+    {
+      "name": "positions admin authorized organization only",
+      "passed": true
+    },
+    {
+      "name": "positions anonymous denied",
+      "passed": true
+    },
+    {
+      "name": "tracker_latest tracker own rows only",
+      "passed": true
+    },
+    {
+      "name": "tracker_latest admin authorized organization only",
+      "passed": true
+    },
+    {
+      "name": "tracker_latest anonymous denied",
+      "passed": true
+    },
+    {
+      "name": "tracker_logs tracker own rows only",
+      "passed": true
+    },
+    {
+      "name": "tracker_logs admin authorized organization only",
+      "passed": true
+    },
+    {
+      "name": "tracker_logs anonymous denied",
+      "passed": true
+    },
+    {
+      "name": "tracker_locations tracker own rows only",
+      "passed": true
+    },
+    {
+      "name": "tracker_locations admin authorized organization only",
+      "passed": true
+    },
+    {
+      "name": "tracker_locations anonymous denied",
+      "passed": true
+    },
+    {
+      "name": "tracker_positions_legacy tracker own rows only",
+      "passed": true
+    },
+    {
+      "name": "tracker_positions_legacy admin authorized organization only",
+      "passed": true
+    },
+    {
+      "name": "tracker_positions_legacy anonymous denied",
+      "passed": true
+    },
+    {
+      "name": "tracker_geofence_events tracker own rows only",
+      "passed": true
+    },
+    {
+      "name": "tracker_geofence_events admin authorized organization only",
+      "passed": true
+    },
+    {
+      "name": "tracker_geofence_events anonymous denied",
+      "passed": true
+    },
+    {
+      "name": "hardware_observations tracker own rows only",
+      "passed": true
+    },
+    {
+      "name": "hardware_observations admin authorized organization only",
+      "passed": true
+    },
+    {
+      "name": "hardware_observations anonymous denied",
+      "passed": true
+    },
+    {
+      "name": "legacy tenant-only logs retain explicit scope",
+      "passed": true
+    },
+    {
+      "name": "contradictory org and tenant aliases denied",
+      "passed": true
+    },
+    {
+      "name": "admin in one org does not administer another",
+      "passed": true
+    },
+    {
+      "name": "gps_test_view preserves underlying RLS",
+      "passed": true
+    },
+    {
+      "name": "gps_test_nested preserves underlying RLS",
+      "passed": true
+    },
+    {
+      "name": "get_test_route() preserves underlying RLS",
+      "passed": true
+    },
+    {
+      "name": "actual 4B RPC preserves authorized administrative map read",
+      "passed": true
+    },
+    {
+      "name": "actual 4B RPC rejects tracker actor",
+      "passed": true
+    },
+    {
+      "name": "actual 4B RPC rejects direct tracker execution",
+      "passed": true
+    },
+    {
+      "name": "actual 4B RPC rejects admin acting in tracker org",
+      "passed": true
+    },
+    {
+      "name": "membership revocation immediate",
+      "passed": true
+    },
+    {
+      "name": "second membership revocation immediate",
+      "passed": true
+    },
+    {
+      "name": "suspended org denied",
+      "passed": true
+    },
+    {
+      "name": "invalid text identity cannot throw or grant",
+      "passed": true
+    },
+    {
+      "name": "unknown role rejected",
+      "passed": true
+    },
+    {
+      "name": "conflicting membership roles rejected",
+      "passed": true
+    },
+    {
+      "name": "inactive organization rejects own history",
+      "passed": true
+    },
+    {
+      "name": "future permissive policy cannot bypass mandatory guard",
+      "passed": true
+    },
+    {
+      "name": "UUID text case follows PostgreSQL identity",
+      "passed": true
+    },
+    {
+      "name": "null tenant rejected",
+      "passed": true
+    },
+    {
+      "name": "source originals unchanged",
+      "passed": true
+    },
+    {
+      "name": "trusted service reader retained",
+      "passed": true
+    },
+    {
+      "name": "safe rollback stops direct reads without exposing rows",
+      "passed": true
+    },
+    {
+      "name": "safe rollback revokes column grants too",
+      "passed": true
+    },
+    {
+      "name": "safe rollback keeps restrictive guards",
+      "passed": true
+    }
+  ],
+  "passed": 52,
+  "remote_sql": false,
+  "synthetic": true,
+  "engine": "pglite-postgres-wasm",
+  "version": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+  "migration_sha256": "526a94daf9f29723cecf4f0bd0ea0b510ecef5c3376582d4fcc076537b1f5fb8",
+  "native_docker": "blocked: container creation timeout after user restarts; not passed"
+}

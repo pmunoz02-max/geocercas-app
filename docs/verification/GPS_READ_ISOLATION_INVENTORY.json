@@ -1,0 +1,243 @@
+{
+  "source": "Preview structure-only snapshot 2026-12-19; not refreshed remotely",
+  "tables": [
+    {
+      "name": "hardware_observations",
+      "rls": true,
+      "scope_columns": [
+        {
+          "name": "org_id",
+          "type": "uuid"
+        },
+        {
+          "name": "tracker_id",
+          "type": "uuid"
+        }
+      ]
+    },
+    {
+      "name": "positions",
+      "rls": true,
+      "scope_columns": [
+        {
+          "name": "org_id",
+          "type": "uuid"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid"
+        }
+      ]
+    },
+    {
+      "name": "tracker_geofence_events",
+      "rls": true,
+      "scope_columns": [
+        {
+          "name": "org_id",
+          "type": "uuid"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid"
+        },
+        {
+          "name": "geocerca_id",
+          "type": "uuid"
+        }
+      ]
+    },
+    {
+      "name": "tracker_latest",
+      "rls": true,
+      "scope_columns": [
+        {
+          "name": "org_id",
+          "type": "uuid"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid"
+        }
+      ]
+    },
+    {
+      "name": "tracker_locations",
+      "rls": true,
+      "scope_columns": [
+        {
+          "name": "tracker_id",
+          "type": "uuid"
+        },
+        {
+          "name": "org_id",
+          "type": "uuid"
+        }
+      ]
+    },
+    {
+      "name": "tracker_logs",
+      "rls": true,
+      "scope_columns": [
+        {
+          "name": "org_id",
+          "type": "uuid"
+        },
+        {
+          "name": "user_id",
+          "type": "text"
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid"
+        }
+      ]
+    },
+    {
+      "name": "tracker_positions",
+      "rls": true,
+      "scope_columns": [
+        {
+          "name": "org_id",
+          "type": "uuid"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid"
+        }
+      ]
+    },
+    {
+      "name": "tracker_positions_legacy",
+      "rls": true,
+      "scope_columns": [
+        {
+          "name": "user_id",
+          "type": "uuid"
+        },
+        {
+          "name": "geocerca_id",
+          "type": "uuid"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "name": "v_tracking_live_health",
+      "options": [
+        "security_invoker=true"
+      ]
+    },
+    {
+      "name": "v_tracker_dashboard",
+      "options": [
+        "security_invoker=true"
+      ]
+    },
+    {
+      "name": "v_benchmarking_efficiency_preview",
+      "options": [
+        "security_invoker=true"
+      ]
+    },
+    {
+      "name": "v_tracking_coverage_preview",
+      "options": [
+        "security_invoker=true"
+      ]
+    },
+    {
+      "name": "v_costos_hybrid_preview",
+      "options": [
+        "security_invoker=true"
+      ]
+    }
+  ],
+  "routines": [
+    {
+      "name": "load_demo_preview_dataset",
+      "args": "p_org_id uuid",
+      "security_definer": true,
+      "return_type": "jsonb"
+    },
+    {
+      "name": "rpc_refresh_tracker_health",
+      "args": "p_org_id uuid",
+      "security_definer": false,
+      "return_type": "void"
+    },
+    {
+      "name": "calculate_tracker_costs_preview",
+      "args": "p_org_id uuid, p_date_from date, p_date_to date, p_rate_per_km numeric, p_rate_per_hour numeric, p_rate_per_visit numeric",
+      "security_definer": false,
+      "return_type": "TABLE(org_id uuid, tracker_user_id uuid, assignment_id uuid, activity_id uuid, work_date date, points_count integer, km_observados numeric, horas_observadas numeric, minutos_sin_cobertura numeric, numero_huecos integer, porcentaje_cobertura numeric, nivel_confianza text, visitas_validas integer, costo_km numeric, costo_hora numeric, costo_visita numeric, costo_total numeric)"
+    },
+    {
+      "name": "calculate_tracker_costs_hybrid_preview",
+      "args": "p_org_id uuid, p_date_from date, p_date_to date, p_fallback_usd_per_day numeric",
+      "security_definer": false,
+      "return_type": "TABLE(org_id uuid, tracker_user_id uuid, assignment_id uuid, activity_id uuid, work_date date, points_count integer, horas_observadas numeric, minutos_sin_cobertura numeric, numero_huecos integer, porcentaje_cobertura numeric, nivel_confianza text, usd_per_day numeric, factor_cobertura numeric, costo_base numeric, costo_ajustado numeric, observacion text)"
+    },
+    {
+      "name": "demo_move_trackers",
+      "args": "",
+      "security_definer": true,
+      "return_type": "jsonb"
+    },
+    {
+      "name": "sync_tracker_geofence_events_for_position",
+      "args": "p_position_id uuid",
+      "security_definer": true,
+      "return_type": "integer"
+    },
+    {
+      "name": "refresh_tracker_health_row",
+      "args": "p_org_id uuid, p_tracker_user_id uuid",
+      "security_definer": true,
+      "return_type": "void"
+    },
+    {
+      "name": "sync_tracker_latest_from_positions",
+      "args": "",
+      "security_definer": true,
+      "return_type": "trigger"
+    },
+    {
+      "name": "get_tracker_route_positions_preview",
+      "args": "p_org_id uuid, p_from_ts timestamp with time zone, p_to_ts timestamp with time zone",
+      "security_definer": false,
+      "return_type": "TABLE(id uuid, org_id uuid, user_id uuid, personal_id uuid, asignacion_id uuid, lat double precision, lng double precision, accuracy double precision, speed double precision, heading double precision, battery integer, is_mock boolean, source text, recorded_at timestamp with time zone, created_at timestamp with time zone, assignment_id uuid, geofence_id uuid)"
+    },
+    {
+      "name": "ingest_hardware_observation_preview",
+      "args": "p_device_id uuid, p_observation jsonb",
+      "security_definer": true,
+      "return_type": "jsonb"
+    },
+    {
+      "name": "hardware_latest_preview",
+      "args": "p_org_id uuid, p_tracker_id uuid",
+      "security_definer": false,
+      "return_type": "SETOF hardware_observations"
+    },
+    {
+      "name": "purge_hardware_observations_preview",
+      "args": "p_org_id uuid, p_batch_size integer",
+      "security_definer": true,
+      "return_type": "jsonb"
+    },
+    {
+      "name": "read_gps_observed_attribution",
+      "args": "p_org uuid, p_actor uuid, p_position uuid, p_max_accuracy integer",
+      "security_definer": true,
+      "return_type": "jsonb"
+    },
+    {
+      "name": "read_gps_attribution_page",
+      "args": "p_org uuid, p_actor uuid, p_user uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_max_accuracy integer, p_limit integer, p_cutoff timestamp with time zone, p_before_at timestamp with time zone, p_before_id uuid",
+      "security_definer": true,
+      "return_type": "jsonb"
+    }
+  ]
+}

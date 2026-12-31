@@ -1,3 +1,5 @@
+> Actualizacion posterior: validacion tracker ejecutada, cierre NO-GO por P5-TRACKER-01. [Resultados](2026-12-30-evolution-phase5-tracker-validation.md). El pendiente inferior queda sustituido por esta evidencia; no se declara certificacion integral.
+
 # Evolution Fase 5 - primer bloque publicado en Preview
 
 2026-12-30. Rama preview, proyecto Supabase mujwsfhkocsuuahlrssn ACTIVE_HEALTHY. Sin migraciones nuevas ni escrituras SQL. Dodo/Paddle, compras, suscripciones y tarifas no modificados. Se reutilizan 104/104 pruebas locales y build exit 0 del bloque, sin repetir auditorias.
