@@ -5,12 +5,12 @@ const timestamp=value=>integer(value)&&value>0&&value<=8640000000000000;
 const unknown=value=>fields(value,['state'])&&value.state==='unknown';
 export function parseNativeGpsHealth(value,org,user){
  if(!fields(value,['schema_version','kind','org_id','user_id','observed_at_ms','service','permissions','connectivity','queue','synchronization'])||
-  value.schema_version!==1||value.kind!=='native_gps_health'||value.org_id!==org||value.user_id!==user||!timestamp(value.observed_at_ms))throw new Error('native_health_invalid');
+  ![1,2].includes(value.schema_version)||value.kind!=='native_gps_health'||value.org_id!==org||value.user_id!==user||!timestamp(value.observed_at_ms))throw new Error('native_health_invalid');
  const s=value.service,p=value.permissions,c=value.connectivity,q=value.queue,a=value.synchronization;
  if(!(unknown(s)||fields(s,['state','foreground','location_updates'])&&s.state==='observed'&&typeof s.foreground==='boolean'&&typeof s.location_updates==='boolean')||
   !fields(p,['fine','coarse','background','notifications'])||typeof p.fine!=='boolean'||typeof p.coarse!=='boolean'||![null,true,false].includes(p.background)||![null,true,false].includes(p.notifications)||
   !(unknown(c)||fields(c,['state','available','validated'])&&c.state==='observed'&&typeof c.available==='boolean'&&typeof c.validated==='boolean'&&(!c.validated||c.available))||
-  !(unknown(q)||fields(q,['state','pending','quarantined','coverage'])&&q.state==='observed'&&integer(q.pending)&&integer(q.quarantined)&&q.coverage==='scoped_sqlite_only')||
+  !(unknown(q)||q.state==='observed'&&integer(q.pending)&&integer(q.quarantined)&&(value.schema_version===1?fields(q,['state','pending','quarantined','coverage'])&&q.coverage==='scoped_sqlite_only':fields(q,['state','pending','quarantined','coverage','historical_held','confirmed','excluded','retired','blocked','inconclusive','temporary'])&&q.coverage==='secure_v1_legacy_held'&&['historical_held','confirmed','excluded','retired','blocked','inconclusive','temporary'].every(k=>integer(q[k]))&&q.temporary<=q.pending))||
   !(unknown(a)||fields(a,['state','confirmed_at_ms','evidence'])&&a.state==='observed'&&timestamp(a.confirmed_at_ms)&&a.evidence==='explicit_stored_ack'))throw new Error('native_health_invalid');
  return value;
 }

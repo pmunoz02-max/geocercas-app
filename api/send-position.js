@@ -36,7 +36,7 @@ function sha256Hex(value) {
   return crypto.createHash("sha256").update(value).digest("hex");
 }
 
-async function resolveRuntimeSession(token) {
+export async function resolveRuntimeSession(token, {touch = true} = {}) {
   if (!token || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) return null;
 
   const baseUrl = SUPABASE_URL.replace(/\/$/, "");
@@ -54,6 +54,7 @@ async function resolveRuntimeSession(token) {
     });
 
     if (!response.ok) {
+      if (!touch) throw new Error("runtime_authorization_unavailable");
       const text = await response.text().catch(() => "");
       console.warn("[api/send-position] runtime_session_lookup_not_ok", {
         status: response.status,
@@ -71,7 +72,7 @@ async function resolveRuntimeSession(token) {
       if (!membership.length) return null;
 
       const patchUrl = `${baseUrl}/rest/v1/tracker_runtime_sessions?id=eq.${session.id}`;
-      await fetch(patchUrl, {
+      if (touch) await fetch(patchUrl, {
         method: "PATCH",
         headers: {
           apikey: SUPABASE_SERVICE_ROLE_KEY,
@@ -88,6 +89,7 @@ async function resolveRuntimeSession(token) {
       return session;
     }
   } catch (error) {
+    if (!touch) throw new Error("runtime_authorization_unavailable");
     console.warn("[api/send-position] runtime_session_lookup_error", {
       error: "lookup_unavailable",
     });
@@ -148,7 +150,7 @@ async function resolvePersonalIdForTracker({ orgId, userId }) {
   return rows?.[0]?.id ? String(rows[0].id) : null;
 }
 
-async function loadActiveAssignments({ orgId, userId }) {
+async function loadActiveAssignments({ orgId, userId, capturedAt = null }) {
   const personalId = await resolvePersonalIdForTracker({ orgId, userId });
 
   const params = new URLSearchParams({
@@ -164,7 +166,17 @@ async function loadActiveAssignments({ orgId, userId }) {
   }
 
   const rows = await fetchSupabaseRows(`asignaciones?${params.toString()}`, "assignments");
-  return rows.filter((row) => isActiveAssignment(row));
+  return rows.filter((row) => {
+    if (!isActiveAssignment(row)) return false;
+    if (capturedAt == null) return true;
+    // Preauthorization must be valid NOW and for the original acquisition instant.
+    for (const key of ['start_time','end_time']) if (row[key] && !Number.isFinite(Date.parse(row[key]))) return false;
+    for (const key of ['start_date','end_date']) if (row[key]) {
+      const day=String(row[key]).slice(0,10),date=new Date(day+'T00:00:00Z');
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==day)return false;
+    }
+    return isActiveAssignment(row,new Date(capturedAt));
+  });
 }
 
 async function loadAssignedActiveGeofences({ orgId, assignments }) {
@@ -372,8 +384,8 @@ function isPointInsideGeofence({ lat, lng, geofence }) {
   );
 }
 
-async function assertPositionInsideAssignedGeofence({ orgId, userId, lat, lng }) {
-  const assignments = await loadActiveAssignments({ orgId, userId });
+export async function assertPositionInsideAssignedGeofence({ orgId, userId, lat, lng, capturedAt = null }) {
+  const assignments = await loadActiveAssignments({ orgId, userId, capturedAt });
 
   if (!assignments.length) {
     return {

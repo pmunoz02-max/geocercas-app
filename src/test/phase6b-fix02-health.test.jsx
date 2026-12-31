@@ -1,0 +1,12 @@
+import React from 'react';
+import {it,expect,vi,afterEach} from 'vitest';
+import {render,screen,fireEvent,waitFor,cleanup} from '@testing-library/react';
+import {parseNativeGpsHealth} from '../lib/nativeGpsHealth';
+import NativeGpsHealthPanel from '../components/NativeGpsHealthPanel';
+const org='5500b0ab-fa37-4232-89ae-31d70ccc56a9',user='49715346-0f7b-4f81-9286-c27000263c0b';
+const sample=()=>({schema_version:2,kind:'native_gps_health',org_id:org,user_id:user,observed_at_ms:1700000000000,service:{state:'unknown'},permissions:{fine:true,coarse:true,background:false,notifications:null},connectivity:{state:'unknown'},queue:{state:'observed',pending:0,quarantined:0,coverage:'secure_v1_legacy_held',historical_held:2330,confirmed:0,excluded:2,retired:1,blocked:1,inconclusive:1,temporary:0},synchronization:{state:'unknown'}});
+afterEach(cleanup);
+it('does not infer confirmation from zero eligible pending and 2330 held',()=>{const s=sample();expect(parseNativeGpsHealth(s,org,user)).toBe(s);expect(s.synchronization.state).toBe('unknown');expect(s.queue.confirmed).toBe(0);});
+it('rejects incomplete v2 states instead of guessing zeros',()=>{const s=sample();delete s.queue.historical_held;expect(()=>parseNativeGpsHealth(s,org,user)).toThrow();});
+it('rejects extra coordinate field in v2',()=>{const s=sample();s.queue.lat=1;expect(()=>parseNativeGpsHealth(s,org,user)).toThrow();});
+it.each([['es','Históricos conservados sin envío automático'],['en','History preserved without automatic delivery'],['fr','Historique conservé sans envoi automatique']])('shows preserved history separate in %s',async(language,label)=>{render(<NativeGpsHealthPanel orgId={org} userId={user} language={language} read={async()=>sample()}/>);fireEvent.click(screen.getByRole('button'));await waitFor(()=>expect(screen.getByText(label)).toBeTruthy());expect(screen.getByText('2330')).toBeTruthy();});

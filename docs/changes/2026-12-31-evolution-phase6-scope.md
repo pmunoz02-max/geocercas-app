@@ -1,3 +1,7 @@
+> Actualizacion local: el verificador y la autorizacion offline estan implementados; ver [informe territorial](2026-12-31-evolution-phase6b-fix02-territorial-local.md). No equivale a instalacion remota ni piloto fisico.
+
+Estado actual: [FIX02 candidata local fail-closed](2026-12-31-evolution-phase6b-fix02-local.md), pendiente revision/prueba/aprobacion del verificador SQL privado y piloto posterior. Fase 6 sigue abierta.
+
 Continuacion local: [6B implementada y probada localmente](2026-12-31-evolution-phase6b-local.md), sin publicacion web/Android. Las metricas independientes de pipeline y el piloto fisico siguen pendientes.
 
 Estado actual: [6A publicada y consulta real GO](2026-12-31-evolution-phase6a-preview-rollout.md); 6B autorizada exclusivamente local. El alcance preparado siguiente conserva sus limites y exclusiones.

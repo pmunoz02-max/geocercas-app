@@ -7,6 +7,7 @@
 export const config = { api: { bodyParser: { sizeLimit: "3mb" } } };
 
 const ROUTES = new Set([
+  "gps-capture-authorization",
   "tracking-health",
   "tracking-latest",
   "plan-usage",
@@ -54,6 +55,8 @@ const ROUTES = new Set([
 
 async function loadHandler(route) {
   switch (route) {
+    case "gps-capture-authorization":
+      return (await import("../../server/operations/gps-capture-authorization.js")).default;
     case "tracking-health":
       return (await import("../../server/operations/tracking-health-api.js")).default;
     case "tracking-latest":

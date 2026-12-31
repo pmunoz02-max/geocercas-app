@@ -1,0 +1,15 @@
+import {it,expect} from 'vitest';
+import {validateTerritorialLease} from '../../server/operations/gps-territorial-lease.js';
+const org='10000000-0000-4000-8000-000000000001',user='20000000-0000-4000-8000-000000000001';
+const scope={org_id:org,user_id:user};
+export const lease=()=>({schema_version:1,kind:'gps_territorial_lease',...scope,runtime_session_id:'60000000-0000-4000-8000-000000000001',geofence_id:'30000000-0000-4000-8000-000000000001',assignment_id:'40000000-0000-4000-8000-000000000001',geometry_revision:'a'.repeat(64),assignment_revision:'b'.repeat(64),issued_at_ms:1893456000000,expires_at_ms:1893456300000,max_age_ms:300000,geometry:{type:'Polygon',coordinates:[[[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]]]}});
+it('accepts bounded canonical polygon without changing its representation',()=>{const l=lease(),before=JSON.stringify(l);expect(validateTerritorialLease(l,scope)).toBe(true);expect(JSON.stringify(l)).toBe(before)});
+it('accepts circle and multipolygon',()=>{for(const geometry of [{type:'Circle',lat:0,lng:0,radius_m:100},{type:'MultiPolygon',coordinates:[lease().geometry.coordinates]}])expect(validateTerritorialLease({...lease(),geometry},scope)).toBe(true)});
+it.each(['org_id','user_id'])('rejects scope mismatch %s',k=>{expect(validateTerritorialLease({...lease(),[k]:'other'},scope)).toBe(false)});
+it.each(['runtime_session_id','geofence_id','assignment_id'])('rejects invalid authority UUID %s',k=>expect(validateTerritorialLease({...lease(),[k]:'invalid'},scope)).toBe(false));
+it.each(['geometry_revision','assignment_revision'])('requires canonical version %s',k=>expect(validateTerritorialLease({...lease(),[k]:null},scope)).toBe(false));
+it.each([0,300001,-1,1.1,Number.MAX_SAFE_INTEGER])('rejects invalid lifetime %s',v=>expect(validateTerritorialLease({...lease(),max_age_ms:v},scope)).toBe(false));
+it('rejects inconsistent expiry, unknown fields and unsupported shapes',()=>{for(const l of [{...lease(),expires_at_ms:1},{...lease(),extra:true},{...lease(),geometry:{type:'Point',coordinates:[0,0]}}])expect(validateTerritorialLease(l,scope)).toBe(false)});
+it('rejects dateline polygon and unclosed rings',()=>{for(const coordinates of [[[[179,0],[-179,0],[-179,1],[179,0]]],[[[0,0],[1,0],[1,1],[0,1]]]])expect(validateTerritorialLease({...lease(),geometry:{type:'Polygon',coordinates}},scope)).toBe(false)});
+it('rejects excessive vertices and out of range circle',()=>{expect(validateTerritorialLease({...lease(),geometry:{type:'Polygon',coordinates:[Array.from({length:4097},()=>[0,0])]}},scope)).toBe(false);expect(validateTerritorialLease({...lease(),geometry:{type:'Circle',lat:91,lng:0,radius_m:100}},scope)).toBe(false)});
+it('never turns a persistence receipt into an offline permit',()=>expect(validateTerritorialLease({ok:true,stored:true},scope)).toBe(false));

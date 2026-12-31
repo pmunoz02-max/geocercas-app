@@ -1,0 +1,202 @@
+{
+  "status": "GO_LOCAL",
+  "checks": [
+    {
+      "name": "installation target interlock",
+      "passed": true
+    },
+    {
+      "name": "private verifier returns permission not receipt",
+      "passed": true
+    },
+    {
+      "name": "short-lived canonical polygon lease",
+      "passed": true
+    },
+    {
+      "name": "versions are exact authoritative row fingerprints",
+      "passed": true
+    },
+    {
+      "name": "anon cannot invoke privileged verifier",
+      "passed": true
+    },
+    {
+      "name": "authenticated cannot invoke privileged verifier",
+      "passed": true
+    },
+    {
+      "name": "service cannot query private policy",
+      "passed": true
+    },
+    {
+      "name": "security definer and empty path",
+      "passed": true
+    },
+    {
+      "name": "invalid runtime",
+      "passed": true
+    },
+    {
+      "name": "wrong org_id",
+      "passed": true
+    },
+    {
+      "name": "wrong user_id",
+      "passed": true
+    },
+    {
+      "name": "invalid UUID is normalized",
+      "passed": true
+    },
+    {
+      "name": "invalid date is normalized",
+      "passed": true
+    },
+    {
+      "name": "outside never gets local authorization",
+      "passed": true
+    },
+    {
+      "name": "membership revoked",
+      "passed": true
+    },
+    {
+      "name": "runtime revoked",
+      "passed": true
+    },
+    {
+      "name": "runtime expired",
+      "passed": true
+    },
+    {
+      "name": "organization suspended",
+      "passed": true
+    },
+    {
+      "name": "org member inactive",
+      "passed": true
+    },
+    {
+      "name": "org member wrong role",
+      "passed": true
+    },
+    {
+      "name": "assignment inactive",
+      "passed": true
+    },
+    {
+      "name": "assignment contradictory",
+      "passed": true
+    },
+    {
+      "name": "assignment expired",
+      "passed": true
+    },
+    {
+      "name": "fence inactive",
+      "passed": true
+    },
+    {
+      "name": "privacy stopped",
+      "passed": true
+    },
+    {
+      "name": "inactive private subject",
+      "passed": true
+    },
+    {
+      "name": "capture before assignment cannot be authorized",
+      "passed": true
+    },
+    {
+      "name": "assignment expiry caps lease",
+      "passed": true
+    },
+    {
+      "name": "runtime expiry caps lease",
+      "passed": true
+    },
+    {
+      "name": "canonical version changes are not hidden",
+      "passed": true
+    },
+    {
+      "name": "circle uses canonical radius not polygon approximation",
+      "passed": true
+    },
+    {
+      "name": "circle exterior cannot obtain permit",
+      "passed": true
+    },
+    {
+      "name": "unsupported circle never falls back to approximate polygon offline",
+      "passed": true
+    },
+    {
+      "name": "circle feature properties override stale columns",
+      "passed": true
+    },
+    {
+      "name": "polygon holes excluded",
+      "passed": true
+    },
+    {
+      "name": "polygon exterior ring still allowed",
+      "passed": true
+    },
+    {
+      "name": "online permit also ends before assignment expiry",
+      "passed": true
+    },
+    {
+      "name": "unsupported offline span keeps online authorization without unsafe cache",
+      "passed": true
+    },
+    {
+      "name": "retired UUID cannot acquire permit",
+      "passed": true
+    },
+    {
+      "name": "authorization makes zero data writes",
+      "passed": true
+    },
+    {
+      "name": "2330 synthetic historical positions intact",
+      "passed": true
+    },
+    {
+      "name": "concurrent revocation cannot authorize",
+      "passed": true
+    },
+    {
+      "name": "rollback needs explicit consumer inventory",
+      "passed": true
+    },
+    {
+      "name": "rollback rejects indirect PLpgSQL consumer",
+      "passed": true
+    },
+    {
+      "name": "safe rollback removes only new RPC",
+      "passed": true
+    },
+    {
+      "name": "clean reinstall works",
+      "passed": true
+    },
+    {
+      "name": "3B retention archive remain disabled",
+      "passed": true
+    },
+    {
+      "name": "historic data bytes preserved across install checks rollback reinstall",
+      "passed": true
+    }
+  ],
+  "count": 48,
+  "postgres": "17.12 (Ubuntu 17.12-1.pgdg24.04+1)",
+  "postgis": "POSTGIS=\"3.7.1 a70c552\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.15.1-CAPI-1.21.2\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT= USER_WRITABLE_DIRECTORY=/home/pmuno/.local/share/proj\" (compiled against PROJ 9.9.0) LIBXML=\"2.9.14\" LIBJSON=\"0.17\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "remote": false,
+  "synthetic_only": true
+}

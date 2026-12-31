@@ -1,3 +1,23 @@
+## Fase 6B FIX02 - SQL instalado, APK preparado; piloto pendiente
+
+Preview mujwsfhkocsuuahlrssn verificado. RPC nueva instalada, identidad/organizacion/vigencia/exterior comprobados sin posiciones nuevas; huellas historicas iguales. APK v28 mismo certificado Preview y backend comprobados. [Instalacion y piloto](changes/2026-12-31-evolution-phase6b-fix02-preview-install.md). No se repiten 240 pruebas. 3B/retencion/archivo OFF; Fase6 sigue abierta.
+
+## Fase 6B FIX02 territorial - implementado local; instalacion pendiente
+
+Verificador canonico con autorizacion offline cifrada de hasta cinco minutos, sin nuevas coordenadas sin permiso verificable. Servidor mantiene decision definitiva. Sin tocar los 2330 historicos, SQL remoto ni publicaciones. [Informe territorial](changes/2026-12-31-evolution-phase6b-fix02-territorial-local.md). GO local; no se cierra Fase 6 ni se certifica el telefono. 3B/retencion/archivo OFF.
+
+## Fase 6B FIX02 - candidata local fail-closed; NO-GO activacion (2026-12-31)
+
+Clasificador nuevo y cola cifrada separada, legado conservado fuera del dispatcher, CAS/epoca contra respuestas tardias, backups excluidos y salud v2. No basta geometria: exige verificador privado territorial propuesto, aun no revisado/instalado; sin el responde 503/no persiste nuevas coordenadas. [Implementacion local, evidencias y tratamiento historico](changes/2026-12-31-evolution-phase6b-fix02-local.md). No se afirma cifrado de originales legacy ni cierre Fase 6. Sin SQL remoto/commit/push/deploy; telefono v27 sin modificar. 3B/retencion/archivo OFF.
+
+## Fase 6B - NO-GO cierre: acumulacion GPS y privacidad local (2026-12-31)
+
+Piloto fisico acredita salud real sin falsas confirmaciones, pero identifica rechazos territoriales y HTTP 410 reintentados, cola sin terminalidad ni motivos historicos por fila, y coordenadas locales/copies legacy sin proteccion propia ni exclusion de backup. [Diagnostico y solucion permanente, sin aplicar](changes/2026-12-31-evolution-phase6b-queue-diagnosis.md). Sin borrar/reclasificar/enviar filas ni SQL remoto. Fase 6 abierta; Fase 7 no iniciada. 3B/retencion/archivo OFF.
+
+## Fase 6B - web publicada y Android v27 instalado, piloto fisico en curso
+
+6a751c5e Ready/SHA/alias Preview verificados. APK Preview con certificado instalado compatible; actualizacion USB v26 a v27 exitosa, sesion y ambos archivos de cola intactos por hashes antes/despues. No se repiten 51 pruebas locales. [Evidencias y comprobaciones fisicas pendientes](changes/2026-12-31-evolution-phase6b-physical-pilot.md). Fase 6 NO cerrada hasta panel real, desconexion/reconexion y sincronizacion sin falsos positivos. Sin SQL remoto/Google Play/Produccion/main/DEMO; 3B/retencion/archivo OFF.
+
 ## Fase 6B - GO local Android y consumidor web, sin publicar (2026-12-31 UTC)
 
 Lectura nativa manual del servicio real, permisos SO, conectividad, cola SQLite por identidad y ultimo acuse explicito tras confirmacion exacta; sin coordenadas ni sondeo permanente. Compatibilidad clientes antiguos con unknown. 25 pruebas web + 26 Android focalizadas aprobadas, build web y assembleDebug exit 0. [Implementacion, fuentes, limites y recuperacion](changes/2026-12-31-evolution-phase6b-local.md). Sin commit/push/deploy de 6B ni instalacion Android/SQL remoto. 6A publicada GO; 3B/retencion/archivo OFF. Pendiente piloto fisico autorizado y metricas independientes, no cierre integral Fase 6.
