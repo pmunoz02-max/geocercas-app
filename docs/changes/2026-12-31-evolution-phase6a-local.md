@@ -1,3 +1,5 @@
+Actualizacion de estado: 6A publicada y piloto Preview web GO. Ver [evidencia real](2026-12-31-evolution-phase6a-preview-rollout.md). El informe siguiente conserva la evidencia de preparacion local; su pendiente de publicacion queda resuelto. No certifica Android fisico.
+
 # Evolution Fase 6A - observabilidad y salud de trackers, bloque local
 
 ## Estado

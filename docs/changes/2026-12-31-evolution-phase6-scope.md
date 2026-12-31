@@ -1,3 +1,5 @@
+Estado actual: [6A publicada y consulta real GO](2026-12-31-evolution-phase6a-preview-rollout.md); 6B autorizada exclusivamente local. El alcance preparado siguiente conserva sus limites y exclusiones.
+
 # Evolution Fase 6 - alcance preparado de observabilidad y fiabilidad
 
 Estado: iniciada localmente con [bloque 6A](2026-12-31-evolution-phase6a-local.md), sin publicacion ni activacion. El resto del alcance se conserva como plan. Dependencia satisfecha: [Fase 5 cerrada GO Preview web](2026-12-31-evolution-phase5-close.md) tras el recorrido administrativo real. Fuentes: ROADMAP_ARCHITECTURE_EVOLUTION.md, seccion Phase 6 - Observability and Reliability, y SYSTEM_OBSERVABILITY_AND_MONITORING.md. No incorpora Fase 7, nuevas tarifas, contratacion de servicios ni operacion permanente.

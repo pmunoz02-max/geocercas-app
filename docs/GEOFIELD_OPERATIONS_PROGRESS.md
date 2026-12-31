@@ -1,3 +1,7 @@
+## Fase 6A - GO publicada y consulta real Preview (2026-12-31 UTC)
+
+2e57f420 publicado solo preview; Vercel dpl_34B6WFMvceTgqjPgGXZE5C7mewri Ready/SHA/alias verificados. Consulta administrativa de salud HTTP 200: comunicacion y persistencia separadas, servicio/cola desconocidos, cuerpo sin coordenadas ni credenciales. Se reutilizan 148 pruebas/build de 6A, sin repetir. [Evidencias y limites](changes/2026-12-31-evolution-phase6a-preview-rollout.md). GO para iniciar 6B local; sin validacion Android fisica ni cierre total de Fase 6. Sin SQL remoto; 3B/retencion/archivo OFF.
+
 ## Fase 6A - salud y observabilidad, GO local (2026-12-31 UTC)
 
 Consulta manual de metadatos existentes: comunicacion runtime separada de posicion guardada; servicio y cola nativa sin evidencia no se convierten en activo/cero pendientes. Mapa aclara antiguedad GPS, no actividad laboral. Se retiran coordenadas de pings y logs, sin alterar posiciones/recibos/colas. 148 pruebas focalizadas acreditadas y build exit 0. [Implementacion, limites y pendientes](changes/2026-12-31-evolution-phase6a-local.md). Sin SQL remoto, commit/push/deploy; 3B/retencion/archivo OFF. Fase 6 sigue abierta: productor nativo y metricas independientes pendientes, sin nueva migracion en este bloque.
