@@ -1,3 +1,7 @@
+## Fase 5B - publicada Preview; cierre pendiente de sesion administrativa (2026-12-31 UTC)
+
+97a90d35 publicado exclusivamente preview; Vercel dpl_6C6QiZVa36TvnBSdF8yh1ugXz4ZZ Ready/SHA/rama y alias verificados. Chrome cargo version nueva tras reapertura segura; catalogo 0/29/99/169 y derechos no inventados para tracker. Pendiente el recorrido de cuotas/derechos/consumo con cuenta administrativa: sesion actual tracker, sin forzar acceso. GO publicacion; NO-GO cierre integral Fase 5 por piloto pendiente. Se conservan 91/91 pruebas, sin repetirlas. 3B/retencion/archivo OFF, sin SQL remoto ni cambios comerciales. [Evidencia](changes/2026-12-31-evolution-phase5b-preview-rollout.md). [Fase 6 preparada, sin iniciar](changes/2026-12-31-evolution-phase6-scope.md).
+
 ## Fase 5B - derechos y limites unificados localmente (2026-12-31 UTC)
 
 Bloque compatible implementado: limites de org_entitlements sin fallback de plan ni doble override; actor/org/rol/sesion aislados, cuotas conocidas conservadas y consumo desconocido/parcial sin nuevos bloqueos. Lectura GPS separada de facturacion; paneles y CSV reutilizan los mismos derechos. Dodo/Paddle, suscripciones y precios intactos. Sin SQL remoto, commit/push/deploy; 3B/retencion/archivo OFF. 91/91 pruebas focalizadas y build exit 0. Resultados en [informe local y matriz de limites](changes/2026-12-31-evolution-phase5b-local.md). No declara publicado ni cierra toda Fase 5.
