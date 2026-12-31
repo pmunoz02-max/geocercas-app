@@ -1,3 +1,6 @@
+import TrackerHealthPanel from '../components/TrackerHealthPanel';
+import {trackerHealthWords} from '../lib/trackerHealthWords';
+import {serverRightsEnabled} from '../lib/authorizedEntitlements';
 import ShiftCapturesNative from '../components/ShiftCapturesNative';
 import {shiftNativeCapable} from '../lib/shiftCaptureNative';
 import FormsPanel from '../components/FormsPanel';
@@ -190,8 +193,10 @@ export default function TrackerGpsPage() {
     return Boolean(runtimeSession.runtimeToken && runtimeSession.trackerUserId && runtimeSession.orgId);
   }, [runtimeSession]);
 
+  const healthCopy = trackerHealthWords[String(i18n.language).slice(0,2)] || trackerHealthWords.es;
   const trackingActive = ready && nativeBridgeReady === true;
   const needsNativeApp = ready && nativeBridgeReady === false;
+  const presentationActive = trackingActive && !serverRightsEnabled();
 
   useEffect(() => {
     disposedRef.current = false;
@@ -256,7 +261,7 @@ export default function TrackerGpsPage() {
 
       setNativeBridgeReady(bridgeReady);
 
-      setMsg(bridgeReady ? t("tracker.gps.messageActive") : t(window.location.hostname === "preview.tugeocercas.com" ? "tracker.gps.browserHelpPreview" : "tracker.gps.browserHelp"));
+      setMsg(bridgeReady ? (serverRightsEnabled() ? healthCopy.startHelp : t("tracker.gps.messageActive")) : t(window.location.hostname === "preview.tugeocercas.com" ? "tracker.gps.browserHelpPreview" : "tracker.gps.browserHelp"));
 
       setDebugInfo((prev) => ({
         ...prev,
@@ -420,28 +425,29 @@ export default function TrackerGpsPage() {
   return (
     <div style={pageStyle}>
       <div style={cardStyle}>
-        <div style={iconStyle(trackingActive)}>{trackingActive ? "\u2705" : "\u{1F4CD}"}</div>
+        <div style={iconStyle(presentationActive)}>{presentationActive ? "\u2705" : "\u{1F4CD}"}</div>
 
         <div style={titleStyle}>
           {trackingActive
-            ? t("tracker.gps.titleActive")
+            ? (serverRightsEnabled() ? healthCopy.start_requested : t("tracker.gps.titleActive"))
             : sessionUnavailable ? t("tracker.gps.sessionMissingTitle") : needsNativeApp ? t("tracker.gps.browserTitle") : t("tracker.gps.titleStarting")}
         </div>
 
         <div style={subtitleStyle}>
           {trackingActive
-            ? t("tracker.gps.subtitleActive")
+            ? (serverRightsEnabled() ? healthCopy.startHelp : t("tracker.gps.subtitleActive"))
             : sessionUnavailable ? t("tracker.gps.sessionMissingHelp") : needsNativeApp ? t("tracker.gps.browserSubtitle") : t("tracker.gps.subtitleStarting")}
         </div>
 
-        <div style={badgeStyle(trackingActive)}>
+        <div style={badgeStyle(presentationActive)}>
           <span>
             {trackingActive
-              ? t("tracker.gps.badgeActive")
+              ? (serverRightsEnabled() ? healthCopy.start_requested : t("tracker.gps.badgeActive"))
               : sessionUnavailable ? t("tracker.gps.browserBadge") : needsNativeApp ? t("tracker.gps.browserBadge") : t("tracker.gps.badgeInitializing")}
           </span>
         </div>
 
+        {ready && serverRightsEnabled() && <div className="mt-4 text-left"><TrackerHealthPanel orgId={runtimeSession.orgId} actorId={runtimeSession.trackerUserId} subjectId={runtimeSession.trackerUserId} runtime={runtimeSession} startRequested={trackingActive} language={String(i18n.language).slice(0,2)}/></div>}
         {ready && window.location.hostname === "preview.tugeocercas.com" && shiftNativeCapable() && <details className="mt-4 text-left"><summary className="rounded-xl bg-emerald-700 p-3 text-white cursor-pointer">{t('app.tabs.shiftCaptures')}</summary><ShiftCapturesNative language={i18n.language?.slice(0,2)||'es'}/></details>}
         {ready && window.location.hostname === "preview.tugeocercas.com" && <OperationsPanel key={"operations:"+runtimeSession.orgId+":"+runtimeSession.trackerUserId} orgId={runtimeSession.orgId} runtime={runtimeSession} />}
         {ready && window.location.hostname === "preview.tugeocercas.com" && (window.AndroidBridge?.formsRequest || window.Android?.formsRequest) && <FormsPanel key={"forms:"+runtimeSession.orgId+":"+runtimeSession.trackerUserId} orgId={runtimeSession.orgId} userId={runtimeSession.trackerUserId} />}

@@ -1,3 +1,9 @@
+## Aplicacion Evolution Preview - senales independientes y privacidad
+
+Fase 6A local, 2026-12-31: [contrato y resultados](changes/2026-12-31-evolution-phase6a-local.md). Servicio solicitado, comunicacion registrada, posicion guardada y cola pendiente son senales distintas. Ausencia GPS/eventos no prueba fallo ni inactividad laboral. El tracker_health legacy deriva last_seen_at de la posicion y contiene defaults: no es evidencia independiente del proceso o heartbeat. Fuentes no instrumentadas se muestran desconocidas; no se asume cola vacia.
+
+Esta regla prevalece sobre la recomendacion general de guardar contexto/error detallado mas abajo: los diagnosticos operativos excluyen coordenadas, payloads, tokens y cuerpos SQL. No almacenar posiciones exteriores de personas como telemetria alternativa. Guard territorial, aislamiento y 3B/retencion/archivo OFF se conservan. No hay monitorizacion continua nueva ni acciones de recuperacion automaticas.
+
 SYSTEM_OBSERVABILITY_AND_MONITORING.md
 1. Purpose
 

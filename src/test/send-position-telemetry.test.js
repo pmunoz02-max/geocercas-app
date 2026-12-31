@@ -150,3 +150,13 @@ describe('client_position_id idempotency (v21)', () => {
     expect(fetcher.mock.calls.some(([url])=>new URL(url).pathname.endsWith('/tracker_positions'))).toBe(false);
   });
 });
+
+it('does not log rejected row coordinates or database details',async()=>{
+ const errorLog=vi.spyOn(console,'error').mockImplementation(()=>{}),warnLog=vi.spyOn(console,'warn').mockImplementation(()=>{});
+ const base=fetcher.getMockImplementation(),secret='PRIVATE failed row lat=22.1234567 lng=75.7654321 SQL token';
+ fetcher.mockImplementation(async(url,options={})=>new URL(url).pathname.endsWith('/tracker_positions')&&options.method==='POST'
+  ?{ok:false,status:500,json:async()=>({code:'XX000',message:secret,details:secret}),text:async()=>secret}:base(url,options));
+ const res=response();await handler(req({}),res);expect(res.status).toHaveBeenCalledWith(500);
+ expect(res.json).toHaveBeenCalledWith({ok:false,error:'tracker_position_insert_failed'});
+ expect(JSON.stringify([...console.log.mock.calls,...errorLog.mock.calls,...warnLog.mock.calls])).not.toMatch(/22.1234567|75.7654321|PRIVATE failed row/);
+});

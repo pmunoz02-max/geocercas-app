@@ -57,7 +57,7 @@ async function resolveRuntimeSession(token) {
       const text = await response.text().catch(() => "");
       console.warn("[api/send-position] runtime_session_lookup_not_ok", {
         status: response.status,
-        body: text?.slice?.(0, 300),
+
       });
       return null;
     }
@@ -89,7 +89,7 @@ async function resolveRuntimeSession(token) {
     }
   } catch (error) {
     console.warn("[api/send-position] runtime_session_lookup_error", {
-      error: String(error?.message || error),
+      error: "lookup_unavailable",
     });
   }
 
@@ -116,7 +116,7 @@ async function fetchSupabaseRows(queryPath, logLabel) {
     console.error("[api/send-position] supabase_lookup_failed", {
       lookup: logLabel,
       status: response.status,
-      body: body?.slice?.(0, 300),
+
     });
     throw new Error(`${logLabel}_lookup_failed`);
   }
@@ -428,7 +428,6 @@ export default async function handler(req, res) {
 
 
     const runtimeToken = authHeader.replace("Bearer ", "").trim();
-    const runtimeTokenHashPrefix = sha256Hex(runtimeToken).slice(0, 12);
     const body = await readBody(req);
 
     const session = await resolveRuntimeSession(runtimeToken);
@@ -517,7 +516,6 @@ export default async function handler(req, res) {
         reason: geofenceGate.reason,
         assignments_checked: geofenceGate.assignmentsChecked,
         geofences_checked: geofenceGate.geofencesChecked,
-        runtime_token_hash_prefix: runtimeTokenHashPrefix,
       });
 
       return res.status(200).json({
@@ -610,11 +608,11 @@ export default async function handler(req, res) {
     console.error("[api/send-position] tracker_position_insert_failed", {
       insert_table: "tracker_positions",
       status: insertResponse.status,
-      body: Array.isArray(responseJson) ? responseJson : (typeof responseJson === 'object' ? JSON.stringify(responseJson).slice(0, 300) : String(responseJson).slice(0, 300)),
+
     });
     return res.status(500).json({ ok: false, error: "tracker_position_insert_failed" });
   } catch (error) {
-    console.error("[api/send-position] fatal", error);
+    console.error("[api/send-position] request_failed");
     return res.status(500).json({
       ok: false,
       error: "send_position_proxy_failed",

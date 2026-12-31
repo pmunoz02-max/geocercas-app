@@ -7,6 +7,7 @@
 export const config = { api: { bodyParser: { sizeLimit: "3mb" } } };
 
 const ROUTES = new Set([
+  "tracking-health",
   "tracking-latest",
   "plan-usage",
   "automation-unattended",
@@ -53,6 +54,8 @@ const ROUTES = new Set([
 
 async function loadHandler(route) {
   switch (route) {
+    case "tracking-health":
+      return (await import("../../server/operations/tracking-health-api.js")).default;
     case "tracking-latest":
       return (await import("../../server/operations/tracking-latest-api.js")).default;
     case "plan-usage":

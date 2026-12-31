@@ -1,3 +1,7 @@
+## Fase 6A - salud y observabilidad, GO local (2026-12-31 UTC)
+
+Consulta manual de metadatos existentes: comunicacion runtime separada de posicion guardada; servicio y cola nativa sin evidencia no se convierten en activo/cero pendientes. Mapa aclara antiguedad GPS, no actividad laboral. Se retiran coordenadas de pings y logs, sin alterar posiciones/recibos/colas. 148 pruebas focalizadas acreditadas y build exit 0. [Implementacion, limites y pendientes](changes/2026-12-31-evolution-phase6a-local.md). Sin SQL remoto, commit/push/deploy; 3B/retencion/archivo OFF. Fase 6 sigue abierta: productor nativo y metricas independientes pendientes, sin nueva migracion en este bloque.
+
 ## Fase 5 - cerrada GO en Preview web (2026-12-31 UTC)
 
 Sesion administrativa real pruebatugeo@gmail.com, Test Limite Org: derechos free/2 trackers/1 geocerca confirmados HTTP 200; altas geocercas bloqueadas a 1/1; invitacion disponible con 1/2 sin enviar. Consumo HTTP 200 distingue registros/archivos parciales y GPS/transferencia desconocidos; cambio entre dos orgs autorizadas descarta el consumo anterior. Se reutilizan 91/91 pruebas, build y certificaciones previas; sin repetir suites ni escrituras. Tarifas, suscripciones y Dodo/Paddle intactos. Sin SQL remoto; 3B/retencion/archivo OFF. [Cierre y limites](changes/2026-12-31-evolution-phase5-close.md). [Fase 6 lista para iniciar, sin implementar](changes/2026-12-31-evolution-phase6-scope.md). Resuelve el pendiente de sesion del apartado anterior; no certifica Produccion ni Android.

@@ -56,7 +56,7 @@ function setTrackerActivePingLastAt(key, value) {
   localStorage.setItem(key, String(value));
 }
 
-function emitTrackerActivePing({ orgId, userId, lat, lng }) {
+function emitTrackerActivePing({ orgId, userId, explicitReceipt }) {
   if (!orgId || !userId) return;
 
   const key = getTrackerActivePingKey(orgId, userId);
@@ -73,10 +73,7 @@ function emitTrackerActivePing({ orgId, userId, lat, lng }) {
       org_id: orgId,
       user_id: userId,
       event_type: "tracker_active_ping",
-      meta: {
-        lat,
-        lng,
-      },
+      meta: { signal: "position_request_acknowledged", persistence: explicitReceipt ? "explicit_receipt" : "legacy_ack" },
     })
     .catch(() => {
       // never block tracking
@@ -179,7 +176,7 @@ export async function upsertPositionCompat(payload) {
   });
 
   const data = await readPositionResponse(res);
-  emitTrackerActivePing({ orgId, userId, lat, lng });
+  emitTrackerActivePing({ orgId, userId, explicitReceipt: data.stored === true });
   return data;
 }
 

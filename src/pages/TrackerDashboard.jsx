@@ -1,3 +1,6 @@
+import TrackerHealthPanel from '../components/TrackerHealthPanel';
+import {trackerHealthWords} from '../lib/trackerHealthWords';
+import {serverRightsEnabled} from '../lib/authorizedEntitlements';
 import {trackerReaderAccess} from '../lib/authorizedEntitlements';
 import AnimatedTrackerDot from "../components/AnimatedTrackerDot";
 import { filterTrackerRows, validTrackerCoordinates, chooseTrackerLabels, visibleRoutePositions } from "../lib/trackerMapPresentation";
@@ -618,6 +621,7 @@ const TrackerLayers = React.memo(function TrackerLayers({
   personalById,
   personalByUserId,
   tOr,
+  healthCopy = trackerHealthWords.es,
   selectedTrackerId,
 }) {
   const map = useMap();
@@ -648,8 +652,8 @@ const TrackerLayers = React.memo(function TrackerLayers({
       <Tooltip direction="top" offset={[0, -8]} opacity={1}>
         <div className="text-xs">
           <div><b>{tOr("trackerDashboard.tooltip.tracker", "Tracker")}</b>: {getFriendlyTrackerName(item)}</div>
-          <div><b>{tOr("trackerDashboard.tooltip.status", "Status")}</b>: {status}</div>
-          <div><b>{tOr("trackerDashboard.tooltip.lastSeen", "Last seen")}</b>: {ageText}</div>
+          <div><b>{serverRightsEnabled() ? healthCopy.positionStatus : tOr("trackerDashboard.tooltip.status", "Status")}</b>: {serverRightsEnabled() ? (healthCopy.positionLabels[status] || healthCopy.unknown) : status}</div>
+          <div><b>{serverRightsEnabled() ? healthCopy.positionStatus : tOr("trackerDashboard.tooltip.lastSeen", "Last seen")}</b>: {ageText}</div>
           <div><b>{tOr("trackerDashboard.tooltip.time", "Time")}</b>: {latestTimeText}</div>
           <div><b>{tOr("trackerDashboard.tooltip.lat", "Lat")}</b>: {latestLatText}</div>
           <div><b>{tOr("trackerDashboard.tooltip.lng", "Lng")}</b>: {latestLngText}</div>
@@ -757,7 +761,7 @@ const TrackerLayers = React.memo(function TrackerLayers({
 });
 
 export default function TrackerDashboard() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { activeOrgId, refreshSession, currentRole, currentOrgId, user } = useAuth();
   const gpsContext = useRef(null);
   gpsContext.current = {orgId: currentOrgId || activeOrgId, userId: user?.id, role: currentRole};
@@ -765,7 +769,9 @@ export default function TrackerDashboard() {
   const administrativeGps = () => (import.meta.env.DEV || window.location.hostname==='preview.tugeocercas.com') && ['owner','admin'].includes(String(gpsContext.current?.role||'').toLowerCase());
   const readScopedLatest = (org,options)=>administrativeGps() ? adminGpsReader(org) : readLatestGpsRows(org,options);
   const tOr = useCallback((key, fallback) => t(key, { defaultValue: fallback }), [t]);
+  const healthCopy = trackerHealthWords[String(i18n.language).slice(0,2)] || trackerHealthWords.es;
   const getStatusLabel = (status) => {
+    if (serverRightsEnabled()) return healthCopy.positionLabels[status] || healthCopy.unknown;
     try {
       const safeStatus = String(status || "offline").toLowerCase();
       return typeof t === "function"
@@ -954,7 +960,7 @@ export default function TrackerDashboard() {
     if (error) {
       setDiag((d) => ({
         ...d,
-        lastAssignmentsError: error.message || String(error),
+        lastAssignmentsError: "assignments_read_unavailable",
         assignmentsRows: 0,
         trackersFound: 0,
         assignedGeofenceIds: 0,
@@ -1054,7 +1060,7 @@ export default function TrackerDashboard() {
     if (res.error) {
       setDiag((d) => ({
         ...d,
-        lastGeofencesError: res.error.message || String(res.error),
+        lastGeofencesError: "geofences_read_unavailable",
         geofencesFound: 0,
         geofencePolys: 0,
         geofenceCircles: 0,
@@ -1214,7 +1220,7 @@ export default function TrackerDashboard() {
       .not("lng", "is", null);
 
     if (error) {
-      console.warn("tracker_latest_app error:", error);
+      console.warn("tracker_latest_app error: read_unavailable");
       return { rows: [], error };
     }
 
@@ -1343,7 +1349,7 @@ export default function TrackerDashboard() {
     // 1. Intentar tracker_positions (ventana de tiempo)
     let { data, error } = await queryTable("tracker_positions", true);
     if (error) {
-      console.warn("tracker_positions live error:", error);
+      console.warn("tracker_positions live error: read_unavailable");
     }
     let rows = mapRows(data, "tracker_positions");
     if (rows.length > 0) return rows;
@@ -1351,7 +1357,7 @@ export default function TrackerDashboard() {
     // 2. Fallback: positions (ventana de tiempo)
     ({ data, error } = await queryTable("positions", true));
     if (error) {
-      console.warn("positions live fallback error:", error);
+      console.warn("positions live fallback error: read_unavailable");
       return [];
     }
     rows = mapRows(data, "positions");
@@ -1391,7 +1397,7 @@ export default function TrackerDashboard() {
     });
 
     if (error) {
-      console.warn("[tracker-dashboard] route positions error:", error);
+      console.warn("[tracker-dashboard] route positions error: read_unavailable");
       return [];
     }
 
@@ -1468,7 +1474,7 @@ export default function TrackerDashboard() {
         const trackerStatusRows = Array.isArray(statusRes.data) ? statusRes.data : [];
 
         if (statusRes.error) {
-          console.error("[tracker-dashboard] rpc_tracker_dashboard_status error:", statusRes.error);
+          console.error("[tracker-dashboard] status_read_unavailable");
           setErrorMsg("Error loading tracker dashboard status.");
           setTrackerStatusRows([]);
           setTrackerCounts(null);
@@ -1595,28 +1601,7 @@ export default function TrackerDashboard() {
           return !Number.isNaN(lat) && !Number.isNaN(lng) && isValidLatLng(lat, lng);
         });
 
-        console.log("[tracker-dashboard] final live source:", source, "rows:", finalRows.length, finalRows);
-
-        console.log("[dashboard] latestRows raw:", latestRows);
-        if (fallbackRows) console.log("[dashboard] fallbackRows raw:", fallbackRows);
-        console.log("[dashboard] finalRows raw:", finalRows);
-        console.log(
-          "[dashboard] finalRows summary:",
-          (finalRows || []).map((r) => ({
-            user_id: r?.user_id,
-            lat: r?.lat,
-            lng: r?.lng,
-            recorded_at: r?.recorded_at,
-            ts: r?.ts,
-            latest_lat: r?.latest?.lat,
-            latest_lng: r?.latest?.lng,
-            latest_recorded_at: r?.latest?.recorded_at,
-            latest_ts: r?.latest?.ts,
-            source: r?.source,
-            latest_source: r?.latest?.source,
-          }))
-        );
-
+        // Keep persisted locations in the map only, never in diagnostic logs.
         const routeRows = await loadRoutePositionsCanonical(safeOrgId, selectedWindowHours);
 
         setPositions(finalRows);
@@ -1817,7 +1802,7 @@ export default function TrackerDashboard() {
           showSpinner: false,
         });
       } catch (e) {
-        console.warn("[dashboard] polling error", e);
+        console.warn("[dashboard] read_unavailable");
       }
     };
 
@@ -1972,7 +1957,7 @@ export default function TrackerDashboard() {
       };
 
       const backendHealth = user_id ? healthByUserId.get(String(user_id)) : null;
-      const live = backendHealth
+      const live = serverRightsEnabled() ? getTrackerLiveStatus(latestRow) : backendHealth
         ? { status: (backendHealth.status || "offline"), ageSec: null }
         : getTrackerLiveStatus(latestRow || merged);
 
@@ -2594,9 +2579,9 @@ export default function TrackerDashboard() {
                     disabled={!orgId}
                   >
                     <option value="all">{tOr("trackerDashboard.labels.all", "All")}</option>
-                    <option value="online">{tOr("trackerDashboard.status.online", "Online")}</option>
-                    <option value="stale">{tOr("trackerDashboard.status.stale", "Stale")}</option>
-                    <option value="offline">{tOr("trackerDashboard.status.offline", "Offline")}</option>
+                    <option value="online">{serverRightsEnabled() ? getStatusLabel("online") : tOr("trackerDashboard.status.online", "Online")}</option>
+                    <option value="stale">{serverRightsEnabled() ? getStatusLabel("stale") : tOr("trackerDashboard.status.stale", "Stale")}</option>
+                    <option value="offline">{serverRightsEnabled() ? getStatusLabel("offline") : tOr("trackerDashboard.status.offline", "Offline")}</option>
                   </select>
                 </label>
 
@@ -2624,6 +2609,7 @@ export default function TrackerDashboard() {
           </aside>
 
           <section className="lg:col-span-8 xl:col-span-9">
+            {serverRightsEnabled() && <div className="mb-4"><TrackerHealthPanel orgId={resolvedOrgId} actorId={user?.id} subjectId={normalizeUuid(selectedTrackerId)} language={String(i18n.language).slice(0,2)}/></div>}
             <div className="bg-white border border-emerald-100 rounded-xl shadow-sm overflow-hidden">
               <div className="px-4 py-3 border-b border-emerald-100 flex items-center justify-between">
                 <div className="text-sm font-semibold text-gray-900">
@@ -2642,11 +2628,12 @@ export default function TrackerDashboard() {
 
               <div className="px-4 py-2 border-b border-emerald-100 flex flex-wrap items-center gap-2">
                 <Badge>{tOr("trackerDashboard.labels.total", "Total")}: {trackerStatusSummary.total}</Badge>
-                <Badge>{tOr("trackerDashboard.status.online", "Online")}: {trackerStatusSummary.online}</Badge>
-                <Badge>{tOr("trackerDashboard.status.stale", "Stale")}: {trackerStatusSummary.stale}</Badge>
-                <Badge>{tOr("trackerDashboard.status.offline", "Offline")}: {trackerStatusSummary.offline}</Badge>
+                <Badge>{serverRightsEnabled() ? getStatusLabel("online") : tOr("trackerDashboard.status.online", "Online")}: {trackerStatusSummary.online}</Badge>
+                <Badge>{serverRightsEnabled() ? getStatusLabel("stale") : tOr("trackerDashboard.status.stale", "Stale")}: {trackerStatusSummary.stale}</Badge>
+                <Badge>{serverRightsEnabled() ? getStatusLabel("offline") : tOr("trackerDashboard.status.offline", "Offline")}: {trackerStatusSummary.offline}</Badge>
               </div>
 
+              {serverRightsEnabled() && <p className="px-4 py-2 text-xs text-slate-600">{healthCopy.legend}</p>}
               <div style={{ height: 560, minHeight: 440 }} className="relative">
                 <div className="pointer-events-none absolute top-3 left-16 z-[1000] rounded-xl border border-emerald-100 bg-white/95 px-3 py-2 shadow-sm">
                   <div className="text-[11px] font-semibold text-gray-900 mb-1">{t("map.coordinates")}</div>
@@ -2667,15 +2654,15 @@ export default function TrackerDashboard() {
                   <div className="space-y-1.5 text-xs text-gray-700">
                     <div className="flex items-center gap-2">
                       <span className="inline-block h-3 w-3 rounded-full border-2 border-emerald-600 bg-emerald-600" />
-                      <span>{t("status.online")}</span>
+                      <span>{serverRightsEnabled() ? getStatusLabel("online") : t("status.online") }</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="inline-block h-3 w-3 rounded-full border-2 border-emerald-600 bg-emerald-600 opacity-70" />
-                      <span>{t("status.stale")}</span>
+                      <span>{serverRightsEnabled() ? getStatusLabel("stale") : t("status.stale") }</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="inline-block h-3 w-3 rounded-full border-2 border-gray-500 bg-emerald-500 opacity-60" />
-                      <span>{t("status.offline")}</span>
+                      <span>{serverRightsEnabled() ? getStatusLabel("offline") : t("status.offline") }</span>
                     </div>
                   </div>
                 </div>
@@ -2726,6 +2713,7 @@ export default function TrackerDashboard() {
                     personalById={personalById}
                     personalByUserId={personalByUserId}
                     tOr={tOr}
+                    healthCopy={healthCopy}
                     selectedTrackerId={selectedTrackerId}
                   />
                 </MapContainer>
@@ -2742,7 +2730,7 @@ export default function TrackerDashboard() {
                     <thead className="bg-emerald-50 border-y border-emerald-100">
                       <tr>
                         <th className="px-4 py-2 text-left font-medium text-gray-700">{t("table.name")}</th>
-                        <th className="px-4 py-2 text-left font-medium text-gray-700">{t("table.status")}</th>
+                        <th className="px-4 py-2 text-left font-medium text-gray-700">{serverRightsEnabled() ? healthCopy.positionStatus : t("table.status")}</th>
                         <th className="px-4 py-2 text-left font-medium text-gray-700">{t("table.lastPosition")}</th>
                         <th className="px-4 py-2 text-left font-medium text-gray-700">{t("table.lastUpdate")}</th>
                       </tr>
