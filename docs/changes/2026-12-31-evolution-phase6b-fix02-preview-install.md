@@ -1,3 +1,5 @@
+> Actualizacion fisica: v28 instalada y datos conservados; ver [piloto real v28](2026-12-31-evolution-phase6b-fix02-v28-physical-pilot.md). Conteo previo real2651 pendientes; exterior excluido. Interior y concesion offline/vencimiento siguen pendientes.
+
 # Fase 6B FIX02 - instalacion integral Preview y preparacion del piloto fisico
 
 ## Estado real antes de publicacion

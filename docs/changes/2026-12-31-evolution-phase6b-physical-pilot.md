@@ -44,3 +44,8 @@ Usuario confirma servicio activo, actualizaciones registradas, red validada, per
 ## FIX02 integral - SQL/web instalados y nueva candidata v28
 
 Ver [instalacion integral y secuencia fisica](2026-12-31-evolution-phase6b-fix02-preview-install.md). Funcion nueva instalada exclusivamente en Preview; pruebas reales de permiso/identidad/vigencia/exterior sin persistencia. Web funcional 9ec7840b, Vercel Ready/SHA/alias verificados. APK v28 misma firma Preview y backend compilado comprobados. No se repiten 240 pruebas. Falta conectar el telefono y actualizar preservando originales antes de certificar interior/exterior/offline/vencimiento. No se declara aun v28 instalada ni cierre Fase6.
+
+
+## Actualizacion fisica v28 efectuada
+
+Instalacion -r Success, sin desinstalar. Linea base real2651 pendientes y1664 marcassentlegacy; archivos originales identicos antes/despues de instalar y bases/WAL iguales tras abrir/desconectar/reconectar. Primera captura exterior excluida sin guardar coordenadas. Offline real sin concesion no genera filas nuevas; redes restauradas. Ver [evidencias y limites](2026-12-31-evolution-phase6b-fix02-v28-physical-pilot.md). No se cierra Fase6: faltan interior y offline con concesion/vencimiento.

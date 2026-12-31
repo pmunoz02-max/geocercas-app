@@ -1,3 +1,7 @@
+## Fase 6B FIX02 - v28 instalada; historicos intactos y exterior excluido
+
+Actualizacion fisica exitosa sin desinstalar. Conteo previo real2651 pendientes (321 adicionales acumulados por v27), todos conservados junto a1664 marcaslegacy; seis grupos de archivos identicos tras instalar. Servicio activo no equivale a GPS guardado: exterior excluido, cola nueva vacia y sin cache. [Piloto v28](changes/2026-12-31-evolution-phase6b-fix02-v28-physical-pilot.md). Pendientes interior real y offline con concesion/vencimiento; NO-GO cierre Fase6. 3B/retencion/archivo OFF.
+
 ## Fase 6B FIX02 - SQL y web Preview instalados; APK listo, piloto pendiente
 
 Preview mujwsfhkocsuuahlrssn verificado. RPC nueva instalada, identidad/organizacion/vigencia/exterior comprobados sin posiciones nuevas; huellas historicas iguales. Web funcional 9ec7840b Ready/SHA/alias verificados. APK v28 mismo certificado Preview y backend comprobados; pendiente telefono USB para actualizar sin borrar datos. [Instalacion y piloto](changes/2026-12-31-evolution-phase6b-fix02-preview-install.md). No se repiten 240 pruebas. 3B/retencion/archivo OFF; Fase6 sigue abierta.
@@ -703,3 +707,13 @@ Componente reutilizable en conflictos/denegados web: consulta explicita a 5A, cu
 ### FIX-02G.5C - GO publicado en Preview
 
 Interfaz cf18f103 publicada solo en preview; Vercel READY, deployment dpl_3c1fWAgvDx68jjuYyKcRZqgrdibd y SHA exacto verificados. 139/139 pruebas focalizadas, seis suites, build exit 0. Consulta manual ES/EN/FR sin escrituras; Exportar/Archivar intactos. No se repite el piloto 5B ni se declaran resueltos kg/tm, que siguen inconclusos sin original verificable. Sin SQL, main o Produccion. [Cierre 5C](changes/2026-12-22-fix02g5c-preview-conflicts-ui.md).
+
+
+## Continuacion real: interior/offline/vencimiento v28
+
+Contexto nativo pmunoz02/pruebatugeo finalmente verificado. Cuatro capturas interiores tienen fila unica en Supabase Preview; cuatro nuevas offline permanecen cifradas, no confirmadas ni enviadas al servidor. Vencimiento observado con callback posterior y cola sin crecimiento. Los2651 historicos mantienen exactamente hashes/conteos originales. Red restaurada con Preview pausado ANTES para evitar reenvios. Consulta web de salud no autorizada sigue pendiente y no se declara cierre integral Fase6. Sin cambios funcionales/SQL remoto/commit/push/deploy. [Informe real](changes/2026-12-31-evolution-phase6b-fix02-interior-offline-expiry.md).
+
+
+## Salud FIX02: sesión nativa y reconexión revisada preparadas
+
+La consulta usaba la credencial web anterior a la rotación nativa. Se corrige con un canal nativo GET fijo, sin cambiar autenticación o aislamiento del servidor. Pasaron 67 pruebas web y 23 Android; build web y APK v29 con exit 0. El APK no está instalado: el teléfono sigue pausado, con cuatro nuevos y 2.651 históricos intactos. Los históricos quedan fuera de reenvío automático, importación y confirmación por marcas antiguas. Se prepara una revisión manual de UUID con GPS pausado; la sincronización real no se ha ejecutado. Sin SQL remoto, borrados ni cambios en Producción, main o DEMO. 3B, retención y archivo siguen apagados. [Informe](changes/2026-12-31-evolution-phase6b-health-session-fix.md) y [procedimiento](changes/2026-12-31-evolution-phase6b-health-reconnection-runbook.md). Fase 6 permanece abierta hasta completar el piloto pendiente.
