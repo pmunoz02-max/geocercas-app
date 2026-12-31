@@ -1,3 +1,7 @@
+## Fase 6B - GO local Android y consumidor web, sin publicar (2026-12-31 UTC)
+
+Lectura nativa manual del servicio real, permisos SO, conectividad, cola SQLite por identidad y ultimo acuse explicito tras confirmacion exacta; sin coordenadas ni sondeo permanente. Compatibilidad clientes antiguos con unknown. 25 pruebas web + 26 Android focalizadas aprobadas, build web y assembleDebug exit 0. [Implementacion, fuentes, limites y recuperacion](changes/2026-12-31-evolution-phase6b-local.md). Sin commit/push/deploy de 6B ni instalacion Android/SQL remoto. 6A publicada GO; 3B/retencion/archivo OFF. Pendiente piloto fisico autorizado y metricas independientes, no cierre integral Fase 6.
+
 ## Fase 6A - GO publicada y consulta real Preview (2026-12-31 UTC)
 
 2e57f420 publicado solo preview; Vercel dpl_34B6WFMvceTgqjPgGXZE5C7mewri Ready/SHA/alias verificados. Consulta administrativa de salud HTTP 200: comunicacion y persistencia separadas, servicio/cola desconocidos, cuerpo sin coordenadas ni credenciales. Se reutilizan 148 pruebas/build de 6A, sin repetir. [Evidencias y limites](changes/2026-12-31-evolution-phase6a-preview-rollout.md). GO para iniciar 6B local; sin validacion Android fisica ni cierre total de Fase 6. Sin SQL remoto; 3B/retencion/archivo OFF.
