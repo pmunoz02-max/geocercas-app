@@ -1,3 +1,4 @@
+import {trackerReaderAccess} from '../lib/authorizedEntitlements';
 import AnimatedTrackerDot from "../components/AnimatedTrackerDot";
 import { filterTrackerRows, validTrackerCoordinates, chooseTrackerLabels, visibleRoutePositions } from "../lib/trackerMapPresentation";
 import { summarizeTrackerRows } from "../lib/trackerRowSummary";
@@ -775,12 +776,9 @@ export default function TrackerDashboard() {
     }
   };
 
-  const {
-    loading: entitlementsLoading,
-    error: entitlementsError,
-    planCode,
-    canInviteTrackers: canAccessTrackerDashboard,
-  } = useOrgEntitlements();
+  const rightsState = useOrgEntitlements();
+  const {loading: entitlementsLoading, error: entitlementsError, allowed: canAccessTrackerDashboard} = trackerReaderAccess(rightsState);
+  const {planCode} = rightsState;
 
   const trackerAccessUnavailable = !canAccessTrackerDashboard;
   const orgId = activeOrgId || null;

@@ -129,6 +129,7 @@ describe('InvitarTracker gate rendering and tracker cap', () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
   });
 
   it.each([
@@ -230,6 +231,7 @@ describe('InvitarTracker gate rendering and tracker cap', () => {
 
     cleanup();
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
     unmount();
   });
 
@@ -278,6 +280,7 @@ describe('InvitarTracker gate rendering and tracker cap', () => {
 
     cleanup();
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
     unmount();
   });
 
@@ -381,4 +384,31 @@ describe('InvitarTracker gate rendering and tracker cap', () => {
     fireEvent.submit(form);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
+  it.each([null, 'error'])('Preview allows server admission when consumption is %s, without promising capacity', async kind => {
+    vi.stubEnv('MODE','development');
+    mockUseOrgEntitlements.mockReturnValue({entitlements:{max_trackers:2,plan_code:'free',plan_status:'free'},loading:false,error:null,canInviteTrackers:true});
+    configureSupabase({trackerCount:0,orgCounts:{'org-123':{count:null,error:kind==='error'?{message:'unavailable'}:null}},
+      people:[{id:'person-1',org_id:'org-123',nombre:'Ana',email:'ana@example.com',user_id:'user-1'}],
+      assignments:[{id:'assignment-1',org_id:'org-123',personal_id:'person-1',user_id:'user-1',estado:'activa',status:'active',is_deleted:false}]});
+    const send=vi.fn().mockResolvedValue({ok:false,json:async()=>({error:'tracker_limit_reached'})});
+    vi.stubGlobal('fetch',send);
+    render(<MemoryRouter><InvitarTracker/></MemoryRouter>);
+    fireEvent.change(await screen.findByRole('combobox'),{target:{value:'person-1'}});
+    const button=screen.getByRole('button',{name:/Enviar invitación/i});
+    await waitFor(()=>expect(button).toBeEnabled());
+    expect(screen.getByRole('status')).toHaveTextContent('Uso no verificado');
+    expect(screen.queryByText('Cupo disponible')).not.toBeInTheDocument();
+    fireEvent.submit(button.closest('form'));
+    await waitFor(()=>expect(send).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText('Invitación creada correctamente.')).not.toBeInTheDocument();
+  });
+  it('Preview keeps an exact measured membership quota enforced in the interface',async()=>{
+    vi.stubEnv('MODE','development');
+    mockUseOrgEntitlements.mockReturnValue({entitlements:{max_trackers:2,plan_code:'free',plan_status:'free'},loading:false,error:null,canInviteTrackers:true});
+    configureSupabase({trackerCount:2});
+    render(<MemoryRouter><InvitarTracker/></MemoryRouter>);
+    expect(await screen.findByText(/Límite alcanzado/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button',{name:/Enviar invitación/i})).not.toBeInTheDocument();
+  });
+
 });

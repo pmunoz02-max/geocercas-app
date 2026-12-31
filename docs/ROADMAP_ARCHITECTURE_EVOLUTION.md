@@ -1,3 +1,7 @@
+## Fase 5B - derechos y limites unificados localmente (2026-12-31 UTC)
+
+Bloque compatible implementado: limites de org_entitlements sin fallback de plan ni doble override; actor/org/rol/sesion aislados, cuotas conocidas conservadas y consumo desconocido/parcial sin nuevos bloqueos. Lectura GPS separada de facturacion; paneles y CSV reutilizan los mismos derechos. Dodo/Paddle, suscripciones y precios intactos. Sin SQL remoto, commit/push/deploy; 3B/retencion/archivo OFF. 91/91 pruebas focalizadas y build exit 0. Resultados en [informe local y matriz de limites](changes/2026-12-31-evolution-phase5b-local.md). No declara publicado ni cierra toda Fase 5.
+
 ## Fase 5 - primer bloque certificado; P5-TRACKER-01 cerrado (2026-12-31 UTC)
 
 GO Preview web. FIX01 instalado como 20261231010244; ocho barreras RLS, integridad de ocho fuentes conservada. HTTP tracker real: propias/legacy 200 positivas, ajenas/otra org cero filas, API administrativa 403. Propietario conserva RLS/RPC autorizadas; evidencias UI/CSV anteriores reutilizadas. bf889851 Ready/SHA/alias verificados, sin repetir 89 pruebas ni activar 3B/retencion/archivo. [Cierre y limites](changes/2026-12-31-gps-read-isolation-preview-install.md). [Siguiente bloque 5B](changes/2026-12-31-evolution-phase5b-scope.md). No cierra toda la Fase 5 ni certifica Android/Produccion.

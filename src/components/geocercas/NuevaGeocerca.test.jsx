@@ -64,3 +64,22 @@ it('saves a loaded geofence under the same id at quota, without deleting or chan
     live.mockRestore();
   } finally { cleanup(); vi.restoreAllMocks(); }
 });
+
+it('Preview unknown catalog usage does not prevent a server-authorized creation request',async()=>{
+ vi.stubEnv('MODE','development');upsertGeofence.mockClear();listGeofences.mockRejectedValue(new Error('unavailable'));
+ const screen=render(<NuevaGeocerca/>);
+ try {
+  await screen.findAllByText(/Uso no verificado/);
+  expect(screen.getAllByRole('button',{name:'Guardar geocerca'})[0]).not.toBeDisabled();
+  expect(upsertGeofence).not.toHaveBeenCalled();
+ } finally {cleanup();vi.unstubAllEnvs();}
+});
+it('Preview quota counts canonical active identities before visual name filtering',async()=>{
+ vi.stubEnv('MODE','development');
+ listGeofences.mockResolvedValue([{id:'canonical',org_id:'org-test',name:'',active:true}]);
+ const screen=render(<NuevaGeocerca/>);
+ try {
+  await screen.findAllByText('Current usage: {{used}} / {{max}} geofences');
+  expect(screen.getAllByRole('button',{name:'Guardar geocerca'})[0]).toBeDisabled();
+ } finally {cleanup();vi.unstubAllEnvs();}
+});

@@ -1,3 +1,4 @@
+import ServerEntitlementsSummary from './ServerEntitlementsSummary';
 import React from 'react';
 import {Link} from 'react-router-dom';
 import UpgradeToProButton from './Billing/UpgradeToProButton';
@@ -17,6 +18,7 @@ export default function PaddlePlans({language='es',view='plans',billingPanel=nul
  return <main className="min-h-screen bg-slate-50 p-4 text-slate-900 sm:p-8"><div className="mx-auto max-w-7xl space-y-6">
   <header className="flex flex-wrap items-center justify-between gap-4"><strong className="text-xl text-emerald-900">GeoField GPS</strong><nav className="flex gap-4"><Link to={href('/pricing')} aria-current={view==='plans'?'page':undefined}>{w.plans}</Link><Link to={href('/billing')} aria-current={view==='billing'?'page':undefined}>{w.billing}</Link></nav><div className="flex gap-3">{Object.keys(words).map(l=><Link key={l} to={`${view==='plans'?'/pricing':'/billing'}?lang=${l}`}>{l.toUpperCase()}</Link>)}</div></header>
   <section className="rounded-3xl bg-emerald-950 p-7 text-white"><h1 className="text-3xl font-bold">{view==='billing'?w.billing:w.title}</h1><p className="mt-4 leading-7">{w.intro}</p></section>
+  {view==='plans'&&<ServerEntitlementsSummary language={lang}/>}
   <p role="note" className="rounded-xl border border-amber-200 bg-amber-50 p-4 font-semibold">{w.test}</p>
   {view==='billing'&&(ready?billingPanel:<p>{w.login} <Link className="underline" to={`/login?next=%2Fbilling&lang=${lang}`}>{w.manage}</Link></p>)}
   {view==='plans'&&<div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">{paddlePlanCards.map((plan,i)=><article key={plan.code} className="rounded-2xl border border-emerald-100 bg-white p-6"><h2 className="text-2xl font-bold">{w.names[i]}</h2><p className="mt-6 text-4xl font-bold">USD {plan.monthlyUsd}</p><p className="mt-2 text-sm text-slate-600">{w.month}</p><dl className="my-6 space-y-3"><div className="flex justify-between gap-3"><dt>{w.trackers}</dt><dd className="font-bold">{plan.trackers}</dd></div><div className="flex justify-between gap-3"><dt>{w.geofences}</dt><dd className="font-bold">{plan.geofences}</dd></div></dl>{plan.code==='free'?<Link className="inline-block rounded-xl border border-emerald-700 px-4 py-3 font-semibold text-emerald-900" to={signedIn?'/inicio':`/login?next=%2Finicio&lang=${lang}`}>{w.free}</Link>:<UpgradeToProButton plan={plan.code} orgId={auth.currentOrgId} label={`${w.choose} ${w.names[i]}`}/>}</article>)}</div>}

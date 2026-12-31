@@ -1,3 +1,5 @@
+import ServerEntitlementsSummary from '../components/ServerEntitlementsSummary';
+import {serverRightsEnabled, entitlementWords} from '../lib/authorizedEntitlements';
 import PlansProposal from "../components/PlansProposal";
 import PaddlePlans from "../components/PaddlePlans";
 import {paddlePlansEnabled} from "../config/paddlePlans";
@@ -48,23 +50,23 @@ function formatLimit(value, unlimitedLabel = "Unlimited") {
   const n = Number(value);
   if (!Number.isFinite(n) || n < 0) return "—";
   if (n === 0) return "0";
-  if (n >= 9999) return unlimitedLabel;
+  if (!serverRightsEnabled() && n >= 9999) return unlimitedLabel;
   return String(n);
 }
 
 function formatUsage(current, limit, unlimitedLabel = "Unlimited") {
-  const c = Number(current);
-  const l = Number(limit);
+  const c = current == null ? NaN : Number(current);
+  const l = limit == null ? NaN : Number(limit);
 
   if (!Number.isFinite(c)) return "—";
   if (!Number.isFinite(l) || l < 0) return "—";
-  if (l >= 9999) return `${c} / ${unlimitedLabel}`;
+  if (!serverRightsEnabled() && l >= 9999) return `${c} / ${unlimitedLabel}`;
   return `${c} / ${l}`;
 }
 
 function buildUsageState(current, limit) {
-  const c = Number(current);
-  const l = Number(limit);
+  const c = current == null ? NaN : Number(current);
+  const l = limit == null ? NaN : Number(limit);
 
   if (!Number.isFinite(c) || !Number.isFinite(l) || l <= 0) {
     return { hasData: false, pct: null };
@@ -219,7 +221,8 @@ function localizedCopy(language, es, en, fr) {
 
 function CurrentBilling({embedded=false}={}) {
     // Get cancellationScheduled from entitlements
-    const { cancellationScheduled } = useOrgEntitlements();
+    const rightsState = useOrgEntitlements();
+    const { cancellationScheduled } = rightsState;
   const { t, i18n } = useTranslation();
   const location = useLocation();
   const { loading, ready, authenticated, user, currentOrgId, isAdmin } = useAuth();
@@ -336,6 +339,8 @@ function CurrentBilling({embedded=false}={}) {
           console.warn("[Billing] could not load org_billing", orgBillingError);
         }
 
+        if (serverRightsEnabled() && ((panelBilling && panelBilling.org_id !== currentOrgId) ||
+            (orgBilling && !orgBillingError && orgBilling.org_id !== currentOrgId))) throw new Error('billing_scope_mismatch');
         const mergedBilling = mergeBillingPanelWithOrgBilling(
           panelBilling,
           orgBillingError ? null : orgBilling,
@@ -371,7 +376,7 @@ function CurrentBilling({embedded=false}={}) {
     return () => {
       cancelled = true;
     };
-  }, [authenticated, currentOrgId, tr]);
+  }, [authenticated, currentOrgId, user?.id, tr]);
 
   const effectivePlanCode = useMemo(() => {
     return normalizePlanCode(
@@ -388,14 +393,16 @@ function CurrentBilling({embedded=false}={}) {
   const isOverLimit = Boolean(billing?.billing_over_limit);
   const trialEndsAt = billing?.trial_end || null;
 
+  const usageMaxTrackers = serverRightsEnabled() ? rightsState.maxTrackers : billing?.max_trackers;
+  const usageMaxGeocercas = serverRightsEnabled() ? rightsState.maxGeocercas : billing?.max_geocercas;
   const trackerUsageState = useMemo(
-    () => buildUsageState(billing?.trackers_used, billing?.max_trackers),
-    [billing]
+    () => buildUsageState(billing?.trackers_used, usageMaxTrackers),
+    [billing, usageMaxTrackers]
   );
 
   const geofenceUsageState = useMemo(
-    () => buildUsageState(billing?.geocercas_used, billing?.max_geocercas),
-    [billing]
+    () => buildUsageState(billing?.geocercas_used, usageMaxGeocercas),
+    [billing, usageMaxGeocercas]
   );
 
   const trackerUsageSeverity = useMemo(
@@ -738,7 +745,7 @@ function CurrentBilling({embedded=false}={}) {
                   {tr("billing.cards.trackerLimit", "Tracker limit")}
                 </div>
                 <div className="mt-1 text-base font-medium text-emerald-950">
-                  {formatLimit(billing?.max_trackers, unlimitedLabel)}
+                  {formatLimit(usageMaxTrackers, unlimitedLabel)}
                 </div>
               </div>
 
@@ -747,7 +754,7 @@ function CurrentBilling({embedded=false}={}) {
                   {tr("billing.cards.geofenceLimit", "Geofence limit")}
                 </div>
                 <div className="mt-1 text-base font-medium text-emerald-950">
-                  {formatLimit(billing?.max_geocercas, unlimitedLabel)}
+                  {formatLimit(usageMaxGeocercas, unlimitedLabel)}
                 </div>
               </div>
 
@@ -775,7 +782,7 @@ function CurrentBilling({embedded=false}={}) {
 
                 <div className="mt-2 text-base font-medium text-emerald-950">
                   {trackerUsageState.hasData
-                    ? formatUsage(billing?.trackers_used, billing?.max_trackers, unlimitedLabel)
+                    ? formatUsage(billing?.trackers_used, usageMaxTrackers, unlimitedLabel)
                     : noDataLabel}
                 </div>
 
@@ -815,7 +822,7 @@ function CurrentBilling({embedded=false}={}) {
 
                 <div className="mt-2 text-base font-medium text-emerald-950">
                   {geofenceUsageState.hasData
-                    ? formatUsage(billing?.geocercas_used, billing?.max_geocercas, unlimitedLabel)
+                    ? formatUsage(billing?.geocercas_used, usageMaxGeocercas, unlimitedLabel)
                     : noDataLabel}
                 </div>
 
@@ -933,6 +940,8 @@ function CurrentBilling({embedded=false}={}) {
         ) : null}
       </div>
 
+      <ServerEntitlementsSummary language={String(currentLang).slice(0,2)}/>
+      {serverRightsEnabled() && <p className="text-sm text-slate-600">{(entitlementWords[String(currentLang).slice(0,2)] || entitlementWords.es).assignmentScope}</p>}
       <div className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
         <div className="text-sm text-emerald-700">
           <Link to={homeHref} className="font-medium text-emerald-950 underline">
@@ -949,7 +958,7 @@ export default function Billing(){
  const auth=useAuth(),language=String(i18n.resolvedLanguage||i18n.language||"es").slice(0,2);
  const canRead=auth.ready&&auth.authenticated&&auth.currentOrgId&&auth.user?.id&&['owner','admin'].includes(String(auth.currentRole||'').toLowerCase());
  const params=new URLSearchParams(typeof window!=="undefined"?window.location.search:"");
- if(paddlePlansEnabled(BILLING_CHECKOUT_PROVIDER,getPaddleEnv(),typeof window!=="undefined"?window.location.hostname:"")&&params.get('proposal')!=='1'&&params.get('current')!=='1')return <PaddlePlans language={language} view="billing" billingPanel={<CurrentBilling embedded/>} usagePanel={canRead?<PlanUsagePanel orgId={auth.currentOrgId} userId={auth.user.id} language={language}/>:null}/>;
+ if(paddlePlansEnabled(BILLING_CHECKOUT_PROVIDER,getPaddleEnv(),typeof window!=="undefined"?window.location.hostname:"")&&params.get('proposal')!=='1'&&params.get('current')!=='1')return <PaddlePlans language={language} view="billing" billingPanel={<CurrentBilling key={`${auth.user?.id}:${auth.currentOrgId}`} embedded/>} usagePanel={canRead?<PlanUsagePanel orgId={auth.currentOrgId} userId={auth.user.id} language={language}/>:null}/>;
  if(proposalEnabled(import.meta.env.DEV,typeof window!=="undefined"?window.location.search:"",typeof window!=="undefined"?window.location.hostname:""))return <PlansProposal language={language} view="billing" liveUsage={canRead?<PlanUsagePanel orgId={auth.currentOrgId} userId={auth.user.id} language={language}/>:null}/>;
- return <CurrentBilling/>;
+ return <CurrentBilling key={`${auth.user?.id}:${auth.currentOrgId}`}/>;
 }

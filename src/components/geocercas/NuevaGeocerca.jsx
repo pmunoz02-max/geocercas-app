@@ -1,3 +1,4 @@
+import {serverRightsEnabled, quotaAssessment, quotaInteger, entitlementWords} from '../../lib/authorizedEntitlements';
 import { isGeofenceQuotaError, geofenceQuotaMessage } from '../../lib/geofenceErrors.js';
 import {
   AREA_UNIT_OPTIONS,
@@ -330,7 +331,12 @@ function extractErrorText(err) {
 
 export default function NuevaGeocerca() {
   const { t, i18n } = useTranslation();
-  const { currentOrg } = useAuthSafe();
+  const { currentOrg, user } = useAuthSafe();
+  const quotaContext = `${currentOrg?.id || ""}:${user?.id || ""}`;
+  const quotaContextRef = useRef(quotaContext);
+  quotaContextRef.current = quotaContext;
+  const [quotaSnapshot, setQuotaSnapshot] = useState(null);
+  const quotaRead = useRef(0);
 
   const {
     loading: entitlementsLoading,
@@ -421,6 +427,9 @@ export default function NuevaGeocerca() {
   }, []);
 
   const refreshGeofenceList = useCallback(async () => {
+    const request = ++quotaRead.current;
+    const context = quotaContext;
+    setQuotaSnapshot(null);
     const orgId = currentOrg?.id || null;
     if (!orgId) {
       setGeofenceList([]);
@@ -432,8 +441,13 @@ export default function NuevaGeocerca() {
       data = await listGeofences(orgId, true);
     } catch (error) {
       console.error("[refreshGeofenceList] listGeofences error:", error);
-      setGeofenceList([]);
+      if (quotaContextRef.current === context && request === quotaRead.current) setGeofenceList([]);
       return;
+    }
+    if (quotaContextRef.current !== context || request !== quotaRead.current) return;
+    // Canonical active catalog only; the visual list (names, drafts, legacy) is not quota evidence.
+    if (Array.isArray(data) && data.every(row => row.org_id === orgId && row.active === true && typeof row.id === 'string')) {
+      setQuotaSnapshot({context, used: new Set(data.map(row => row.id)).size});
     }
 
     const normalized = (data || [])
@@ -449,7 +463,7 @@ export default function NuevaGeocerca() {
       .filter((x) => x.name);
 
     setGeofenceList(normalized);
-  }, [currentOrg?.id]);
+  }, [currentOrg?.id, quotaContext]);
 
   useEffect(() => {
     refreshGeofenceList().catch(() => {});
@@ -551,28 +565,19 @@ export default function NuevaGeocerca() {
     scheduleFitToGeo(viewFeature);
   }, [viewId, viewFeature, scheduleFitToGeo]);
 
+  const quotaState = quotaAssessment({limit: maxGeocercas, used: quotaSnapshot?.used,
+    status: quotaSnapshot?.context === quotaContext ? 'measured' : 'unknown',
+    scope: 'active_canonical_catalog', requiredScope: 'active_canonical_catalog'});
   const currentGeofenceCount = useMemo(() => {
     return Array.isArray(geofenceList) ? geofenceList.filter((x) => !x?._optimistic).length : 0;
   }, [geofenceList]);
-
-  const hasFiniteGeofenceLimit = useMemo(() => {
-    return Number.isFinite(Number(maxGeocercas)) && Number(maxGeocercas) > 0;
-  }, [maxGeocercas]);
-
-  const geofenceSlotsLeft = useMemo(() => {
-    if (!hasFiniteGeofenceLimit) return null;
-    return Math.max(Number(maxGeocercas) - currentGeofenceCount, 0);
-  }, [hasFiniteGeofenceLimit, maxGeocercas, currentGeofenceCount]);
-
-  const geofenceLimitReached = useMemo(() => {
-    if (!hasFiniteGeofenceLimit) return false;
-    return currentGeofenceCount >= Number(maxGeocercas);
-  }, [hasFiniteGeofenceLimit, currentGeofenceCount, maxGeocercas]);
-
-  const canCreateGeofence = useMemo(() => {
-    if (!hasFiniteGeofenceLimit) return true;
-    return currentGeofenceCount < Number(maxGeocercas);
-  }, [hasFiniteGeofenceLimit, currentGeofenceCount, maxGeocercas]);
+  const hasFiniteGeofenceLimit = serverRightsEnabled() ? quotaInteger(maxGeocercas) !== null :
+    Number.isFinite(Number(maxGeocercas)) && Number(maxGeocercas) > 0;
+  const geofenceSlotsLeft = serverRightsEnabled() ? quotaState.remaining :
+    hasFiniteGeofenceLimit ? Math.max(Number(maxGeocercas) - currentGeofenceCount, 0) : null;
+  const geofenceLimitReached = serverRightsEnabled() ? quotaState.blocks :
+    hasFiniteGeofenceLimit && currentGeofenceCount >= Number(maxGeocercas);
+  const canCreateGeofence = !geofenceLimitReached;
 
   const planTone = useMemo(() => {
     if (geofenceLimitReached) return "warn";
@@ -589,16 +594,19 @@ export default function NuevaGeocerca() {
       return t("geocercas.plan.error", { defaultValue: "The plan limits could not be loaded." });
     }
 
+    if (serverRightsEnabled() && quotaState.state === 'unknown') {
+      return (entitlementWords[String(i18n.language).slice(0,2)] || entitlementWords.es).usageUnknown;
+    }
     if (!hasFiniteGeofenceLimit) {
       return t("geocercas.plan.unlimited", { defaultValue: "Geofences without a configured limit." });
     }
 
     return t("geocercas.plan.usage", {
       defaultValue: "Current usage: {{used}} / {{max}} geofences",
-      used: currentGeofenceCount,
+      used: serverRightsEnabled() ? quotaSnapshot?.used : currentGeofenceCount,
       max: Number(maxGeocercas),
     });
-  }, [entitlementsLoading, entitlementsError, hasFiniteGeofenceLimit, currentGeofenceCount, maxGeocercas, t]);
+  }, [entitlementsLoading, entitlementsError, hasFiniteGeofenceLimit, currentGeofenceCount, maxGeocercas, t, i18n.language, quotaState.state, quotaSnapshot]);
 
   const handleDrawFromCoords = useCallback(() => {
     const pairs = parsePairs(coordText);

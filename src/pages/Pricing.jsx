@@ -1,3 +1,5 @@
+import ServerEntitlementsSummary from '../components/ServerEntitlementsSummary';
+import {serverRightsEnabled} from '../lib/authorizedEntitlements';
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -12,9 +14,10 @@ function normalizePlanCode(value) {
 }
 
 function formatLimit(value, fallback, unlimitedLabel) {
-  const n = Number(value);
+  if (serverRightsEnabled() && value === 0) return "0";
+  const n = value == null ? NaN : Number(value);
   if (!Number.isFinite(n) || n <= 0) return fallback;
-  if (n >= 9999) return unlimitedLabel;
+  if (!serverRightsEnabled() && n >= 9999) return unlimitedLabel;
   return String(n);
 }
 
@@ -340,7 +343,7 @@ export default function Pricing() {
   }, [authenticated, currentOrgId]);
 
   const currentPlanCode = useMemo(() => {
-    return normalizePlanCode(billingPanel?.effective_plan_code || planCode);
+    return serverRightsEnabled() ? (planCode || "unknown") : normalizePlanCode(billingPanel?.effective_plan_code || planCode);
   }, [billingPanel, planCode]);
 
   const notAvailableLabel = tt("common.notAvailable", "—");
@@ -443,23 +446,23 @@ export default function Pricing() {
       tt(
         "pro.features.upToTrackers",
         i18n.language === "fr"
-          ? `Jusqu'à ${formatLimit(maxTrackers || 3, "3", unlimitedLabel)} trackers par organisation`
+          ? `Jusqu'à ${formatLimit(serverRightsEnabled() ? maxTrackers : (maxTrackers || 3), serverRightsEnabled() ? notAvailableLabel : "3", unlimitedLabel)} trackers par organisation`
           : i18n.language === "en"
-            ? `Up to ${formatLimit(maxTrackers || 3, "3", unlimitedLabel)} trackers per organization`
-            : `Up to ${formatLimit(maxTrackers || 3, "3", unlimitedLabel)} trackers per organization`,
+            ? `Up to ${formatLimit(serverRightsEnabled() ? maxTrackers : (maxTrackers || 3), serverRightsEnabled() ? notAvailableLabel : "3", unlimitedLabel)} trackers per organization`
+            : `Up to ${formatLimit(serverRightsEnabled() ? maxTrackers : (maxTrackers || 3), serverRightsEnabled() ? notAvailableLabel : "3", unlimitedLabel)} trackers per organization`,
         {
-          count: formatLimit(maxTrackers || 3, "3", unlimitedLabel),
+          count: formatLimit(serverRightsEnabled() ? maxTrackers : (maxTrackers || 3), serverRightsEnabled() ? notAvailableLabel : "3", unlimitedLabel),
         }
       ),
       tt(
         "pro.features.upToGeofences",
         i18n.language === "fr"
-          ? `Jusqu'à ${formatLimit(maxGeocercas || 9999, notAvailableLabel, unlimitedLabel)} géorepères`
+          ? `Jusqu'à ${formatLimit(serverRightsEnabled() ? maxGeocercas : (maxGeocercas || 9999), notAvailableLabel, unlimitedLabel)} géorepères`
           : i18n.language === "en"
-            ? `Up to ${formatLimit(maxGeocercas || 9999, notAvailableLabel, unlimitedLabel)} geofences`
-            : `Up to ${formatLimit(maxGeocercas || 9999, notAvailableLabel, unlimitedLabel)} geofences`,
+            ? `Up to ${formatLimit(serverRightsEnabled() ? maxGeocercas : (maxGeocercas || 9999), notAvailableLabel, unlimitedLabel)} geofences`
+            : `Up to ${formatLimit(serverRightsEnabled() ? maxGeocercas : (maxGeocercas || 9999), notAvailableLabel, unlimitedLabel)} geofences`,
         {
-          count: formatLimit(maxGeocercas || 9999, notAvailableLabel, unlimitedLabel),
+          count: formatLimit(serverRightsEnabled() ? maxGeocercas : (maxGeocercas || 9999), notAvailableLabel, unlimitedLabel),
         }
       ),
       tt(
@@ -579,6 +582,7 @@ export default function Pricing() {
               {tt("heroEyebrow", i18n.language === "fr" ? "Plans" : i18n.language === "en" ? "Plans" : "Planes")}
             </div>
             <div>
+              <ServerEntitlementsSummary language={String(i18n.language).slice(0,2)}/>
               <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">
                 {tt("title", i18n.language === "fr" ? "Plans et tarifs" : i18n.language === "en" ? "Plans and pricing" : "Planes y precios")}
               </h1>

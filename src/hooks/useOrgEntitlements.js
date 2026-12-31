@@ -1,3 +1,5 @@
+import useServerOrgEntitlements from './useServerOrgEntitlements';
+import {serverRightsEnabled} from '../lib/authorizedEntitlements';
 import { PLAN_LIMITS } from "@/config/pricing";
 // src/hooks/useOrgEntitlements.js
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -64,6 +66,13 @@ function buildTrackerRouteBypassEntitlements(orgId) {
 }
 
 export default function useOrgEntitlements() {
+  const enabled = serverRightsEnabled();
+  const legacy = useLegacyOrgEntitlements(!enabled);
+  const server = useServerOrgEntitlements(enabled);
+  return enabled ? server : legacy;
+}
+
+function useLegacyOrgEntitlements(enabled) {
   const { ready, authenticated, currentOrgId, currentRole } = useAuth();
 
   const trackerRouteBypass = useMemo(() => {
@@ -100,6 +109,7 @@ export default function useOrgEntitlements() {
   }, []);
 
   const loadEntitlements = useCallback(async () => {
+    if (!enabled) return;
     const requestId = ++requestIdRef.current;
     const isCurrentRequest = () => mountedRef.current && requestId === requestIdRef.current;
 
@@ -216,7 +226,7 @@ export default function useOrgEntitlements() {
       setError(err?.message || "No se pudieron cargar los entitlements.");
       setLoading(false);
     }
-  }, [ready, authenticated, currentOrgId, currentRole, shouldBypassForTracker, trackerRoleBypass]);
+  }, [enabled, ready, authenticated, currentOrgId, currentRole, shouldBypassForTracker, trackerRoleBypass]);
 
   useEffect(() => {
     requestIdRef.current += 1;

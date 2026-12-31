@@ -1,6 +1,6 @@
-# Evolution Fase 5B - alcance siguiente preparado
+# Evolution Fase 5B - alcance preparado e implementacion local
 
-Solo Preview. Primer bloque certificado y P5-TRACKER-01 cerrado; conservar la barrera SQL obligatoria y el lector paginado. Este archivo prepara el trabajo siguiente, no implementa cambios ni autoriza migraciones adicionales.
+Solo Preview. Primer bloque certificado y P5-TRACKER-01 cerrado; conservar la barrera SQL obligatoria y el lector paginado. Este archivo conserva el alcance aprobado; la implementacion y resultados locales se registran en [informe 5B](2026-12-31-evolution-phase5b-local.md). No autoriza migraciones adicionales ni publicacion.
 
 ## Bloque compatible
 

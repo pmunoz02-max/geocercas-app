@@ -1,3 +1,4 @@
+import {serverRightsEnabled, entitlementWords} from '../lib/authorizedEntitlements';
 import HomeModules from "../components/HomeModules";
 import VisitsInfoCard from "../components/VisitsInfoCard";
 ﻿// src/pages/Inicio.jsx
@@ -514,7 +515,7 @@ export default function Inicio() {
 }
 
 function PlanSection({ currentOrgId }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { entitlements, planCode, loading: entitlementsLoading } = useOrgEntitlements();
 
   const currentPlan = String(
@@ -544,6 +545,8 @@ function PlanSection({ currentOrgId }) {
       </div>
     );
   }
+
+  if (serverRightsEnabled() && !entitlements) return <p>{(entitlementWords[String(i18n.language || 'es').slice(0,2)] || entitlementWords.es).unknown}</p>;
 
   return (
     <div>

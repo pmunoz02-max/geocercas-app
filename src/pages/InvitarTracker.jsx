@@ -1,3 +1,4 @@
+import {serverRightsEnabled, quotaAssessment, entitlementWords} from '../lib/authorizedEntitlements';
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -45,6 +46,7 @@ export default function InvitarTracker() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const auth = useAuthSafe();
+  const serverRights = serverRightsEnabled();
   const {
     entitlements,
     loading: entitlementsLoading,
@@ -61,6 +63,7 @@ export default function InvitarTracker() {
   const [activeAssignaciones, setActiveAssignaciones] = useState([]);
   const [trackerCount, setTrackerCount] = useState(null);
   const [trackerCountOrgId, setTrackerCountOrgId] = useState(null);
+  const [trackerCountActor, setTrackerCountActor] = useState(null);
   const [trackerCountError, setTrackerCountError] = useState(null);
   const [loadingTrackerCount, setLoadingTrackerCount] = useState(true);
   const [selectedPersonKey, setSelectedPersonKey] = useState("");
@@ -146,16 +149,20 @@ export default function InvitarTracker() {
       trackerCount === null ||
       trackerCountError !== null ||
       loadingTrackerCount ||
-      trackerCountOrgId !== orgId
+      trackerCountOrgId !== orgId ||
+      (serverRights && trackerCountActor !== (auth.user?.id || null))
     );
-  }, [loadingTrackerCount, orgId, trackerCount, trackerCountError, trackerCountOrgId]);
+  }, [serverRights, auth.user?.id, trackerCountActor, loadingTrackerCount, orgId, trackerCount, trackerCountError, trackerCountOrgId]);
 
   const trackerLimitReached = useMemo(() => {
+    if (serverRights) return quotaAssessment({limit: safeMaxTrackers, used: serverRights && trackerCountUnavailable ? "—" : trackerCount,
+      status: trackerCountUnavailable ? 'unknown' : 'measured', scope: 'active_tracker_memberships',
+      requiredScope: 'active_tracker_memberships'}).blocks;
     if (loadingTrackerCount || trackerCountUnavailable || trackerCount === null) return false;
     if (!Number.isInteger(trackerCount) || trackerCount < 0) return false;
     if (safeMaxTrackers <= 0) return true;
     return trackerCount >= safeMaxTrackers;
-  }, [loadingTrackerCount, safeMaxTrackers, trackerCount, trackerCountUnavailable]);
+  }, [serverRights, loadingTrackerCount, safeMaxTrackers, trackerCount, trackerCountUnavailable]);
 
   const inviteAccessBlock = useMemo(() => {
     if (permissionsLoading) {
@@ -194,7 +201,7 @@ export default function InvitarTracker() {
       };
     }
 
-    if (trackerCountError) {
+    if (!serverRights && trackerCountError) {
       return {
         kind: "error",
         title: t("inviteTracker.errors.trackerCountFailed", {
@@ -206,7 +213,7 @@ export default function InvitarTracker() {
       };
     }
 
-    if (loadingTrackerCount || trackerCountUnavailable) {
+    if (!serverRights && (loadingTrackerCount || trackerCountUnavailable)) {
       return {
         kind: "loading",
         title: t("inviteTracker.usage.loading", {
@@ -232,6 +239,7 @@ export default function InvitarTracker() {
 
     return null;
   }, [
+    serverRights,
     permissionsLoading,
     entitlementsError,
     canInviteTrackers,
@@ -360,6 +368,7 @@ export default function InvitarTracker() {
         if (!cancelled) {
           setTrackerCount(count);
           setTrackerCountOrgId(orgId);
+          setTrackerCountActor(auth.user?.id || null);
         }
       } catch (error) {
         console.error("[invite-tracker] tracker count error", error);
@@ -380,7 +389,7 @@ export default function InvitarTracker() {
     return () => {
       cancelled = true;
     };
-  }, [orgId]);
+  }, [orgId, auth.user?.id]);
 
   useEffect(() => {
     let cancelled = false;
@@ -613,7 +622,7 @@ Cuando ya hayas ingresado, me avisas y te envío la invitación para entrar como
         );
       }
 
-      if (trackerCountError) {
+      if (!serverRights && trackerCountError) {
         throw new Error(
           t("inviteTracker.errors.trackerCountFailed", {
             defaultValue: "No se pudo consultar el cupo de trackers disponible.",
@@ -621,7 +630,7 @@ Cuando ya hayas ingresado, me avisas y te envío la invitación para entrar como
         );
       }
 
-      if (loadingTrackerCount || trackerCount === null || trackerCountOrgId !== orgId) {
+      if (!serverRights && (loadingTrackerCount || trackerCount === null || trackerCountOrgId !== orgId)) {
         throw new Error(
           t("inviteTracker.usage.loading", {
             defaultValue: "Calculando uso…",
@@ -629,7 +638,7 @@ Cuando ya hayas ingresado, me avisas y te envío la invitación para entrar como
         );
       }
 
-      if (!Number.isInteger(trackerCount) || trackerCount < 0) {
+      if (!serverRights && (!Number.isInteger(trackerCount) || trackerCount < 0)) {
         throw new Error(
           t("inviteTracker.errors.sendFailed", {
             defaultValue: "No se pudo validar el cupo disponible.",
@@ -750,8 +759,7 @@ Cuando ya hayas ingresado, me avisas y te envío la invitación para entrar como
     sentRecipients.current.has(recipientKey) ||
     busy ||
     loadingPeople ||
-    loadingTrackerCount ||
-    trackerCountUnavailable ||
+    (!serverRights && (loadingTrackerCount || trackerCountUnavailable)) ||
     !orgId ||
     !hasActiveAssignmentsInOrg ||
     !selectedAssignment?.id ||
@@ -763,7 +771,7 @@ Cuando ya hayas ingresado, me avisas y te envío la invitación para entrar como
   // =========================
   // GUARDS
   // =========================
-  if (auth?.loading || entitlementsLoading || !entitlements) {
+  if (auth?.loading || entitlementsLoading || (!serverRights && !entitlements)) {
     return (
       <div className="mx-auto max-w-7xl space-y-6 p-4 md:p-6 lg:p-8">
         <div className="w-full max-w-2xl rounded-3xl border border-emerald-100 bg-white p-6 shadow-lg shadow-emerald-950/5">
@@ -972,7 +980,7 @@ Cuando ya hayas ingresado, me avisas y te envío la invitación para entrar como
               <div className="mt-1 text-sm text-emerald-800">
                 {t("inviteTracker.usage.current", {
                   defaultValue: "Usados: {{used}} / {{max}}",
-                  used: trackerCount,
+                  used: serverRights && trackerCountUnavailable ? "—" : trackerCount,
                   max: safeMaxTrackers,
                 })}
               </div>
@@ -992,7 +1000,9 @@ Cuando ya hayas ingresado, me avisas y te envío la invitación para entrar como
             </div>
 
             <div className="text-sm">
-              {loadingTrackerCount ? (
+              {serverRights && trackerCountUnavailable ? (
+                <span role="status" className="text-amber-800">{entitlementWords[lang].usageUnknown}</span>
+              ) : loadingTrackerCount ? (
                 <span className="text-emerald-600">
                   {t("inviteTracker.usage.loading", { defaultValue: "Calculando uso…" })}
                 </span>
@@ -1013,7 +1023,7 @@ Cuando ya hayas ingresado, me avisas y te envío la invitación para entrar como
               className="h-full rounded-full bg-emerald-950 transition-all"
               style={{
                 width:
-                  safeMaxTrackers > 0
+                  safeMaxTrackers > 0 && !trackerCountUnavailable
                     ? `${Math.min(100, Math.round((trackerCount / safeMaxTrackers) * 100))}%`
                     : "0%",
               }}
@@ -1192,7 +1202,7 @@ Cuando ya hayas ingresado, me avisas y te envío la invitación para entrar como
           <div className="rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 mb-4">
             {t("inviteTracker.usage.trackers", {
               defaultValue: "Trackers usados: {{used}} / {{max}}",
-              used: trackerCount,
+              used: serverRights && trackerCountUnavailable ? "—" : trackerCount,
               max: safeMaxTrackers,
             })}
           </div>
