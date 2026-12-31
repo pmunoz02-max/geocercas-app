@@ -39,3 +39,8 @@ Usuario confirma servicio activo, actualizaciones registradas, red validada, per
 ## FIX02 local, sin nueva instalacion
 
 [La candidata local FIX02](2026-12-31-evolution-phase6b-fix02-local.md) conserva historia sin despacho y protege nuevas capturas, pero exige verificador SQL privado primero propuesto. No esta instalado y no se declara piloto aprobado por mocks. Telefono sigue v27; NO-GO cierre Fase 6, 3B/retencion/archivo OFF.
+
+
+## FIX02 integral - SQL/web instalados y nueva candidata v28
+
+Ver [instalacion integral y secuencia fisica](2026-12-31-evolution-phase6b-fix02-preview-install.md). Funcion nueva instalada exclusivamente en Preview; pruebas reales de permiso/identidad/vigencia/exterior sin persistencia. Web funcional 9ec7840b, Vercel Ready/SHA/alias verificados. APK v28 misma firma Preview y backend compilado comprobados. No se repiten 240 pruebas. Falta conectar el telefono y actualizar preservando originales antes de certificar interior/exterior/offline/vencimiento. No se declara aun v28 instalada ni cierre Fase6.

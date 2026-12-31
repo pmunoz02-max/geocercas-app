@@ -1,6 +1,6 @@
-## Fase 6B FIX02 - SQL instalado, APK preparado; piloto pendiente
+## Fase 6B FIX02 - SQL y web Preview instalados; APK listo, piloto pendiente
 
-Preview mujwsfhkocsuuahlrssn verificado. RPC nueva instalada, identidad/organizacion/vigencia/exterior comprobados sin posiciones nuevas; huellas historicas iguales. APK v28 mismo certificado Preview y backend comprobados. [Instalacion y piloto](changes/2026-12-31-evolution-phase6b-fix02-preview-install.md). No se repiten 240 pruebas. 3B/retencion/archivo OFF; Fase6 sigue abierta.
+Preview mujwsfhkocsuuahlrssn verificado. RPC nueva instalada, identidad/organizacion/vigencia/exterior comprobados sin posiciones nuevas; huellas historicas iguales. Web funcional 9ec7840b Ready/SHA/alias verificados. APK v28 mismo certificado Preview y backend comprobados; pendiente telefono USB para actualizar sin borrar datos. [Instalacion y piloto](changes/2026-12-31-evolution-phase6b-fix02-preview-install.md). No se repiten 240 pruebas. 3B/retencion/archivo OFF; Fase6 sigue abierta.
 
 ## Fase 6B FIX02 territorial - implementado local; instalacion pendiente
 

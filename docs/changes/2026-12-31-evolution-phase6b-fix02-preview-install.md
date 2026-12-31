@@ -23,7 +23,11 @@ Snapshot 2026-12-31T16:25:16.989152Z: 34065 posiciones, digest f1e75e68da39c2e58
 
 ## Web
 
-WEB_DEPLOYMENT_PENDING
+Commit funcional 9ec7840b5a5ce64314e3ec3221c8177ceafd8938, push exclusivamente origin/preview. Vercel dpl_GLAnNArHvRuzQHRQyP9g5fQbsf9z READY, target preview, branch preview y SHA exacto comprobados mediante CLI autenticada. URL geocercas-app-v3-e4kg1y0dp-pietros-projects-338208c7.vercel.app. El alias preview.tugeocercas.com y geocercas-app-v3-git-preview-pietros-projects-338208c7.vercel.app resuelven a ese mismo deployment. No promocion ni cambios de variables/dominios.
+
+POST HTTPS real al alias /api/auth?route=gps-capture-authorization sin credencial devuelve HTTP401, cuerpo seguro invalid_runtime_session y Cache-Control:no-store. Acredita route y entorno/proyecto habilitados; no se atribuye autorizacion positiva HTTP sin runtime del movil. El pase positivo del contrato SQL fue remoto y no almaceno posiciones. Se reserva HTTP autenticado completo para el piloto fisico, sin extraer secretos.
+
+No se repiten tests/build web aprobados: el despliegue Git realizo su build habitual. El diff staged paso control documental y comprobacion de credenciales antes del push. Las fuentes Android permanecen en su proyecto local y bundle con huellas, no se suben APK, llaves, preferencias ni datos al repositorio.
 
 ## APK Preview preparado
 
@@ -46,4 +50,9 @@ APK local outputs/GEOFIELD_EVOLUTION_PHASE6B_FIX02_PREVIEW_V28.apk. SHA256 91c86
 
 SQL privado instalado sin fallo material. Si falla el consumidor, conservar guards y legacy retenido; no borrar filas ni reactivar codigo v27. Rollback de RPC solo tras retirar consumidor/inventario y caducidad de concesiones ya emitidas (hasta cinco minutos), DROP RESTRICT, nunca CASCADE. Recuperacion Android por version posterior conservando datos y claves.
 
-GO SQL y preparacion APK; publicacion web y piloto fisico pendientes de completar. No se declara cierre de Fase6. Sin cambios de planes, tarifas, suscripciones o permisos territoriales. 3B/retencion/archivo OFF.
+GO SQL, publicacion web Preview y APK preparado; NO-GO cierre fisico/Fase6 hasta ejecutar el piloto. Telefono no detectado en la comprobacion USB; se aviso al usuario para conectarlo. No se declara instalada v28 ni comprobada la cola real de nuevo. No se declara cierre de Fase6. Sin cambios de planes, tarifas, suscripciones o permisos territoriales. 3B/retencion/archivo OFF.
+
+
+## Integridad al preparar la actualizacion
+
+Tras publicacion funcional se repite solo la comparacion de huellas: 34065 posiciones previas y 17 tombstones conservan exactamente los digest registrados, recibos/eventos siguen 0 y flags3B/lifecycle siguen 0. Los 2330 registros son la evidencia anterior del dispositivo, no se reinterpretan como filas nuevas del servidor. El APK conserva el hash verificado y aun no ha sido instalado. Se solicita conexion USB con el telefono desbloqueado, sin pedir borrar almacenamiento ni cambiar de cuenta.
