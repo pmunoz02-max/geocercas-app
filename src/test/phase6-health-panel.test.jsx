@@ -36,3 +36,8 @@ it('drops a snapshot on role revocation',async()=>{
  const v=render(<TrackerHealthPanel {...props} transport={async()=>data()}/>);fireEvent.click(screen.getByText(trackerHealthWords.es.load));await screen.findByText(trackerHealthWords.es.observed);
  mocks.auth={...mocks.auth,currentRole:'tracker'};v.rerender(<TrackerHealthPanel {...props} transport={async()=>data()}/>);expect(screen.queryByText(trackerHealthWords.es.observed)).toBeNull();expect(screen.getByRole('button')).toBeDisabled();
 });
+
+it.each(['es','en','fr'])('older Android shows update guidance instead of authorization denial in %s',async language=>{
+ const w=trackerHealthWords[language];render(<TrackerHealthPanel {...props} language={language} transport={async()=>{throw Object.assign(Error('android_update_required'),{status:426});}}/>);
+ fireEvent.click(screen.getByText(w.load));expect(await screen.findByRole('alert')).toHaveTextContent(w.update);expect(screen.queryByText(w.denied)).toBeNull();
+});

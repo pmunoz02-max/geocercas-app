@@ -1,5 +1,6 @@
 export const trackerHealthWords = {
   "es": {
+    "update": "Actualiza GeoField Preview para consultar la salud con la sesión nativa vigente. No borres los datos de la app.",
     "title": "Salud del tracker",
     "load": "Consultar salud",
     "busy": "Consultando...",
@@ -32,6 +33,7 @@ export const trackerHealthWords = {
     "legend": "Los colores indican antig\u00fcedad de capturas guardadas; no conexi\u00f3n del servicio ni actividad laboral."
   },
   "en": {
+    "update": "Update GeoField Preview to read health with the current native session. Keep the app data.",
     "title": "Tracker health",
     "load": "Read health",
     "busy": "Reading...",
@@ -64,6 +66,7 @@ export const trackerHealthWords = {
     "legend": "Colors show stored capture age, not service connectivity or work activity."
   },
   "fr": {
+    "update": "Mettez GeoField Preview à jour pour consulter la santé avec la session native actuelle. Conservez les données de l'application.",
     "title": "Sant\u00e9 du tracker",
     "load": "Consulter la sant\u00e9",
     "busy": "Consultation...",

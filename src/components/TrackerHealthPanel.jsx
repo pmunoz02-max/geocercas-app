@@ -28,7 +28,7 @@ export default function TrackerHealthPanel({orgId,actorId,subjectId,language='es
    const value=trackerHealthResponse(raw,orgId,actorId,subjectId);
    if(id===sequence.current&&!stop.signal.aborted&&context.current.token===currentToken)
     setState({key:currentKey,token:currentToken,data:value,busy:false});
-  }catch(e){if(id===sequence.current&&!stop.signal.aborted)setState({key:currentKey,token:currentToken,busy:false,error:[401,403].includes(e.status)?'denied':'error'});}
+  }catch(e){if(id===sequence.current&&!stop.signal.aborted)setState({key:currentKey,token:currentToken,busy:false,error:e.status===426?'update':[401,403].includes(e.status)?'denied':'error'});}
   finally{if(id===sequence.current)lock.current=false;}
  }
  const status=signal=>signal?.state==='observed'?w.observed:signal?.state==='no_evidence'?w.no_evidence:signal?.state==='unavailable'?w.unavailable:w.unknown;
