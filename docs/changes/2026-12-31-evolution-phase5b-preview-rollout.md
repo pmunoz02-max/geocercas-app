@@ -1,4 +1,8 @@
-# Evolution Fase 5B - publicacion Preview y piloto pendiente
+# Evolution Fase 5B - publicacion Preview y piloto administrativo
+
+## Actualizacion de cierre
+
+El recorrido administrativo se completo el 2026-12-31 UTC: GO Preview web y Fase 5 cerrada. [Evidencias reales y limites](2026-12-31-evolution-phase5-close.md). Los apartados de piloto pendiente siguientes describen el estado de la primera ejecucion, ya superado; se conservan como historial.
 
 ## Publicacion verificada
 

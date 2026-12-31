@@ -1,6 +1,6 @@
 # Evolution Fase 6 - alcance preparado de observabilidad y fiabilidad
 
-Estado: preparacion documental, no implementacion. Inicio condicionado al cierre funcional de Fase 5. Fuentes: ROADMAP_ARCHITECTURE_EVOLUTION.md, seccion Phase 6 - Observability and Reliability, y SYSTEM_OBSERVABILITY_AND_MONITORING.md. No incorpora Fase 7, nuevas tarifas, contratacion de servicios ni operacion permanente.
+Estado: listo para iniciar, sin implementacion ni activacion. Dependencia satisfecha: [Fase 5 cerrada GO Preview web](2026-12-31-evolution-phase5-close.md) tras el recorrido administrativo real. Fuentes: ROADMAP_ARCHITECTURE_EVOLUTION.md, seccion Phase 6 - Observability and Reliability, y SYSTEM_OBSERVABILITY_AND_MONITORING.md. No incorpora Fase 7, nuevas tarifas, contratacion de servicios ni operacion permanente.
 
 ## Bloque inicial compatible
 
