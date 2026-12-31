@@ -1,3 +1,7 @@
+## Fase 5 - primer bloque certificado; P5-TRACKER-01 cerrado (2026-12-31 UTC)
+
+GO Preview web. FIX01 instalado como 20261231010244; ocho barreras RLS, integridad de ocho fuentes conservada. HTTP tracker real: propias/legacy 200 positivas, ajenas/otra org cero filas, API administrativa 403. Propietario conserva RLS/RPC autorizadas; evidencias UI/CSV anteriores reutilizadas. bf889851 Ready/SHA/alias verificados, sin repetir 89 pruebas ni activar 3B/retencion/archivo. [Cierre y limites](changes/2026-12-31-gps-read-isolation-preview-install.md). [Siguiente bloque 5B](changes/2026-12-31-evolution-phase5b-scope.md). No cierra toda la Fase 5 ni certifica Android/Produccion.
+
 ## P5-TRACKER-01 - FIX01 instalado en Preview (2026-12-31 UTC)
 
 Migracion 20261231010244, ocho barreras RLS y cinco vistas invoker; integridad de ocho fuentes conservada. Identidades reales en contexto SQL: tracker 1647 propias + cinco legacy, cero ajenas; propietario 1656 autorizadas, cero en org no autorizada/revocada. 3B/retencion/archivo OFF. GO DB/RPC; HTTP pendiente de reconectar Chrome. [Evidencia y siguiente bloque](changes/2026-12-31-gps-read-isolation-preview-install.md).

@@ -1,3 +1,5 @@
+> Cierre posterior: primer bloque certificado en Preview web y P5-TRACKER-01 resuelto con FIX01. [Evidencia actual](2026-12-31-gps-read-isolation-preview-install.md). Los estados de bloqueo inferiores son historicos.
+
 > Actualizacion posterior: validacion tracker ejecutada, cierre NO-GO por P5-TRACKER-01. [Resultados](2026-12-30-evolution-phase5-tracker-validation.md). El pendiente inferior queda sustituido por esta evidencia; no se declara certificacion integral.
 
 # Evolution Fase 5 - primer bloque publicado en Preview

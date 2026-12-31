@@ -30,5 +30,41 @@
   },
   "marks": 17,
   "off": true,
-  "http_pilot": "pending Chrome reconnect"
+  "http_pilot": {
+    "identity": "existing tracker session",
+    "selected_columns": [
+      "id",
+      "org_id",
+      "user_id"
+    ],
+    "limit": 3,
+    "own": {
+      "http": 200,
+      "rows": 3
+    },
+    "legacy": {
+      "http": 200,
+      "rows": 3
+    },
+    "other_actor": {
+      "http": 200,
+      "rows": 0
+    },
+    "foreign_org": {
+      "http": 200,
+      "rows": 0
+    },
+    "admin_api_own": 403,
+    "admin_api_foreign": 403
+  },
+  "functional_commit": "bf889851ffa2722551041ed42078eb4d3ba271ca",
+  "deployment": {
+    "id": "dpl_J9wKYD2ax9qwnejGJNuRMSFJcJ1a",
+    "state": "READY",
+    "aliases": [
+      "preview.tugeocercas.com",
+      "geocercas-app-v3-git-preview-pietros-projects-338208c7.vercel.app"
+    ]
+  },
+  "incident": "closed Preview web"
 }
