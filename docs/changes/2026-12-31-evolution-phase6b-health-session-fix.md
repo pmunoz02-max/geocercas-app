@@ -57,3 +57,9 @@ Lectura metadata final:2.651 sent=0, 1.664 con marca sent legacy, bases historic
 Commit funcional web bdce1fe836d9c6805b5cfa4df06a1ea6a717df75. El despliegue/alias se registra despues de push autorizado a origin/preview. APK se entrega solo local; no GooglePlay, Produccion, main o DEMO. Sin SQL remoto, permisos nuevos, cambios de backendGPS, tarifas, consentimiento, geocercas ni asignaciones. 3B, retencion y archivo se mantienen apagados.
 
 La validacion real con el movil debe pasar primero por la pantalla aislada de revision, nunca por el launcher que inicia seguimiento. Ver runbook asociado. No se afirma que el arreglo este certificado fisicamente mientras v28 siga instalado.
+
+## Publicación web verificada
+
+Push exclusivamente a origin/preview. Vercel Ready: dpl_5ji2EGhKhE82uzAR52jdkeEKbCmL, target preview, SHA dfe949be25e5f359e6ad3ed93a27b722c6ba5a8b (incluye corrección funcional bdce1fe8). Alias preview.tugeocercas.com y alias de rama Preview confirmados. El alias entrega HTTP 200 para la pantalla y su asset main-BiO5p8xY.js, que contiene el canal geofield-tracking-health y trackingHealthRequest. Consulta sin credencial: HTTP 401 authentication_required, Cache-Control no-store, private. No se presenta este rechazo esperado como una prueba autenticada del móvil.
+
+Prueba física pendiente: v29 no instalado y servicio pausado. Los cuatro UUID, revisiones y diagnósticos nuevos siguen iguales al final offline; los 2.651 históricos conservan las huellas originales. Evidencias locales: GEOFIELD_PHASE6B_HEALTH_PREVIEW_HTTP_RESULTS.json, GEOFIELD_PHASE6B_HEALTH_PREVIEW_DEPLOYMENT.json y GEOFIELD_FIX02_HEALTH_FIX_DEVICE_PRESERVED.json. Esta adenda documental no modifica el código funcional certificado ni activa el teléfono.
