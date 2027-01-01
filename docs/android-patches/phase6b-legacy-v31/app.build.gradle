@@ -1,0 +1,169 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+
+import java.util.Properties
+
+// Busca keystore.properties en ROOT (y como fallback en /app)
+def keystorePropsFileRoot = rootProject.file("keystore.properties")
+def keystorePropsFileApp  = project.file("keystore.properties")
+
+def keystorePropsFile = keystorePropsFileRoot.exists() ? keystorePropsFileRoot : keystorePropsFileApp
+def keystoreProps = new Properties()
+def hasKeystoreProps = keystorePropsFile != null && keystorePropsFile.exists()
+
+if (hasKeystoreProps) {
+  keystoreProps.load(new FileInputStream(keystorePropsFile))
+}
+
+def localPropsFile = rootProject.file("local.properties")
+def localProps = new Properties()
+if (localPropsFile.exists()) {
+  localProps.load(new FileInputStream(localPropsFile))
+}
+
+def supabaseAnonKeyFromGradle = (
+  project.findProperty("SUPABASE_ANON_KEY")
+    ?: rootProject.findProperty("SUPABASE_ANON_KEY")
+    ?: ""
+).toString().trim()
+
+def supabaseAnonKeyFromLocal = (
+  localProps.getProperty("SUPABASE_ANON_KEY")
+    ?: ""
+).toString().trim()
+
+def supabaseAnonKeyFromEnv = (
+  System.getenv("SUPABASE_ANON_KEY")
+    ?: ""
+).toString().trim()
+
+def supabaseAnonKey = [
+  supabaseAnonKeyFromGradle,
+  supabaseAnonKeyFromLocal,
+  supabaseAnonKeyFromEnv
+].find { it != null && !it.isEmpty() } ?: ""
+
+if (supabaseAnonKey.isEmpty()) {
+  throw new RuntimeException(
+    "SUPABASE_ANON_KEY is empty. Define it in gradle.properties, local.properties, or SUPABASE_ANON_KEY env var."
+  )
+}
+
+def supabaseAnonKeyEscaped = supabaseAnonKey
+  .replace("\\", "\\\\")
+  .replace("\"", "\\\"")
+
+android {
+  namespace "com.fenice.geofieldgps"
+  compileSdk 36
+
+  defaultConfig {
+    applicationId "com.fenice.geofieldgps.preview"
+    minSdk 21
+    targetSdk 36
+   versionCode 31
+versionName "1.14-preview-legacy-recovery"
+
+    buildConfigField "String", "SUPABASE_ANON_KEY", "\"${supabaseAnonKeyEscaped}\""
+  }
+
+  testOptions {
+    unitTests.includeAndroidResources = true
+    // Robolectric en Java 17+: acceso reflexivo para los workers de pruebas.
+    // No modifica las opciones JVM de compilacion ni de la APK.
+    unitTests.all {
+      jvmArgs += [
+        "--add-opens=java.base/java.lang=ALL-UNNAMED",
+        "--add-opens=java.base/java.util=ALL-UNNAMED",
+        "--add-opens=java.base/java.io=ALL-UNNAMED",
+        "--add-opens=java.base/java.net=ALL-UNNAMED",
+        "--add-opens=java.base/java.security=ALL-UNNAMED",
+        "--add-opens=java.base/java.text=ALL-UNNAMED",
+        "--add-opens=java.base/jdk.internal.access=ALL-UNNAMED",
+        "--add-opens=java.desktop/java.awt.font=ALL-UNNAMED",
+        "--add-opens=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED"
+      ]
+    }
+  }
+
+  buildFeatures {
+    buildConfig true
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+
+  kotlinOptions {
+    jvmTarget = "17"
+  }
+
+  signingConfigs {
+    release {
+      if (hasKeystoreProps) {
+        def storePath = (keystoreProps["storeFile"] ?: "").toString().trim()
+        def storePwd  = (keystoreProps["storePassword"] ?: "").toString()
+        def aliasV    = (keystoreProps["keyAlias"] ?: "").toString().trim()
+        def keyPwd    = (keystoreProps["keyPassword"] ?: "").toString()
+
+        if (!storePath || !storePwd || !aliasV || !keyPwd) {
+          throw new RuntimeException(
+            "keystore.properties existe pero faltan campos. Requeridos: storeFile, storePassword, keyAlias, keyPassword"
+          )
+        }
+
+        // Resolver storeFile relativo al keystore.properties (no relativo a /app)
+        def resolvedStoreFile = new File(keystorePropsFile.parentFile, storePath).getCanonicalFile()
+        if (!resolvedStoreFile.exists()) {
+          throw new RuntimeException(
+            "Keystore NO encontrado: ${resolvedStoreFile.absolutePath}. Revisa storeFile en ${keystorePropsFile.absolutePath}"
+          )
+        }
+
+        storeFile resolvedStoreFile
+        storePassword storePwd
+        keyAlias aliasV
+        keyPassword keyPwd
+      }
+    }
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled false
+      shrinkResources false
+      proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+
+      // Asignar signing config release solo si hay keystore.properties
+      if (hasKeystoreProps) {
+        signingConfig signingConfigs.release
+      }
+    }
+  }
+}
+
+dependencies {
+  testImplementation "junit:junit:4.13.2"
+  testImplementation "org.robolectric:robolectric:4.17"
+    // Google Play Install Referrer
+    implementation 'com.android.installreferrer:installreferrer:2.2'
+  implementation 'androidx.work:work-runtime-ktx:2.10.3'
+  implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+  // Chrome Custom Tabs / browser support
+  implementation "androidx.browser:browser:1.8.0"
+
+  // REQUIRED: contiene com.google.androidbrowserhelper.trusted.LauncherActivity
+  implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0"
+
+  // ANDROIDX CORE DEPS
+  implementation 'androidx.appcompat:appcompat:1.6.1'
+  implementation 'androidx.core:core-ktx:1.12.0'
+  implementation 'androidx.activity:activity:1.8.0'
+  implementation 'androidx.fragment:fragment:1.6.2'
+
+  implementation "androidx.core:core-ktx:1.13.1"
+  implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.24"
+  implementation "com.google.android.gms:play-services-location:21.3.0"
+}
