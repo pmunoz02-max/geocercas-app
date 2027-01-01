@@ -2,45 +2,8 @@
 // API-first (server-owned) - Geocercas v9 ctx-org
 // Blindaje: NUNCA enviar columnas computadas / generated (ej: nombre_ci)
 
-function getJsonHeaders(extra = {}) {
-  return {
-    "Content-Type": "application/json",
-    "X-Api-Version": "geocercas-api-v9-ctx-org-server-owned",
-    ...extra,
-  };
-}
-
-function safeJsonParse(text) {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return null;
-  }
-}
-
-async function requestJson(url, { method = "GET", body = null, headers = {} } = {}) {
-  const res = await fetch(url, {
-    method,
-    headers: getJsonHeaders(headers),
-    credentials: "include",
-    body: body ? JSON.stringify(body) : null,
-  });
-
-  const txt = await res.text();
-  const data = txt ? safeJsonParse(txt) : null;
-
-  if (!res.ok || (data && data.ok === false)) {
-    const err = new Error(data?.error || `HTTP ${res.status}`);
-    err.status = res.status;
-    err.code = data?.code ?? data?.error;
-    err.outcome = data?.outcome;
-    err.automatic_retry = false;
-    err.payload = data || { ok: false, error: `HTTP ${res.status}`, details: txt };
-    throw err;
-  }
-
-  return data;
-}
+import {createGeofenceRequest, stripGeofenceServerFields} from './geofenceClient.js';
+const requestJson = createGeofenceRequest({version: 'geocercas-api-v9-ctx-org-server-owned'});
 
 /**
  * Columnas que NO se deben enviar nunca porque son server-owned / generated
@@ -56,18 +19,7 @@ const STRIP_FIELDS = new Set([
   "updated_by",
 ]);
 
-function stripComputedFields(obj) {
-  if (!obj || typeof obj !== "object") return obj;
-
-  // shallow clone
-  const out = Array.isArray(obj) ? [...obj] : { ...obj };
-
-  for (const k of Object.keys(out)) {
-    if (STRIP_FIELDS.has(k)) delete out[k];
-  }
-
-  return out;
-}
+const stripComputedFields = object => stripGeofenceServerFields(object, STRIP_FIELDS);
 
 /**
  * Lista geocercas (API server-owned). orgId es opcional (ctx org manda),

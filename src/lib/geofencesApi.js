@@ -4,21 +4,7 @@
 
 import { supabase } from "./supabaseClient";
 
-function getJsonHeaders(extra = {}) {
-  return {
-    "Content-Type": "application/json",
-    "X-Api-Version": "geofences-api-v1-ctx-org-server-owned",
-    ...extra,
-  };
-}
-
-function safeJsonParse(text) {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return null;
-  }
-}
+import {createGeofenceRequest, stripGeofenceServerFields} from './geofenceClient.js';
 
 async function getAccessToken() {
   const {
@@ -43,34 +29,7 @@ async function getAccessToken() {
   return accessToken;
 }
 
-async function requestJson(url, { method = "GET", body = null, headers = {} } = {}) {
-  const accessToken = await getAccessToken();
-
-  const res = await fetch(url, {
-    method,
-    headers: getJsonHeaders({
-      Authorization: `Bearer ${accessToken}`,
-      ...headers,
-    }),
-    credentials: "include",
-    body: body ? JSON.stringify(body) : null,
-  });
-
-  const txt = await res.text();
-  const data = txt ? safeJsonParse(txt) : null;
-
-  if (!res.ok || (data && data.ok === false)) {
-    const err = new Error(data?.error || `HTTP ${res.status}`);
-    err.status = res.status;
-    err.code = data?.code ?? data?.error;
-    err.outcome = data?.outcome;
-    err.automatic_retry = false;
-    err.payload = data || { ok: false, error: `HTTP ${res.status}`, details: txt };
-    throw err;
-  }
-
-  return data;
-}
+const requestJson = createGeofenceRequest({version: 'geofences-api-v1-ctx-org-server-owned', getAccessToken});
 
 const STRIP_FIELDS = new Set([
   // generated/computed
@@ -93,14 +52,7 @@ const STRIP_FIELDS = new Set([
   "source_geocerca_id",
 ]);
 
-function stripComputedFields(obj) {
-  if (!obj || typeof obj !== "object") return obj;
-  const out = Array.isArray(obj) ? [...obj] : { ...obj };
-  for (const k of Object.keys(out)) {
-    if (STRIP_FIELDS.has(k)) delete out[k];
-  }
-  return out;
-}
+const stripComputedFields = object => stripGeofenceServerFields(object, STRIP_FIELDS);
 
 // Nueva versión solo frontend: usa API
 export async function listGeofences(orgId, onlyActive) {

@@ -1,3 +1,11 @@
+## Estado vigente — 7B.1 cerrada GO; 7B.2 lista en local
+
+Tracker pmunoz02@gmail.com verificado en pruebatugeo: ready, tracker, isAdmin/isAppRoot false y lector administrativo GET rechazado 403 sin leer coordenadas. Con evidencias administrativas previas, [7B.1 cerrada en Preview web](changes/evolution-phase7b1-preview-rollout.md). [7B.2 consolida adaptadores GPS/geocercas](changes/evolution-phase7b2-adapters-local.md), preservando contratos; 105/105 pruebas afectadas y build Preview exit 0. 7B.2 sin commit/push/deploy, pendiente de aprobación. Sin SQL remoto ni retirada de datos/tablas/APIs; 3B/retención/archivo sin cambios. Apartados inferiores son antecedentes.
+
+## Estado vigente — 7B.1 publicada: admin/selección GO, tracker pendiente
+
+Preview 9af77a96 Ready/SHA/alias verificados. Regresión SDK sin cookie corregida; owner → admin → owner comprobado en Chrome, sesión conservada. 10 regresiones nuevas aprobadas y build Preview exit 0; no se repitieron 219 pruebas. [Evidencias](changes/evolution-phase7b1-preview-rollout.md). Falta sesión tracker real para GO completo; 7B.2 no iniciado. Sin SQL remoto; 3B/retención/archivo sin cambios.
+
 ## Evolution 7B.1 — piloto Preview: corrección de selección SDK
 
 Publicación inicial 48c8db24 Ready; acceso administrativo inicial acreditado. El piloto detectó regresión en cambio de organización con SDK sin cookie; corrección mínima preparada, 10 regresiones nuevas aprobadas y build Preview exit 0, sin repetir 219 pruebas. [Rollout y estado](changes/evolution-phase7b1-preview-rollout.md). 7B.2 no iniciado hasta GO del piloto. Sin SQL remoto; 3B/retención/archivo sin cambios.

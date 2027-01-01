@@ -1,5 +1,9 @@
 # Evolution 7A — Inventario dirigido y primer bloque 7B
 
+## Estado posterior 7B.1 / 7B.2
+
+[7B.1 cerrada GO Preview web](changes/evolution-phase7b1-preview-rollout.md). [7B.2 implementada local](changes/evolution-phase7b2-adapters-local.md): mecánicas duplicadas de solicitudes GPS y transporte de geocercas consolidadas, sin cambiar autoridades, paginación o contratos. Conservar tablas/APIs/datos y candidatos inciertos. Sin publicación de 7B.2; diagnósticos inferiores son antecedentes.
+
 ## Actualización 7B.1
 
 [7B.1 implementada local, GO](changes/evolution-phase7b1-organization-context-local.md): eliminados los fallbacks y la herencia de roles descritos abajo como evidencia de 7A. Clasificación conservar/simplificar sin cambios; ninguna retirada aprobada. El inventario siguiente conserva el diagnóstico previo y la propuesta original.

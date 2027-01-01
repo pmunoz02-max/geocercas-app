@@ -1,3 +1,21 @@
+## Cierre 7B.1 — GO Preview web
+
+Piloto tracker real completado con pmunoz02@gmail.com (49715346-0f7b-4f81-9286-c27000263c0b). Chrome conectado abrió inicialmente otra membresía tracker; se seleccionó pruebatugeo mediante el selector autorizado de Formularios. Organización ea4f7ebc-651a-48b9-9ac3-b0bdbee1db9a, correspondencia documentada en el cierre 2B/2C, sin inferir vínculos por nombre.
+
+Contexto ready, role tracker, isAdmin false, isAppRoot false. Sin enlace /admins ni navegación administrativa; disponibles módulos tracker de Formularios/Operaciones/Fichajes/Incidencias. Formularios cargó en el ámbito seleccionado sin captura, preparación offline ni sincronización manual. GET del lector administrativo /api/auth?route=tracking-latest para esa misma organización respondió **403**; no se leyó el cuerpo ni coordenadas. Credenciales permanecieron en la sesión del navegador y no se exportaron. No se activó GPS.
+
+Se reutilizan Ready/SHA/alias de 9af77a96 y el piloto owner → admin → owner ya acreditado. **GO para cerrar 7B.1 en Preview web e iniciar 7B.2 local.** No se certifica un nuevo flujo Android o toda la matriz de permisos; se conservan pruebas previas del servidor. Las secciones inferiores registran el rollout y pendientes históricos, sustituidos por este cierre.
+
+Evidencia local sin credenciales ni coordenadas: outputs/GEOFIELD_EVOLUTION_7B1_TRACKER_PILOT.json y actualización del resultado de deployment en la carpeta de trabajo. 3B/retención/archivo sin cambios. Sin SQL remoto, commit/push/deploy en este cierre.
+
+## Verificación posterior de la corrección — admin GO, tracker pendiente
+
+Corrección publicada en 9af77a96cb94c4f7ec7702ce1472c556dd94ffa3. Vercel dpl_8LTBc1Xzi1vDv7PQ5DqL4GsVjwoR READY; SHA, rama preview y alias preview.tugeocercas.com coincidentes. HTML público y Chrome cargan main-DZ_MsVpS.js. Target no production. Sin activar flags ni SQL remoto.
+
+Piloto real: owner en ea4f7ebc-651a-48b9-9ac3-b0bdbee1db9a; selección de 28b86cea-e91d-4926-8770-755fbc31a5d1 termina ready, role admin, isAdmin true, misma cuenta y sesión; vuelta a la organización original termina owner y conserva sesión. No se fabrican roles, no se borró almacenamiento ni se alteraron datos. Se respetó actualización SW mediante cierre/reapertura, sin recarga forzada.
+
+**GO despliegue y comprobación administrativa. Piloto completo pendiente de sesión tracker real; 7B.2 NO iniciado.** La cuenta disponible solo tiene owner/admin en sus tres organizaciones. Se necesita acceso tracker auténtico antes de dar GO global. Evidencia reproducible local: outputs/GEOFIELD_EVOLUTION_7B1_DEPLOYMENT_RESULT.json en la carpeta de trabajo; sin credenciales ni coordenadas.
+
 # Evolution 7B.1 — Publicación y comprobación breve Preview
 
 ## Publicación inicial
