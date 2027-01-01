@@ -1,3 +1,7 @@
+## Evolution 7B.1 — piloto Preview: corrección de selección SDK
+
+Publicación inicial 48c8db24 Ready; acceso administrativo inicial acreditado. El piloto detectó regresión en cambio de organización con SDK sin cookie; corrección mínima preparada, 10 regresiones nuevas aprobadas y build Preview exit 0, sin repetir 219 pruebas. [Rollout y estado](changes/evolution-phase7b1-preview-rollout.md). 7B.2 no iniciado hasta GO del piloto. Sin SQL remoto; 3B/retención/archivo sin cambios.
+
 ## Estado vigente — Evolution 7B.1 implementada local, GO
 
 Contexto de organización unificado; ausencia, denegación e indisponibilidad diferenciadas. Sin fallback a membresías legacy ni roles globales. Invitación tracker selecciona solo su membresía tracker verificada, preservando otros roles por organización. 219/219 pruebas focalizadas en ocho suites y build Preview exit 0. [Informe, compatibilidad y límites](changes/evolution-phase7b1-organization-context-local.md). No publicado; sin SQL remoto, commit/push/deploy. Fases 1–6 cerradas; Fase 7 abierta. 3B/retención/archivo OFF según cierre vigente, sin modificar flags. Entradas inferiores conservadas como antecedentes.

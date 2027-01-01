@@ -67,3 +67,20 @@ export async function readClientOrganizationContext(db, actorId) {
     return {...context, organizations: context.organizations.map(o => ({...o, name: byId.get(o.id)?.name || '', slug: byId.get(o.id)?.slug || null}))};
   } catch { return emptyOrganizationContext('unavailable'); }
 }
+
+// A successful selection must be re-read through its authenticated source.
+// Missing HTTP cookies may use the verified SDK; HTTP denials/outages never do.
+export async function readOrganizationSelection(db, actorId, response, selectedOrgId) {
+  if (!response?.ok) return emptyOrganizationContext(organizationFailure(null, response?.status));
+  let payload = response.data;
+  if (payload?.authenticated === false && !payload.reason) {
+    const sdk = await readClientOrganizationContext(db, actorId);
+    if (sdk.status !== 'ready') return sdk;
+    payload = {user: {id: actorId}, organizations: sdk.organizations, current_org_id: selectedOrgId};
+  } else if (payload?.authenticated !== true) {
+    return emptyOrganizationContext(payload?.reason ? 'denied' : 'unavailable');
+  }
+  const result = resolveOrganizationContext(payload, {actorId, selectedOrgId});
+  if (result.status === 'ready' && result.currentOrg.id !== selectedOrgId) return emptyOrganizationContext('denied');
+  return {...result, payload};
+}

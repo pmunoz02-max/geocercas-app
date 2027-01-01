@@ -15,7 +15,7 @@ import { useLocation } from "react-router-dom";
 import { supabase } from "@/lib/supabaseClient.js";
 import { formsTrackerOrg, formsOrgKey } from "@/lib/formsOrgSelection";
 import { isTrackerGpsPath } from "@/lib/trackerFlow";
-import {resolveOrganizationContext, readClientOrganizationContext, trackerOrganizationHint, organizationFailure} from '@/lib/organizationContext';
+import {resolveOrganizationContext, readClientOrganizationContext, readOrganizationSelection, trackerOrganizationHint, organizationFailure} from '@/lib/organizationContext';
 
 /**
  * AuthContext UNIVERSAL (TWA/WebView safe)
@@ -270,16 +270,12 @@ export function AuthProvider({ children }) {
       if (!saved.ok) { clearResolvedAuthState(saved.status); return; }
       const fresh = await fetchSession();
       if (!isCurrent()) return;
-      if (!fresh.ok || fresh.data?.authenticated !== true) {
-        clearResolvedAuthState(organizationFailure(null, fresh.status)); return;
-      }
-      // The preference is written only after a fresh, actor-bound membership check.
-      const verified = resolveOrganizationContext(fresh.data, {actorId: actor, selectedOrgId: id});
-      if (verified.status !== 'ready' || verified.currentOrg.id !== id) {
-        clearResolvedAuthState(verified.status === 'ready' ? 'denied' : verified.status); return;
-      }
+      const verified = await readOrganizationSelection(supabase, actor, fresh, id);
+      if (!isCurrent()) return;
+      if (verified.status !== 'ready') { clearResolvedAuthState(verified.status); return; }
+      // Persist preference only after a fresh membership check from the authenticated source.
       try { localStorage.setItem(LS_ORG_KEY, id); } catch {}
-      applySessionData(fresh.data, isCurrent);
+      applySessionData(verified.payload, isCurrent);
     } catch { if (isCurrent()) clearResolvedAuthState('unavailable'); }
     finally { if (isCurrent()) setSwitchingOrg(false); }
   }, [organizations, organizationStatus, location.pathname, applySessionData, clearResolvedAuthState, persistCurrentOrgServer]);
