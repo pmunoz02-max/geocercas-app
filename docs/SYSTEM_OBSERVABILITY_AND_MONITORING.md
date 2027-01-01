@@ -1,3 +1,11 @@
+## Cierre físico Fase 6 en Preview
+
+4.316 referencias del lote autorizado retiradas y saneadas; diez confirmados conservados, salud nativa HTTP 200, cero reimportación tras reinicio de proceso. GPS permanece pausado y 3B/retención/archivo apagados. Se mantienen los límites de background y métricas desconocidas. [Evidencias y alcance](changes/2027-01-01-evolution-phase6-authorized-legacy-close.md).
+
+## Estado actual Preview: piloto v29 y disposición legacy
+
+Salud y reconexión v29 acreditadas; las colas antiguas permanecen segregadas, no confirmadas por marcas legacy. La privacidad del legado se cerrará únicamente con disposición verificada y auditoría no espacial: [contrato](GPS_LEGACY_QUEUE_DISPOSITION_CONTRACT.md). No inventar métricas de evaluación/eventos ni actividad laboral por ausencia de GPS.
+
 ## Aplicacion Evolution Preview - senales independientes y privacidad
 
 Fase 6A local, 2026-12-31: [contrato y resultados](changes/2026-12-31-evolution-phase6a-local.md). Servicio solicitado, comunicacion registrada, posicion guardada y cola pendiente son senales distintas. Ausencia GPS/eventos no prueba fallo ni inactividad laboral. El tracker_health legacy deriva last_seen_at de la posicion y contiene defaults: no es evidencia independiente del proceso o heartbeat. Fuentes no instrumentadas se muestran desconocidas; no se asume cola vacia.

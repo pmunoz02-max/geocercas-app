@@ -1,3 +1,5 @@
+Estado actualizado: piloto físico v29 ejecutado con GO. Salud HTTP 200, cuatro UUID confirmados y únicos en servidor, 2.651 históricos intactos y GPS pausado. [Evidencias del cierre](2026-12-31-evolution-phase6b-v29-physical-close.md). El contenido de preparación siguiente conserva la secuencia acreditada.
+
 # Fase 6B FIX02 - salud con sesion nativa vigente y reconexion revisada
 
 ## Resultado

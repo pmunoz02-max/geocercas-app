@@ -1,3 +1,5 @@
+Estado actual: piloto v29 completado con GO; preparado el [cierre definitivo y tratamiento legacy](2026-12-31-evolution-phase6-final-closure-plan.md). La disposición de coordenadas sigue pendiente de implementación y aprobación. Este encabezado prevalece sobre estados históricos de preparación que se conservan debajo.
+
 > Actualizacion local: el verificador y la autorizacion offline estan implementados; ver [informe territorial](2026-12-31-evolution-phase6b-fix02-territorial-local.md). No equivale a instalacion remota ni piloto fisico.
 
 Estado actual: [FIX02 candidata local fail-closed](2026-12-31-evolution-phase6b-fix02-local.md), pendiente revision/prueba/aprobacion del verificador SQL privado y piloto posterior. Fase 6 sigue abierta.
@@ -42,3 +44,7 @@ Aceptar un solo bloque coherente si muestra estado persistido/recibido/pendiente
 ## Fuera de alcance
 
 No activar 3B, retencion, archivo, cron, ejecucion desatendida o servicios externos. No modificar precios, suscripciones, cuotas o Dodo/Paddle. No retirar legacy ni reparar datos. Produccion/main/DEMO y promocion permanecen excluidos.
+
+## Cierre autorizado posterior
+
+El lote específico fue retirado y saneado tras aprobación explícita; cero referencias restantes y diez confirmados conservados. Las categorías no verificables no se reinterpretaron como recibos. [Cierre, recuperación v31 y límites](2027-01-01-evolution-phase6-authorized-legacy-close.md). Este antecedente no autoriza nuevas disposiciones ni reutilizar el lote para otras fuentes.

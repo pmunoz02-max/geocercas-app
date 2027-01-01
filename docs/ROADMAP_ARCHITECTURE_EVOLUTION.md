@@ -1,3 +1,19 @@
+## Estado actual — Fase 6 cerrada GO en Preview
+
+Retirada explícita autorizada y saneamiento de 4.316 referencias legacy (2.651 históricos, 1.664 marcas sent y una copia auxiliar); cero restantes del ámbito aprobado. Diez confirmados intactos, sesión nativa HTTP 200, WAL/copias verificados y reinicio sin reimportación. v31 corrige la recuperación de pasos ya aplicados, con 104/104 pruebas y build Android exit 0; misma firma/paquete/backend y mismo manifiesto. Auditoría mínima sin coordenadas; GPS pausado y aplicación detenida. Sin reenvíos, importación, SQL remoto o cambios de datos del servidor. 3B/retención/archivo OFF. [Cierre real, evidencias y límites](changes/2027-01-01-evolution-phase6-authorized-legacy-close.md). Fase 7 queda pendiente de diagnóstico; no se ejecuta en esta entrega. Los apartados inferiores conservan antecedentes, no sustituyen este estado actual.
+
+## Fase 6B v30 — instalada; 2.651 históricos no verificables e intactos
+
+APK Preview compatible instalado sin desinstalar; firma, paquete, backend y firstInstallTime verificados. Clasificación física: 2.651 pendientes + 1.664 marcas antiguas + 1 copia auxiliar = 4.316 referencias UNVERIFIABLE/HOLD; cero UUID originales recuperables y cero pruebas históricas independientes adjuntas. Manifiesto exacto propuesto, sin aprobación. Integridad original y metadatos de los diez confirmados conservados; GPS pausado y servicio detenido. **GO instalación/inventario; NO-GO confirmación histórica independiente, disposición y cierre definitivo.** Sin borrados/importación/reenvíos, SQL remoto o publicaciones. 3B/retención/archivo OFF. [Evidencias y siguiente decisión](changes/2026-12-31-evolution-phase6b-v30-physical-classification.md).
+
+## Fase 6B legacy — contrato local v30 listo; clasificación física pendiente
+
+100/100 pruebas focalizadas (77 nuevas legacy, 11 sincronización revisada, 12 salud) y build Android exit 0. Manifiesto exacto, aprobación separada, conservación legítima cifrada no enviable, diario recuperable, saneamiento SQLite/preferencias y bloqueo de reimportación implementados. APK Preview v30 verificado, no instalado. No se leyeron ni clasificaron los 2.651 históricos reales; no se borró ni reenvió nada. Sin evidencia independiente, permanecer no verificable: salud actual no confirma capturas antiguas. GO para piloto de clasificación; NO-GO disposición real y cierre definitivo hasta manifiesto, cobertura y aprobación explícita. 3B/retención/archivo OFF; sin SQL remoto, commit/push/deploy o Producción. [Informe y límites](changes/2026-12-31-evolution-phase6b-legacy-contract-local.md) y [procedimiento solo clasificación](changes/2026-12-31-evolution-phase6b-legacy-classification-runbook.md).
+
+## Estado actual de Fase 6 — cierre definitivo preparado
+
+El piloto físico v29 de salud y reconexión tiene GO: cuatro UUID persistidos de forma única, recibos explícitos, cola nueva con diez confirmados y cero pendientes; 2.651 históricos conservados y GPS pausado. La privacidad legacy no se declara resuelta por conservar o apartar la cola. Se prepara un tratamiento universal por legitimidad y persistencia, sin marcas antiguas como confirmación, con eliminación local aprobada de copias no autorizadas/no justificables, conservación legítima y auditoría mínima no espacial. **Cierre definitivo pendiente de implementar, aprobar y ejecutar esa disposición y verificar no reimportación**. No se han clasificado ni borrado los 2.651. [Contrato](GPS_LEGACY_QUEUE_DISPOSITION_CONTRACT.md) y [criterios de cierre](changes/2026-12-31-evolution-phase6-final-closure-plan.md). 3B, retención y archivo siguen apagados. Sin SQL remoto, cambios funcionales o publicación en este paso. Los apartados anteriores del piloto conservados más abajo son evidencia histórica y no el estado actual.
+
 ## Fase 6B FIX02 - v28 instalada; historicos intactos y exterior excluido
 
 Actualizacion fisica exitosa sin desinstalar. Conteo previo real2651 pendientes (321 adicionales acumulados por v27), todos conservados junto a1664 marcaslegacy; seis grupos de archivos identicos tras instalar. Servicio activo no equivale a GPS guardado: exterior excluido, cola nueva vacia y sin cache. [Piloto v28](changes/2026-12-31-evolution-phase6b-fix02-v28-physical-pilot.md). Pendientes interior real y offline con concesion/vencimiento; NO-GO cierre Fase6. 3B/retencion/archivo OFF.
@@ -447,6 +463,8 @@ This phase aligns architecture with business growth.
 
 9. Phase 6 — Observability and Reliability
 
+Estado Preview: piloto de salud/reconexión GO; cierre de privacidad legacy pendiente según [contrato de disposición](GPS_LEGACY_QUEUE_DISPOSITION_CONTRACT.md) y [puerta de cierre](changes/2026-12-31-evolution-phase6-final-closure-plan.md). No se afirma retirada ejecutada ni medición de rendimiento sin fuente.
+
 Objective:
 
 Improve operational visibility and system resilience.
@@ -558,6 +576,6 @@ This roadmap ensures that App Geocercas evolves into a robust geospatial SaaS pl
 Contexto nativo pmunoz02/pruebatugeo finalmente verificado. Cuatro capturas interiores tienen fila unica en Supabase Preview; cuatro nuevas offline permanecen cifradas, no confirmadas ni enviadas al servidor. Vencimiento observado con callback posterior y cola sin crecimiento. Los2651 historicos mantienen exactamente hashes/conteos originales. Red restaurada con Preview pausado ANTES para evitar reenvios. Consulta web de salud no autorizada sigue pendiente y no se declara cierre integral Fase6. Sin cambios funcionales/SQL remoto/commit/push/deploy. [Informe real](changes/2026-12-31-evolution-phase6b-fix02-interior-offline-expiry.md).
 
 
-## Salud FIX02: sesión nativa y reconexión revisada preparadas
+## Salud FIX02: piloto físico v29 completado — GO
 
-La consulta usaba la credencial web anterior a la rotación nativa. Se corrige con un canal nativo GET fijo, sin cambiar autenticación o aislamiento del servidor. Pasaron 67 pruebas web y 23 Android; build web y APK v29 con exit 0. El APK no está instalado: el teléfono sigue pausado, con cuatro nuevos y 2.651 históricos intactos. Los históricos quedan fuera de reenvío automático, importación y confirmación por marcas antiguas. Se prepara una revisión manual de UUID con GPS pausado; la sincronización real no se ha ejecutado. Sin SQL remoto, borrados ni cambios en Producción, main o DEMO. 3B, retención y archivo siguen apagados. [Informe](changes/2026-12-31-evolution-phase6b-health-session-fix.md) y [procedimiento](changes/2026-12-31-evolution-phase6b-health-reconnection-runbook.md). Fase 6 permanece abierta hasta completar el piloto pendiente.
+Android Preview v29 instalado conservando firma, firstInstallTime, sesión y ambas colas. Consulta de salud nativa real HTTP 200 con ámbito propio. Los cuatro UUID autorizados se enviaron una sola vez desde la revisión manual: recibos explícitos y una fila por UUID en Supabase Preview. Cola nueva: diez confirmados, cero pendientes; los seis anteriores sin cambios. Los 2.651 históricos conservan sus huellas y contadores, sin borrados, importación ni reenvíos. GPS permanece pausado y la red restaurada. Se cierra este pendiente físico de FIX02; no se inicia otro bloque. Sin SQL remoto, cambios de código, commit, push, deploy o Producción. 3B, retención y archivo siguen apagados. [Cierre real](changes/2026-12-31-evolution-phase6b-v29-physical-close.md).

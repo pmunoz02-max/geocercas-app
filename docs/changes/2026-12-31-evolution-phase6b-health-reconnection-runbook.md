@@ -1,3 +1,5 @@
+Estado actualizado: piloto físico v29 ejecutado con GO. Salud HTTP 200, cuatro UUID confirmados y únicos en servidor, 2.651 históricos intactos y GPS pausado. [Evidencias del cierre](2026-12-31-evolution-phase6b-v29-physical-close.md). El contenido de preparación siguiente conserva la secuencia acreditada.
+
 # Reconexión revisada de Preview v29
 
 Estado: preparado, no ejecutado. Avisar al usuario antes de instalar o abrir el móvil. No abrir el seguimiento normal durante esta prueba.
