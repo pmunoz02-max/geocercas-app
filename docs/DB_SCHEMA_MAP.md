@@ -1,4 +1,17 @@
 # DB Schema Map
+
+## Estado vigente — Evolution 7D: plan maestro cerrado en Preview
+
+**GO para el cierre del alcance aprobado de las siete fases en Preview.** No autoriza migración a Producción ni activación permanente. [Informe final](GEOFIELD_EVOLUTION_FINAL_REPORT.md) y [arquitectura vigente](GEOFIELD_EVOLUTION_ARCHITECTURE_CURRENT.md). Se aceptan las limitaciones documentadas y la conservación legacy de 7C; no quedan bloqueos materiales abiertos dentro del alcance certificado. GPS, 3B, retención y archivo permanecen apagados según las últimas evidencias; 7D no cambia configuración. Los bloques de estado inferiores son antecedentes cronológicos, no pendientes vigentes.
+
+### Alcance y precedencia del mapa
+
+Actualización documental basada en contratos y certificaciones existentes; no es una nueva inspección remota ni acredita estructura vigente de Producción. La referencia archivada no sustituye migraciones instaladas y sus informes. Las descripciones de columnas históricas inferiores son orientativas y no autorizan ejecutar DDL ni retirar objetos. Autoridad significa decisión de negocio/autorización; compatibilidad activa no significa obsolescencia eliminable.
+
+
+## Decisión vigente Evolution 7C
+
+[7C conserva autoridades y compatibilidad](EVOLUTION_PHASE7C_RETIREMENT_DECISIONS.md). Cierre 7B verificado; ningún objeto SQL/API/dato retirado. Etiquetas históricas no autorizan una eliminación. Nota documental: no se inspeccionó ni modificó estructura remota.
 ## Precedencia vigente — Evolution 7A
 
 Este mapa conserva etiquetas históricas. Para consolidación/retirada prevalece el [inventario dirigido 7A](EVOLUTION_PHASE7_LEGACY_INVENTORY.md), basado en cierres certificados y consumidores locales vigentes: geofences es autoridad transaccional con compatibilidad geocercas; tracker_positions sigue activo incluso en 4B; memberships y org_members participan en autorización conjunta. Ningún objeto se considera retirado por esta nota. No se reinspeccionó el esquema remoto en 7A.
@@ -8,14 +21,14 @@ Mapa de esquema de base de datos para `geocercas-app` (Supabase/PostgreSQL).
 
 ## Fuentes usadas
 
-- Esquema consolidado: `_archive/prod_public_schema.sql`
+- Referencia local archivada: `_archive/prod_public_schema.sql` (no inspección actual de Producción)
 - Migraciones activas: `supabase/migrations/`
 - SQL operativo/demo: `supabase/sql/`
 - Uso real en app/API: `api/`, `src/`, `server/`
 
 ## Convenciones del mapa
 
-- `Canonica`: objeto que se usa activamente en API/UI actual.
+- `Canonica`: autoridad vigente del dominio, según contrato certificado; uso activo y autoridad no son sinónimos.
 - `Compat/Legacy`: objeto historico o de compatibilidad que aun aparece en codigo.
 - Multi-tenant principal por `org_id` (con compatibilidad historica en `tenant_id`).
 
@@ -40,20 +53,20 @@ Mapa de esquema de base de datos para `geocercas-app` (Supabase/PostgreSQL).
 - Proposito: membresia usuario-org con rol.
 - PK logica: `(org_id, user_id)`
 - Campos clave: `role` (`owner|admin|tracker|viewer`), `is_default`, `revoked_at`
-- Uso: base de control de acceso por organizacion.
+- Uso: autorización por organización junto a org_members, organización activa, rol/runtime y revocación. Roles históricos o desconocidos no conceden acceso por defecto; ser admin en otra org no eleva al tracker invitado.
 
 #### `public.profiles` (Canonica)
 
 - Proposito: perfil app del usuario autenticado.
 - PK: `id` (normalmente `auth.users.id`)
 - Campos clave: `email`, `full_name`, `org_id`, `default_org_id`, `current_org_id`, `role`
-- Uso: contexto de organizacion activa y datos de UI.
+- Uso: preferencias de contexto y datos de UI; profiles.role/org_id no conceden permisos por sí solos.
 
 #### Objetos de soporte relacionados
 
 - `public.roles` (catalogo de roles UI/admin)
 - `public.user_organizations` (compat/legacy en algunas pantallas)
-- `public.org_members`, `public.org_users` (variantes historicas de membresia)
+- `public.org_members` (fuente activa de autorización conjunta con memberships; no retirar); `public.org_users` (compatibilidad conservada)
 - `public.org_invites`, `public.invitations`, `public.pending_invites`, `public.tracker_invites`
 
 ### 2) Personal
@@ -79,16 +92,16 @@ Mapa de esquema de base de datos para `geocercas-app` (Supabase/PostgreSQL).
 
 ### 3) Geocercas
 
-#### `public.geocercas` (Canonica en gran parte del frontend/API)
+#### `public.geocercas` (compatibilidad y proyección activas)
 
 - Proposito: geocercas historicas y operativas.
 - PK: `id`
 - Campos clave: `org_id`, `nombre`/`name`, `geojson`, `geom` (jsonb), `bbox`, `lat`, `lng`, `radius_m`, `active|activa|activo`, `is_deleted`
 - Observacion: coexistencia de columnas heredadas y nuevas.
 
-#### `public.geofences` (Canonica en tracker/dashboard moderno)
+#### `public.geofences` (autoridad canónica transaccional y catálogo)
 
-- Proposito: geocercas normalizadas con PostGIS.
+- Proposito: autoridad canónica con PostGIS. Ambas API reutilizan write_geofence_authorized y readiness; proyección legacy por correspondencia explícita, nunca por nombre o geometría parecida. Cuotas e historial se conservan.
 - PK: `id`
 - Campos clave: `org_id`, `name`, `geojson`, `geom` (geometry MultiPolygon), `lat`, `lng`, `radius_m`, `active`, `source_geocerca_id`
 - Reglas notables:
@@ -134,19 +147,19 @@ Mapa de esquema de base de datos para `geocercas-app` (Supabase/PostgreSQL).
 
 ### 5) Tracking y asistencia
 
-#### `public.tracker_positions` (Compat/legacy, aun usada)
+#### `public.tracker_positions` (fuente activa de ingesta y lectura GPS)
 
 - Proposito: posiciones GPS basicas por tracker.
 - PK: `id`
-- Campos clave: `user_id`, `geocerca_id`, `latitude`, `longitude`, `accuracy`, `speed`, `created_at`
+- Campos usados por contratos actuales: `id`, `org_id`, `user_id`, `lat`, `lng`, `recorded_at`, `created_at`. No confundir con alias de coordenadas de clientes o fuentes históricas.
 
-#### `public.positions` (Canonica para pipeline nuevo)
+#### `public.positions` (fuente alternativa/compatibilidad conservada)
 
-- Proposito: ingesta de posiciones enriquecida por org.
+- Proposito: ingesta enriquecida por org; no reemplaza universalmente tracker_positions en el despliegue certificado. 3B permanece deshabilitada.
 - PK: `id`
 - Campos clave: `org_id`, `user_id`, `personal_id`, `asignacion_id`, `lat`, `lng`, `recorded_at`, `source`, `battery`, `is_mock`
 
-#### `public.tracker_logs` y `public.tracker_latest` (Canonica para mapas en vivo)
+#### `public.tracker_logs` y `public.tracker_latest` (fuentes/proyecciones de compatibilidad conservadas)
 
 - `tracker_logs`: historico de eventos/ubicaciones.
 - `tracker_latest`: ultimo punto por usuario.
@@ -157,16 +170,16 @@ Mapa de esquema de base de datos para `geocercas-app` (Supabase/PostgreSQL).
 - PK: `id`
 - Campos clave: `org_id`, `tracker_user_id`, `geofence_id`, `activity_id`, `start_date`, `end_date`, `period_tstz`, `active`, `frequency_minutes`
 
-#### `public.tracker_geofence_events` (Nueva migracion preview)
+#### `public.tracker_geofence_events` (eventos conservados; contrato instalado en Preview)
 
 - Fuente: `supabase/migrations/20260312120000_tracker_geofence_events.sql`
 - Proposito: eventos `ENTER/EXIT` por geocerca.
 - Campos clave: `org_id`, `user_id`, `personal_id`, `geocerca_id` (FK a `geofences.id`), `geocerca_nombre`, `event_type`, `lat`, `lng`, `source`, `created_at`
-- RLS: lectura limitada a miembros de la misma `org_id`.
+- RLS vigente: tracker exclusivamente actor propio; owner/admin por organización autorizada, incluidas fuentes/vistas legacy protegidas por FIX01. Una membresía genérica de la org no autoriza leer posiciones/eventos de otro actor.
 
 #### Asistencia
 
-- Tablas: `attendances`, `asistencias`, `attendance_events`
+- Tablas: `attendances`, `asistencias`, `attendance_events`; compatibilidad conservada. No equiparar asistencia derivada, jornadas y declaraciones/fichajes: sus evidencias y contratos difieren.
 - Vistas: `v_attendance_last`, `v_attendance_daily`, `v_latest_attendance`
 
 ### 6) Billing y configuracion
@@ -374,7 +387,7 @@ Vista analítica para el módulo `/benchmarking`.
 Estado:
 
 * Disponible en Preview.
-* Disponible en Producción desde 2026-06-14.
+* Antecedente archivado que declaraba disponibilidad en Producción desde 2026-06-14; no verificado ni utilizado como certificación de Producción en Evolution 7D.
 
 Depende de:
 

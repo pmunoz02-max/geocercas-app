@@ -1,5 +1,17 @@
 # Evolution 7A — Inventario dirigido y primer bloque 7B
 
+## Cierre posterior 7D
+
+La decisión de conservación queda aceptada en el [cierre integral de Evolution](GEOFIELD_EVOLUTION_FINAL_REPORT.md). Fase 7 cerrada en Preview; los estados de preparación inferiores describen momentos anteriores. Ninguna tabla, API o dato se retira en 7D.
+
+## Decisión vigente 7C
+
+[7B cerrada GO](changes/evolution-phase7b2-preview-rollout.md). [7C completada con conservación](EVOLUTION_PHASE7C_RETIREMENT_DECISIONS.md): no hay tablas/APIs/datos a retirar ahora. Los 14 candidatos fuente revisados no aparecen en el último build; no aportan una mejora material que obligue a eliminarlos. Motivo y condición de salida por grupo documentados; ninguna retirada ejecutada. Las notas inferiores de estado son antecedentes.
+
+## Estado de publicación 7B.2
+
+[7B.2 publicada en Preview](changes/evolution-phase7b2-preview-rollout.md), 575b1484 Ready y tracker acreditado. Falta sesión administrativa para mapa/paginación antes de cerrar 7B e iniciar 7C. Ninguna retirada aprobada ni ejecutada. Estados locales inferiores se conservan como antecedentes.
+
 ## Estado posterior 7B.1 / 7B.2
 
 [7B.1 cerrada GO Preview web](changes/evolution-phase7b1-preview-rollout.md). [7B.2 implementada local](changes/evolution-phase7b2-adapters-local.md): mecánicas duplicadas de solicitudes GPS y transporte de geocercas consolidadas, sin cambiar autoridades, paginación o contratos. Conservar tablas/APIs/datos y candidatos inciertos. Sin publicación de 7B.2; diagnósticos inferiores son antecedentes.
@@ -30,10 +42,10 @@ GO inventario y preparación de 7B local. NO-GO para retirar tablas, APIs o dato
 | GeofenceForm, admin/GeocercasV2, GeofenceService, geocercasService | Código antiguo; admin/Geocercas reexporta GeocercasV2. No se demuestra acceso desde router principal ni ausencia total de consumidores. 2E acredita DML cerrado por 2B, no bypass vigente. | **Conservar**; candidatos a retirada de código tras demostrar alcance. |
 | tracker_positions | api/send-position.js escribe con 3B OFF y consulta replay por UUID. gpsLatestReader, trackerApi, salud, cobertura y read_tracking_latest_preview de 4B leen esta tabla. | **Conservar**. La etiqueta antigua legacy no demuestra que positions sea sustituto listo. |
 | positions / tracker_logs / tracker_latest / tracker_locations / tracker_geofence_events / hardware_observations / tracker_positions_legacy | Guard territorial y aislamiento contemplan estas vías. Historia, hardware y proyecciones tienen semánticas diferentes; ausencia de uso global no demostrada. | **Conservar** datos y protecciones. |
-| Lectores GPS / TrackerDashboard | Administración paginada 4B; tracker propio, historia y realtime tienen contratos distintos. | **Simplificar** duplicación equivalente, conservando lecturas legítimas, privacidad y prohibición de fallback privilegiado ante denegación. |
+| Lectores GPS / TrackerDashboard | 7B.2 consolidó mecánicas en gpsReadPool; administración 4B, tracker propio, historia y realtime mantienen contratos distintos y piloto acreditado. | **Simplificación completada** de duplicación; **conservar** lectores y autoridades. |
 | trackerSync/initTracker, trackerQueue, Tracker/TrackerPage y colas antiguas | Subgrafos legacy con envío/cola; App principal usa TrackerGpsPage. No demuestra ausencia de clientes almacenados o pendientes. | **Conservar**; candidatos de código. No vaciar/importar/reenviar colas. |
 | organizations / memberships / org_members | geofence-authorization y reconciliationIdentity verifican vigencia y roles coherentes; también lectores GPS y automatización. | **Conservar** autoridad conjunta, revocación y roles por org. |
-| AuthContext.hydrateClientContext / user_organizations | Contexto activo vía auth/AuthProvider y context/auth. Tras fallo o cero memberships recurre a user_organizations y asigna revoked_at:null. Mezcla ausencia y fallo. Backend mantiene comprobaciones propias. | **Simplificar**, prioridad 7B. Inconsistencia de contexto demostrada; no se demuestra bypass servidor. Conservar tabla. |
+| AuthContext.hydrateClientContext / user_organizations | 7B.1 unificó contexto y eliminó el fallback a user_organizations y roles no verificados. La tabla sigue referenciada desde servicios/páginas legacy; autoridad de servidor conservada. | **Simplificación completada** del contexto; **conservar** tabla y contratos no retirados. Condición de salida en 7C. |
 | TrackerPage / services/admin.ts / Admin antiguo | Fallback de organización y consumidor de user_organizations; alcance vigente no demostrado por router principal. | **Conservar** hasta resolver alcance. No activar rutas dormidas. |
 | org_users y otras variantes documentadas | No se demuestra uso actual ni ausencia de dependencias SQL mediante búsqueda local. | **Conservar**; inspección de metadatos dirigida solo si se propone retirada. |
 | asistencias / attendances / attendance_events y vistas | lib/attendance y services/asistencia usan asistencias; lib/offlineQueue inserta attendances. Asistencia no equivale a fichajes declarados o jornadas aprobadas. | **Conservar** datos, historia y colas; **simplificar** consumidores solo con equivalencia demostrada. |

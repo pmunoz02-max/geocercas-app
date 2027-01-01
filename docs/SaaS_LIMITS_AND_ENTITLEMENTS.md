@@ -1,4 +1,6 @@
 SaaS_LIMITS_AND_ENTITLEMENTS.md
+
+> Precedencia de cierre Evolution 7D: este diseño conserva antecedentes y objetivos. Para autoridades realmente activas, capacidades instaladas pero apagadas y límites informativos prevalece la [arquitectura vigente en Preview](GEOFIELD_EVOLUTION_ARCHITECTURE_CURRENT.md). No interpretar positions como reemplazo universal de tracker_positions ni objetivos comerciales como bloqueos habilitados.
 1. Purpose
 
 This document defines the SaaS limits and entitlements model for App Geocercas.

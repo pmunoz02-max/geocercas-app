@@ -1,8 +1,20 @@
-## Estado vigente — 7B.1 cerrada GO; 7B.2 lista en local
+## Estado vigente — Evolution 7D: plan maestro cerrado en Preview
+
+**GO para el cierre del alcance aprobado de las siete fases en Preview.** No autoriza migración a Producción ni activación permanente. [Informe final](GEOFIELD_EVOLUTION_FINAL_REPORT.md) y [arquitectura vigente](GEOFIELD_EVOLUTION_ARCHITECTURE_CURRENT.md). Se aceptan las limitaciones documentadas y la conservación legacy de 7C; no quedan bloqueos materiales abiertos dentro del alcance certificado. GPS, 3B, retención y archivo permanecen apagados según las últimas evidencias; 7D no cambia configuración. Los bloques de estado inferiores son antecedentes cronológicos, no pendientes vigentes.
+
+## Antecedente documentado — 7B cerrada GO; 7C completada con conservación
+
+Piloto administrativo real del paquete Preview 575b1484: mapa cargado, Geocercas canónica/legacy y editor GET 200, identidad/org correctos y cursor coherente. Se reutiliza el acceso tracker ya verificado; sin repetir pruebas. [Cierre 7B](changes/evolution-phase7b2-preview-rollout.md). [7C](EVOLUTION_PHASE7C_RETIREMENT_DECISIONS.md) conserva tablas/APIs/datos activos y candidatos fuente sin necesidad material de retirada; define condiciones e impacto/recuperación. Cero cambios funcionales o retiradas en 7C. Fase 7 pendiente de aceptación 7D; no se amplía alcance. Sin SQL remoto/commit/push/deploy; GPS/3B/retención/archivo no activados.
+
+## Antecedente documentado — 7B.2 publicada; piloto administrativo pendiente
+
+575b1484 en Preview, Vercel Ready/SHA/alias y frontend real verificados. Tracker conserva catálogo autorizado y lectura propia de persistencia (HTTP 200, sin coordenadas ni capturas). Las rutas administrativas conservan su restricción; faltan mapa, Geocercas y paginación 4B con sesión owner/admin. [Rollout](changes/evolution-phase7b2-preview-rollout.md). 7B aún no cerrado; 7C no iniciado. No se repitieron 105 pruebas. Sin SQL remoto ni cambios en Producción; GPS/3B/retención/archivo no activados.
+
+## Antecedente documentado — 7B.1 cerrada GO; 7B.2 lista en local
 
 Tracker pmunoz02@gmail.com verificado en pruebatugeo: ready, tracker, isAdmin/isAppRoot false y lector administrativo GET rechazado 403 sin leer coordenadas. Con evidencias administrativas previas, [7B.1 cerrada en Preview web](changes/evolution-phase7b1-preview-rollout.md). [7B.2 consolida adaptadores GPS/geocercas](changes/evolution-phase7b2-adapters-local.md), preservando contratos; 105/105 pruebas afectadas y build Preview exit 0. 7B.2 sin commit/push/deploy, pendiente de aprobación. Sin SQL remoto ni retirada de datos/tablas/APIs; 3B/retención/archivo sin cambios. Apartados inferiores son antecedentes.
 
-## Estado vigente — 7B.1 publicada: admin/selección GO, tracker pendiente
+## Antecedente documentado — 7B.1 publicada: admin/selección GO, tracker pendiente
 
 Preview 9af77a96 Ready/SHA/alias verificados. Regresión SDK sin cookie corregida; owner → admin → owner comprobado en Chrome, sesión conservada. 10 regresiones nuevas aprobadas y build Preview exit 0; no se repitieron 219 pruebas. [Evidencias](changes/evolution-phase7b1-preview-rollout.md). Falta sesión tracker real para GO completo; 7B.2 no iniciado. Sin SQL remoto; 3B/retención/archivo sin cambios.
 
@@ -10,15 +22,15 @@ Preview 9af77a96 Ready/SHA/alias verificados. Regresión SDK sin cookie corregid
 
 Publicación inicial 48c8db24 Ready; acceso administrativo inicial acreditado. El piloto detectó regresión en cambio de organización con SDK sin cookie; corrección mínima preparada, 10 regresiones nuevas aprobadas y build Preview exit 0, sin repetir 219 pruebas. [Rollout y estado](changes/evolution-phase7b1-preview-rollout.md). 7B.2 no iniciado hasta GO del piloto. Sin SQL remoto; 3B/retención/archivo sin cambios.
 
-## Estado vigente — Evolution 7B.1 implementada local, GO
+## Antecedente documentado — Evolution 7B.1 implementada local, GO
 
 Contexto de organización unificado; ausencia, denegación e indisponibilidad diferenciadas. Sin fallback a membresías legacy ni roles globales. Invitación tracker selecciona solo su membresía tracker verificada, preservando otros roles por organización. 219/219 pruebas focalizadas en ocho suites y build Preview exit 0. [Informe, compatibilidad y límites](changes/evolution-phase7b1-organization-context-local.md). No publicado; sin SQL remoto, commit/push/deploy. Fases 1–6 cerradas; Fase 7 abierta. 3B/retención/archivo OFF según cierre vigente, sin modificar flags. Entradas inferiores conservadas como antecedentes.
 
-## Estado vigente — Evolution 7A completada; GO para 7B local
+## Antecedente documentado — Evolution 7A completada; GO para 7B local
 
 Fases 1–6 cerradas. Inventario dirigido completado, reutilizando certificaciones. Conservar autoridades y compatibilidad activas; ninguna tabla/API/dato aprobados para retirada. Prioridad 7B: contexto de organización y fallbacks, separando ausencia, denegación e indisponibilidad sin debilitar autorización. [Inventario y criterios](EVOLUTION_PHASE7_LEGACY_INVENTORY.md). Solo documentación; sin SQL remoto, código funcional, commit/push/deploy. 3B/retención/archivo OFF según cierre vigente, sin consulta remota de flags. Las entradas inferiores son antecedentes y no reabren fases cerradas.
 
-## Estado actual — Fase 6 cerrada GO en Preview
+## Antecedente documentado — Fase 6 cerrada GO en Preview
 
 Retirada explícita autorizada y saneamiento de 4.316 referencias legacy (2.651 históricos, 1.664 marcas sent y una copia auxiliar); cero restantes del ámbito aprobado. Diez confirmados intactos, sesión nativa HTTP 200, WAL/copias verificados y reinicio sin reimportación. v31 corrige la recuperación de pasos ya aplicados, con 104/104 pruebas y build Android exit 0; misma firma/paquete/backend y mismo manifiesto. Auditoría mínima sin coordenadas; GPS pausado y aplicación detenida. Sin reenvíos, importación, SQL remoto o cambios de datos del servidor. 3B/retención/archivo OFF. [Cierre real, evidencias y límites](changes/2027-01-01-evolution-phase6-authorized-legacy-close.md). Fase 7 queda pendiente de diagnóstico; no se ejecuta en esta entrega. Los apartados inferiores conservan antecedentes, no sustituyen este estado actual.
 
@@ -30,7 +42,7 @@ APK Preview compatible instalado sin desinstalar; firma, paquete, backend y firs
 
 100/100 pruebas focalizadas (77 nuevas legacy, 11 sincronización revisada, 12 salud) y build Android exit 0. Manifiesto exacto, aprobación separada, conservación legítima cifrada no enviable, diario recuperable, saneamiento SQLite/preferencias y bloqueo de reimportación implementados. APK Preview v30 verificado, no instalado. No se leyeron ni clasificaron los 2.651 históricos reales; no se borró ni reenvió nada. Sin evidencia independiente, permanecer no verificable: salud actual no confirma capturas antiguas. GO para piloto de clasificación; NO-GO disposición real y cierre definitivo hasta manifiesto, cobertura y aprobación explícita. 3B/retención/archivo OFF; sin SQL remoto, commit/push/deploy o Producción. [Informe y límites](changes/2026-12-31-evolution-phase6b-legacy-contract-local.md) y [procedimiento solo clasificación](changes/2026-12-31-evolution-phase6b-legacy-classification-runbook.md).
 
-## Estado actual de Fase 6 — cierre definitivo preparado
+## Antecedente documentado de Fase 6 — cierre definitivo preparado
 
 El piloto físico v29 de salud y reconexión tiene GO: cuatro UUID persistidos de forma única, recibos explícitos, cola nueva con diez confirmados y cero pendientes; 2.651 históricos conservados y GPS pausado. La privacidad legacy no se declara resuelta por conservar o apartar la cola. Se prepara un tratamiento universal por legitimidad y persistencia, sin marcas antiguas como confirmación, con eliminación local aprobada de copias no autorizadas/no justificables, conservación legítima y auditoría mínima no espacial. **Cierre definitivo pendiente de implementar, aprobar y ejecutar esa disposición y verificar no reimportación**. No se han clasificado ni borrado los 2.651. [Contrato](GPS_LEGACY_QUEUE_DISPOSITION_CONTRACT.md) y [criterios de cierre](changes/2026-12-31-evolution-phase6-final-closure-plan.md). 3B, retención y archivo siguen apagados. Sin SQL remoto, cambios funcionales o publicación en este paso. Los apartados anteriores del piloto conservados más abajo son evidencia histórica y no el estado actual.
 
@@ -483,7 +495,7 @@ This phase aligns architecture with business growth.
 
 9. Phase 6 — Observability and Reliability
 
-Estado Preview: piloto de salud/reconexión GO; cierre de privacidad legacy pendiente según [contrato de disposición](GPS_LEGACY_QUEUE_DISPOSITION_CONTRACT.md) y [puerta de cierre](changes/2026-12-31-evolution-phase6-final-closure-plan.md). No se afirma retirada ejecutada ni medición de rendimiento sin fuente.
+Estado de cierre Preview: Fase 6 GO; disposición autorizada y saneamiento completados, diez confirmados conservados. Véase [cierre físico definitivo](changes/2027-01-01-evolution-phase6-authorized-legacy-close.md). El plan previo de disposición se conserva como antecedente; no se acredita rendimiento sin fuente.
 
 Objective:
 
