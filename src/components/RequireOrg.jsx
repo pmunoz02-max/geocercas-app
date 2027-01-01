@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useRef } from "react";
+﻿import {organizationContextWords} from '@/lib/organizationContextWords';
+import React, { useEffect, useRef } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/context/auth.js";
@@ -23,7 +24,7 @@ function FullScreenLoader({ text }) {
  * - Si no hay org -> redirect onboarding
  */
 export default function RequireOrg({ children }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const {
     loading,
     ready,
@@ -32,6 +33,8 @@ export default function RequireOrg({ children }) {
     currentOrg,
     organizations,
     selectOrg,
+    organizationStatus,
+    refreshSession,
   } = useAuth();
 
   const location = useLocation();
@@ -42,15 +45,16 @@ export default function RequireOrg({ children }) {
   useEffect(() => {
     if (loading || !ready) return;
     if (!isLoggedIn) return;
+    if (organizationStatus && organizationStatus !== "ready") return;
 
     if (!currentOrg?.id && Array.isArray(organizations) && organizations.length > 0) {
       const first = organizations.find((o) => o?.id)?.id;
       if (first) selectOrg(first);
     }
-  }, [loading, ready, isLoggedIn, currentOrg?.id, organizations, selectOrg]);
+  }, [loading, ready, isLoggedIn, currentOrg?.id, organizations, selectOrg, organizationStatus]);
 
   // 1) Mientras se hidrata el contexto
-  if (!initialized || loading || !ready) {
+  if (!initialized || loading || !ready || organizationStatus === "loading") {
     if (!initLoggedRef.current) {
       console.log("[RequireOrg] waiting for auth initialization", {
         path: location.pathname,
@@ -64,6 +68,16 @@ export default function RequireOrg({ children }) {
   if (!isLoggedIn) {
     const next = encodeURIComponent(location.pathname + location.search);
     return <Navigate to={`/login?next=${next}`} replace />;
+  }
+
+  // A denied/unavailable context must never redirect to organization creation.
+  if (organizationStatus === 'denied' || organizationStatus === 'unavailable') {
+    const language = String(i18n?.resolvedLanguage || i18n?.language || 'es').split('-')[0];
+    const words = organizationContextWords[language] || organizationContextWords.es;
+    return <div className="min-h-screen flex items-center justify-center p-6"><div role="alert">
+      <p>{words[organizationStatus]}</p>
+      <button type="button" className="mt-4 rounded border px-4 py-2" onClick={() => refreshSession?.()}>{words.retry}</button>
+    </div></div>;
   }
 
   // 3) Tiene orgs pero todavía no se asentó currentOrg (1 render)

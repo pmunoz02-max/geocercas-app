@@ -1,4 +1,8 @@
 # DB Schema Map
+## Precedencia vigente — Evolution 7A
+
+Este mapa conserva etiquetas históricas. Para consolidación/retirada prevalece el [inventario dirigido 7A](EVOLUTION_PHASE7_LEGACY_INVENTORY.md), basado en cierres certificados y consumidores locales vigentes: geofences es autoridad transaccional con compatibilidad geocercas; tracker_positions sigue activo incluso en 4B; memberships y org_members participan en autorización conjunta. Ningún objeto se considera retirado por esta nota. No se reinspeccionó el esquema remoto en 7A.
+
 
 Mapa de esquema de base de datos para `geocercas-app` (Supabase/PostgreSQL).
 

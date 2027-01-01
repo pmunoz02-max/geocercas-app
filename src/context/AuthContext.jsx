@@ -11,9 +11,11 @@ import React, {
   useState,
   useRef,
 } from "react";
+import { useLocation } from "react-router-dom";
 import { supabase } from "@/lib/supabaseClient.js";
 import { formsTrackerOrg, formsOrgKey } from "@/lib/formsOrgSelection";
 import { isTrackerGpsPath } from "@/lib/trackerFlow";
+import {resolveOrganizationContext, readClientOrganizationContext, trackerOrganizationHint, organizationFailure} from '@/lib/organizationContext';
 
 /**
  * AuthContext UNIVERSAL (TWA/WebView safe)
@@ -28,7 +30,7 @@ import { isTrackerGpsPath } from "@/lib/trackerFlow";
  * FIX 2026-04-22:
  * - currentOrgId SIEMPRE debe pertenecer a la lista real de organizaciones resueltas
  * - si serverOrgId o localStorage apuntan a una org inválida, hacer fallback a la primera org válida
- * - persistir inmediatamente el fallback en localStorage y servidor
+ * - preferencias locales nunca conceden membresía; errores no activan fuentes legacy
  */
 
 const AuthContext = createContext(null);
@@ -113,38 +115,6 @@ function toBoolLoose(v) {
   return s === "1" || s === "true" || s === "yes" || s === "on";
 }
 
-function extractServerOrgId(data) {
-  return data?.current_org_id ?? data?.currentOrgId ?? data?.org_id ?? data?.orgId ?? null;
-}
-
-function extractServerRole(data) {
-  return normalizeRole(data?.currentRole ?? data?.current_role ?? data?.role ?? data?.app_role ?? null);
-}
-
-function extractOrganizations(data) {
-  const arr = Array.isArray(data?.organizations)
-    ? data.organizations
-    : Array.isArray(data?.orgs)
-      ? data.orgs
-      : null;
-
-  if (!arr || arr.length === 0) return [];
-
-  return arr
-    .map((o) => {
-      const id = o?.id ?? o?.org_id ?? null;
-      if (!id) return null;
-
-      return {
-        ...o,
-        id,
-        name: o?.name ?? o?.org_name ?? o?.title ?? "",
-        role: normalizeRole(o?.role ?? o?.currentRole ?? o?.app_role),
-      };
-    })
-    .filter(Boolean);
-}
-
 function extractCanSwitchOrganizations(data) {
   const direct =
     data?.can_switch_orgs ??
@@ -174,49 +144,6 @@ function isNonTrackerRole(role) {
   return r && r !== "tracker";
 }
 
-/**
- * Decide si un orgId guardado en localStorage es aceptable como "org global".
- * Regla universal: NO permitimos que el org global quede en una org donde el rol sea tracker.
- */
-function sanitizePreferredOrgId(preferredOrgId, orgs) {
-  if (!preferredOrgId) return null;
-  if (!Array.isArray(orgs) || orgs.length === 0) return null;
-
-  const found = orgs.find((o) => o?.id === preferredOrgId);
-  if (!found) return null;
-  if (!isNonTrackerRole(found?.role)) return null;
-
-  return found.id;
-}
-
-function pickBestOrgId({ serverOrgId, preferredOrgId, orgs, allowPreferred = true }) {
-  const organizations = Array.isArray(orgs) ? orgs.filter((o) => o?.id) : [];
-  if (organizations.length === 0) {
-    return {
-      pickedId: serverOrgId || preferredOrgId || null,
-      serverOrgIdValid: false,
-      preferredOrgIdValid: false,
-    };
-  }
-
-  const validServerOrgId =
-    serverOrgId && organizations.some((o) => o?.id === serverOrgId) ? serverOrgId : null;
-
-  const validPreferredOrgId =
-    allowPreferred ? sanitizePreferredOrgId(preferredOrgId, organizations) : null;
-
-  const firstNonTracker = organizations.find((o) => isNonTrackerRole(o?.role));
-  const firstAny = organizations[0] || null;
-
-  const pickedId = validPreferredOrgId || validServerOrgId || firstNonTracker?.id || firstAny?.id || null;
-
-  return {
-    pickedId,
-    serverOrgIdValid: Boolean(validServerOrgId),
-    preferredOrgIdValid: Boolean(validPreferredOrgId),
-  };
-}
-
 export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [ready, setReady] = useState(false);
@@ -233,589 +160,176 @@ export function AuthProvider({ children }) {
   const [resolvedOrgId, setResolvedOrgId] = useState(null);
   const [resolvedRole, setResolvedRole] = useState(null);
   const [switchingOrg, setSwitchingOrg] = useState(false);
+  const [organizationStatus, setOrganizationStatus] = useState('loading');
+  const [contextScope, setContextScope] = useState(null);
+  const contextRunRef = useRef(0);
+  const actorRef = useRef(null);
 
-  const didBootstrapOnceRef = useRef(false);
-  const didEnsureContextThisRunRef = useRef(false);
 
-  const [path, setPath] = useState(() => {
+  const location = useLocation();
+  const path = location.pathname;
+  const routeScope = location.pathname + location.search;
+
+  const persistCurrentOrgServer = useCallback(async (orgIdToSelect, isCurrent = () => true) => {
     try {
-      return typeof window !== "undefined" ? window.location.pathname : "/";
-    } catch {
-      return "/";
-    }
-  });
-
-  useEffect(() => {
-    try {
-      if (typeof window !== "undefined") {
-        window.__TG_AUTH_PROVIDER_MOUNTED = AUTH_CTX_INSTANCE_ID;
-        authCtxDebug("[AUTHCTX] provider mounted for:", AUTH_CTX_INSTANCE_ID);
+      const {data, error} = await supabase.auth.getSession();
+      if (!isCurrent()) return {ok: false, status: 'unavailable'};
+      if (error) return {ok: false, status: organizationFailure(error)};
+      if (!data?.session?.access_token) {
+        // Existing cookie-authenticated contract; absence of an SDK session is not a denial.
+        const saved = await fetchJson('/api/auth/session', {method: 'POST',
+          headers: {'Content-Type': 'application/json'}, body: JSON.stringify({action: 'set_org', org_id: orgIdToSelect})});
+        if (!isCurrent()) return {ok: false, status: 'unavailable'};
+        if (!saved.ok) return {ok: false, status: organizationFailure(null, saved.status)};
+        return saved.data?.authenticated === true && saved.data?.user?.id === actorRef.current && saved.data?.current_org_id === orgIdToSelect
+          ? {ok: true} : {ok: false, status: 'unavailable'};
       }
+      if (data.session.user?.id !== actorRef.current) return {ok: false, status: 'denied'};
+      const result = await supabase.functions.invoke('set-current-org', {
+        body: {org_id: orgIdToSelect}, headers: {Authorization: 'Bearer ' + data.session.access_token}
+      });
+      if (!isCurrent()) return {ok: false, status: 'unavailable'};
+      if (!result.error) return result.data?.ok === false ? {ok: false, status: 'denied'} : {ok: true};
+      // Compatibility fallback only for a missing contract, never after rejection/outage.
+      if (!['PGRST202','42883'].includes(result.error.code))
+        return {ok: false, status: organizationFailure(result.error, result.error?.context?.status)};
+      const fallback = await supabase.rpc('rpc_set_current_org', {p_org_id: orgIdToSelect});
+      return fallback.error ? {ok: false, status: organizationFailure(fallback.error, fallback.status)} : {ok: true};
+    } catch { return {ok: false, status: 'unavailable'}; }
+  }, []);
+
+  const clearResolvedAuthState = useCallback((status = 'absent') => {
+    setCurrentRole(null); setResolvedRole(null); setIsAppRoot(false);
+    setCanSwitchOrganizations(false); setOrganizations([]); setCurrentOrg(null); setResolvedOrgId(null);
+    setOrganizationStatus(status); setContextScope(routeScope);
+  }, [routeScope]);
+
+  // Session, ensure-context and SDK hydration all use the same membership-scoped resolver.
+  const applySessionData = useCallback((data, isCurrent = () => true) => {
+    if (!isCurrent()) return;
+    const actor = actorRef.current;
+    const offlineIdentity = formsOfflineIdentity();
+    if (offlineIdentity && offlineIdentity.user !== actor) forgetFormsIdentity();
+    const incidentIdentity = incidentOfflineIdentity();
+    if (incidentIdentity && incidentIdentity.user !== actor) forgetIncidentIdentity();
+    let preferredOrgId = null, selectedOrgId = null;
+    const livePath = location.pathname;
+    try {
+      preferredOrgId = localStorage.getItem(LS_ORG_KEY);
+      const key = formsOrgKey(actor);
+      const selected = key ? sessionStorage.getItem(key) : null;
+      selectedOrgId = formsTrackerOrg(livePath, data?.organizations || [], selected || (offlineIdentity?.user === actor ? offlineIdentity.org : null))?.id;
     } catch {}
-  }, []);
-
-  useEffect(() => {
-    function onNav() {
-      try {
-        setPath(window.location.pathname || "/");
-      } catch {}
+    const result = resolveOrganizationContext(data, {actorId: actor, preferredOrgId, selectedOrgId,
+      trackerMode: isTrackerUiPath(livePath),
+      trackerOrgId: trackerOrganizationHint(livePath, location.search)});
+    if (result.status !== 'ready') { clearResolvedAuthState(result.status); return; }
+    setOrganizationStatus(result.status); setContextScope(routeScope);
+    setUser(data.user); setOrganizations(result.organizations); setCurrentOrg(result.currentOrg);
+    setResolvedOrgId(result.currentOrg.id); setResolvedRole(result.role); setCurrentRole(result.role);
+    setIsAppRoot(result.role !== 'tracker' && Boolean(data.is_app_root ?? data.isAppRoot ?? false));
+    setCanSwitchOrganizations(extractCanSwitchOrganizations(data) || result.organizations.filter(o => isNonTrackerRole(o.role)).length > 1);
+    if (isNonTrackerRole(result.role) && !isTrackerUiPath(livePath)) {
+      try { localStorage.setItem(LS_ORG_KEY, result.currentOrg.id); } catch {}
     }
+  }, [clearResolvedAuthState, location.pathname, location.search]);
 
-    window.addEventListener("popstate", onNav);
-    return () => window.removeEventListener("popstate", onNav);
-  }, []);
+  const applyEnsureContext = useCallback((payload, isCurrent, identity) => {
+    const data = payload?.data ?? payload ?? {};
+    applySessionData({...data, user: identity}, isCurrent);
+  }, [applySessionData]);
 
-  const persistCurrentOrgServer = useCallback(async (orgIdToSelect) => {
-    if (!orgIdToSelect) return false;
+  const hydrateClientContext = useCallback(async (sessionUser, isCurrent = () => true) => {
+    const result = await readClientOrganizationContext(supabase, sessionUser?.id);
+    if (!isCurrent()) return;
+    if (result.status !== 'ready') { clearResolvedAuthState(result.status); return; }
+    applySessionData({user: sessionUser, organizations: result.organizations}, isCurrent);
+  }, [applySessionData, clearResolvedAuthState]);
 
+  const selectOrg = useCallback(async (id) => {
+    const found = organizations.find(o => o.id === id);
+    if (!found || organizationStatus !== 'ready') return;
+    if (found.role === 'tracker' && !formsTrackerOrg(location.pathname, organizations, id)) return;
+    const run = ++contextRunRef.current;
+    const actor = actorRef.current;
+    const isCurrent = () => contextRunRef.current === run && actorRef.current === actor;
+    if (found.role === 'tracker') {
+      const selected = formsTrackerOrg(location.pathname, organizations, id);
+      if (!selected) return;
+      const key = formsOrgKey(actor);
+      if (!key) return;
+      try { sessionStorage.setItem(key, id); } catch {}
+      setCurrentOrg(selected); setResolvedOrgId(id); setResolvedRole('tracker'); setCurrentRole('tracker');
+      return;
+    }
+    setSwitchingOrg(true);
+    clearResolvedAuthState('loading');
     try {
-      const {
-        data: { session: currentSession },
-        error: sessionError,
-      } = await supabase.auth.getSession();
-
-      if (sessionError) {
-        console.error("SET CURRENT ORG FAILED", {
-          fn: "set_current_org",
-          error: sessionError,
-        });
-        return false;
+      const saved = await persistCurrentOrgServer(id, isCurrent);
+      if (!isCurrent()) return;
+      if (!saved.ok) { clearResolvedAuthState(saved.status); return; }
+      const fresh = await fetchSession();
+      if (!isCurrent()) return;
+      if (!fresh.ok || fresh.data?.authenticated !== true) {
+        clearResolvedAuthState(organizationFailure(null, fresh.status)); return;
       }
-
-      const accessToken = currentSession?.access_token || null;
-
-      authCtxDebug("SET CURRENT ORG TRY", {
-        fn: "set_current_org",
-        orgId: orgIdToSelect,
-        hasSession: !!currentSession,
-        userId: currentSession?.user?.id || null,
-        tokenPrefix: accessToken ? accessToken.slice(0, 16) : null,
-      });
-
-      if (!accessToken) {
-        console.error("SET CURRENT ORG FAILED", {
-          fn: "set_current_org",
-          error: "Missing access token",
-        });
-        return false;
+      // The preference is written only after a fresh, actor-bound membership check.
+      const verified = resolveOrganizationContext(fresh.data, {actorId: actor, selectedOrgId: id});
+      if (verified.status !== 'ready' || verified.currentOrg.id !== id) {
+        clearResolvedAuthState(verified.status === 'ready' ? 'denied' : verified.status); return;
       }
-
-      const { data, error } = await supabase.functions.invoke("set-current-org", {
-        body: { org_id: orgIdToSelect },
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-
-      if (!error) {
-        authCtxDebug("SET CURRENT ORG SUCCESS", { fn: "set_current_org", data });
-        return true;
-      }
-
-      console.error("SET CURRENT ORG FAILED", { fn: "set_current_org", error });
-    } catch (e) {
-      console.error("SET CURRENT ORG FAILED", { fn: "set_current_org", error: e });
-    }
-
-    try {
-      authCtxDebug("SET CURRENT ORG FALLBACK", {
-        fn: "rpc_set_current_org",
-        orgId: orgIdToSelect,
-      });
-
-      const { error, status } = await supabase.rpc("rpc_set_current_org", {
-        p_org_id: orgIdToSelect,
-      });
-
-      if (!error) return true;
-
-      console.error("SET CURRENT ORG FAILED", {
-        fn: "rpc_set_current_org",
-        status,
-        error,
-      });
-    } catch (e) {
-      console.error("SET CURRENT ORG FAILED", {
-        fn: "rpc_set_current_org",
-        error: e,
-      });
-    }
-
-    return false;
-  }, []);
-
-  /**
-   * Aplica session data sin contaminar org global por tracker.
-   */
-  const applySessionData = useCallback(
-    (data) => {
-      const offlineIdentity=formsOfflineIdentity();if(offlineIdentity&&offlineIdentity.user!==data?.user?.id)forgetFormsIdentity();
-      const incidentIdentity=incidentOfflineIdentity();if(incidentIdentity&&incidentIdentity.user!==data?.user?.id)forgetIncidentIdentity();
-      setUser(data?.user ?? null);
-      setIsAppRoot(Boolean(data?.is_app_root ?? data?.isAppRoot ?? false));
-      setCanSwitchOrganizations(extractCanSwitchOrganizations(data));
-
-      const serverOrgId = extractServerOrgId(data);
-      const serverRole = extractServerRole(data);
-      const orgs = extractOrganizations(data);
-
-      let preferredOrgId = null;
-      try {
-        preferredOrgId = localStorage.getItem(LS_ORG_KEY);
-      } catch {}
-
-      const allowPreferred = !isTrackerUiPath(path);
-
-      let { pickedId, serverOrgIdValid, preferredOrgIdValid } = pickBestOrgId({
-        serverOrgId,
-        preferredOrgId,
-        orgs,
-        allowPreferred,
-      });
-
-      let formsSelection=null;
-      try {const key=formsOrgKey(data?.user?.id);formsSelection=formsTrackerOrg(typeof window!=="undefined"?window.location.pathname:path,orgs,key?(sessionStorage.getItem(key)||(offlineIdentity?.user===data?.user?.id?offlineIdentity.org:null)):null);} catch {}
-      if(formsSelection)pickedId=formsSelection.id;
-      if (orgs.length > 0) {
-        setOrganizations(orgs);
-
-        const orgObj = pickedId ? orgs.find((o) => o?.id === pickedId) || null : null;
-        const pickedRole = formsSelection ? normalizeRole(formsSelection.role) : serverRole || normalizeRole(orgObj?.role) || null;
-
-        if (serverOrgId && !serverOrgIdValid && pickedId) {
-          console.warn("[AUTHCTX] invalid server currentOrgId replaced", {
-            invalidOrgId: serverOrgId,
-            fallbackOrgId: pickedId,
-          });
-        }
-
-        if (allowPreferred && preferredOrgId && !preferredOrgIdValid && pickedId) {
-          console.warn("[AUTHCTX] invalid stored currentOrgId replaced", {
-            invalidOrgId: preferredOrgId,
-            fallbackOrgId: pickedId,
-          });
-        }
-
-        setCurrentOrg(orgObj || null);
-        setResolvedOrgId(pickedId || null);
-        setResolvedRole(pickedRole);
-        setCurrentRole(pickedRole);
-
-        if (pickedId && isNonTrackerRole(orgObj?.role) && !isTrackerUiPath(path)) {
-          try {
-            localStorage.setItem(LS_ORG_KEY, pickedId);
-          } catch {}
-        } else if (!pickedId) {
-          try {
-            localStorage.removeItem(LS_ORG_KEY);
-          } catch {}
-        }
-
-        if (!formsSelection && pickedId && pickedId !== serverOrgId) {
-          void persistCurrentOrgServer(pickedId);
-        }
-
-        return;
-      }
-
-      const finalOrgId = serverOrgId || null;
-
-      if (finalOrgId) {
-        setOrganizations([{ id: finalOrgId }]);
-        setCurrentOrg({ id: finalOrgId });
-        setResolvedOrgId(finalOrgId);
-      } else {
-        setOrganizations([]);
-        setCurrentOrg(null);
-        setResolvedOrgId(null);
-        try {
-          localStorage.removeItem(LS_ORG_KEY);
-        } catch {}
-      }
-
-      setResolvedRole(serverRole || null);
-      setCurrentRole(serverRole || null);
-    },
-    [path, persistCurrentOrgServer]
-  );
-
-  const applyEnsureContext = useCallback(
-    (payload) => {
-      const data = payload?.data ?? payload ?? {};
-      const org_id = data?.current_org_id ?? data?.active_org_id ?? data?.org_id ?? null;
-      const roleRaw = data?.current_role ?? data?.role ?? null;
-      const roleNorm = normalizeRole(roleRaw);
-      const orgs = extractOrganizations(data);
-      const currentOrgPayload = data?.current_org || data?.currentOrg || null;
-
-      if (orgs.length > 0) {
-        setOrganizations(orgs);
-      }
-
-      if (org_id) {
-        const normalizedCurrentOrgId = currentOrgPayload?.id ?? currentOrgPayload?.org_id ?? org_id;
-        const orgFromList = orgs.find((org) => org?.id === normalizedCurrentOrgId) || null;
-        const finalOrgId = orgFromList?.id || normalizedCurrentOrgId;
-
-        setResolvedOrgId(finalOrgId);
-        setCurrentOrg((prev) => {
-          if (orgFromList) return orgFromList;
-          return {
-            ...(prev?.id === finalOrgId ? prev : {}),
-            ...(currentOrgPayload || {}),
-            id: finalOrgId,
-            role: normalizeRole(currentOrgPayload?.role) || roleNorm || prev?.role || null,
-          };
-        });
-
-        if (orgs.length === 0) {
-          setOrganizations((prev) => {
-            if (prev.some((o) => o?.id === finalOrgId)) return prev;
-            return [{ id: finalOrgId }, ...prev];
-          });
-        }
-
-        if (isNonTrackerRole(roleNorm) && !isTrackerUiPath(path)) {
-          try {
-            localStorage.setItem(LS_ORG_KEY, finalOrgId);
-          } catch {}
-        }
-      }
-
-      if (roleRaw) {
-        setResolvedRole(roleNorm);
-        setCurrentRole(roleNorm);
-      }
-    },
-    [path]
-  );
-
-  const clearResolvedAuthState = useCallback(() => {
-    setCurrentRole(null);
-    setResolvedRole(null);
-    setIsAppRoot(false);
-    setCanSwitchOrganizations(false);
-    setOrganizations([]);
-    setCurrentOrg(null);
-    setResolvedOrgId(null);
-  }, []);
-
-  const hydrateClientContext = useCallback(
-    async (sessionUser) => {
-      const userId = sessionUser?.id || null;
-
-      if (!userId) {
-        clearResolvedAuthState();
-        return;
-      }
-
-      let membershipRows = [];
-
-      try {
-        const { data, error } = await supabase
-          .from("memberships")
-          .select("org_id, role, is_default, revoked_at")
-          .eq("user_id", userId)
-          .is("revoked_at", null)
-          .order("is_default", { ascending: false });
-
-        if (!error && Array.isArray(data)) {
-          membershipRows = data;
-        }
-      } catch {}
-
-      if (membershipRows.length === 0) {
-        try {
-          const { data, error } = await supabase
-            .from("user_organizations")
-            .select("org_id, role")
-            .eq("user_id", userId);
-
-          if (!error && Array.isArray(data)) {
-            membershipRows = data.map((row, idx) => ({
-              ...row,
-              is_default: idx === 0,
-              revoked_at: null,
-            }));
-          }
-        } catch {}
-      }
-
-      const orgIds = Array.from(new Set(membershipRows.map((row) => row?.org_id).filter(Boolean)));
-
-      let orgRows = [];
-      if (orgIds.length > 0) {
-        try {
-          const { data, error } = await supabase.from("organizations").select("id, name, slug").in("id", orgIds);
-
-          if (!error && Array.isArray(data)) {
-            orgRows = data;
-          }
-        } catch {}
-      }
-
-      const orgById = new Map(orgRows.map((row) => [row.id, row]));
-      const organizationsResolved = Array.from(
-        new Map(
-          membershipRows
-            .filter((row) => row?.org_id)
-            .map((row) => {
-              const orgMeta = orgById.get(row.org_id) || null;
-              return [
-                row.org_id,
-                {
-                  id: row.org_id,
-                  name: orgMeta?.name || "",
-                  slug: orgMeta?.slug || null,
-                  role: normalizeRole(row?.role),
-                },
-              ];
-            })
-        ).values()
-      );
-
-      let preferredOrgId = null;
-      try {
-        preferredOrgId = localStorage.getItem(LS_ORG_KEY);
-      } catch {}
-
-      let { pickedId, preferredOrgIdValid } = pickBestOrgId({
-        serverOrgId: null,
-        preferredOrgId,
-        orgs: organizationsResolved,
-        allowPreferred: !isTrackerUiPath(path),
-      });
-
-      // Preserve the same membership-checked session selection during SDK fallback hydration.
-      try {
-        const key=formsOrgKey(sessionUser?.id);
-        const selected=formsTrackerOrg(typeof window!=="undefined"?window.location.pathname:path,organizationsResolved,key?sessionStorage.getItem(key):null);
-        if(selected)pickedId=selected.id;
-      } catch {}
-
-      if (preferredOrgId && !preferredOrgIdValid && pickedId) {
-        console.warn("[AUTHCTX] invalid stored currentOrgId replaced", {
-          invalidOrgId: preferredOrgId,
-          fallbackOrgId: pickedId,
-        });
-      }
-
-      const pickedOrg = pickedId
-        ? organizationsResolved.find((org) => org?.id === pickedId) || null
-        : null;
-
-      setIsAppRoot(
-        Boolean(sessionUser?.app_metadata?.is_app_root ?? sessionUser?.app_metadata?.isAppRoot)
-      );
-      setCanSwitchOrganizations(
-        extractCanSwitchOrganizations({ user: sessionUser, organizations: organizationsResolved }) ||
-          organizationsResolved.filter((org) => isNonTrackerRole(org?.role)).length > 1
-      );
-      setOrganizations(organizationsResolved);
-      setCurrentOrg(pickedOrg || null);
-
-      const hydratedRole =
-        normalizeRole(pickedOrg?.role) ||
-        normalizeRole(sessionUser?.app_metadata?.role) ||
-        normalizeRole(sessionUser?.user_metadata?.role) ||
-        null;
-
-      setResolvedOrgId(pickedOrg?.id || null);
-      setResolvedRole(hydratedRole);
-      setCurrentRole(hydratedRole);
-
-      if (pickedOrg?.id && isNonTrackerRole(pickedOrg?.role) && !isTrackerUiPath(path)) {
-        try {
-          localStorage.setItem(LS_ORG_KEY, pickedOrg.id);
-        } catch {}
-      } else {
-        try {
-          localStorage.removeItem(LS_ORG_KEY);
-        } catch {}
-      }
-
-      if (pickedOrg?.id) {
-        void persistCurrentOrgServer(pickedOrg.id);
-      }
-    },
-    [clearResolvedAuthState, path, persistCurrentOrgServer]
-  );
-
-  /**
-   * selectOrg = selección explícita del usuario desde selector de org.
-   * Regla universal: solo persistimos como "org global" si NO es tracker.
-   */
-  const selectOrg = useCallback(
-    async (orgIdToSelect) => {
-      if (!orgIdToSelect) return;
-
-      const found = organizations.find((o) => o?.id === orgIdToSelect);
-
-      if (!found) {
-        return;
-      }
-
-      if (!isNonTrackerRole(found?.role)) {
-        const selected=formsTrackerOrg(typeof window!=="undefined"?window.location.pathname:path,organizations,orgIdToSelect);
-        if(!selected)return;
-        const key=formsOrgKey(user?.id);
-        if(!key)return;
-        try {sessionStorage.setItem(key,selected.id);} catch {}
-        setCurrentOrg(selected);
-        setResolvedOrgId(selected.id);
-        setResolvedRole('tracker');
-        setCurrentRole('tracker');
-        return;
-      }
-
-      setCurrentOrg(found || { id: orgIdToSelect });
-      setResolvedOrgId(orgIdToSelect);
-
-      setOrganizations((prev) => {
-        if (prev.some((o) => o?.id === orgIdToSelect)) return prev;
-        return [{ id: orgIdToSelect }, ...prev];
-      });
-
-      if (isNonTrackerRole(found?.role)) {
-        try {
-          localStorage.setItem(LS_ORG_KEY, orgIdToSelect);
-        } catch {}
-      }
-
-      const nextRole = normalizeRole(found?.role) || normalizeRole(currentRole) || null;
-      setResolvedRole(nextRole);
-      setCurrentRole(nextRole);
-
-      setSwitchingOrg(true);
-
-      try {
-        await persistCurrentOrgServer(orgIdToSelect);
-
-        const s1 = await fetchSession();
-        if (s1.ok && s1.data?.authenticated === true) {
-          applySessionData(s1.data);
-        }
-      } finally {
-        setSwitchingOrg(false);
-      }
-    },
-    [
-      applySessionData,
-      canSwitchOrganizations,
-      path,
-      user?.id,
-      currentOrg?.id,
-      currentRole,
-      organizations,
-      persistCurrentOrgServer,
-    ]
-  );
+      try { localStorage.setItem(LS_ORG_KEY, id); } catch {}
+      applySessionData(fresh.data, isCurrent);
+    } catch { if (isCurrent()) clearResolvedAuthState('unavailable'); }
+    finally { if (isCurrent()) setSwitchingOrg(false); }
+  }, [organizations, organizationStatus, location.pathname, applySessionData, clearResolvedAuthState, persistCurrentOrgServer]);
 
   const bootstrap = useCallback(async () => {
-    authCtxDebug("[AUTHCTX] bootstrap start");
-    setLoading(true);
-    didEnsureContextThisRunRef.current = false;
-
+    const run = ++contextRunRef.current;
+    const isCurrent = () => run === contextRunRef.current;
+    setLoading(true); setSwitchingOrg(false); clearResolvedAuthState('loading');
     try {
-      const {
-        data: { session: currentSession },
-        error: sessionError,
-      } = await supabase.auth.getSession();
-
-      if (sessionError) {
-        throw sessionError;
-      }
-
-      setSession(currentSession || null);
-      setUser(currentSession?.user ?? null);
-      authCtxDebug("[AUTHCTX] session resolved", currentSession);
-      if (currentSession?.user) {
-        authCtxDebug("[AUTHCTX] user resolved", currentSession.user);
-      }
-
-      const s1 = await fetchSession();
-      authCtxDebug("[AUTHCTX] backend session:", s1?.data);
-
-      if (!currentSession?.user && (!s1.ok || !s1.data || s1.data.authenticated !== true)) {
-        authCtxDebug("[AUTHCTX] redirect: no currentSession.user and backend not authenticated");
-        clearResolvedAuthState();
+      const {data, error} = await supabase.auth.getSession();
+      if (!isCurrent()) return;
+      if (error) { clearResolvedAuthState(organizationFailure(error)); return; }
+      const currentSession = data?.session || null;
+      actorRef.current = currentSession?.user?.id || null;
+      setSession(currentSession); setUser(currentSession?.user || null);
+      const response = await fetchSession();
+      if (!isCurrent()) return;
+      if (!response.ok) { clearResolvedAuthState(organizationFailure(null, response.status)); return; }
+      if (response.data?.authenticated === false) {
+        if (response.data.reason) { clearResolvedAuthState('denied'); return; }
+        if (currentSession?.user) await hydrateClientContext(currentSession.user, isCurrent);
+        else clearResolvedAuthState('absent');
         return;
       }
-
-      if (currentSession?.user && (!s1.ok || s1.data?.authenticated !== true)) {
-        console.warn("[AUTHCTX] backend session invalid, using supabase session fallback");
-        await hydrateClientContext(currentSession.user);
-        return;
+      if (response.data?.authenticated !== true || !response.data?.user?.id) {
+        clearResolvedAuthState('unavailable'); return;
       }
-
-      if (isPublicAuthPath(path)) {
-        const bootstrapUser = currentSession?.user ?? s1?.data?.user ?? null;
-        setUser(bootstrapUser);
-        setIsAppRoot(
-          Boolean(bootstrapUser?.app_metadata?.is_app_root ?? bootstrapUser?.app_metadata?.isAppRoot)
-        );
-        setCanSwitchOrganizations(extractCanSwitchOrganizations({ user: bootstrapUser }));
-
-        if (s1.ok && s1.data?.authenticated === true) {
-          applySessionData(s1.data);
-        }
-        return;
+      if (actorRef.current && actorRef.current !== response.data.user.id) {
+        clearResolvedAuthState('denied'); return;
       }
-
-      if (!s1.ok || !s1.data || s1.data.authenticated !== true) {
-        const fallbackUser = currentSession?.user ?? s1?.data?.user ?? null;
-        if (!fallbackUser) {
-          authCtxDebug("[AUTHCTX] redirect: no fallbackUser after backend session fail");
-          clearResolvedAuthState();
-          return;
-        }
-        await hydrateClientContext(fallbackUser);
-        return;
+      actorRef.current = response.data.user.id;
+      setUser(response.data.user);
+      applySessionData(response.data, isCurrent);
+      // Preserve the existing no-membership ensure contract, never use it to mask failures.
+      const context = resolveOrganizationContext(response.data, {actorId: actorRef.current});
+      if (context.status === 'absent' && !isPublicAuthPath(path) && !isTrackerUiPath(path)) {
+        const ensured = await ensureContextServerSide();
+        if (!isCurrent()) return;
+        if (!ensured.ok) { clearResolvedAuthState(organizationFailure(null, ensured.status)); return; }
+        applyEnsureContext(ensured.data, isCurrent, response.data.user);
       }
-
-      applySessionData(s1.data);
-
-      const orgId1 = extractServerOrgId(s1.data);
-      const role1 = extractServerRole(s1.data);
-      const orgs1 = extractOrganizations(s1.data);
-
-      const missingOrg = !orgId1 && orgs1.length === 0;
-      const missingRole = !role1;
-
-      if ((missingOrg || missingRole) && !didEnsureContextThisRunRef.current) {
-        didEnsureContextThisRunRef.current = true;
-
-        const e1 = await ensureContextServerSide();
-
-        if (e1.ok) {
-          applyEnsureContext(e1.data);
-        }
-
-        const s2 = await fetchSession();
-        if (s2.ok && s2.data?.authenticated === true) {
-          applySessionData(s2.data);
-        } else if (currentSession?.user) {
-          await hydrateClientContext(currentSession.user);
-        }
-      }
-    } catch (error) {
-      console.error("[AUTHCTX] bootstrap failed", error);
-      setSession(null);
-      setUser(null);
-      clearResolvedAuthState();
-    } finally {
-      setLoading(false);
-      authCtxDebug("[AUTHCTX] loading false");
-      if (!didBootstrapOnceRef.current) {
-        didBootstrapOnceRef.current = true;
-        setReady(true);
-      }
-      setInitialized(true);
+    } catch { if (isCurrent()) clearResolvedAuthState('unavailable'); }
+    finally {
+      if (isCurrent()) { setLoading(false); setReady(true); setInitialized(true); }
     }
-  }, [applySessionData, applyEnsureContext, clearResolvedAuthState, hydrateClientContext, path]);
+  }, [applySessionData, applyEnsureContext, clearResolvedAuthState, hydrateClientContext, routeScope]);
 
   useEffect(() => {
     void bootstrap();
+    return () => { ++contextRunRef.current; };
   }, [bootstrap]);
 
   useEffect(() => {
@@ -829,6 +343,7 @@ export function AuthProvider({ children }) {
   }, [bootstrap]);
 
   const logout = useCallback(async () => {
+    ++contextRunRef.current; actorRef.current = null;
     forgetFormsIdentity();
     forgetIncidentIdentity();
     try { await clearIncidentCaptures(); } catch {}
@@ -861,10 +376,12 @@ export function AuthProvider({ children }) {
   const value = useMemo(() => {
     const resolvedUser = session?.user ?? user ?? null;
     const isAuthenticated = Boolean(resolvedUser?.id);
-    const exportedRole = normalizeRole(currentRole) || normalizeRole(resolvedRole) || null;
-    const exportedOrgId = currentOrg?.id || resolvedOrgId || null;
+    const visibleStatus = contextScope === routeScope ? organizationStatus : 'loading';
+    const visible = visibleStatus === 'ready';
+    const exportedRole = visible ? normalizeRole(currentRole) || normalizeRole(resolvedRole) || null : null;
+    const exportedOrgId = visible ? currentOrg?.id || resolvedOrgId || null : null;
     const r = exportedRole;
-    const isAdmin = r === "owner" || r === "admin" || isAppRoot;
+    const isAdmin = visible && (r === "owner" || r === "admin" || isAppRoot);
 
     return {
       loading,
@@ -877,12 +394,13 @@ export function AuthProvider({ children }) {
       isLoggedIn: isAuthenticated,
 
       currentRole: exportedRole,
-      isAppRoot,
+      isAppRoot: visible && isAppRoot,
       isAdmin,
-      canSwitchOrganizations,
-      organizations,
-      currentOrg,
+      canSwitchOrganizations: visible && canSwitchOrganizations,
+      organizations: visible ? organizations : [],
+      currentOrg: visible ? currentOrg : null,
       switchingOrg,
+      organizationStatus: visibleStatus,
       selectOrg,
 
       role: exportedRole,
@@ -907,6 +425,9 @@ export function AuthProvider({ children }) {
     currentOrg,
     resolvedOrgId,
     switchingOrg,
+    organizationStatus,
+    contextScope,
+    routeScope,
     selectOrg,
     bootstrap,
     logout,
@@ -936,6 +457,7 @@ const SAFE_FALLBACK = {
   organizations: [],
   currentOrg: null,
   switchingOrg: false,
+  organizationStatus: "loading",
   selectOrg: () => {},
 
   role: null,

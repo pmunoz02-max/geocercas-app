@@ -1,3 +1,11 @@
+## Estado vigente — Evolution 7B.1 implementada local, GO
+
+Contexto de organización unificado; ausencia, denegación e indisponibilidad diferenciadas. Sin fallback a membresías legacy ni roles globales. Invitación tracker selecciona solo su membresía tracker verificada, preservando otros roles por organización. 219/219 pruebas focalizadas en ocho suites y build Preview exit 0. [Informe, compatibilidad y límites](changes/evolution-phase7b1-organization-context-local.md). No publicado; sin SQL remoto, commit/push/deploy. Fases 1–6 cerradas; Fase 7 abierta. 3B/retención/archivo OFF según cierre vigente, sin modificar flags. Entradas inferiores conservadas como antecedentes.
+
+## Estado vigente — Evolution 7A completada; GO para 7B local
+
+Fases 1–6 cerradas. Inventario dirigido completado, reutilizando certificaciones. Conservar autoridades y compatibilidad activas; ninguna tabla/API/dato aprobados para retirada. Prioridad 7B: contexto de organización y fallbacks, separando ausencia, denegación e indisponibilidad sin debilitar autorización. [Inventario y criterios](EVOLUTION_PHASE7_LEGACY_INVENTORY.md). Solo documentación; sin SQL remoto, código funcional, commit/push/deploy. 3B/retención/archivo OFF según cierre vigente, sin consulta remota de flags. Las entradas inferiores son antecedentes y no reabren fases cerradas.
+
 ## Estado actual — Fase 6 cerrada GO en Preview
 
 Retirada explícita autorizada y saneamiento de 4.316 referencias legacy (2.651 históricos, 1.664 marcas sent y una copia auxiliar); cero restantes del ámbito aprobado. Diez confirmados intactos, sesión nativa HTTP 200, WAL/copias verificados y reinicio sin reimportación. v31 corrige la recuperación de pasos ya aplicados, con 104/104 pruebas y build Android exit 0; misma firma/paquete/backend y mismo manifiesto. Auditoría mínima sin coordenadas; GPS pausado y aplicación detenida. Sin reenvíos, importación, SQL remoto o cambios de datos del servidor. 3B/retención/archivo OFF. [Cierre real, evidencias y límites](changes/2027-01-01-evolution-phase6-authorized-legacy-close.md). Fase 7 queda pendiente de diagnóstico; no se ejecuta en esta entrega. Los apartados inferiores conservan antecedentes, no sustituyen este estado actual.
